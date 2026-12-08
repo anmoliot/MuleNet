@@ -69,9 +69,12 @@ def build(reports):
                 "threshold": model["threshold"],
                 "test_rows": model["n"],
                 "operating_point": report["metadata"]["operating_point"],
+                "roc_auc": estimate(model, "roc_auc"),
                 "pr_auc": estimate(model, "pr_auc"),
-                "recall": estimate(model, "recall"),
-                "fpr": estimate(model, "fpr"),
+                "recall_at_fpr_0_001": estimate(model, "recall_at_fpr_0_001"),
+                "precision_top_k": estimate(model, "precision_top_k"),
+                "alerts_per_day": estimate(model, "alerts_per_day"),
+                "ece": estimate(model, "ece"),
             }
         )
     paysim = read("metrics-paysim-temporal.json")["models"]["pre_transfer"]
@@ -83,9 +86,12 @@ def build(reports):
             "threshold": paysim["threshold"],
             "test_rows": paysim["n"],
             "operating_point": "VAL only; empirical FPR bound in training protocol",
+            "roc_auc": estimate(paysim, "roc_auc"),
             "pr_auc": estimate(paysim, "pr_auc"),
-            "recall": estimate(paysim, "recall"),
-            "fpr": estimate(paysim, "fpr"),
+            "recall_at_fpr_0_001": estimate(paysim, "recall_at_fpr_0_001"),
+            "precision_top_k": estimate(paysim, "precision_top_k"),
+            "alerts_per_day": estimate(paysim, "alerts_per_day"),
+            "ece": estimate(paysim, "ece"),
         }
     )
     latency = read("latency.json")
@@ -94,12 +100,12 @@ def build(reports):
     table = [
         "All datasets below are simulated. Values include 95% confidence intervals.",
         "",
-        "| Dataset | Split | Model | Test rows | VAL threshold | PR-AUC | Recall | FPR |",
-        "|---|---|---|---:|---:|---|---|---|",
+        "| Dataset | Split | Model | Test rows | VAL threshold | ROC-AUC | PR-AUC | Recall @ FPR<=0.1% | Precision @ top-50 | Alerts/day | ECE |",
+        "|---|---|---|---:|---:|---|---|---|---|---|---|",
     ]
     for row in rows:
         table.append(
-            f"| {row['dataset']} | {row['split']} | {row['model']} | {row['test_rows']} | {number(row['threshold'])} | {cell(row['pr_auc'])} | {cell(row['recall'])} | {cell(row['fpr'])} |"
+            f"| {row['dataset']} | {row['split']} | {row['model']} | {row['test_rows']} | {number(row['threshold'])} | {cell(row['roc_auc'])} | {cell(row['pr_auc'])} | {cell(row['recall_at_fpr_0_001'])} | {cell(row['precision_top_k'])} | {cell(row['alerts_per_day'])} | {cell(row['ece'])} |"
         )
     table.extend(
         [

@@ -163,7 +163,49 @@ Decision: Build only the approved research website, generate displayed evidence 
 Consequence: No backend or private environment is deployed; customer testimonials and commercial plans are replaced by clearly attributed project principles and research setups; production platform acceptance remains open.
 
 ## ADR-027: Replace Substitute Investigator Data with Authenticated Contracts
-Status: Checkpoint implementation; browser and deployment acceptance are incomplete.
+Status: Local desktop/mobile browser acceptance passed; production identity/deployment acceptance remains incomplete.
 Context: Retired UI contracts, stored credentials and generated fallback values could misrepresent actual decisions.
 Decision: Use verified backend identity/roles, memory-only credentials, scoped header-based SSE and API-only evidence/review/policy/drift views; test against the actual stack.
-Consequence: Missing or degraded data remains explicit; the failed mobile browser gate and unverified production OIDC path prevent a completed-platform claim.
+Consequence: Missing or degraded data remains explicit; local real-Keycloak OIDC is separately tested with synthetic fixtures, but production identity and deployment remain unverified.
+
+## ADR-028: Preserve Rejection Status and Full Browser Coverage
+Status: Complete local viewport acceptance, broader backend regression and patched-lockfile browser recheck passed.
+Context: Servlet sendError redispatch can hide guard statuses behind authentication, while skipping mobile mutations weakens acceptance.
+Decision: Return fixed no-store JSON statuses directly; retain the login limit, honor bounded Retry-After in tests, and require both complete viewport flows without skips.
+Consequence: Do not relax auth/firewall controls or substitute mocked APIs; use a same-VM Linux browser runtime when the Windows bridge is unavailable.
+
+## ADR-029: Verify OIDC Through the Actual Serving Image
+Status: Local Keycloak/Nginx browser acceptance passed; production identity and full Compose startup remain unverified.
+Context: A passing demo login does not exercise PKCE, token subject mapping, provider logout, callback origins or the serving image's CSP.
+Decision: Align exact loopback origins and callback paths, retain the basic subject scope and strict JWT validators, and exercise ephemeral Keycloak users through the manifest-verified non-root read-only Nginx image.
+Consequence: Reject forged callback state and password grants without fallback; keep credentials ephemeral, preserve deployment protection and require explicit operator migration of existing realms.
+
+## ADR-030: Preserve Vercel Deployment Protection
+Status: Existing static-site production deployment verified; SSO gates its `vercel.app` aliases.
+Context: The production aliases are covered by Vercel SSO, and disabling that protection would change the site's access policy.
+Decision: Verify the deployed build and generated evidence through the authenticated Vercel path; leave SSO protection unchanged.
+Consequence: Do not describe the site as publicly accessible; the owner must authorize a scoped protection or domain change before open public access.
+
+## ADR-031: Keep Cross-Platform Smoke Tolerance Metric-Specific
+Status: Local tolerance tests pass; the new native-Linux retraining smoke also detected ranking drift and remains failed without a golden/tolerance change.
+Context: Hosted Linux and Windows runs showed small CPU numeric differences in calibrated Brier/ECE metrics against a Windows-authored smoke golden.
+Decision: Apply explicit tolerance overrides only to Brier/ECE; retain the strict default for ranking, thresholds, labels, and report structure.
+Consequence: This is a synthetic smoke comparison tolerance, not model-performance evidence; hosted Linux must pass before the CI gate is considered green.
+
+## ADR-032: Use Publicly Available Spring Security Maintenance
+Status: Complete local stack/browser suite and backend dependency/image gates pass; hosted verification remains pending.
+Context: The operator confirmed no licensed Spring repository access is available; Boot 3 patches cannot be reproduced from Maven Central.
+Decision: Move to published Boot 4.1.3 and its managed Framework/Security/Tomcat versions; temporarily retain Boot's Jackson 2 compatibility module to preserve strict existing wire/audit contracts.
+Consequence: Boot 3 compatibility is no longer claimed; require contract, authorization, real-stack, browser and dependency/image verification before release, and track removal of deprecated Jackson 2 support.
+
+## ADR-033: Use a Supported Kafka Runtime and Explicit JDK Mitigation
+Status: Local Kafka replay/idempotency/DLQ suite and backend advisory gate pass; no ACL/TLS or production-cluster certification.
+Context: Dependency-Check flagged the managed client and Apache marks the old broker line unsupported; its published broker image also carries an affected Base64 intrinsic.
+Decision: Pin client and test/Compose broker to public Kafka 4.4.0; apply Apache's portable -XX:-UseBASE64Intrinsics mitigation to the broker image while retaining KRaft.
+Consequence: Re-run idempotency/DLQ/replay and load tests, retain internal-network limitations, and upgrade the broker JDK when a vendor-patched image is verified; see https://kafka.apache.org/blog/2026/11/19/mitigating-cve-2026-114938-java4shell-in-apache-kafka-deployments/.
+
+## ADR-034: Audit Complete Network Splits Without Manufacturing Performance
+Status: Complete-file HI-Small and LI-Small split audits generated; model evaluation remains open.
+Context: Bounded component cohorts cannot establish full-network class balance or model effectiveness.
+Decision: Stream the entire verified input through shared ingestion, match the seeded reference component/time split, and report topology and future-only class counts with performance null.
+Consequence: Do not retune split assignment using held-out labels, sample raw edges or call feasibility a model result; temporal feature/model scaling remains required and entity metrics remain undefined for these fixed splits.

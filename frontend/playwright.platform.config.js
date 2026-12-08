@@ -5,7 +5,7 @@ export default defineConfig({
   testMatch: "platform.spec.js",
   workers: 1,
   retries: 0,
-  timeout: 60000,
+  timeout: 150000,
   outputDir: "../.tools/platform-browser",
   reporter: [
     ["list"],

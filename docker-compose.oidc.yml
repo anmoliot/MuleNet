@@ -16,5 +16,8 @@ services:
       MULENET_OIDC_ISSUER: http://localhost:8081/realms/mulenet
       MULENET_OIDC_JWKS_URI: http://keycloak:8080/realms/mulenet/protocol/openid-connect/certs
       MULENET_ALLOW_INSECURE_LOCAL_OIDC: 'true'
+  frontend:
+    environment:
+      MULENET_OIDC_BROWSER_ORIGIN: http://localhost:8081
 volumes:
   keycloak_data: {}

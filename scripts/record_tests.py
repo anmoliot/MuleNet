@@ -23,6 +23,16 @@ def sources():
         if "__pycache__" not in p.parts
     ]
     paths += [ROOT / name for name in ("pyproject.toml", "uv.lock", ".python-version", ".gitleaks.toml")]
+    paths += [
+        ROOT / name
+        for name in (
+            ".env.example",
+            "KeycloakRealm.json",
+            "docker-compose.yml",
+            "docker-compose.oidc.yml",
+            "backend/src/main/resources/application-platform.properties",
+        )
+    ]
     return {
         str(path.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(paths)

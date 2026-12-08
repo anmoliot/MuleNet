@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -37,8 +38,8 @@ def _flag(value: str) -> bool:
     return value == "1"
 
 
-def load_amlworld(path: Path) -> tuple[Transaction, ...]:
-    """Keep all chronological edges; duplicate Account headers are positional."""
+def iter_amlworld(path: Path) -> Iterator[Transaction]:
+    """Validate every supplier row without retaining the complete network in RAM."""
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream)
         header = next(reader)
@@ -57,30 +58,34 @@ def load_amlworld(path: Path) -> tuple[Transaction, ...]:
         if len(account_columns) != 2:
             raise ValueError("Expected two Account columns (source and destination)")
         index = {name: header.index(name) for name in required}
-        events = []
+        count = 0
         for line, row in enumerate(reader, 2):
             if len(row) != len(header):
                 raise ValueError(f"Malformed AMLworld row {line}")
             try:
-                events.append(
-                    Transaction(
-                        transaction_id=f"amlworld:{line}",
-                        source=f"{row[index['From Bank']]}:{row[account_columns[0]]}",
-                        target=f"{row[index['To Bank']]}:{row[account_columns[1]]}",
-                        ts=int(
-                            datetime.strptime(row[index["Timestamp"]], "%Y/%m/%d %H:%M").replace(tzinfo=UTC).timestamp()
-                        ),
-                        amount=float(row[index["Amount Paid"]]),
-                        currency=_currency(row[index["Payment Currency"]]),
-                        kind=row[index["Payment Format"]],
-                        fraud=_flag(row[index["Is Laundering"]]),
-                    )
+                event = Transaction(
+                    transaction_id=f"amlworld:{line}",
+                    source=f"{row[index['From Bank']]}:{row[account_columns[0]]}",
+                    target=f"{row[index['To Bank']]}:{row[account_columns[1]]}",
+                    ts=int(
+                        datetime.strptime(row[index["Timestamp"]], "%Y/%m/%d %H:%M").replace(tzinfo=UTC).timestamp()
+                    ),
+                    amount=float(row[index["Amount Paid"]]),
+                    currency=_currency(row[index["Payment Currency"]]),
+                    kind=row[index["Payment Format"]],
+                    fraud=_flag(row[index["Is Laundering"]]),
                 )
+                count += 1
+                yield event
             except (ValueError, IndexError) as exc:
                 raise ValueError(f"Invalid AMLworld row {line}: {exc}") from exc
-    if not events:
+    if not count:
         raise ValueError("Empty AMLworld input")
-    return canonical_events(events)
+
+
+def load_amlworld(path: Path) -> tuple[Transaction, ...]:
+    """Keep all chronological edges; duplicate Account headers are positional."""
+    return canonical_events(iter_amlworld(path))
 
 
 def _currency(name: str) -> str:

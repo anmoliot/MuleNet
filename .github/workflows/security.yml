@@ -6,6 +6,67 @@ on:
 permissions:
   contents: read
 jobs:
+  java-advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Runtime SBOM and dependency advisory gate
+        working-directory: backend
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          mvn -B -ntp cyclonedx:makeAggregateBom
+          mvn -B -ntp dependency-check:check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: backend-advisory-evidence
+          path: |
+            reports/dependency-check-report.json
+            reports/sbom-backend.json
+          if-no-files-found: error
+  runtime-images:
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, ml]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build current-source runtime image
+        shell: bash
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: |
+          dockerfile=backend/Dockerfile
+          if test "$SERVICE" = ml; then dockerfile=ml_service/Dockerfile; fi
+          docker build --build-arg OS_PATCH_EPOCH="$(date -u +%F)" -f "$dockerfile" -t "mulenet/$SERVICE:local" .
+      - name: Generate image SBOM and scan every severity
+        shell: bash
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" \
+            aquasec/trivy:0.76.2 image --timeout 30m --format cyclonedx \
+            --output "/reports/sbom-$SERVICE-image.json" "mulenet/$SERVICE:local"
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" \
+            aquasec/trivy:0.76.2 image --timeout 30m --scanners vuln --format json \
+            --output "/reports/trivy-$SERVICE.json" --exit-code 1 "mulenet/$SERVICE:local"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-image-${{ matrix.service }}
+          path: |
+            reports/trivy-${{ matrix.service }}.json
+            reports/sbom-${{ matrix.service }}-image.json
+          if-no-files-found: error
   source-and-dependencies:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

@@ -9,7 +9,7 @@
     "site:evidence": "node scripts/render-site-evidence.mjs",
     "build:site": "npm run site:evidence && vite build --config vite.site.config.js",
     "test:site": "playwright test --config playwright.site.config.js",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-console-manifest.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

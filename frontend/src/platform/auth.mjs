@@ -38,6 +38,7 @@ async function initialize(api) {
     authority: issuer.href.replace(/\/$/, ""),
     client_id: config.client_id,
     redirect_uri: `${window.location.origin}/auth/callback`,
+    post_logout_redirect_uri: `${window.location.origin}/auth/logout-callback`,
     response_type: "code",
     scope: "openid profile",
     userStore: new WebStorageStateStore({ store: new InMemoryWebStorage() }),
@@ -52,6 +53,13 @@ async function initialize(api) {
   if (window.location.pathname === "/auth/callback") {
     try {
       user = await manager.signinRedirectCallback();
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
+  }
+  if (window.location.pathname === "/auth/logout-callback") {
+    try {
+      await manager.signoutRedirectCallback();
     } finally {
       window.history.replaceState(null, "", "/");
     }

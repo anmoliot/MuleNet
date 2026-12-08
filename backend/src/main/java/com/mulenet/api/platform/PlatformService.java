@@ -47,9 +47,13 @@ public class PlatformService {
     }
     private long now() { return Instant.now().getEpochSecond(); }
 
-    private void lockTenant(String tenant) {
+    private void lockTenantRow(String tenant) {
         db.update("INSERT INTO platform_tenants(tenant) VALUES (?) ON CONFLICT DO NOTHING", tenant);
         db.queryForObject("SELECT watermark FROM platform_tenants WHERE tenant=? FOR UPDATE", Long.class, tenant);
+    }
+
+    private void lockTenant(String tenant) {
+        lockTenantRow(tenant);
         if (db.queryForObject("SELECT COUNT(*) FROM platform_policies WHERE tenant=?", Long.class, tenant) == 0) {
             db.update("INSERT INTO platform_policies(tenant,version,config,actor,created_at) VALUES (?,1,?,'bootstrap',?)", tenant, encode(ReviewPolicy.initial()), now());
             audit(tenant, "bootstrap", "POLICY_INITIALIZED", Map.of("version", 1));
@@ -179,7 +183,7 @@ public class PlatformService {
 
     @Transactional
     public Map<String, Object> changePolicy(String tenant, String actor, int expectedVersion, ReviewPolicy next, String rationale) {
-        lockTenant(tenant);
+        lockTenantRow(tenant);
         Map<String, Object> before = policy(tenant);
         int current = ((Number) before.get("version")).intValue();
         if (current != expectedVersion) throw new ResponseStatusException(HttpStatus.CONFLICT, "Policy changed; reload before editing");

@@ -108,14 +108,14 @@ public class PlatformSecurity {
 
     @Bean @Order(1)
     public SecurityFilterChain streamChain(HttpSecurity http, @Qualifier("streamDecoder") JwtDecoder decoder,
-                                           @Value("${mulenet.cors-origins:http://localhost:3000,http://localhost:5173}") String origins) throws Exception {
+                                           @Value("${mulenet.cors-origins}") String origins) throws Exception {
         base(http, origins);
         return http.securityMatcher("/api/v1/events").authorizeHttpRequests(a -> a.anyRequest().hasAnyRole("ANALYST", "SUPERVISOR", "ADMIN", "AUDITOR"))
             .oauth2ResourceServer(o -> o.jwt(j -> j.decoder(decoder).jwtAuthenticationConverter(PlatformSecurity::principal))).build();
     }
     @Bean @Order(2)
     public SecurityFilterChain platformChain(HttpSecurity http, @Qualifier("platformDecoder") JwtDecoder decoder,
-                                             @Value("${mulenet.cors-origins:http://localhost:3000,http://localhost:5173}") String origins) throws Exception {
+                                             @Value("${mulenet.cors-origins}") String origins) throws Exception {
         base(http, origins);
         return http.authorizeHttpRequests(a -> a
                 .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ASYNC).permitAll()

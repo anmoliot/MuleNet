@@ -78,7 +78,8 @@ def main():
             "MULENET_ALLOW_SYNTHETIC": "true" if args.demo else "false",
             "MULENET_ACTIVE_MODEL": "demo-temporal-v3" if args.demo else "REQUIRED_APPROVED_MODEL",
             "MULENET_OIDC_ISSUER": "",
-            "MULENET_CORS_ORIGINS": "http://localhost:3000,http://localhost:5173",
+            "MULENET_OIDC_BROWSER_ORIGIN": "",
+            "MULENET_CORS_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5180,http://127.0.0.1:5180",
         }
     )
     try:

@@ -1,14 +1,14 @@
 {
   "config": {
     "argv": [
-      "C:\\Program Files\\nodejs\\node.exe",
-      "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/node-v22.20.0-linux-x64/bin/node",
+      "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/node_modules/@playwright/test/cli.js",
       "test",
       "--config",
       "playwright.platform.config.js"
     ],
-    "configFile": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\playwright.platform.config.js",
-    "rootDir": "C:/Users/Anmol/OneDrive/Desktop/MuleNet/frontend/tests",
+    "configFile": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/playwright.platform.config.js",
+    "rootDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/tests",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "C:/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/platform-browser",
+        "outputDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/.tools/platform-browser",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -32,15 +32,15 @@
         },
         "id": "desktop",
         "name": "desktop",
-        "testDir": "C:/Users/Anmol/OneDrive/Desktop/MuleNet/frontend/tests",
+        "testDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "platform.spec.js"
         ],
-        "timeout": 60000
+        "timeout": 150000
       },
       {
-        "outputDir": "C:/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/platform-browser",
+        "outputDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/.tools/platform-browser",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -48,34 +48,33 @@
         },
         "id": "mobile",
         "name": "mobile",
-        "testDir": "C:/Users/Anmol/OneDrive/Desktop/MuleNet/frontend/tests",
+        "testDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "platform.spec.js"
         ],
-        "timeout": 60000
+        "timeout": 150000
       }
     ],
     "filteredProjects": [
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\.tools\\platform-browser",
+        "outputDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/.tools/platform-browser",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "desktop",
-        "testDir": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests",
-        "snapshotDir": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests",
+        "testDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/tests",
+        "snapshotDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/tests",
         "testIgnore": [],
         "testMatch": "platform.spec.js",
-        "timeout": 60000,
+        "timeout": 150000,
         "use": {
           "baseURL": "http://127.0.0.1:5181",
           "browserName": "chromium",
-          "channel": "msedge",
           "screenshot": "only-on-failure",
           "trace": "off",
           "reducedMotion": "reduce",
@@ -91,22 +90,21 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\.tools\\platform-browser",
+        "outputDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/.tools/platform-browser",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "mobile",
-        "testDir": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests",
-        "snapshotDir": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests",
+        "testDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/tests",
+        "snapshotDir": "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend/tests",
         "testIgnore": [],
         "testMatch": "platform.spec.js",
-        "timeout": 60000,
+        "timeout": 150000,
         "use": {
           "baseURL": "http://127.0.0.1:5181",
           "browserName": "chromium",
-          "channel": "msedge",
           "screenshot": "only-on-failure",
           "trace": "off",
           "reducedMotion": "reduce",
@@ -160,8 +158,13 @@
           "tags": [],
           "tests": [
             {
-              "timeout": 60000,
-              "annotations": [],
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "server-throttle",
+                  "description": "Respected Retry-After: 60s; one explicit resubmission"
+                }
+              ],
               "expectedStatus": "passed",
               "projectId": "desktop",
               "projectName": "desktop",
@@ -170,21 +173,31 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11939,
+                  "duration": 62683,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T06:32:26.196Z",
-                  "annotations": [],
+                  "startTime": "2026-12-08T09:16:45.515Z",
+                  "annotations": [
+                    {
+                      "type": "server-throttle",
+                      "description": "Respected Retry-After: 60s; one explicit resubmission"
+                    }
+                  ],
                   "attachments": []
                 }
               ],
               "status": "expected"
             },
             {
-              "timeout": 60000,
-              "annotations": [],
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "server-throttle",
+                  "description": "Respected Retry-After: 60s; one explicit resubmission"
+                }
+              ],
               "expectedStatus": "passed",
               "projectId": "mobile",
               "projectName": "mobile",
@@ -192,58 +205,28 @@
                 {
                   "workerIndex": 1,
                   "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 7520,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out', exact: true })\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out', exact: true })\u001b[22m\n\n    at login (C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:23:5)\n    at C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:90:3",
-                    "location": {
-                      "file": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js",
-                      "column": 5,
-                      "line": 23
-                    },
-                    "snippet": " \u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m expect(\n \u001b[90m 22 |\u001b[39m     page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Sign out\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m   )\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m }\n \u001b[90m 25 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m navigate(page\u001b[33m,\u001b[39m name) {\n \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m nav \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"navigation\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Investigator navigation\"\u001b[39m })\u001b[33m;\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js",
-                        "column": 5,
-                        "line": 23
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out', exact: true })\u001b[22m\n\n\n  21 |   await expect(\n  22 |     page.getByRole(\"button\", { name: \"Sign out\", exact: true }),\n> 23 |   ).toBeVisible();\n     |     ^\n  24 | }\n  25 | async function navigate(page, name) {\n  26 |   const nav = page.getByRole(\"navigation\", { name: \"Investigator navigation\" });\n    at login (C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:23:5)\n    at C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:90:3"
-                    }
-                  ],
+                  "status": "passed",
+                  "duration": 62734,
+                  "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T06:32:42.758Z",
-                  "annotations": [],
-                  "attachments": [
+                  "startTime": "2026-12-08T09:17:51.043Z",
+                  "annotations": [
                     {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\.tools\\platform-browser\\platform-real-login-tenant-61609-ed-release-and-policy-audit-mobile\\test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\.tools\\platform-browser\\platform-real-login-tenant-61609-ed-release-and-policy-audit-mobile\\error-context.md"
+                      "type": "server-throttle",
+                      "description": "Respected Retry-After: 60s; one explicit resubmission"
                     }
                   ],
-                  "errorLocation": {
-                    "file": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js",
-                    "column": 5,
-                    "line": 23
-                  }
+                  "attachments": []
                 }
               ],
-              "status": "unexpected"
+              "status": "expected"
             }
           ],
           "id": "1185f41e8aab7f8405be-8b5a577f6cf081fa6154",
           "file": "platform.spec.js",
-          "line": 46,
+          "line": 145,
           "column": 1
         },
         {
@@ -252,7 +235,7 @@
           "tags": [],
           "tests": [
             {
-              "timeout": 60000,
+              "timeout": 150000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "desktop",
@@ -262,12 +245,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1039,
+                  "duration": 608,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T06:32:39.874Z",
+                  "startTime": "2026-12-08T09:17:48.413Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -275,67 +258,32 @@
               "status": "expected"
             },
             {
-              "timeout": 60000,
+              "timeout": 150000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "mobile",
               "projectName": "mobile",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 5757,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out', exact: true })\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out', exact: true })\u001b[22m\n\n    at login (C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:23:5)\n    at C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:149:3",
-                    "location": {
-                      "file": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js",
-                      "column": 5,
-                      "line": 23
-                    },
-                    "snippet": " \u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m expect(\n \u001b[90m 22 |\u001b[39m     page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Sign out\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m   )\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m }\n \u001b[90m 25 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m navigate(page\u001b[33m,\u001b[39m name) {\n \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m nav \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"navigation\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Investigator navigation\"\u001b[39m })\u001b[33m;\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js",
-                        "column": 5,
-                        "line": 23
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out', exact: true })\u001b[22m\n\n\n  21 |   await expect(\n  22 |     page.getByRole(\"button\", { name: \"Sign out\", exact: true }),\n> 23 |   ).toBeVisible();\n     |     ^\n  24 | }\n  25 | async function navigate(page, name) {\n  26 |   const nav = page.getByRole(\"navigation\", { name: \"Investigator navigation\" });\n    at login (C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:23:5)\n    at C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js:149:3"
-                    }
-                  ],
+                  "status": "passed",
+                  "duration": 633,
+                  "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T06:32:51.935Z",
+                  "startTime": "2026-12-08T09:18:54.006Z",
                   "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\.tools\\platform-browser\\platform-auditor-is-read-o-2f49e-a-browser-stored-credential-mobile\\test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\.tools\\platform-browser\\platform-auditor-is-read-o-2f49e-a-browser-stored-credential-mobile\\error-context.md"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\frontend\\tests\\platform.spec.js",
-                    "column": 5,
-                    "line": 23
-                  }
+                  "attachments": []
                 }
               ],
-              "status": "unexpected"
+              "status": "expected"
             }
           ],
           "id": "1185f41e8aab7f8405be-0329808c74a8e0c21abe",
           "file": "platform.spec.js",
-          "line": 145,
+          "line": 246,
           "column": 1
         }
       ]
@@ -343,11 +291,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-27T06:32:25.051Z",
-    "duration": 33478.443,
-    "expected": 2,
+    "startTime": "2026-12-08T09:16:43.605Z",
+    "duration": 131144.637,
+    "expected": 4,
     "skipped": 0,
-    "unexpected": 2,
+    "unexpected": 0,
     "flaky": 0
   }
 }

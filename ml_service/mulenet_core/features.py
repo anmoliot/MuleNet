@@ -19,11 +19,21 @@ from .schema import Account, FeatureConfig, Transaction, feature_names
 @lru_cache(maxsize=4)
 def _window_context(
     events: tuple[Transaction, ...], config: FeatureConfig
-) -> tuple[nx.DiGraph[str], dict[str, int], dict[str, float]]:
+) -> tuple[nx.DiGraph[str], dict[str, int], dict[str, float], dict[str, float]]:
     graph = amount_graph(transaction_graph(events, config))
     cycles = bounded_cycle_counts(graph, config)
     ranks = nx.pagerank(graph, alpha=0.85, weight="weight", tol=1e-12, max_iter=1000) if graph else {}
-    return graph, cycles, ranks
+    clustering = cast(dict[str, float], nx.clustering(graph.to_undirected())) if graph else {}
+    return graph, cycles, ranks, clustering
+
+
+def _sharing_owners(events: tuple[Transaction, ...], field: str) -> dict[str, set[str]]:
+    owners: dict[str, set[str]] = defaultdict(set)
+    for event in events:
+        identifier = getattr(event, field)
+        if identifier is not None:
+            owners[identifier].add(event.source)
+    return owners
 
 
 class FeatureSnapshot:
@@ -40,9 +50,13 @@ class FeatureSnapshot:
             if event.target != event.source:
                 self.related[event.target].append(event)
         self.windows = {}
+        self.sharing_owners = {}
         for window in config.windows:
             selected = tuple(e for e in self.past if e.ts > as_of - window)
             self.windows[window] = (selected, *_window_context(selected, config))
+            self.sharing_owners[window] = {
+                field: _sharing_owners(selected, field) for field in ("device_id", "ip_address")
+            }
 
 
 def _entropy(incoming: list[Transaction]) -> float:
@@ -100,12 +114,13 @@ def _burstiness(events: list[Transaction]) -> float:
 
 
 def _sharing(
-    events: tuple[Transaction, ...], outgoing: list[Transaction], field: str, account_id: str
+    outgoing: list[Transaction], field: str, account_id: str, owners: Mapping[str, set[str]]
 ) -> tuple[float, float]:
     identifiers = {getattr(e, field) for e in outgoing if getattr(e, field) is not None}
     if not identifiers:
         return 0.0, 0.0
-    peers = {e.source for e in events if getattr(e, field) in identifiers and e.source != account_id}
+    peers = set().union(*(owners.get(identifier, set()) for identifier in identifiers))
+    peers.discard(account_id)
     return float(len(peers)), float(bool(identifiers))
 
 
@@ -155,7 +170,7 @@ def extract_features(
         "account_age_known": float(registry_account is not None),
     }
     for window in config.windows:
-        selected, graph, cycles, ranks = snapshot.windows[window]
+        selected, graph, cycles, ranks, clustering = snapshot.windows[window]
         incoming = [e for e in related if e.ts > as_of - window and e.target == account_id]
         outgoing = [e for e in related if e.ts > as_of - window and e.source == account_id]
         activity = [e for e in related if e.ts > as_of - window]
@@ -163,8 +178,12 @@ def extract_features(
         in_peers, out_peers = {e.source for e in incoming}, {e.target for e in outgoing}
         known_payees = {e.target for e in related if e.source == account_id and e.ts <= as_of - window}
         dwell, dwell_observed = _dwell(activity, account_id)
-        device_degree, device_observed = _sharing(selected, outgoing, "device_id", account_id)
-        ip_degree, ip_observed = _sharing(selected, outgoing, "ip_address", account_id)
+        device_degree, device_observed = _sharing(
+            outgoing, "device_id", account_id, snapshot.sharing_owners[window]["device_id"]
+        )
+        ip_degree, ip_observed = _sharing(
+            outgoing, "ip_address", account_id, snapshot.sharing_owners[window]["ip_address"]
+        )
         balance_error, balance_observed = _balance_error(activity, account_id)
         values = {
             "in_degree": float(len(incoming)),
@@ -191,9 +210,7 @@ def extract_features(
             "device_observed": device_observed,
             "ip_observed": ip_observed,
             "cycle_count": float(cycles.get(account_id, 0)),
-            "clustering": float(cast(float, nx.clustering(graph.to_undirected(), account_id)))
-            if account_id in graph
-            else 0.0,
+            "clustering": float(clustering.get(account_id, 0.0)),
             "pagerank": float(ranks.get(account_id, 0.0)),
             "fan_in_ratio": len(in_peers) / max(len(out_peers), 1),
             "fan_out_ratio": len(out_peers) / max(len(in_peers), 1),

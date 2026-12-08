@@ -24,6 +24,12 @@ jobs:
       - run: python3 scripts/record_frontend_tests.py
       - run: docker build -t mulenet/frontend:local frontend
       - run: python3 scripts/verify_frontend_image.py
+      - name: Scan the actual frontend image
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+          -v "$PWD/reports:/reports" aquasec/trivy:0.76.2 image
+          --timeout 30m --scanners vuln --format json
+          --output /reports/trivy-frontend.json --exit-code 1 mulenet/frontend:local
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -31,6 +37,7 @@ jobs:
           path: |
             reports/frontend-unit-tests.json
             reports/frontend-image.json
+            reports/trivy-frontend.json
           if-no-files-found: error
   public-site:
     runs-on: ubuntu-24.04
@@ -95,6 +102,7 @@ jobs:
       - name: Generate and train the explicit integration fixture
         run: make DATASET=sim ALLOW_SYNTHETIC=1 RUN_ID=ci EPOCHS=2 data train
       - run: docker build -f ml_service/Dockerfile -t mulenet/ml:local .
+      - run: docker build -t mulenet/frontend:local frontend
       - name: Real stack and policy coverage
         shell: bash
         run: |
@@ -107,6 +115,12 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           uv run --frozen --all-groups python scripts/record_maven_tests.py --tests PlatformBrowserTest,ReviewPolicyTest --out reports/frontend-java-tests.json
+      - name: Real Keycloak and Nginx PKCE acceptance
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          uv run --frozen --all-groups python scripts/record_maven_tests.py --tests OidcBrowserTest,ReviewPolicyTest --out reports/oidc-java-tests.json
       - name: Actual-network latency benchmark
         shell: bash
         run: |
@@ -124,6 +138,11 @@ jobs:
             reports/frontend-platform.json
             reports/frontend-browser-tests.json
             reports/frontend-java-tests.json
+            reports/frontend-oidc.json
+            reports/frontend-oidc-browser-tests.json
+            reports/oidc-java-tests.json
+            .tools/oidc-browser/
+            .tools/oidc-browser.log
             .tools/platform-browser/
             .tools/platform-browser.log
             backend/target/site/jacoco/

@@ -17,6 +17,11 @@ identifies the data as simulated and distinguishes its CDLA-Sharing-1.0 data
 license from the repository's Apache code license. Review the actual supplier
 terms before use or redistribution; this is a provenance note, not legal advice.
 
+Generated [HI-Small](../reports/profile-HI-Small.json) and
+[LI-Small](../reports/profile-LI-Small.json) raw-file inventories record source
+hashes and dataset composition. `scripts/profile_datasets.py` regenerates them;
+they describe input data, not model performance or full-network evaluation.
+
 ```text
 python scripts/download_data.py --dataset amlworld --variant HI-Small --license-acknowledged CDLA-Sharing-1.0 --public
 python scripts/download_data.py --dataset amlworld --variant LI-Small --license-acknowledged CDLA-Sharing-1.0 --public
@@ -37,6 +42,29 @@ FX conversion or settled received balance. Aggregate laundering flags support
 future-window account labels; optional pattern files are not inferred from fraud
 flags and external per-typology evaluation needs supplier pattern annotations.
 
+## Full-Network Split Feasibility
+
+```text
+python scripts/audit_amlworld_network.py --variant HI-Small
+python scripts/audit_amlworld_network.py --variant LI-Small
+```
+
+These streaming audits validate every CSV row through the shared ingestion code,
+verify supplier hashes before and after execution, retain every network edge for
+component assignment, and compare their split counts against the reference
+split implementation in tests. Currency-scoped future labels do not sum or
+convert currencies. All-period components are used only for entity isolation,
+never as model features.
+
+The [HI-Small report](../reports/amlworld-full-network-HI-Small.json) and
+[LI-Small report](../reports/amlworld-full-network-LI-Small.json) record the full
+network topology, deterministic assignment and future-label class balance.
+Their fixed entity splits are not estimable; changing assignment after observing
+held-out labels would be a different, label-conditioned protocol. Temporal class
+balance is feasible, but scalable full-network features and models remain
+unimplemented. Every performance field is deliberately null. These reports
+replace no primary benchmark and are not a model evaluation or topology AUC.
+
 ## PaySim
 
 Secondary transaction benchmark only, from
@@ -56,9 +84,10 @@ are treated as event-hour offsets. Balance-delta errors on already observed past
 events are available with missingness indicators; never use future transaction
 balances to predict their own labels. A later transaction-level diagnostic must
 separately disclose any contemporaneous/post-transfer balances. Originator
-repetition must be measured from the supplied file; near-unique originators are a
-known dataset limitation, NOT a measured statistic in this checkout. PaySim alone
-cannot validate generalization to multi-hop laundering topology.
+repetition is measured from the supplied file by `scripts/profile_datasets.py`;
+see the generated [PaySim inventory](../reports/profile-paysim.json) for counts,
+ratio and source hash. This is a dataset diagnostic, not a model metric. PaySim
+alone cannot validate generalization to multi-hop laundering topology.
 
 The [user-supplied notebook](https://www.kaggle.com/code/kartik2112/fraud-detection-on-paysim-dataset)
 was inspected, not executed. It uses a random transaction split and balance-error

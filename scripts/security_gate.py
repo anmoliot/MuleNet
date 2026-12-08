@@ -30,18 +30,50 @@ def assess(directory):
             )
         )
 
+    def frontend_image_passed(report):
+        smoke = read("frontend-image.json")
+        return (
+            smoke.get("pass") is True
+            and report["Metadata"]["ImageID"] == smoke["image_id"]
+            and report["ArtifactName"] == "mulenet/frontend:local"
+            and bool(report["Results"])
+            and not any(result.get("Vulnerabilities") for result in report["Results"])
+        )
+
+    def platform_passed(report):
+        required = {
+            "PlatformIntegrationTest",
+            "ClientContractTest",
+            "PrivacyCodecTest",
+            "ReviewPolicyTest",
+            "SecurityBoundaryTest",
+            "StageTelemetryTest",
+        }
+        executed = {case["class"].rsplit(".", 1)[-1] for case in report.get("cases", [])}
+        return tests_passed(report) and required <= executed
+
+    def gitleaks_passed(report):
+        read("gitleaks-history.json")
+        return (
+            report["untriaged"] == 0
+            and report["untriaged"] == len(report["untriaged_findings"])
+            and report["provider_credential_rotation"]["attested_by_operator"] is True
+            and report["input_sha256"] == digests["gitleaks-history.json"]
+        )
+
     validators = {
         "python-security.json": lambda r: not r["vulnerabilities"] and not r["uncovered_packages"],
         "npm-audit.json": lambda r: not r.get("error") and r["metadata"]["vulnerabilities"]["total"] == 0,
-        "gitleaks-triage.json": lambda r: r["untriaged"] == 0,
+        "gitleaks-triage.json": gitleaks_passed,
         "unsafe-paths.json": lambda r: r["files_checked"] > 0 and not r["findings"],
         "security-python-tests.json": tests_passed,
-        "platform-tests.json": tests_passed,
+        "platform-tests.json": platform_passed,
         "dependency-check-report.json": lambda r: (
             bool(r["dependencies"]) and not any(d.get("vulnerabilities") for d in r["dependencies"])
         ),
         "trivy-ml.json": lambda r: bool(r["Results"]) and not any(d.get("Vulnerabilities") for d in r["Results"]),
         "trivy-backend.json": lambda r: bool(r["Results"]) and not any(d.get("Vulnerabilities") for d in r["Results"]),
+        "trivy-frontend.json": frontend_image_passed,
     }
     for name, validator in validators.items():
         try:

@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a20e1a-e25f-7cf2-9687-15082c44a680",
-  "CreatedAt": "2026-11-24T15:09:32.639878687Z",
-  "ArtifactID": "sha256:bc5425a2c026e42c90903fd244eb059b279d93eb501fb9ca667bbbb64a906a5c",
+  "ReportID": "01a254e7-68f3-75a7-811a-5aff818f6b6e",
+  "CreatedAt": "2026-12-08T09:06:21.555373876Z",
+  "ArtifactID": "sha256:fd00e25dfc32979935bd2f86ed2a0708da00eb86aaf15a099f44d83069ed1455",
   "ArtifactName": "mulenet/backend:local",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 255297536,
+    "Size": 266707456,
     "OS": {
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:bfaafd6a1a64e94e64b9199cb75ff2f10d73c3982dbada47436776dbad2869ba",
+    "ImageID": "sha256:51502e78583aa979bb355f96dcc50576a461b9a1ca643c3a82373da9ed007a86",
     "DiffIDs": [
       "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
       "sha256:465836c5d9935401d1388d901f0b29ea770bd19dd38f0be7eebaca1c41b5b012",
@@ -22,20 +22,20 @@
       "sha256:c4c72ab81193cb327668d205bc71da92316ba7336aa01839ca8d14c05565e9ff",
       "sha256:d1ce6707b63c2140df04eab9dda642aac6cd46b72ca1da188e157219b4fe6060",
       "sha256:571f3d5a1dac7ea34e89fa4c12b2abae3d46aece819d897f41350f316b27763f",
-      "sha256:1e6a267e7afea4f570cc2c55652e34d150943dae5273dac3fa6b914be2866a32",
-      "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545",
-      "sha256:bbff8493d8c9e8f7b2ee63c5c69c79610508faf423e02b4c21ef864d668278f4"
+      "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0",
+      "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8",
+      "sha256:09ab4e2a38d35593d45244e8f11b9ce0bd17733b89bb251f044ac6d23cbdea50"
     ],
     "RepoTags": [
       "mulenet/backend:local"
     ],
     "RepoDigests": [
-      "mulenet/backend@sha256:bfaafd6a1a64e94e64b9199cb75ff2f10d73c3982dbada47436776dbad2869ba"
+      "mulenet/backend@sha256:51502e78583aa979bb355f96dcc50576a461b9a1ca643c3a82373da9ed007a86"
     ],
     "Reference": "mulenet/backend:local",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-11-24T14:59:30.569482049Z",
+      "created": "2026-12-08T09:01:00.37038461Z",
       "history": [
         {
           "created": "2026-11-05T18:00:28Z",
@@ -104,34 +104,40 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-24T14:58:47Z",
-          "created_by": "RUN /bin/sh -c apk upgrade --no-cache # buildkit",
+          "created": "2026-12-08T08:51:39Z",
+          "created_by": "ARG OS_PATCH_EPOCH=2026-12-08",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-08T08:51:39Z",
+          "created_by": "RUN |1 OS_PATCH_EPOCH=2026-12-08 /bin/sh -c test -n \"$OS_PATCH_EPOCH\" \u0026\u0026 apk upgrade --no-cache # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-24T14:59:30Z",
+          "created": "2026-12-08T09:00:59Z",
           "created_by": "COPY /app/backend/target/*.jar app.jar # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-24T14:59:30Z",
-          "created_by": "RUN /bin/sh -c addgroup -g 10001 app \u0026\u0026 adduser -D -u 10001 -G app app # buildkit",
+          "created": "2026-12-08T09:01:00Z",
+          "created_by": "RUN |1 OS_PATCH_EPOCH=2026-12-08 /bin/sh -c addgroup -g 10001 app \u0026\u0026 adduser -D -u 10001 -G app app # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-24T14:59:30Z",
+          "created": "2026-12-08T09:01:00Z",
           "created_by": "USER 10001",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-24T14:59:30Z",
+          "created": "2026-12-08T09:01:00Z",
           "created_by": "EXPOSE [8080/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-24T14:59:30Z",
+          "created": "2026-12-08T09:01:00Z",
           "created_by": "ENTRYPOINT [\"java\" \"-jar\" \"app.jar\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -147,9 +153,9 @@
           "sha256:c4c72ab81193cb327668d205bc71da92316ba7336aa01839ca8d14c05565e9ff",
           "sha256:d1ce6707b63c2140df04eab9dda642aac6cd46b72ca1da188e157219b4fe6060",
           "sha256:571f3d5a1dac7ea34e89fa4c12b2abae3d46aece819d897f41350f316b27763f",
-          "sha256:1e6a267e7afea4f570cc2c55652e34d150943dae5273dac3fa6b914be2866a32",
-          "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545",
-          "sha256:bbff8493d8c9e8f7b2ee63c5c69c79610508faf423e02b4c21ef864d668278f4"
+          "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0",
+          "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8",
+          "sha256:09ab4e2a38d35593d45244e8f11b9ce0bd17733b89bb251f044ac6d23cbdea50"
         ]
       },
       "config": {
@@ -166,11 +172,6 @@
           "LC_ALL=en_US.UTF-8",
           "JAVA_VERSION=jdk-17.0.21.1+2"
         ],
-        "Labels": {
-          "com.docker.compose.project": "mulenet",
-          "com.docker.compose.service": "backend",
-          "com.docker.compose.version": "2.40.3"
-        },
         "User": "10001",
         "WorkingDir": "/app",
         "ExposedPorts": {
@@ -210,19 +211,19 @@
         "DiffID": "sha256:571f3d5a1dac7ea34e89fa4c12b2abae3d46aece819d897f41350f316b27763f"
       },
       {
-        "Size": 942080,
-        "Digest": "sha256:d3b297bd551a1066841893d2432a05f72b41031a89972dff92cb0a80397efc7b",
-        "DiffID": "sha256:1e6a267e7afea4f570cc2c55652e34d150943dae5273dac3fa6b914be2866a32"
+        "Size": 9436672,
+        "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+        "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
       },
       {
-        "Size": 62420992,
-        "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-        "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+        "Size": 65336320,
+        "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+        "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
       },
       {
         "Size": 10752,
-        "Digest": "sha256:80ed1284ad42826753a3aaeb38f1d3ac54adf9042b7a2dba1901436e1fce463d",
-        "DiffID": "sha256:bbff8493d8c9e8f7b2ee63c5c69c79610508faf423e02b4c21ef864d668278f4"
+        "Digest": "sha256:3e0907eaca2cfc95fe7b2baa7ff329661d327f934f7ad521da7bbbee313f1e99",
+        "DiffID": "sha256:09ab4e2a38d35593d45244e8f11b9ce0bd17733b89bb251f044ac6d23cbdea50"
       }
     ]
   },
@@ -267,7 +268,7 @@
           "Name": "alpine-baselayout",
           "Identifier": {
             "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.2-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "1b9c543300f8073e"
+            "UID": "d4c73c17eb10a53"
           },
           "Version": "3.7.2-r1",
           "Arch": "x86_64",
@@ -279,7 +280,7 @@
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
             "alpine-baselayout-data@3.7.2-r1",
-            "busybox-binsh@1.37.0-r31"
+            "busybox-binsh@1.37.0-r32"
           ],
           "Layer": {
             "Digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
@@ -440,32 +441,32 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "apk-tools@3.0.9-r0",
+          "ID": "apk-tools@3.0.11-r0",
           "Name": "apk-tools",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/apk-tools@3.0.9-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "59262e3e89e516ae"
+            "PURL": "pkg:apk/alpine/apk-tools@3.0.11-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "6eb1ba9383b535da"
           },
-          "Version": "3.0.9-r0",
+          "Version": "3.0.11-r0",
           "Arch": "x86_64",
           "SrcName": "apk-tools",
-          "SrcVersion": "3.0.9-r0",
+          "SrcVersion": "3.0.11-r0",
           "Licenses": [
             "GPL-2.0-only"
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
             "ca-certificates-bundle@20261020-r0",
-            "libapk@3.0.9-r0",
-            "libcrypto3@3.5.9-r1",
+            "libapk@3.0.11-r0",
+            "libcrypto3@3.5.10-r0",
             "musl@1.2.6-r3",
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:27bc7866754fcf6b1eb12774b5c8e6c0842390d6",
+          "Digest": "sha1:2d6f2c4643be202e52cc411704314967c86d54a3",
           "InstalledFiles": [
             "sbin/apk"
           ],
@@ -505,16 +506,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "busybox@1.37.0-r31",
+          "ID": "busybox@1.37.0-r32",
           "Name": "busybox",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "fc424f8052296b79"
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "397813c890f7507c"
           },
-          "Version": "1.37.0-r31",
+          "Version": "1.37.0-r32",
           "Arch": "x86_64",
           "SrcName": "busybox",
-          "SrcVersion": "1.37.0-r31",
+          "SrcVersion": "1.37.0-r32",
           "Licenses": [
             "GPL-2.0-only"
           ],
@@ -523,10 +524,10 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:b5405ebc02f7dd8be95b6265c54b243d5456ab8f",
+          "Digest": "sha1:29af674e98e874364db70732c766e279cc2aecbc",
           "InstalledFiles": [
             "bin/busybox",
             "etc/securetty",
@@ -539,28 +540,28 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "busybox-binsh@1.37.0-r31",
+          "ID": "busybox-binsh@1.37.0-r32",
           "Name": "busybox-binsh",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "1ec8a3d5d2b63297"
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "25727dc600752d3"
           },
-          "Version": "1.37.0-r31",
+          "Version": "1.37.0-r32",
           "Arch": "x86_64",
           "SrcName": "busybox",
-          "SrcVersion": "1.37.0-r31",
+          "SrcVersion": "1.37.0-r32",
           "Licenses": [
             "GPL-2.0-only"
           ],
           "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
           "DependsOn": [
-            "busybox@1.37.0-r31"
+            "busybox@1.37.0-r32"
           ],
           "Layer": {
-            "Digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:5cbd14acc6f1804c5bac6c77dc2c492f010b0fc7",
+          "Digest": "sha1:be22c7f7f0a57cede8119c81136fb00a11ed17a3",
           "InstalledFiles": [
             "bin/sh"
           ],
@@ -571,7 +572,7 @@
           "Name": "ca-certificates",
           "Identifier": {
             "PURL": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "ac05fffc4e7a90a9"
+            "UID": "8357bae8e5cbdf74"
           },
           "Version": "20261020-r0",
           "Arch": "x86_64",
@@ -583,8 +584,8 @@
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "busybox-binsh@1.37.0-r31",
-            "libcrypto3@3.5.9-r1",
+            "busybox-binsh@1.37.0-r32",
+            "libcrypto3@3.5.10-r0",
             "musl@1.2.6-r3"
           ],
           "Layer": {
@@ -753,7 +754,7 @@
           "Name": "coreutils",
           "Identifier": {
             "PURL": "pkg:apk/alpine/coreutils@9.11-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "e88017555ab1281a"
+            "UID": "f4c8d63f9c2e9453"
           },
           "Version": "9.11-r0",
           "Arch": "x86_64",
@@ -765,12 +766,12 @@
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
             "acl-libs@2.3.2-r1",
-            "busybox-binsh@1.37.0-r31",
+            "busybox-binsh@1.37.0-r32",
             "coreutils-env@9.11-r0",
             "coreutils-fmt@9.11-r0",
             "coreutils-sha512sum@9.11-r0",
             "libattr@2.5.2-r2",
-            "libcrypto3@3.5.9-r1",
+            "libcrypto3@3.5.10-r0",
             "musl@1.2.6-r3",
             "utmps-libs@0.1.3.3-r0"
           ],
@@ -944,7 +945,7 @@
           "Name": "coreutils-sha512sum",
           "Identifier": {
             "PURL": "pkg:apk/alpine/coreutils-sha512sum@9.11-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "ce5ce1b03d10d751"
+            "UID": "aff1c4ef5d433018"
           },
           "Version": "9.11-r0",
           "Arch": "x86_64",
@@ -955,7 +956,7 @@
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "libcrypto3@3.5.9-r1",
+            "libcrypto3@3.5.10-r0",
             "musl@1.2.6-r3"
           ],
           "Layer": {
@@ -1117,7 +1118,7 @@
           "Name": "fontconfig",
           "Identifier": {
             "PURL": "pkg:apk/alpine/fontconfig@2.17.1-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "7e9029f12f30ecb0"
+            "UID": "3b3797c2d59c6ffa"
           },
           "Version": "2.17.1-r1",
           "Arch": "x86_64",
@@ -1128,9 +1129,9 @@
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "busybox-binsh@1.37.0-r31",
+            "busybox-binsh@1.37.0-r32",
             "freetype@2.14.3-r0",
-            "libexpat@2.10.0-r0",
+            "libexpat@2.11.0-r0",
             "musl@1.2.6-r3"
           ],
           "Layer": {
@@ -1751,31 +1752,31 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "libapk@3.0.9-r0",
+          "ID": "libapk@3.0.11-r0",
           "Name": "libapk",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libapk@3.0.9-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "f4de49a570fd2302"
+            "PURL": "pkg:apk/alpine/libapk@3.0.11-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "98ed1eb659e5a1b0"
           },
-          "Version": "3.0.9-r0",
+          "Version": "3.0.11-r0",
           "Arch": "x86_64",
           "SrcName": "apk-tools",
-          "SrcVersion": "3.0.9-r0",
+          "SrcVersion": "3.0.11-r0",
           "Licenses": [
             "GPL-2.0-only"
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "libcrypto3@3.5.9-r1",
-            "libssl3@3.5.9-r1",
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
             "musl@1.2.6-r3",
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:a94f4d7f67ee47ba5c5185864af1d4b16113c598",
+          "Digest": "sha1:5a4fb1d072a9299cdc5be4de40a9b7bfd57002d8",
           "InstalledFiles": [
             "usr/lib/libapk.so.3.0.0"
           ],
@@ -1870,16 +1871,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "libcrypto3@3.5.9-r1",
+          "ID": "libcrypto3@3.5.10-r0",
           "Name": "libcrypto3",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "8e7282bea8d7dd7e"
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "600c0603f6c39807"
           },
-          "Version": "3.5.9-r1",
+          "Version": "3.5.10-r0",
           "Arch": "x86_64",
           "SrcName": "openssl",
-          "SrcVersion": "3.5.9-r1",
+          "SrcVersion": "3.5.10-r0",
           "Licenses": [
             "Apache-2.0"
           ],
@@ -1888,10 +1889,10 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:7eb318847749c55417559b6d572e2e769887191fb2e198b1e105105f8f3cd901",
-            "DiffID": "sha256:465836c5d9935401d1388d901f0b29ea770bd19dd38f0be7eebaca1c41b5b012"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:234e60c764bdb131e0efbfc0f96b996825a21c9a",
+          "Digest": "sha1:d83228b73d414705c7bf3b97ff4b2611211b69dc",
           "InstalledFiles": [
             "etc/ssl/ct_log_list.cnf",
             "etc/ssl/ct_log_list.cnf.dist",
@@ -1907,16 +1908,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "libexpat@2.10.0-r0",
+          "ID": "libexpat@2.11.0-r0",
           "Name": "libexpat",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libexpat@2.10.0-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "68a1e0f7ddecb941"
+            "PURL": "pkg:apk/alpine/libexpat@2.11.0-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "e0fb5d51d7180fd"
           },
-          "Version": "2.10.0-r0",
+          "Version": "2.11.0-r0",
           "Arch": "x86_64",
           "SrcName": "expat",
-          "SrcVersion": "2.10.0-r0",
+          "SrcVersion": "2.11.0-r0",
           "Licenses": [
             "MIT"
           ],
@@ -1925,27 +1926,27 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:7eb318847749c55417559b6d572e2e769887191fb2e198b1e105105f8f3cd901",
-            "DiffID": "sha256:465836c5d9935401d1388d901f0b29ea770bd19dd38f0be7eebaca1c41b5b012"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:b09de66d12b7d34aa85ffddb49080db2f54b9836",
+          "Digest": "sha1:4889307750342f42642f32fa661b441332a19468",
           "InstalledFiles": [
             "usr/lib/libexpat.so.1",
-            "usr/lib/libexpat.so.1.13.1"
+            "usr/lib/libexpat.so.1.14.0"
           ],
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "libffi@3.8.1-r0",
+          "ID": "libffi@3.8.2-r0",
           "Name": "libffi",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libffi@3.8.1-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "fbb39b05c91d4e4f"
+            "PURL": "pkg:apk/alpine/libffi@3.8.2-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "57ed44e41f8053f1"
           },
-          "Version": "3.8.1-r0",
+          "Version": "3.8.2-r0",
           "Arch": "x86_64",
           "SrcName": "libffi",
-          "SrcVersion": "3.8.1-r0",
+          "SrcVersion": "3.8.2-r0",
           "Licenses": [
             "MIT"
           ],
@@ -1954,13 +1955,13 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:d3b297bd551a1066841893d2432a05f72b41031a89972dff92cb0a80397efc7b",
-            "DiffID": "sha256:1e6a267e7afea4f570cc2c55652e34d150943dae5273dac3fa6b914be2866a32"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:c69b627225f67ee4710a6bf65ba1a8a0d5e4b808",
+          "Digest": "sha1:6caab92d07414cc90955eb8328a4c9f3838dcdf7",
           "InstalledFiles": [
             "usr/lib/libffi.so.8",
-            "usr/lib/libffi.so.8.5.1"
+            "usr/lib/libffi.so.8.5.2"
           ],
           "AnalyzedBy": "apk"
         },
@@ -2153,7 +2154,7 @@
           "Name": "libldap",
           "Identifier": {
             "PURL": "pkg:apk/alpine/libldap@2.6.15-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "e038bd93b4f6ddf1"
+            "UID": "31b22c0bb0dbbab8"
           },
           "Version": "2.6.15-r0",
           "Arch": "x86_64",
@@ -2164,9 +2165,9 @@
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "libcrypto3@3.5.9-r1",
+            "libcrypto3@3.5.10-r0",
             "libsasl@2.1.28-r9",
-            "libssl3@3.5.9-r1",
+            "libssl3@3.5.10-r0",
             "musl@1.2.6-r3"
           ],
           "Layer": {
@@ -2284,29 +2285,29 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "libssl3@3.5.9-r1",
+          "ID": "libssl3@3.5.10-r0",
           "Name": "libssl3",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "d2a80ff05bc6914f"
+            "PURL": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "6c5c280bfcf5c2f6"
           },
-          "Version": "3.5.9-r1",
+          "Version": "3.5.10-r0",
           "Arch": "x86_64",
           "SrcName": "openssl",
-          "SrcVersion": "3.5.9-r1",
+          "SrcVersion": "3.5.10-r0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "libcrypto3@3.5.9-r1",
+            "libcrypto3@3.5.10-r0",
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:7eb318847749c55417559b6d572e2e769887191fb2e198b1e105105f8f3cd901",
-            "DiffID": "sha256:465836c5d9935401d1388d901f0b29ea770bd19dd38f0be7eebaca1c41b5b012"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:96248cc7b8903016f317ab3786fc7592c283a05c",
+          "Digest": "sha1:20514c8dbf0dc37e70f42e6ecfb376b699e5f7bd",
           "InstalledFiles": [
             "usr/lib/libssl.so.3"
           ],
@@ -2376,7 +2377,7 @@
           "Name": "mkfontscale",
           "Identifier": {
             "PURL": "pkg:apk/alpine/mkfontscale@1.2.4-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "75b016b0cffdcb27"
+            "UID": "b8ed323c367cdf37"
           },
           "Version": "1.2.4-r0",
           "Arch": "x86_64",
@@ -2387,7 +2388,7 @@
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "busybox-binsh@1.37.0-r31",
+            "busybox-binsh@1.37.0-r32",
             "freetype@2.14.3-r0",
             "libfontenc@1.1.10-r0",
             "musl@1.2.6-r3",
@@ -2679,30 +2680,30 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "openssl@3.5.9-r1",
+          "ID": "openssl@3.5.10-r0",
           "Name": "openssl",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/openssl@3.5.9-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "35e33bcfb4f548e0"
+            "PURL": "pkg:apk/alpine/openssl@3.5.10-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "c707b24abfd2d289"
           },
-          "Version": "3.5.9-r1",
+          "Version": "3.5.10-r0",
           "Arch": "x86_64",
           "SrcName": "openssl",
-          "SrcVersion": "3.5.9-r1",
+          "SrcVersion": "3.5.10-r0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "libcrypto3@3.5.9-r1",
-            "libssl3@3.5.9-r1",
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:7eb318847749c55417559b6d572e2e769887191fb2e198b1e105105f8f3cd901",
-            "DiffID": "sha256:465836c5d9935401d1388d901f0b29ea770bd19dd38f0be7eebaca1c41b5b012"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:6c5358e9bb8127d94e145327333e97548fb9859c",
+          "Digest": "sha1:b410ffa37cd4ada77ae95ee94755f3cff75c4bb0",
           "InstalledFiles": [
             "usr/bin/openssl"
           ],
@@ -2713,7 +2714,7 @@
           "Name": "p11-kit",
           "Identifier": {
             "PURL": "pkg:apk/alpine/p11-kit@0.26.2-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "16c2be9753f6d2c9"
+            "UID": "e5abcc072463c6e"
           },
           "Version": "0.26.2-r0",
           "Arch": "x86_64",
@@ -2724,7 +2725,7 @@
           ],
           "Maintainer": "Patrycja Rosa \u003calpine@ptrcnull.me\u003e",
           "DependsOn": [
-            "libffi@3.8.1-r0",
+            "libffi@3.8.2-r0",
             "libtasn1@4.21.0-r0",
             "musl@1.2.6-r3"
           ],
@@ -2780,7 +2781,7 @@
           "Name": "pinentry",
           "Identifier": {
             "PURL": "pkg:apk/alpine/pinentry@1.3.2-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "95574d9092a9d8c7"
+            "UID": "bfc37be703c69fad"
           },
           "Version": "1.3.2-r0",
           "Arch": "x86_64",
@@ -2791,7 +2792,7 @@
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
-            "busybox-binsh@1.37.0-r31",
+            "busybox-binsh@1.37.0-r32",
             "libassuan@3.0.2-r0",
             "libgpg-error@1.61-r0",
             "libncursesw@6.6_p20260516-r0",
@@ -2894,30 +2895,30 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "ssl_client@1.37.0-r31",
+          "ID": "ssl_client@1.37.0-r32",
           "Name": "ssl_client",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r31?arch=x86_64\u0026distro=3.24.4",
-            "UID": "e9277008026f2485"
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64\u0026distro=3.24.4",
+            "UID": "3944221998063999"
           },
-          "Version": "1.37.0-r31",
+          "Version": "1.37.0-r32",
           "Arch": "x86_64",
           "SrcName": "busybox",
-          "SrcVersion": "1.37.0-r31",
+          "SrcVersion": "1.37.0-r32",
           "Licenses": [
             "GPL-2.0-only"
           ],
           "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
           "DependsOn": [
-            "libcrypto3@3.5.9-r1",
-            "libssl3@3.5.9-r1",
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-            "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
-          "Digest": "sha1:c220f4a5125a313af733e98def94132bb1e9d40d",
+          "Digest": "sha1:16e763e3dbf295a5a7046c1e1610f4657744b016",
           "InstalledFiles": [
             "usr/bin/ssl_client"
           ],
@@ -3599,8 +3600,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:d3b297bd551a1066841893d2432a05f72b41031a89972dff92cb0a80397efc7b",
-            "DiffID": "sha256:1e6a267e7afea4f570cc2c55652e34d150943dae5273dac3fa6b914be2866a32"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
           "Digest": "sha1:e23f9ce4e32cbdd27bf1c89d84e83ba61c4290bc",
           "InstalledFiles": [
@@ -3629,8 +3630,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:d3b297bd551a1066841893d2432a05f72b41031a89972dff92cb0a80397efc7b",
-            "DiffID": "sha256:1e6a267e7afea4f570cc2c55652e34d150943dae5273dac3fa6b914be2866a32"
+            "Digest": "sha256:cfde73082e410e7a6762ce5d18cc05629312366acf99da686f102a8690ff226a",
+            "DiffID": "sha256:8621412cfed2cda9d9d90b7f803be2730915a12654ccad5e3879eae8db07acc0"
           },
           "Digest": "sha1:7cb33099659c4a33a4f6bd6438c1aab4390b9090",
           "InstalledFiles": [
@@ -3657,8 +3658,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/lz4-java-1.14.1.jar",
           "AnalyzedBy": "jar"
@@ -3666,37 +3667,37 @@
         {
           "Name": "ch.qos.logback:logback-classic",
           "Identifier": {
-            "PURL": "pkg:maven/ch.qos.logback/logback-classic@1.5.34",
-            "UID": "dea5d5b12e6db15d"
+            "PURL": "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+            "UID": "22cfb9fd130673a2"
           },
-          "Version": "1.5.34",
+          "Version": "1.5.38",
           "Licenses": [
             "EPL-2.0",
             "LGPL-2.1-only"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/logback-classic-1.5.34.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/logback-classic-1.5.38.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "ch.qos.logback:logback-core",
           "Identifier": {
-            "PURL": "pkg:maven/ch.qos.logback/logback-core@1.5.34",
-            "UID": "f0c838dc7bab2169"
+            "PURL": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+            "UID": "8ea0a432d66c6efc"
           },
-          "Version": "1.5.34",
+          "Version": "1.5.38",
           "Licenses": [
             "EPL-2.0",
             "LGPL-2.1-only"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/logback-core-1.5.34.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/logback-core-1.5.38.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -3710,8 +3711,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jackson-annotations-2.21.jar",
           "AnalyzedBy": "jar"
@@ -3727,8 +3728,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jackson-core-2.21.8.jar",
           "AnalyzedBy": "jar"
@@ -3744,27 +3745,10 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jackson-databind-2.21.8.jar",
-          "AnalyzedBy": "jar"
-        },
-        {
-          "Name": "com.fasterxml.jackson.dataformat:jackson-dataformat-toml",
-          "Identifier": {
-            "PURL": "pkg:maven/com.fasterxml.jackson.dataformat/jackson-dataformat-toml@2.21.8",
-            "UID": "f2c4588c2bdb9daa"
-          },
-          "Version": "2.21.8",
-          "Licenses": [
-            "Apache-2.0"
-          ],
-          "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
-          },
-          "FilePath": "app/app.jar/BOOT-INF/lib/jackson-dataformat-toml-2.21.8.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -3778,8 +3762,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jackson-datatype-jdk8-2.21.8.jar",
           "AnalyzedBy": "jar"
@@ -3795,8 +3779,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jackson-datatype-jsr310-2.21.8.jar",
           "AnalyzedBy": "jar"
@@ -3812,8 +3796,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jackson-module-parameter-names-2.21.8.jar",
           "AnalyzedBy": "jar"
@@ -3829,8 +3813,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/classmate-1.7.3.jar",
           "AnalyzedBy": "jar"
@@ -3838,66 +3822,66 @@
         {
           "Name": "com.github.luben:zstd-jni",
           "Identifier": {
-            "PURL": "pkg:maven/com.github.luben/zstd-jni@1.5.6-4",
-            "UID": "44f47a9c211debe3"
+            "PURL": "pkg:maven/com.github.luben/zstd-jni@1.5.7-17",
+            "UID": "6d4a25327d569a29"
           },
-          "Version": "1.5.6-4",
+          "Version": "1.5.7-17",
           "Licenses": [
             "BSD-2-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/zstd-jni-1.5.6-4.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/zstd-jni-1.5.7-17.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "com.github.stephenc.jcip:jcip-annotations",
           "Identifier": {
             "PURL": "pkg:maven/com.github.stephenc.jcip/jcip-annotations@1.0-1",
-            "UID": "6c409af7a0753cb5"
+            "UID": "db5b9e3fd8ee9a4"
           },
           "Version": "1.0-1",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/jcip-annotations-1.0-1.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/nimbus-jose-jwt-10.9.1.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "com.google.code.gson:gson",
           "Identifier": {
             "PURL": "pkg:maven/com.google.code.gson/gson@2.13.1",
-            "UID": "dcdf48c7cb9b6982"
+            "UID": "184203f9c649e351"
           },
           "Version": "2.13.1",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/nimbus-jose-jwt-9.37.4.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/nimbus-jose-jwt-10.9.1.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "com.h2database:h2",
           "Identifier": {
-            "PURL": "pkg:maven/com.h2database/h2@2.3.232",
-            "UID": "fb9e3e2cd4479c1e"
+            "PURL": "pkg:maven/com.h2database/h2@2.4.240",
+            "UID": "5af63a1270fbc632"
           },
-          "Version": "2.3.232",
+          "Version": "2.4.240",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/h2-2.3.232.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/h2-2.4.240.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -3908,8 +3892,8 @@
           },
           "Version": "0.0.1-SNAPSHOT",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar",
           "AnalyzedBy": "jar"
@@ -3917,35 +3901,66 @@
         {
           "Name": "com.nimbusds:nimbus-jose-jwt",
           "Identifier": {
-            "PURL": "pkg:maven/com.nimbusds/nimbus-jose-jwt@9.37.4",
-            "UID": "581e7a70ce4d53c3"
+            "PURL": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9.1",
+            "UID": "1e088114d1e2eb98"
           },
-          "Version": "9.37.4",
+          "Version": "10.9.1",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/nimbus-jose-jwt-9.37.4.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/nimbus-jose-jwt-10.9.1.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "com.zaxxer:HikariCP",
           "Identifier": {
-            "PURL": "pkg:maven/com.zaxxer/HikariCP@6.3.3",
-            "UID": "5efffd90f79b5da3"
+            "PURL": "pkg:maven/com.zaxxer/HikariCP@7.0.2",
+            "UID": "ba95bcc97cc9a3d8"
           },
-          "Version": "6.3.3",
+          "Version": "7.0.2",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/HikariCP-6.3.3.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/HikariCP-7.0.2.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "commons-logging:commons-logging",
+          "Identifier": {
+            "PURL": "pkg:maven/commons-logging/commons-logging@1.3.6",
+            "UID": "1619762e80600bb9"
+          },
+          "Version": "1.3.6",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/commons-logging-1.3.6.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "commons-net:commons-net",
+          "Identifier": {
+            "PURL": "pkg:maven/commons-net/commons-net@3.13.0",
+            "UID": "e4e00f30d1f1123"
+          },
+          "Version": "3.13.0",
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/kafka-clients-4.4.0.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -3956,8 +3971,8 @@
           },
           "Version": "2.2.0",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/resilience4j-circuitbreaker-2.2.0.jar",
           "AnalyzedBy": "jar"
@@ -3970,8 +3985,8 @@
           },
           "Version": "2.2.0",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/resilience4j-core-2.2.0.jar",
           "AnalyzedBy": "jar"
@@ -3984,8 +3999,8 @@
           },
           "Version": "2.2.0",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/resilience4j-retry-2.2.0.jar",
           "AnalyzedBy": "jar"
@@ -4001,8 +4016,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jjwt-api-0.11.5.jar",
           "AnalyzedBy": "jar"
@@ -4018,8 +4033,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jjwt-impl-0.11.5.jar",
           "AnalyzedBy": "jar"
@@ -4035,8 +4050,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jjwt-jackson-0.11.5.jar",
           "AnalyzedBy": "jar"
@@ -4044,240 +4059,237 @@
         {
           "Name": "io.micrometer:micrometer-commons",
           "Identifier": {
-            "PURL": "pkg:maven/io.micrometer/micrometer-commons@1.15.12",
-            "UID": "aed15b45752c9626"
+            "PURL": "pkg:maven/io.micrometer/micrometer-commons@1.17.3",
+            "UID": "66a6be9ae7b93345"
           },
-          "Version": "1.15.12",
+          "Version": "1.17.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-commons-1.15.12.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-commons-1.17.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.micrometer:micrometer-core",
           "Identifier": {
-            "PURL": "pkg:maven/io.micrometer/micrometer-core@1.15.12",
-            "UID": "da99c988216d6123"
+            "PURL": "pkg:maven/io.micrometer/micrometer-core@1.17.3",
+            "UID": "c262ad98a91662e1"
           },
-          "Version": "1.15.12",
+          "Version": "1.17.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-core-1.15.12.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-core-1.17.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.micrometer:micrometer-jakarta9",
           "Identifier": {
-            "PURL": "pkg:maven/io.micrometer/micrometer-jakarta9@1.15.12",
-            "UID": "4bb713e1a3bd2ce3"
+            "PURL": "pkg:maven/io.micrometer/micrometer-jakarta9@1.17.3",
+            "UID": "bd7d1404b3dc1388"
           },
-          "Version": "1.15.12",
+          "Version": "1.17.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-jakarta9-1.15.12.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-jakarta9-1.17.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.micrometer:micrometer-observation",
           "Identifier": {
-            "PURL": "pkg:maven/io.micrometer/micrometer-observation@1.15.12",
-            "UID": "953ab259d46739b7"
+            "PURL": "pkg:maven/io.micrometer/micrometer-observation@1.17.3",
+            "UID": "e8b9640efc14db91"
           },
-          "Version": "1.15.12",
+          "Version": "1.17.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-observation-1.15.12.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-observation-1.17.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.micrometer:micrometer-registry-prometheus",
           "Identifier": {
-            "PURL": "pkg:maven/io.micrometer/micrometer-registry-prometheus@1.15.12",
-            "UID": "53a0025808fe3287"
+            "PURL": "pkg:maven/io.micrometer/micrometer-registry-prometheus@1.17.3",
+            "UID": "c00e9f0ecb0848a"
           },
-          "Version": "1.15.12",
+          "Version": "1.17.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-registry-prometheus-1.15.12.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/micrometer-registry-prometheus-1.17.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.prometheus:prometheus-metrics-config",
           "Identifier": {
-            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-config@1.3.10",
-            "UID": "73c436c39c8a3180"
+            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-config@1.7.0",
+            "UID": "2a758fce313392f"
           },
-          "Version": "1.3.10",
+          "Version": "1.7.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-config-1.3.10.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-config-1.7.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.prometheus:prometheus-metrics-core",
           "Identifier": {
-            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-core@1.3.10",
-            "UID": "336ca3c39dd22205"
+            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-core@1.7.0",
+            "UID": "9e592d28a03e8e63"
           },
-          "Version": "1.3.10",
+          "Version": "1.7.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-core-1.3.10.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-core-1.7.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.prometheus:prometheus-metrics-exposition-formats",
           "Identifier": {
-            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-exposition-formats@1.3.10",
-            "UID": "7c468e3da9a7ab16"
+            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-exposition-formats@1.7.0",
+            "UID": "cad0d2e83b3e1cb6"
           },
-          "Version": "1.3.10",
+          "Version": "1.7.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-exposition-formats-1.3.10.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-exposition-formats-1.7.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.prometheus:prometheus-metrics-exposition-textformats",
           "Identifier": {
-            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-exposition-textformats@1.3.10",
-            "UID": "77baa02545a76a07"
+            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-exposition-textformats@1.7.0",
+            "UID": "2293201ef6f1001c"
           },
-          "Version": "1.3.10",
+          "Version": "1.7.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-exposition-textformats-1.3.10.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-exposition-textformats-1.7.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.prometheus:prometheus-metrics-model",
           "Identifier": {
-            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-model@1.3.10",
-            "UID": "94a2aeab02ade1b5"
+            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-model@1.7.0",
+            "UID": "7873f0dfe7d87733"
           },
-          "Version": "1.3.10",
+          "Version": "1.7.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-model-1.3.10.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-model-1.7.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "io.prometheus:prometheus-metrics-tracer-common",
           "Identifier": {
-            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-tracer-common@1.3.10",
-            "UID": "30a775fba5eacac4"
+            "PURL": "pkg:maven/io.prometheus/prometheus-metrics-tracer-common@1.7.0",
+            "UID": "3c4c6b324a2e1d69"
           },
-          "Version": "1.3.10",
+          "Version": "1.7.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-tracer-common-1.3.10.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/prometheus-metrics-tracer-common-1.7.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "jakarta.annotation:jakarta.annotation-api",
           "Identifier": {
-            "PURL": "pkg:maven/jakarta.annotation/jakarta.annotation-api@2.1.1",
-            "UID": "e3081e68c3f22fe6"
+            "PURL": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0",
+            "UID": "45b01f07f691bf02"
           },
-          "Version": "2.1.1",
+          "Version": "3.0.0",
           "Licenses": [
             "EPL-2.0",
             "GPL-2.0-with-classpath-exception"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/jakarta.annotation-api-2.1.1.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/jakarta.annotation-api-3.0.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "jakarta.validation:jakarta.validation-api",
           "Identifier": {
-            "PURL": "pkg:maven/jakarta.validation/jakarta.validation-api@3.0.2",
-            "UID": "d1686f441bfb3de2"
+            "PURL": "pkg:maven/jakarta.validation/jakarta.validation-api@3.1.1",
+            "UID": "a4f3e4256a7c0587"
           },
-          "Version": "3.0.2",
+          "Version": "3.1.1",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/jakarta.validation-api-3.0.2.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/jakarta.validation-api-3.1.1.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.apache.kafka:kafka-clients",
           "Identifier": {
-            "PURL": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2",
-            "UID": "c1df0058afbfde1c"
+            "PURL": "pkg:maven/org.apache.kafka/kafka-clients@4.4.0",
+            "UID": "c220160f0c7e985e"
           },
-          "Version": "3.9.2",
-          "Licenses": [
-            "Apache-2.0"
-          ],
+          "Version": "4.4.0",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/kafka-clients-3.9.2.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/kafka-clients-4.4.0.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -4291,8 +4303,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/log4j-api-2.25.5.jar",
           "AnalyzedBy": "jar"
@@ -4308,8 +4320,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/log4j-to-slf4j-2.25.5.jar",
           "AnalyzedBy": "jar"
@@ -4317,66 +4329,66 @@
         {
           "Name": "org.apache.tomcat.embed:tomcat-embed-core",
           "Identifier": {
-            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@10.1.62",
-            "UID": "2bbf5c8b218b7921"
+            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+            "UID": "43a4cc43421701a3"
           },
-          "Version": "10.1.62",
+          "Version": "11.0.27",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/tomcat-embed-core-10.1.62.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/tomcat-embed-core-11.0.27.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.apache.tomcat.embed:tomcat-embed-el",
           "Identifier": {
-            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@10.1.62",
-            "UID": "af7260da58ee0e3b"
+            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.27",
+            "UID": "ad5db9184ed13bae"
           },
-          "Version": "10.1.62",
+          "Version": "11.0.27",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/tomcat-embed-el-10.1.62.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/tomcat-embed-el-11.0.27.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.apache.tomcat.embed:tomcat-embed-websocket",
           "Identifier": {
-            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@10.1.62",
-            "UID": "e2f519499b611f4e"
+            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27",
+            "UID": "2595a691d66385b3"
           },
-          "Version": "10.1.62",
+          "Version": "11.0.27",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/tomcat-embed-websocket-10.1.62.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/tomcat-embed-websocket-11.0.27.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.aspectj:aspectjweaver",
           "Identifier": {
-            "PURL": "pkg:maven/org.aspectj/aspectjweaver@1.9.25.1",
-            "UID": "5ceec00af77497cf"
+            "PURL": "pkg:maven/org.aspectj/aspectjweaver@1.9.27",
+            "UID": "69e336f0fbc8963b"
           },
-          "Version": "1.9.25.1",
+          "Version": "1.9.27",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/aspectjweaver-1.9.25.1.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/aspectjweaver-1.9.27.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -4390,8 +4402,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/checker-qual-3.55.1.jar",
           "AnalyzedBy": "jar"
@@ -4399,32 +4411,32 @@
         {
           "Name": "org.flywaydb:flyway-core",
           "Identifier": {
-            "PURL": "pkg:maven/org.flywaydb/flyway-core@11.7.2",
-            "UID": "56fe37ec2ddf4dd4"
+            "PURL": "pkg:maven/org.flywaydb/flyway-core@12.4.0",
+            "UID": "f681de4af4ad6e05"
           },
-          "Version": "11.7.2",
+          "Version": "12.4.0",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/flyway-core-11.7.2.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/flyway-core-12.4.0.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.flywaydb:flyway-database-postgresql",
           "Identifier": {
-            "PURL": "pkg:maven/org.flywaydb/flyway-database-postgresql@11.7.2",
-            "UID": "286b8d39645350fa"
+            "PURL": "pkg:maven/org.flywaydb/flyway-database-postgresql@12.4.0",
+            "UID": "fc32702b1b2de67d"
           },
-          "Version": "11.7.2",
+          "Version": "12.4.0",
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/flyway-database-postgresql-11.7.2.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/flyway-database-postgresql-12.4.0.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -4439,8 +4451,8 @@
             "BSD-2-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/HdrHistogram-2.2.2.jar",
           "AnalyzedBy": "jar"
@@ -4448,18 +4460,18 @@
         {
           "Name": "org.hibernate.validator:hibernate-validator",
           "Identifier": {
-            "PURL": "pkg:maven/org.hibernate.validator/hibernate-validator@8.0.3.Final",
-            "UID": "ce6e7db7dfef91b4"
+            "PURL": "pkg:maven/org.hibernate.validator/hibernate-validator@9.1.6.Final",
+            "UID": "9214b96fedaa510"
           },
-          "Version": "8.0.3.Final",
+          "Version": "9.1.6.Final",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/hibernate-validator-8.0.3.Final.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/hibernate-validator-9.1.6.Final.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -4473,27 +4485,27 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jboss-logging-3.6.3.Final.jar",
           "AnalyzedBy": "jar"
         },
         {
-          "Name": "org.latencyutils:LatencyUtils",
+          "Name": "org.jspecify:jspecify",
           "Identifier": {
-            "PURL": "pkg:maven/org.latencyutils/LatencyUtils@2.0.3",
-            "UID": "c529f7a20023fda7"
+            "PURL": "pkg:maven/org.jspecify/jspecify@1.0.1",
+            "UID": "e9ab7d1b2ce2b2fe"
           },
-          "Version": "2.0.3",
+          "Version": "1.0.1",
           "Licenses": [
-            "CC0-1.0"
+            "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/LatencyUtils-2.0.3.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/jspecify-1.0.1.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -4507,477 +4519,785 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/jackson-databind-nullable-0.2.6.jar",
           "AnalyzedBy": "jar"
         },
         {
+          "Name": "org.postgresql:postgresql",
+          "Identifier": {
+            "PURL": "pkg:maven/org.postgresql/postgresql@42.7.15",
+            "UID": "c84a791151f080b0"
+          },
+          "Version": "42.7.15",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/postgresql-42.7.15.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
           "Name": "org.slf4j:jul-to-slf4j",
           "Identifier": {
-            "PURL": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.18",
-            "UID": "ebd626525478b14c"
+            "PURL": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.20",
+            "UID": "e17af8778fd5f877"
           },
-          "Version": "2.0.18",
+          "Version": "2.0.20",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/jul-to-slf4j-2.0.18.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/jul-to-slf4j-2.0.20.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.slf4j:slf4j-api",
           "Identifier": {
-            "PURL": "pkg:maven/org.slf4j/slf4j-api@2.0.18",
-            "UID": "812eee7a360ac85f"
+            "PURL": "pkg:maven/org.slf4j/slf4j-api@2.0.20",
+            "UID": "ecbc2d0fddfc63ec"
           },
-          "Version": "2.0.18",
+          "Version": "2.0.20",
           "Licenses": [
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/slf4j-api-2.0.18.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/slf4j-api-2.0.20.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.boot:spring-boot",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.boot/spring-boot@3.5.16",
-            "UID": "9258f1fc54c45f61"
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot@4.1.3",
+            "UID": "faec3866c37d3d77"
           },
-          "Version": "3.5.16",
+          "Version": "4.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-3.5.16.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-4.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.boot:spring-boot-actuator",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator@3.5.16",
-            "UID": "3dcbcbc5bfdda533"
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator@4.1.3",
+            "UID": "7d07557454853b66"
           },
-          "Version": "3.5.16",
+          "Version": "4.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-actuator-3.5.16.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-actuator-4.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.5.16",
-            "UID": "776a84b574907dba"
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@4.1.3",
+            "UID": "6881d8b15fc1fd96"
           },
-          "Version": "3.5.16",
+          "Version": "4.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-actuator-autoconfigure-3.5.16.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-actuator-autoconfigure-4.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.boot:spring-boot-autoconfigure",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.5.16",
-            "UID": "a8fbc3fc551a587c"
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.1.3",
+            "UID": "f40bc046a1ffe8a9"
           },
-          "Version": "3.5.16",
+          "Version": "4.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-autoconfigure-3.5.16.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-autoconfigure-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-flyway",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-flyway@4.1.3",
+            "UID": "d5c5eecea696b256"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-flyway-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-health",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-health@4.1.3",
+            "UID": "ce82146258adedc7"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-health-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-http-converter",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.3",
+            "UID": "4cd3936c77b45076"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-http-converter-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-jackson",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-jackson@4.1.3",
+            "UID": "71a8ac12255ec1df"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-jackson-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-jackson2",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-jackson2@4.1.3",
+            "UID": "139adf104967c800"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-jackson2-4.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.boot:spring-boot-jarmode-tools",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.boot/spring-boot-jarmode-tools@3.5.16",
-            "UID": "7a8220aaa7c73d06"
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-jarmode-tools@4.1.3",
+            "UID": "ef420af8066905c"
           },
-          "Version": "3.5.16",
+          "Version": "4.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-jarmode-tools-3.5.16.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-jarmode-tools-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-jdbc",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-jdbc@4.1.3",
+            "UID": "fb9fc6f5d090b56b"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-jdbc-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-kafka",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-kafka@4.1.3",
+            "UID": "2d164b0a8def6f3"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-kafka-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-micrometer-metrics",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-micrometer-metrics@4.1.3",
+            "UID": "a3587a9889c09d6a"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-micrometer-metrics-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-micrometer-observation",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-micrometer-observation@4.1.3",
+            "UID": "5f54d4d85f4afaa4"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-micrometer-observation-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-persistence",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-persistence@4.1.3",
+            "UID": "eb5c4d50579eb51d"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-persistence-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-security",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-security@4.1.3",
+            "UID": "cb35df54e422bed4"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-security-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-security-oauth2-resource-server",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-security-oauth2-resource-server@4.1.3",
+            "UID": "18e259d0af8e1440"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-security-oauth2-resource-server-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-servlet",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-servlet@4.1.3",
+            "UID": "ae90dcfdf3e946e4"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-servlet-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-sql",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-sql@4.1.3",
+            "UID": "6dca7c5a24395342"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-sql-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-tomcat",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.1.3",
+            "UID": "dacf1793ac606f89"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-tomcat-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-transaction",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-transaction@4.1.3",
+            "UID": "f1f3f4bcd1085725"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-transaction-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-validation",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-validation@4.1.3",
+            "UID": "ce7903fbaf302a77"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-validation-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-web-server",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-web-server@4.1.3",
+            "UID": "ce800f8b11faf5ab"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-web-server-4.1.3.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "org.springframework.boot:spring-boot-webmvc",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-webmvc@4.1.3",
+            "UID": "49adcdab277c07ef"
+          },
+          "Version": "4.1.3",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
+          },
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-boot-webmvc-4.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.kafka:spring-kafka",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.kafka/spring-kafka@3.3.16",
-            "UID": "79f4ad56ccb2c00b"
+            "PURL": "pkg:maven/org.springframework.kafka/spring-kafka@4.1.3",
+            "UID": "c3537607c1fb3dcb"
           },
-          "Version": "3.3.16",
-          "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
-          },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-kafka-3.3.16.jar",
-          "AnalyzedBy": "jar"
-        },
-        {
-          "Name": "org.springframework.retry:spring-retry",
-          "Identifier": {
-            "PURL": "pkg:maven/org.springframework.retry/spring-retry@2.0.13",
-            "UID": "16cc1f2e219174cb"
-          },
-          "Version": "2.0.13",
+          "Version": "4.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-retry-2.0.13.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-kafka-4.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.security:spring-security-config",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.security/spring-security-config@6.5.11",
-            "UID": "d355217c8a477b8d"
+            "PURL": "pkg:maven/org.springframework.security/spring-security-config@7.1.3",
+            "UID": "ec17599354b5a355"
           },
-          "Version": "6.5.11",
+          "Version": "7.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-config-6.5.11.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-config-7.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.security:spring-security-core",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.security/spring-security-core@6.5.11",
-            "UID": "ecbeba910d7f6e9d"
+            "PURL": "pkg:maven/org.springframework.security/spring-security-core@7.1.3",
+            "UID": "79d86cb97db283d7"
           },
-          "Version": "6.5.11",
+          "Version": "7.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-core-6.5.11.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-core-7.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.security:spring-security-crypto",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.security/spring-security-crypto@6.5.11",
-            "UID": "5e4010549ceae7ef"
+            "PURL": "pkg:maven/org.springframework.security/spring-security-crypto@7.1.3",
+            "UID": "1e58f5619a373370"
           },
-          "Version": "6.5.11",
+          "Version": "7.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-crypto-6.5.11.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-crypto-7.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.security:spring-security-oauth2-core",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.security/spring-security-oauth2-core@6.5.11",
-            "UID": "a958f61c7629517d"
+            "PURL": "pkg:maven/org.springframework.security/spring-security-oauth2-core@7.1.3",
+            "UID": "3c50238421ec4a85"
           },
-          "Version": "6.5.11",
+          "Version": "7.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-oauth2-core-6.5.11.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-oauth2-core-7.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.security:spring-security-oauth2-jose",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.security/spring-security-oauth2-jose@6.5.11",
-            "UID": "f9a72333572c87d2"
+            "PURL": "pkg:maven/org.springframework.security/spring-security-oauth2-jose@7.1.3",
+            "UID": "e708c3ce18dc8ada"
           },
-          "Version": "6.5.11",
+          "Version": "7.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-oauth2-jose-6.5.11.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-oauth2-jose-7.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.security:spring-security-oauth2-resource-server",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.security/spring-security-oauth2-resource-server@6.5.11",
-            "UID": "136bc0752a803e95"
+            "PURL": "pkg:maven/org.springframework.security/spring-security-oauth2-resource-server@7.1.3",
+            "UID": "f0f8fb8cf92bf7b0"
           },
-          "Version": "6.5.11",
+          "Version": "7.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-oauth2-resource-server-6.5.11.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-oauth2-resource-server-7.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework.security:spring-security-web",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework.security/spring-security-web@6.5.11",
-            "UID": "1d7c8d9eb5cb58e"
+            "PURL": "pkg:maven/org.springframework.security/spring-security-web@7.1.3",
+            "UID": "66520a9bed1b1d37"
           },
-          "Version": "6.5.11",
+          "Version": "7.1.3",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-web-6.5.11.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-security-web-7.1.3.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-aop",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-aop@6.2.19",
-            "UID": "ddf06776315a8e12"
+            "PURL": "pkg:maven/org.springframework/spring-aop@7.0.11",
+            "UID": "f4a962050f4cb5a4"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-aop-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-aop-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-beans",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-beans@6.2.19",
-            "UID": "cd535a238435a732"
+            "PURL": "pkg:maven/org.springframework/spring-beans@7.0.11",
+            "UID": "1c580b23381a0237"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-beans-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-beans-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-context",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-context@6.2.19",
-            "UID": "2a9f3eac641b52ea"
+            "PURL": "pkg:maven/org.springframework/spring-context@7.0.11",
+            "UID": "5f0da3abb346ca1a"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-context-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-context-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-core",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-core@6.2.19",
-            "UID": "5b096c101da21779"
+            "PURL": "pkg:maven/org.springframework/spring-core@7.0.11",
+            "UID": "40ae68e97300157c"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-core-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-core-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-expression",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-expression@6.2.19",
-            "UID": "4fdd634dd67b8845"
+            "PURL": "pkg:maven/org.springframework/spring-expression@7.0.11",
+            "UID": "5be33ee58fc40fd6"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-expression-6.2.19.jar",
-          "AnalyzedBy": "jar"
-        },
-        {
-          "Name": "org.springframework:spring-jcl",
-          "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-jcl@6.2.19",
-            "UID": "dbf19be783edd23e"
-          },
-          "Version": "6.2.19",
-          "Licenses": [
-            "Apache-2.0",
-            "BSD-3-Clause"
-          ],
-          "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
-          },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-jcl-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-expression-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-jdbc",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-jdbc@6.2.19",
-            "UID": "d2d9a8317e3c0bcf"
+            "PURL": "pkg:maven/org.springframework/spring-jdbc@7.0.11",
+            "UID": "c4c7f57c11995cf3"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-jdbc-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-jdbc-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-messaging",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-messaging@6.2.19",
-            "UID": "c316b55dc079c472"
+            "PURL": "pkg:maven/org.springframework/spring-messaging@7.0.11",
+            "UID": "84f5b668e7f0c1a5"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-messaging-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-messaging-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-tx",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-tx@6.2.19",
-            "UID": "5847da168c7e7eef"
+            "PURL": "pkg:maven/org.springframework/spring-tx@7.0.11",
+            "UID": "8fd64010467fe3bf"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-tx-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-tx-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-web",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-web@6.2.19",
-            "UID": "83a92dccad73d54f"
+            "PURL": "pkg:maven/org.springframework/spring-web@7.0.11",
+            "UID": "ab1b5c49d61ac512"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-web-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-web-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
           "Name": "org.springframework:spring-webmvc",
           "Identifier": {
-            "PURL": "pkg:maven/org.springframework/spring-webmvc@6.2.19",
-            "UID": "1651fca15e1b4564"
+            "PURL": "pkg:maven/org.springframework/spring-webmvc@7.0.11",
+            "UID": "a63e21598b377172"
           },
-          "Version": "6.2.19",
+          "Version": "7.0.11",
           "Licenses": [
             "Apache-2.0",
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/spring-webmvc-6.2.19.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/spring-webmvc-7.0.11.jar",
           "AnalyzedBy": "jar"
         },
         {
@@ -4991,8 +5311,8 @@
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
           "FilePath": "app/app.jar/BOOT-INF/lib/snappy-java-1.1.10.12.jar",
           "AnalyzedBy": "jar"
@@ -5000,137 +5320,53 @@
         {
           "Name": "org.yaml:snakeyaml",
           "Identifier": {
-            "PURL": "pkg:maven/org.yaml/snakeyaml@2.4",
-            "UID": "ef3c2a2556b07b0a"
+            "PURL": "pkg:maven/org.yaml/snakeyaml@2.6",
+            "UID": "77b25ab2a7820645"
           },
-          "Version": "2.4",
+          "Version": "2.6",
           "Licenses": [
             "Apache-2.0"
           ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "FilePath": "app/app.jar/BOOT-INF/lib/snakeyaml-2.4.jar",
+          "FilePath": "app/app.jar/BOOT-INF/lib/snakeyaml-2.6.jar",
           "AnalyzedBy": "jar"
-        }
-      ],
-      "Vulnerabilities": [
-        {
-          "VulnerabilityID": "CVE-2026-47884",
-          "VendorIDs": [
-            "GHSA-pc63-qcmh-9cmg"
-          ],
-          "PkgName": "org.springframework:spring-webmvc",
-          "PkgPath": "app/app.jar/BOOT-INF/lib/spring-webmvc-6.2.19.jar",
-          "PkgIdentifier": {
-            "PURL": "pkg:maven/org.springframework/spring-webmvc@6.2.19",
-            "UID": "1651fca15e1b4564"
-          },
-          "InstalledVersion": "6.2.19",
-          "FixedVersion": "7.0.9",
-          "Status": "fixed",
-          "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
-          },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-47884",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory Maven",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
-          },
-          "Fingerprint": "sha256:23e9febac8e66ece734db71b2f8a2c8d9cac47726e360d1cbd57ebff63be3c11",
-          "Title": "org.springframework/spring-webmvc: Spring Framework: Remote Code Execution via improper path limitation in XsltView",
-          "Description": "Use of XsltView in a Spring MVC application can result in SSRF and RCE attack if the application has an \"/**\" mapping that results in view rendering, and where the view name is not explicitly specified.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19\nSpring Framework 6.1.0 - 6.1.28\nSpring Framework 6.0.0 - 6.0.30\nSpring Framework 5.3.0 - 5.3.49\nSpring Framework 5.2.25.RELEASE and earlier",
-          "Severity": "CRITICAL",
-          "CweIDs": [
-            "CWE-22"
-          ],
-          "VendorSeverity": {
-            "ghsa": 4,
-            "redhat": 4,
-            "ubuntu": 2
-          },
-          "CVSS": {
-            "ghsa": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 9.8
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 9.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-47884",
-            "https://advisory.echohq.com/cve/CVE-2026-47884",
-            "https://github.com/spring-projects/spring-framework",
-            "https://github.com/spring-projects/spring-framework/commit/692dbc9160de3b5de50ccedeee014716d0cedb7b",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-47884",
-            "https://spring.io/security/cve-2026-47884",
-            "https://www.cve.org/CVERecord?id=CVE-2026-47884"
-          ],
-          "PublishedDate": "2026-08-27T06:17:18.507Z",
-          "LastModifiedDate": "2026-09-10T14:11:26.97Z"
         },
         {
-          "VulnerabilityID": "CVE-2026-47890",
-          "VendorIDs": [
-            "GHSA-j9f9-w8pj-32f8"
-          ],
-          "PkgName": "org.springframework:spring-webmvc",
-          "PkgPath": "app/app.jar/BOOT-INF/lib/spring-webmvc-6.2.19.jar",
-          "PkgIdentifier": {
-            "PURL": "pkg:maven/org.springframework/spring-webmvc@6.2.19",
-            "UID": "1651fca15e1b4564"
+          "Name": "tools.jackson.core:jackson-core",
+          "Identifier": {
+            "PURL": "pkg:maven/tools.jackson.core/jackson-core@3.1.8",
+            "UID": "51be74bca7e868b3"
           },
-          "InstalledVersion": "6.2.19",
-          "FixedVersion": "7.0.9",
-          "Status": "fixed",
+          "Version": "3.1.8",
+          "Licenses": [
+            "Apache-2.0"
+          ],
           "Layer": {
-            "Digest": "sha256:d1ed581869bcb6cd075302ae8bb92752a368c5964e2258514e45fa7268b3a2e8",
-            "DiffID": "sha256:0a1271b9af3fe90bc54850cc04bfda6d731b06b51b7f6cea1371f9d13b48c545"
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "SeveritySource": "ghsa",
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-47890",
-          "DataSource": {
-            "ID": "ghsa",
-            "Name": "GitHub Security Advisory Maven",
-            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          "FilePath": "app/app.jar/BOOT-INF/lib/jackson-core-3.1.8.jar",
+          "AnalyzedBy": "jar"
+        },
+        {
+          "Name": "tools.jackson.core:jackson-databind",
+          "Identifier": {
+            "PURL": "pkg:maven/tools.jackson.core/jackson-databind@3.1.8",
+            "UID": "1efe7767f895b06f"
           },
-          "Fingerprint": "sha256:93d909de06e8abaf3a9b32b1950e79a8a346140e29590a1beca439cf1f8bc2ef",
-          "Title": "org.springframework/spring-webmvc: org.springframework/spring-webflux: Spring Framework: Stream corruption in Server-Sent Events (SSE) with view fragments",
-          "Description": "Spring MVC and WebFlux applications are vulnerable to stream corruption when using Server-Sent Events (SSE) with view fragments.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19",
-          "Severity": "CRITICAL",
-          "CweIDs": [
-            "CWE-93"
+          "Version": "3.1.8",
+          "Licenses": [
+            "Apache-2.0"
           ],
-          "VendorSeverity": {
-            "ghsa": 4,
-            "redhat": 2,
-            "ubuntu": 2
+          "Layer": {
+            "Digest": "sha256:9abf3ca242829be27aa04cb8c5e08b2e12c6bb608a630f93bedce504f69b6133",
+            "DiffID": "sha256:65d24dd1ae12311ac8f52bbe46eeb438bbff20763b3af8385ccd43ec928904c8"
           },
-          "CVSS": {
-            "ghsa": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 9.8
-            },
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-              "V3Score": 6.5
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-47890",
-            "https://github.com/spring-projects/spring-framework",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-47890",
-            "https://spring.io/security/cve-2026-47890",
-            "https://www.cve.org/CVERecord?id=CVE-2026-47890"
-          ],
-          "PublishedDate": "2026-08-27T06:17:20.12Z",
-          "LastModifiedDate": "2026-09-02T17:36:58.89Z"
+          "FilePath": "app/app.jar/BOOT-INF/lib/jackson-databind-3.1.8.jar",
+          "AnalyzedBy": "jar"
         }
       ]
     }

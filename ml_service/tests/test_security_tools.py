@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import tomllib
@@ -62,6 +63,118 @@ def test_security_receipts_fail_closed_for_missing_and_vulnerable_scans(tmp_path
     assert gate.assess(tmp_path)["checks"]["trivy-ml.json"] == "missing_or_invalid"
 
 
+def test_platform_gate_rejects_passing_unit_only_receipt(tmp_path, monkeypatch):
+    gate = module("security_gate")
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    source = tmp_path / "source.java"
+    source.write_text("fixture")
+    report = {
+        "source_sha256": {"source.java": hashlib.sha256(source.read_bytes()).hexdigest()},
+        "exit_code": 0,
+        "source_unchanged_during_run": True,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [{"class": "com.mulenet.api.platform.ReviewPolicyTest", "status": "passed"}],
+    }
+    path = tmp_path / "platform-tests.json"
+    path.write_text(json.dumps(report))
+    assert gate.assess(tmp_path)["checks"]["platform-tests.json"] == "failed"
+    report["cases"] = [
+        {"class": "com.mulenet.api.platform." + name, "status": "passed"}
+        for name in (
+            "PlatformIntegrationTest",
+            "ClientContractTest",
+            "PrivacyCodecTest",
+            "ReviewPolicyTest",
+            "SecurityBoundaryTest",
+            "StageTelemetryTest",
+        )
+    ]
+    report["passed"] = len(report["cases"])
+    path.write_text(json.dumps(report))
+    assert gate.assess(tmp_path)["checks"]["platform-tests.json"] == "passed"
+
+
+def test_gitleaks_gate_requires_operator_rotation_attestation(tmp_path):
+    gate = module("security_gate")
+    report = tmp_path / "gitleaks-triage.json"
+    scan = tmp_path / "gitleaks-history.json"
+    scan.write_text("[]")
+    digest = hashlib.sha256(scan.read_bytes()).hexdigest()
+    report.write_text(
+        json.dumps(
+            {
+                "untriaged": 0,
+                "untriaged_findings": [],
+                "provider_credential_rotation": {"attested_by_operator": False},
+                "input_sha256": digest,
+            }
+        )
+    )
+    assert gate.assess(tmp_path)["checks"]["gitleaks-triage.json"] == "failed"
+    report.write_text(
+        json.dumps(
+            {
+                "untriaged": 0,
+                "untriaged_findings": [],
+                "provider_credential_rotation": {"attested_by_operator": True},
+                "input_sha256": digest,
+            }
+        )
+    )
+    assert gate.assess(tmp_path)["checks"]["gitleaks-triage.json"] == "passed"
+    scan.write_text("[{}]")
+    assert gate.assess(tmp_path)["checks"]["gitleaks-triage.json"] == "failed"
+
+
+def test_local_origins_pkce_and_logout_callbacks_are_aligned():
+    from dotenv import dotenv_values
+
+    root = Path(__file__).resolve().parents[2]
+    realm = json.loads((root / "KeycloakRealm.json").read_bytes())
+    assert realm["users"] == []
+    client = next(item for item in realm["clients"] if item["clientId"] == "mulenet-ui")
+    origins = set(dotenv_values(root / ".env.example")["MULENET_CORS_ORIGINS"].split(","))
+    assert "http://127.0.0.1:5180" in origins
+    assert set(client["webOrigins"]) == origins
+    assert set(client["redirectUris"]) == {origin + "/auth/callback" for origin in origins}
+    assert set(client["attributes"]["post.logout.redirect.uris"].split("##")) == {
+        origin + "/auth/logout-callback" for origin in origins
+    }
+    assert client["attributes"]["pkce.code.challenge.method"] == "S256"
+    assert "basic" in client["defaultClientScopes"]
+    assert client["publicClient"] and not client["directAccessGrantsEnabled"] and not client["implicitFlowEnabled"]
+    properties = (root / "backend/src/main/resources/application-platform.properties").read_text()
+    assert (
+        "mulenet.cors-origins=${MULENET_CORS_ORIGINS:"
+        + ",".join(dotenv_values(root / ".env.example")["MULENET_CORS_ORIGINS"].split(","))
+        + "}"
+        in properties
+    )
+
+
+def test_frontend_image_gate_requires_clean_matching_smoke_image(tmp_path):
+    gate = module("security_gate")
+    assert gate.assess(tmp_path)["checks"]["trivy-frontend.json"] == "missing_or_invalid"
+    (tmp_path / "frontend-image.json").write_text(json.dumps({"pass": True, "image_id": "fixture-image"}))
+    scan = {
+        "ArtifactName": "mulenet/frontend:local",
+        "Metadata": {"ImageID": "fixture-image"},
+        "Results": [{"Target": "fixture", "Vulnerabilities": []}],
+    }
+    target = tmp_path / "trivy-frontend.json"
+    target.write_text(json.dumps(scan))
+    assert gate.assess(tmp_path)["checks"]["trivy-frontend.json"] == "passed"
+    scan["Metadata"]["ImageID"] = "different-image"
+    target.write_text(json.dumps(scan))
+    assert gate.assess(tmp_path)["checks"]["trivy-frontend.json"] == "failed"
+    scan["Metadata"]["ImageID"] = "fixture-image"
+    scan["Results"][0]["Vulnerabilities"] = [{"VulnerabilityID": "fixture-advisory"}]
+    target.write_text(json.dumps(scan))
+    assert gate.assess(tmp_path)["checks"]["trivy-frontend.json"] == "failed"
+
+
 def test_public_gpg_triage_is_limited_to_exact_image_metadata(monkeypatch):
     triage = module("triage_secrets")
     value = f"GPG_KEY={triage.PYTHON_PUBLIC_GPG_FINGERPRINT}"
@@ -78,3 +191,57 @@ def test_public_gpg_triage_is_limited_to_exact_image_metadata(monkeypatch):
             assert not triage.public_fingerprint_finding(finding | {"File": ".env", "StartLine": index})
     monkeypatch.setattr(triage, "blob", lambda commit, path: content.replace(value.encode(), b"GPG_KEY=private-value"))
     assert not triage.public_fingerprint_finding(finding | {"StartLine": 1})
+
+
+def test_provider_rotation_triage_is_attestation_and_fingerprint_specific():
+    triage = module("triage_secrets")
+    finding = {
+        "Fingerprint": triage.ROTATED_PROVIDER_CREDENTIAL,
+        "RuleID": "deployment-literal-secret",
+        "File": "render.yaml",
+        "Commit": "cc68c1159c1e37a6d579634d8a76dba6cfad98b8",
+        "StartLine": 34,
+    }
+    assert triage.classify_finding(finding, False) == "untriaged_blocking"
+    assert triage.classify_finding(finding | {"StartLine": 35}, True) == "untriaged_blocking"
+    assert triage.classify_finding(finding, True) == "historical_provider_credential_rotated_operator_attested"
+
+
+def test_untriaged_summary_contains_only_nonsecret_finding_metadata():
+    triage = module("triage_secrets")
+    finding = {
+        "RuleID": "generic-api-key",
+        "File": "fixture.env",
+        "StartLine": 7,
+        "Commit": "a" * 40,
+        "Fingerprint": "fingerprint-only",
+        "Secret": "do-not-print",
+        "Match": "do-not-print",
+    }
+    result = triage.finding_metadata(finding, "untriaged_blocking")
+    assert result == {
+        "RuleID": "generic-api-key",
+        "File": "fixture.env",
+        "StartLine": 7,
+        "Commit": "a" * 40,
+        "Fingerprint": "fingerprint-only",
+        "status": "untriaged_blocking",
+    }
+    assert "do-not-print" not in json.dumps(result)
+
+
+def test_browser_receipt_checksum_triage_requires_actual_git_source(monkeypatch):
+    triage = module("triage_secrets")
+    source = b"verified fixture source\n"
+    digest = hashlib.sha256(source).hexdigest()
+    receipt = json.dumps({"source_sha256": {"frontend/src/fixture.js": digest}}, indent=2).encode()
+    monkeypatch.setattr(triage, "blob", lambda _commit, path: receipt if path.endswith(".json") else source)
+    line = next(i for i, value in enumerate(receipt.decode().splitlines(), 1) if digest in value)
+    finding = {"RuleID": "generic-api-key", "File": "reports/frontend-oidc.json", "Commit": "a" * 40, "StartLine": line}
+    assert triage.checksum_finding(finding)
+    assert not triage.checksum_finding(finding | {"File": ".env"})
+    monkeypatch.setattr(triage, "blob", lambda _commit, path: receipt if path.endswith(".json") else b"changed source")
+    assert not triage.checksum_finding(finding)
+    scalar = json.dumps({"source_sha256": digest}, indent=2).encode()
+    monkeypatch.setattr(triage, "blob", lambda _commit, _path: scalar)
+    assert not triage.checksum_finding(finding | {"StartLine": 2})

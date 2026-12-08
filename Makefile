@@ -7,11 +7,14 @@ EPOCHS ?= 30
 ALLOW_SYNTHETIC ?= 0
 SYNTHETIC_FLAG = $(if $(filter 1,$(ALLOW_SYNTHETIC)),--allow-synthetic,)
 JAVA_TEST_FLAGS ?=
+DOCKER ?= docker
+COMPOSE_FLAGS ?=
+BENCH_OUT ?= reports/runs/$(RUN_ID)/latency-pipeline.json
 
-.PHONY: setup data train eval bench test test-java test-python lint-python eval-smoke report security
+.PHONY: setup data train eval bench test test-java test-python lint lint-python lint-frontend up down eval-smoke report security
 
 bench:
-	$(PYTHON) scripts/bench_pipeline.py $(SYNTHETIC_FLAG) $(JAVA_TEST_FLAGS)
+	$(PYTHON) scripts/bench_pipeline.py $(SYNTHETIC_FLAG) $(JAVA_TEST_FLAGS) --out "$(BENCH_OUT)"
 
 test: test-python test-java
 
@@ -35,6 +38,17 @@ lint-python:
 	$(PYTHON) scripts/check_unsafe_paths.py
 	$(PYTHON) scripts/check_repo_hygiene.py
 	$(PYTHON) scripts/render_readme_metrics.py --check
+
+lint: lint-python lint-frontend
+
+lint-frontend:
+	$(NPM) --prefix frontend run lint
+
+up:
+	$(DOCKER) compose $(COMPOSE_FLAGS) up --detach --build --wait
+
+down:
+	$(DOCKER) compose $(COMPOSE_FLAGS) down
 
 eval-smoke:
 	$(PYTHON) scripts/eval_smoke.py --allow-synthetic

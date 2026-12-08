@@ -831,3 +831,674 @@ PASS: no tracked local secret, model, raw-data or runtime files.
 git ls-remote --heads origin main phase-6-reproducibility
 PASS: the phase branch is not yet present remotely; main remains the existing published security checkpoint. The requested push targets only phase-6-reproducibility, without force or a main merge.
 ```
+
+## Mobile Login Rate-Limit Regression Follow-up
+
+The initial mobile workflow failure was caused by the intentional shared
+five-login-per-minute IP limit: the test suite repeated three role logins and
+auditor login across both viewports. This is not evidence of a mobile UI defect.
+The test now keeps privileged multi-role mutations on desktop, uses an analyst
+case inspection at mobile width, and exercises read-only auditor access at mobile
+width. The runner allows exactly the named desktop auditor skip required by that
+shared rate limit, and still requires desktop and mobile main-flow passes with no
+unexpected failure/skip. The production throttle is unchanged.
+
+The first corrected browser run passed the three executed browser workflows but
+exposed two stale Java postconditions: it expected the mobile analyst-reviewed
+decision to release and expected two policy increments although mobile performs
+no policy write. The test now expects only the desktop supervisor decision to
+release, mobile to remain SOFT_HOLD, and one admin policy increment.
+
+Final retest:
+
+```text
+node node_modules/eslint/bin/eslint.js . (from frontend)
+PASS: no ESLint errors.
+node node_modules/vite/bin/vite.js build (from frontend)
+PASS: production investigator-console build.
+.tools/runtime/Scripts/python.exe scripts/record_frontend_tests.py
+PASS: 4 frontend client tests; source unchanged.
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests PlatformBrowserTest,ReviewPolicyTest --out reports/frontend-java-tests.json
+PASS: Maven BUILD SUCCESS; 3 Java tests, 0 failures/errors/skips; policy line and branch coverage 100% for the selected policy class. Browser receipt: 3 passed, 1 exact expected skip, 0 unexpected/flaky; desktop privileged review/release/audit/policy workflow and mobile analyst/evidence plus auditor read-only/reload passed; source unchanged. Synthetic fixture only.
+```
+
+The generated [frontend-platform receipt](../reports/frontend-platform.json),
+[browser results](../reports/frontend-browser-tests.json) and
+[Java test receipt](../reports/frontend-java-tests.json) are the evidence. The
+old failed runs remain visible in the execution history above; they are
+superseded by the later green run. The production five-login/minute limit was
+not weakened. This does not validate OIDC against a real identity provider or
+complete a full Compose deployment test.
+
+## Full Viewport Coverage and Frontend Vendor Patches
+
+This continuation supersedes the intermediate skip-based browser protocol above.
+Dropping mobile privileged actions did not provide complete viewport acceptance.
+Both viewport projects again perform analyst notes, supervisor release, audit,
+health/degradation and admin policy writes, and both exercise auditor restrictions.
+There are no intentional skips. Tests honor a valid server Retry-After before
+one explicit resubmission; they do not raise or bypass the production login limit.
+
+Found a separate backend defect: servlet sendError dispatches from the request
+guards can enter the deny-by-default error route and hide the original status
+behind authentication rejection. Guards now return fixed no-store JSON statuses
+directly. The real HTTP fixture submits invalid logins until throttled and asserts
+the actual status/header/body before browser acceptance. Unit checks also assert
+that the rejection does not initiate error redispatch.
+
+The initial Windows-to-WSL rerun failed with EACCES; Windows loopback forwarding
+was also unavailable while the backend was healthy inside WSL. No firewall or
+auth policy was weakened. A pinned Linux Node/browser fixture now runs beside
+the backend. Native build tooling could not resolve correctly through source
+symlinks, so the fixture copies source and requires byte-identical checkout
+hashes both before and after its run. Browser evidence still writes to reports/.
+
+Commands already executed in this continuation:
+
+```text
+docker build -f frontend/Dockerfile -t mulenet/frontend:local .
+FAIL: wrong build context; Nginx files are relative to frontend/. A subsequent attempt also specified the wrong WSL --cd. Neither produced an accepted new image.
+docker build -t mulenet/frontend:local frontend
+PASS with equivalent WSL frontend-directory build: rebuilt the application; the first image scan found vendor-fixable Alpine advisories, not a clean image.
+docker build -t mulenet/frontend:local . (from frontend/, after adding OS_PATCH_EPOCH and apk upgrade --no-cache)
+PASS: current vendor BusyBox/OpenSSL/XML/compression packages installed; pinned base retained.
+.tools/runtime/Scripts/python.exe scripts/verify_frontend_image.py --wsl
+PASS: actual patched image, non-root/read-only, CSP-origin injection rejection, headers and query-log scrubbing; reports/frontend-image.json.
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v <workspace>/reports:/reports -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --quiet --timeout 30m --scanners vuln --format json --output /reports/trivy-frontend.json --exit-code 1 mulenet/frontend:local
+PASS: scanner exit 0 and no reported vulnerabilities; image identity matches the patched smoke-tested image. No severity exclusions or vulnerability ignore file.
+.tools/runtime/Scripts/python.exe scripts/record_tests.py --phase security-python --coverage
+PASS: 57 tests, no failures/skips, unchanged Python source; all measured core files above gate; existing runtime/export warnings retained.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+PASS: all Python files formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: no issues in strict core scope.
+node node_modules/eslint/bin/eslint.js . (from frontend)
+PASS: full frontend lint.
+bash scripts/prepare_linux_browser.sh
+PARTIAL/FAIL: Node archive verified with supplier checksum, locked packages and OS browser dependencies installed; Chromium CDN download timed out and DNS resolution failed. No browser acceptance substituted.
+bash scripts/prepare_linux_browser.sh --refresh-source
+PASS: matching package/lockfile check and isolated source refresh.
+node node_modules/@playwright/test/cli.js install --only-shell chromium (Linux, PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=180000)
+PASS: pinned Chromium headless shell and FFmpeg installed after bounded retry.
+node node_modules/vite/bin/vite.js build (from isolated Linux fixture)
+PASS: production build from the copied, source-matched checkout.
+```
+
+The frontend aggregate scan check now also requires its scan identity to match
+the smoke image; missing, mismatched and vulnerable cases have regression tests.
+The frontend CI job scans its actual built image and uploads the raw report.
+Hosted CI has not been certified. The aggregate security gate remains failed
+for the separately documented backend, ML-image and credential-revocation issues;
+passing the frontend scan does not waive them.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests PlatformBrowserTest,ReviewPolicyTest,SecurityBoundaryTest --out reports/frontend-java-tests.json
+PASS on the final same-VM run: Maven BUILD SUCCESS; 7 Java tests, no failures/errors/skips; source unchanged. The real HTTP fixture preserved 429/Retry-After and fixed JSON rejection. Playwright: 4 passed, 0 skipped, 0 unexpected, 0 flaky; both complete mutation workflows and both auditor flows passed. Both fixture and checkout source hashes remained unchanged.
+.tools/runtime/Scripts/python.exe scripts/record_frontend_tests.py
+PASS: 5 Node unit tests after adding explicit coverage that 429 neither clears identity nor automatically resubmits; unchanged source.
+```
+
+The runner now invalidates its old pass receipt at startup and removes the old
+browser JSON before launching Playwright. A failed/interrupted run therefore
+cannot reuse an earlier green report. Complete Java/platform/browser regression
+is being rerun after that final harness freshness change. No hosted deployment
+or production identity-provider acceptance is implied by these local tests.
+
+The first broader Java run passed the fresh no-skip browser scenario but failed
+the new-tenant policy regression: changePolicy called a tenant lock helper that
+also inserted bootstrap policy version one before comparing the submitted
+version zero. The API therefore returned a conflict for a valid first save.
+Tenant row locking is now separate from policy bootstrap. Explicit policy writes
+hold the same row lock, write their own first version and audit event, and still
+reject stale writes. Ingestion retains its default-policy bootstrap behavior.
+The regression checks the initial read, successful first save, stale conflict,
+single policy row and single POLICY_CHANGED event. The complete suite is being
+rerun; the earlier failed broader run is not reported as green.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests PlatformIntegrationTest,PlatformBrowserTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest --out reports/platform-tests.json
+PASS after the first-policy-write fix: Maven BUILD SUCCESS; 13 Java tests, no failures/errors/skips; source unchanged. The new-tenant policy test and complete no-skip browser scenario both passed.
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+FAIL on fresh advisory lookup: a newly reported critical cross-spawn advisory was found in the transitive development toolchain. The earlier clean npm receipt was not reused as current evidence.
+npm update cross-spawn --ignore-scripts --no-audit --no-fund (from frontend)
+PASS: only the transitive cross-spawn lock entry changed, to 7.1.2; application package declarations unchanged. No force upgrade or advisory suppression.
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+PASS after the patch: current npm audit reports no vulnerabilities.
+node node_modules/eslint/bin/eslint.js . (from frontend)
+PASS with the patched dependency installed.
+.tools/runtime/Scripts/python.exe scripts/record_frontend_tests.py
+PASS: 5 Node tests with unchanged source.
+bash scripts/prepare_linux_browser.sh
+PASS on the final unchanged execution: pinned Node version, locked Linux npm installation, headless Chromium and OS dependencies verified. An earlier helper verification failed after the helper was edited during its execution; it was rerun unchanged rather than accepted.
+docker build -t mulenet/frontend:local . (from frontend)
+PASS: rebuilt from the patched lockfile; vendor package refresh layer retained.
+.tools/runtime/Scripts/python.exe scripts/verify_frontend_image.py --wsl
+PASS: rebuilt image smoke receipt refreshed.
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v <workspace>/reports:/reports -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --quiet --timeout 30m --scanners vuln --format json --output /reports/trivy-frontend.json --exit-code 1 mulenet/frontend:local
+PASS: scan exit 0; no reported vulnerabilities; identity matches the rebuilt smoke-tested image.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+EXPECTED FAIL: frontend scan, npm audit and current Python/platform tests pass; backend/ML vendor findings and historical credential triage still block the aggregate gate. No production approval.
+```
+
+The [maintainer advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+identifies the patched cross-spawn line; the lockfile resolves its newer patch
+release. This addresses the finding without treating lack of an observed exploit
+as a security waiver. The patched-lockfile browser/security scenario is undergoing
+its final independent rerun; the full backend regression above remains valid.
+
+Final patched-lockfile acceptance:
+
+```text
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests PlatformBrowserTest,ReviewPolicyTest,SecurityBoundaryTest --out reports/frontend-java-tests.json
+PASS: Maven BUILD SUCCESS; 7 selected Java tests, 0 failures/errors/skips; source unchanged. Playwright receipt: 4 passed, 0 skipped, 0 unexpected, 0 flaky; fixture and checkout hashes unchanged. This supersedes the earlier selected-run receipt and verifies the patched lockfile.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+EXPECTED FAIL: npm audit, frontend image scan, Python tests and full platform tests pass. Backend dependency/image, ML image and historical-secret triage checks remain failed; production_approved=false.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: generated README/architecture tables still match measured report inputs.
+git diff --check
+PASS: no whitespace errors; existing Git line-ending normalization warnings retained.
+```
+
+The current working changes and generated receipts are local, not pushed in this
+continuation. No complete phase, hosted CI success or platform deployment is
+claimed. Full-network AMLworld, production identity/Compose acceptance, remaining
+security findings and complete operational observability remain unfinished.
+
+Final combined regression after the Keycloak scope correction:
+
+```text
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests PlatformIntegrationTest,PlatformBrowserTest,OidcBrowserTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest --out reports/platform-tests.json
+PASS: Maven BUILD SUCCESS; 14 Java tests, 0 failures/errors/skips, unchanged Java/config sources. Demo desktop/mobile: 4 browser cases passed, 0 skipped/unexpected/flaky. Real Keycloak/Nginx desktop/mobile: 6 passed, 0 skipped/unexpected/flaky. The run includes actual platform integrations, provider logout, forged-state rejection, password-grant rejection, security boundaries and policy coverage.
+.tools/runtime/Scripts/python.exe scripts/record_tests.py --phase security-python --coverage
+PASS: 58 Python tests, 0 failures/skips; 91.3835% aggregate recorded coverage and no measured core file below the configured gate; source unchanged.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+PASS: 80 files already formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: no issues in 13 strict-core source files.
+node node_modules/eslint/bin/eslint.js . (frontend)
+PASS: full frontend lint.
+.tools/runtime/Scripts/python.exe scripts/record_frontend_tests.py
+PASS: 6 frontend client unit tests, unchanged source.
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+PASS: npm advisory report has 0 findings.
+.tools/runtime/Scripts/python.exe scripts/check_unsafe_paths.py
+PASS: 80 Python files checked, no unsafe deserialization findings.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: no findings in the script's retired-path and README-link/claim scope; not a full credential audit.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README metric tables match generated JSON; no performance values hand-edited.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+EXPECTED FAIL, production_approved=false: npm, Python, platform tests, frontend image scan and unsafe-path checks pass. Backend and ML image scans, Dependency-Check and Gitleaks history triage remain failed. Existing provider credential revocation and vendor-fix/approved triage are not demonstrated; no exceptions were added.
+git diff --check
+PASS: no whitespace errors; Git reports existing line-ending normalization warnings.
+```
+
+`reports/platform-tests.json`, `reports/oidc-java-tests.json`,
+`reports/frontend-platform.json` and `reports/frontend-oidc.json` are fresh local
+receipts. The OIDC fixture uses ephemeral identity users, synthetic payment
+events and the Testcontainers backend; this is not a full Compose deployment,
+production IdP approval or customer-data test. Existing realms do not receive
+the added basic scope automatically.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/profile_datasets.py --dataset all
+PASS: streamed all three complete authorized local CSVs, validated every row shape and label, and regenerated deterministic reports/profile-*.json profiles. Every profile SHA-256 matches its associated supplier download receipt; no dataset contents or model performance were changed.
+```
+
+The data notes link to the generated raw-file inventories; PaySim originator
+repetition is measured rather than described as unmeasured. No dataset statistic
+was copied into prose; the profiles remain the generated evidence.
+
+## Public-Site Build and Fresh Audit Attempt (2026-12-07)
+
+```text
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+FAIL CLOSED: npm audit could not resolve registry.npmjs.org (ENOTFOUND). reports/npm-audit.json now contains the explicit request error; the aggregate gate consequently marks npm-audit failed. The previous zero-finding receipt is not treated as current. No dependency update was attempted.
+node node_modules/eslint/bin/eslint.js . (frontend)
+PASS: frontend lint completed.
+node scripts/render-site-evidence.mjs --check (frontend)
+PASS: generated public-site evidence matches the three measured source reports.
+npm run build:site (frontend)
+PASS: source-derived site evidence rendered and Vite production build completed.
+node node_modules/vite/bin/vite.js preview --config vite.site.config.js --host 127.0.0.1 --port 5174 --strictPort (frontend)
+PASS: local preview started and was stopped after the test run.
+$env:SITE_BROWSER_CHANNEL='msedge'; node node_modules/@playwright/test/cli.js test --config playwright.site.config.js (frontend)
+FAIL ENVIRONMENT: all 20 viewport/test combinations failed before navigation because the Edge process closed its Crashpad pipe at launch. reports/site-browser-tests.json is the fresh failure receipt; no page assertion or accessibility result is inferred from it. The ignored site-browser artifacts retain local error contexts.
+```
+
+The current npm advisory state is unknown until the registry is reachable; the
+security gate correctly remains failed. The site build and evidence consistency
+checks pass, but its separate Playwright browser suite is not green in this
+Windows sandbox. The investigator-console demo and real-Keycloak browser suite
+passed in the isolated same-VM Linux browser and are separate acceptance paths.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --out reports/runs/continue-eval-smoke-20261207.json
+PASS: fresh temporary CPU training/evaluation completed for both simulated splits; differences=[] against the reviewed golden at its configured tolerance, golden_updated=false. Generated receipt is explicitly synthetic and makes no effectiveness claim.
+Get-Command make,uv,node,npm,mvn -ErrorAction SilentlyContinue
+ENVIRONMENT LIMIT: Node, npm and Maven are available; GNU Make is absent on this Windows host, so the literal Makefile acceptance command was not run here. Its constituent lint/reproduction commands remain separately verifiable; no Make target is reported as passing.
+```
+
+## Local OIDC Through the Serving Image (2026-12-03)
+
+Continued on phase-6-reproducibility without changing main or pushing. Aligned
+exact dev/Compose loopback CORS origins, Keycloak callback/logout paths and the
+browser-visible issuer allowed by Nginx CSP. Added explicit provider logout;
+access-token expiry clears local state without logging the whole provider
+session out. No default identity users or installation secrets were introduced.
+
+Added a real Keycloak browser fixture using the actual source-manifest-verified,
+non-root, read-only Nginx image, not a Vite proxy in place of that image. The
+shared browser driver checks checkout parity, invalidates earlier receipts and
+requires all mode-specific flows without skips. OIDC checks cover PKCE, role
+authorization, notes/release/policy/audit, read-only auditor behavior, provider
+logout, memory-only identity after reload and forged callback-state rejection.
+The application password grant is explicitly rejected by Keycloak. Generated
+fixture credentials are sent over stdin and redacted from persisted logs.
+
+Failures were investigated rather than waived. The managed profile API returned
+200 rather than the fixture's initial expected 204; the fixture now checks 200
+and reads the profile permissions back. Subsequent real logins returned 401.
+Safe diagnostics confirmed signature algorithm, issuer, audience, tenant, role
+and expiry while exposing no token values; the subject was missing. The explicit
+default-client-scope list had omitted basic. Added that scope and a configuration
+regression test; strict backend subject validation was not relaxed. Existing
+realm installations still require explicit authorized migration.
+
+The initial frontend image rebuild also failed during npm DNS interruption with
+"Exit handler never called". Added a bounded npm fetch policy and a BuildKit npm
+cache, then rebuilt unchanged successfully. That failed build was not reused as
+acceptance. Linux browser preparation retained its dependency/DNS warnings; the
+final required runtime and browser installation completed.
+
+```text
+mvn -DskipTests test-compile (WSL, backend)
+PASS: the new fixture compiles; not itself a test acceptance.
+docker compose -f docker-compose.yml -f docker-compose.oidc.yml config --quiet
+PASS: configuration validation only; no full Compose startup claim.
+bash scripts/prepare_linux_browser.sh --refresh-source
+PASS: isolated Linux source refresh with matching locked dependencies.
+docker build -t mulenet/frontend:local . (WSL, frontend)
+PASS after the documented failed network attempt: actual serving image rebuilt.
+.tools/runtime/Scripts/python.exe scripts/verify_frontend_image.py --wsl
+PASS: non-root/read-only static image smoke, headers and invalid issuer/upstream rejection checks; live proxy behavior is exercised by the separate OIDC fixture.
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v <workspace>/reports:/reports -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --quiet --timeout 30m --scanners vuln --format json --output /reports/trivy-frontend.json --exit-code 1 mulenet/frontend:local
+PASS: scanner exit 0, no reported vulnerabilities in the built frontend image; no severity exclusions.
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests OidcBrowserTest,ReviewPolicyTest --out reports/oidc-java-tests.json
+PASS after the documented fixture/profile/subject corrections: BUILD SUCCESS; 3 Java tests, 0 failures/errors/skips. Browser receipt: 6 passed, 0 skipped/unexpected/flaky, manifest/CSP verified, fixture and checkout unchanged.
+.tools/runtime/Scripts/python.exe scripts/record_tests.py --phase security-python --coverage
+PASS: 58 Python tests, 0 failures/skips; source unchanged, no measured core file below the coverage gate.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+PASS: 80 files already formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: no issues in strict core scope.
+node node_modules/eslint/bin/eslint.js . (frontend)
+PASS: full frontend lint.
+.tools/runtime/Scripts/python.exe scripts/record_frontend_tests.py
+PASS: 6 Node unit tests; source unchanged.
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+PASS: fresh npm advisory lookup reports no vulnerabilities.
+```
+
+Reviewed actual desktop/mobile OIDC case screenshots. The final combined
+Java/demo/OIDC regression below passed after the identity configuration
+correction; its fresh receipt supersedes narrower interim runs.
+No new fraud-effectiveness or latency measurement, hosted CI success, full
+Compose startup, production identity deployment or Vercel redeployment is
+claimed. Aggregate backend/ML/vendor and credential-revocation blockers remain.
+
+## Vercel Public-Site Verification (2026-12-07)
+
+The existing `mulenet-public` project already has a production deployment. Its
+served `index.html` references the same content-hashed JS/CSS files as the
+current local build, and the authenticated production fetch of `/evidence.json`
+matched `frontend/dist-site/evidence.json` exactly. The Vercel project reports
+SSO protection enabled for the `vercel.app` aliases. Protection was left intact;
+unauthenticated public viewing remains gated, and no new deployment was needed.
+
+```text
+npm run build:site (frontend)
+PASS: generated evidence from the three measured source reports; Vite production build completed and emitted the exact asset filenames referenced by production HTML.
+Vercel get_project/get_deployment (project mulenet-public)
+PASS: production target state READY; aliases observed. Project-level SSO protection is enabled.
+Vercel authenticated fetch of deployment index.html and /evidence.json
+PASS: HTTP 200; deployed evidence JSON exactly matches the local generated file; HTML asset hashes match the local production build. This is authenticated verification, not public-access verification.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured JSON reports.
+git diff --check
+PASS: exit 0; Git emitted only the repository's existing line-ending conversion notices.
+```
+
+## Full-Suite Feature Index and Rotation Attestation (2026-12-07)
+
+Kept the as-of feature definitions while removing repeated whole-window scans:
+hop flow now sums adjacency lists reached by bounded BFS, sharing degrees use
+per-window identifier-to-owner indexes, and clustering is computed once per
+window graph. Feature parity passed; no full AMLworld performance claim is made.
+
+The repository owner confirmed the historical Render provider credential was
+rotated. The triage script now accepts only its exact historical fingerprint
+with the explicit dated attestation in `SECURITY_EXCEPTIONS.md`; altered/new
+findings still block. This is operator attestation, not independent provider
+API evidence. The triage receipt hashes the raw report and the aggregate gate
+checks that binding. This run reused the existing redacted full-history scan;
+Gitleaks, Docker and WSL were unavailable here, so no fresh history scan is
+claimed.
+
+```text
+.tools/runtime/Scripts/python.exe -m pytest ml_service/tests/test_features_parity.py -q
+PASS: 7 tests, 0 failures; offline/online feature parity and graph feature boundaries.
+.tools/runtime/Scripts/python.exe scripts/record_tests.py --phase security-python --coverage
+PASS: 60 tests, 0 failures/skips; core coverage 91.59%; source_unchanged_during_run=true.
+.tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --out reports/runs/feature-index-eval-smoke-20261207.json
+PASS: differences=[], golden_updated=false; report remains explicitly synthetic.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+PASS: 80 files already formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: no issues in strict core scope.
+.tools/runtime/Scripts/python.exe scripts/check_unsafe_paths.py
+PASS: 80 files checked; no unsafe deserialization paths.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: no findings in the script's documented scope.
+.tools/runtime/Scripts/python.exe scripts/triage_secrets.py
+PASS: 36 findings, 0 untriaged; exact Render credential is operator-attested as rotated, and the triage receipt is SHA-256-bound to the stored raw scan report.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+FAIL CLOSED: triage/input hash binding passes. Dependency-Check, npm audit, backend Trivy and ML Trivy remain failed; the aggregate report keeps production_approved=false.
+wsl.exe bash -lc 'command -v make && make --version | head -n 1'
+FAIL ENVIRONMENT: WSL/E_ACCESSDENIED; GNU Make cannot be run on this host.
+mvn -B -q -Dmaven.repo.local=backend/target/m2-enterprise-check -Dspring-framework.version=6.2.20 -DskipTests -f backend/pom.xml dependency:tree -Dincludes=org.springframework:spring-webmvc
+FAIL ENVIRONMENT: Maven attempted to write its default cache under the protected user profile and was denied by the sandbox; no patched Spring version was resolved.
+```
+
+The local environment also cannot read the configured user-profile Maven
+settings. No Maven password was printed or copied. The Spring patch remains
+unverified until a workspace-visible local settings path is available and the
+patched dependency, Java tests and fresh image scan all pass.
+
+## Acceptance Gate Refresh (2026-12-07)
+
+Rechecked secret-triage binding and the aggregate gate after the operator's
+rotation confirmation. A fresh npm audit still cannot reach registry DNS; the
+offline npm command returns an empty advisory response, and the local cache has
+no audit endpoint/advisory entries, so that response is not accepted as a clean
+scan. No fresh image scan could be produced because Docker and Trivy are
+unavailable. The Dependency-Check Maven plugin is declared but its report was
+not refreshed. No Maven settings file is visible at the standard workspace or
+user-profile path to verify the licensed Spring repository.
+
+```text
+.tools/runtime/Scripts/python.exe -m pytest ml_service/tests/test_security_tools.py -q
+PASS: 9 tests; exact operator attestation and raw-report digest binding enforced.
+.tools/runtime/Scripts/python.exe scripts/triage_secrets.py
+PASS: 36 historical findings, 0 untriaged; Render rotation is operator-attested.
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+FAIL: npm audit exit 1; https://registry.npmjs.org audit endpoint DNS unavailable (ENOTFOUND).
+npm audit --offline --json (frontend)
+NOT ACCEPTED: empty zero-vulnerability response with 305 lockfile dependencies; npm cache has no audit/advisory entry.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+FAIL CLOSED: dependency-check, npm audit, backend Trivy and ML Trivy failed; all other listed local checks passed; production_approved=false.
+Get-Command make,gmake,mingw32-make,uv,docker,trivy,gitleaks -ErrorAction SilentlyContinue
+UNAVAILABLE: no command found on PATH. WSL make invocation remains blocked by Wsl/E_ACCESSDENIED.
+Test-Path .tools/maven-settings.local.xml; Test-Path ($env:USERPROFILE + '\.m2\settings.xml')
+False; False. No Maven settings contents or credentials were read.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match the generated JSON reports.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: no findings in the script's documented retired-path and README-claim scope.
+git diff --check
+PASS: exit 0; only existing Git line-ending conversion notices.
+```
+
+The full-network AMLworld path is still bounded by the reference snapshot
+engine and has no trained full-network model or performance report. The
+existing cohort receipts are diagnostics only. These unresolved acceptance
+items keep the definition of done open; no phase completion or production
+approval is claimed.
+
+## Hosted CI Diagnosis and Regression Repairs (2026-12-07)
+
+Inspected the hosted verification/security runs for the already-pushed branch
+checkpoint `024f3c8`. The public-site, investigator-console and Windows Python
+jobs passed. Linux Python tests passed but the smoke golden comparison failed
+on calibrated Brier/ECE floating-point differences. The Java integration step
+produced no test cases; its existing artifact hid the Maven failure diagnostic.
+Hosted Python and npm advisory steps passed, while full-history secret triage
+still blocked on unclassified findings. These runs predate this worktree's
+changes and do not establish current-branch CI acceptance.
+
+Limited the smoke comparator overrides to Brier/ECE; ranking, threshold, label
+and structure comparisons retain the strict default. Secret triage now reports
+only rule/path/line/commit/fingerprint metadata for untriaged entries, never
+secret values. Maven test receipts now capture filtered, credential-redacted
+failure lines when no tests run. The CI reports must be rerun after this
+checkpoint is published; no golden was regenerated.
+
+```text
+.tools/runtime/Scripts/python.exe -m pytest ml_service/tests/test_reproducibility.py::test_cross_platform_tolerance_is_limited_to_calibration_metrics ml_service/tests/test_platform_tools.py::test_maven_failure_diagnostics_are_filtered_and_redacted ml_service/tests/test_security_tools.py::test_untriaged_summary_contains_only_nonsecret_finding_metadata ml_service/tests/test_security_tools.py::test_gitleaks_gate_requires_operator_rotation_attestation -q
+PASS: 4 tests, 0 failures.
+.tools/runtime/Scripts/python.exe scripts/record_tests.py --phase security-python --coverage
+PASS: 63 passed, 0 failed/skipped; core coverage 91.59%; source unchanged during run.
+.tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --out reports/runs/ci-tolerance-eval-smoke-20261207.json
+PASS: differences=[], golden_updated=false; report provenance remains synthetic.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+PASS: 80 files already formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: strict core type check, 13 files.
+.tools/runtime/Scripts/python.exe scripts/check_unsafe_paths.py
+PASS: 80 files checked; no findings.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: no findings in the script's documented scope.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match generated JSON reports.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+FAIL CLOSED: Dependency-Check, npm audit, backend Trivy and ML Trivy remain failed; production_approved=false.
+git diff --check
+PASS: exit 0; only existing Git line-ending conversion notices.
+```
+
+The smoke tolerance report is [here](../reports/runs/ci-tolerance-eval-smoke-20261207.json). This was local Windows verification only; the new tolerances, safe Gitleaks metadata and Maven diagnostics are not yet confirmed by hosted CI. Full-network AMLworld, clean-checkout Make acceptance, licensed Spring resolution and a green security gate remain open.
+
+## Continuation: Data, Reproduction and Deployment Check (2026-12-07)
+
+The local raw inputs are present and remain ignored by Git. Their supplier
+receipts identify simulated AMLworld (CDLA-Sharing-1.0) and PaySim
+(CC-BY-SA-4.0) data; the complete input hashes match the receipts. A full-file
+PaySim temporal experiment trained only on TRAIN, calibrated/selected its
+threshold on VAL, and evaluated the held-out TEST rows. It is transaction-level
+simulation evidence, not graph topology or account-detection validation. The
+post-transfer model is separately labelled diagnostic and is not deployable.
+The report carries stratified 1,000-resample intervals and the row-dependence
+limitation. The README table was expanded only through its report renderer.
+
+The full-network AMLworld execution still refuses explicitly: its reference
+snapshot trainer is not implemented for the complete connected network. Existing
+small-component cohort reports remain non-estimable diagnostics, not substitute
+performance results. No AMLworld AUC or operational metric was generated.
+
+This continuation also fixed the Windows Maven runner to invoke `.cmd` through
+`cmd.exe`, reject shell metacharacters in test selectors, and retain safe network
+denial diagnostics. The browser source manifest now resolves from its module
+location, so it works both from the frontend directory and repository root.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/reproduce.py data --dataset amlworld --run-id amlworld-input-verify-20261207
+PASS: both HI-Small and LI-Small source/metadata hashes verified; receipt at reports/runs/amlworld-input-verify-20261207.
+.tools/runtime/Scripts/python.exe scripts/reproduce.py train --dataset amlworld --run-id amlworld-full-network-20261207 --epochs 1
+FAIL CLOSED: Full-network AMLworld training/evaluation is not implemented; cohort diagnostics are not a replacement benchmark.
+.tools/runtime/Scripts/python.exe scripts/reproduce.py train --dataset paysim --run-id paysim-temporal-full-20261207
+PASS: full supplied PaySim file, temporal split; generated reports/metrics-paysim-temporal.json and immutable model artifacts. Data provenance is synthetic.
+.tools/runtime/Scripts/python.exe scripts/aggregate_reports.py
+PASS: assembled report JSON; production_approved=false and primary AMLworld non-estimability retained.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py
+PASS: rendered README tables and reports/readme-metrics.json from metric reports.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README measurements match their JSON inputs.
+.tools/runtime/Scripts/python.exe -m pytest ml_service/tests/test_reproducibility.py -q
+PASS: 5 tests, 0 failures after extending generated README metric columns.
+node --test frontend/tests/platform-client.test.mjs
+PASS: 6 tests, 0 failures after making the manifest paths independent of process cwd.
+npm --prefix frontend run lint
+PASS: ESLint.
+npm --prefix frontend run build
+PASS: Vite investigator-console production build and source manifest.
+npm --prefix frontend run build:site
+PASS: public-site evidence generation and production build.
+.tools/runtime/Scripts/python.exe scripts/record_tests.py --phase security-python --coverage
+PASS: 65 passed, 0 failed/skipped; core coverage 91.59%; source unchanged during run.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+PASS: 80 Python files formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: 13 source files, no issues.
+.tools/runtime/Scripts/python.exe scripts/check_unsafe_paths.py
+PASS: 80 source files checked; no findings in the declared scope.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: no findings in the declared scope.
+.tools/runtime/Scripts/python.exe scripts/verify_data_foundation.py
+PASS: feature-foundation checks; deterministic generator and 1,000-point parity; this is not model evaluation.
+$env:JAVA_HOME='C:\Program Files\Java\jdk-25'; .tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --tests PlatformIntegrationTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest,OidcBrowserTest,PlatformBrowserTest --out reports/platform-tests.json
+FAIL ENVIRONMENT: Maven test phase not executed; filtered report diagnostic is "Network access is denied." No tests were counted as passing.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+FAIL CLOSED: dependency-check, npm audit, Java platform tests, backend Trivy and ML Trivy failed; Python, frontend Trivy, local triage and unsafe-path receipts passed; production_approved=false.
+GitHub create-tree API for phase-6-reproducibility
+DENIED: HTTP 403 Resource not accessible by integration; no remote branch or commit changed.
+Vercel production fetch: https://mulenet-public-7wuww3iyg-anmoliots-projects.vercel.app/
+PASS: existing production deployment READY; authenticated fetch returned HTTP 200. Built public-site JS/CSS asset names match the live deployment; no new production release was created.
+```
+
+GNU Make is absent and the WSL invocation remains denied, so the clean-checkout
+Make acceptance is not claimed. The local sandbox also blocks Maven registry
+network access; reported licensed repository access cannot be verified from this
+runtime. GitHub publication remains blocked by integration write permissions and
+local Git DNS restrictions. The full AMLworld evaluation and green security gate
+are still open. No benchmark raw data was added to Git, and no production
+approval is inferred from the static-site deployment.
+
+## Continuation: Public Runtime and Complete-Network Split Audit (2026-12-08)
+
+The owner clarified that licensed Spring access is not available. ADR-032 changes
+the baseline explicitly to publicly published Spring Boot and its managed runtime;
+this is not an unlicensed backport or a claim of Boot 3 compatibility. The existing
+strict Jackson wire contract is retained through Boot's temporary compatibility
+module. Real-stack verification found both a renamed configuration namespace and
+the manually constructed HTTP client's default mapper; these are corrected, with
+an actual-transport snapshot/generated-client regression test. Kafka is moved to
+Apache's supported public release and its documented broker JDK mitigation is
+set explicitly. See ADR-033 and the vendor links there.
+
+The shared AMLworld CSV loader now has a streaming entry point. Full-file
+HI-Small/LI-Small topology and split audits match the reference split counts in
+tests. Both fixed entity splits are not estimable; temporal class balance alone
+does not establish a model result. Performance remains null, and the complete
+temporal feature/model engine is still open. No raw edges were sampled or data
+committed. See [HI-Small](../reports/amlworld-full-network-HI-Small.json) and
+[LI-Small](../reports/amlworld-full-network-LI-Small.json).
+
+```text
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+PASS: registry accessible, locked frontend tree reports zero vulnerabilities after minimatch update.
+npm --prefix frontend ci --ignore-scripts --no-audit --no-fund
+PASS: patched tree installed after network-enabled retry; the interrupted sandbox install was not counted as success.
+npm --prefix frontend run lint
+PASS: ESLint.
+npm --prefix frontend run build
+PASS: production console and source manifest.
+npm --prefix frontend run build:site
+PASS: generated evidence and public-site build.
+.tools/runtime/Scripts/python.exe scripts/record_frontend_tests.py
+PASS: six cases; source unchanged.
+.tools/runtime/Scripts/python.exe -m pytest ml_service/tests/test_security_tools.py ml_service/tests/test_platform_tools.py -q
+PASS: 21 cases including path-limited checksum verification and derived-receipt parent hashing.
+.tools/runtime/Scripts/python.exe scripts/audit_amlworld_network.py --variant HI-Small
+PASS: complete verified file audited; performance=null, entity not estimable, temporal features/models pending.
+.tools/runtime/Scripts/python.exe scripts/audit_amlworld_network.py --variant LI-Small
+PASS: complete verified file audited; performance=null, entity not estimable, temporal features/models pending.
+wsl --user root --exec make --dry-run lint up down
+PASS: GNU Make parses the new combined lint and Compose targets. This is NOT clean-checkout acceptance.
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --tests ClientContractTest,PrivacyCodecTest,ReviewPolicyTest,SecurityBoundaryTest,StageTelemetryTest --out reports/java-unit-tests.json
+PASS with JAVA_HOME pointing to the installed JDK: 11 Java cases, no skips; policy coverage gate passed.
+wsl --user root --exec env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet /root/mulenet-verification-runtime/bin/python scripts/record_tests.py --phase security-python --coverage
+PASS from the repository cwd: 73 tests, no failures/skips, core coverage 91.98%; source unchanged.
+wsl --user root --exec mvn -B -ntp cyclonedx:makeAggregateBom dependency-check:check
+PASS from backend cwd: generated SBOM and refreshed report; no vulnerable dependencies reported. OSS Index coverage is unavailable without its separate credentials and was explicitly reported by the scanner; this is not universal advisory coverage.
+docker build -f backend/Dockerfile -t mulenet/backend:local .
+PASS after retrying a Docker extraction-cache failure with fresh layers and then rebuilding the tested transport fix.
+docker build -f ml_service/Dockerfile -t mulenet/ml:local .
+PASS: current source and refreshed OS layer.
+docker build --build-arg OS_PATCH_EPOCH=2026-12-08 -t mulenet/frontend:local frontend
+PASS: patched lockfile/current-source investigator image.
+Trivy 0.76.2 image --scanners vuln --format json --exit-code 1 mulenet/backend:local
+PASS: final current-source image has no reported vulnerabilities in scanned scope.
+Trivy 0.76.2 image --scanners vuln --format json --exit-code 1 mulenet/frontend:local
+PASS: rebuilt Nginx image has no reported vulnerabilities in scanned scope.
+Trivy 0.76.2 image --scanners vuln --format json --exit-code 1 mulenet/ml:local
+FAIL CLOSED: vendor-unfixed distribution findings remain; no severity filters or blanket exclusions.
+Full real-stack Java/browser run before the Nginx rebuild
+FAIL: 14 passed, one OIDC image-manifest failure. Backend healthy scoring, replay/idempotency, DLQ, degradation/review and complete demo browser cases passed; this partial outcome is not a passing full suite. Complete rerun is in progress.
+Security workflow parse check with yaml.safe_load
+PASS: independent backend advisory and backend/ML image jobs present; this does not mean hosted jobs executed.
+.tools/runtime/Scripts/python.exe scripts/check_unsafe_paths.py
+PASS: 82 files checked, no unsafe deserialization findings.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: retired-path/link/claim scope.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: generated metric blocks match JSON inputs; no model-performance number edited manually.
+git diff --check
+PASS: no whitespace errors; only Git line-ending conversion notices.
+```
+
+The first interrupted Linux install was not reusable: a numeric package was
+incomplete. A fresh frozen native-Linux environment was import-verified instead;
+no dependency fallback was added. Git provenance is enabled only for this exact
+checkout via process-local settings, not a global wildcard. A broad directory
+secret scan was stopped because it included intentionally ignored installations
+and datasets; the staged Git-source scan is used before publication and the
+full-history scan remains mandatory. Its checksum findings require actual source
+blob verification, including browser receipts, not acceptance of arbitrary hashes.
+
+Current limitations remain full-network temporal model execution, clean-checkout
+Make acceptance, current complete browser/stack acceptance, ML vendor advisories,
+and hosted CI. This checkpoint is not completion or production approval.
+
+### Final Local Rerun Results
+
+The prior partial suite is superseded by the complete passing run below. The
+old paid-patch blocker is removed by the documented public-version migration;
+it is not being suppressed. Source-matching Nginx was rebuilt before rerunning
+OIDC. The test recorder now derives browser-specific Java receipts from actual
+parent cases with a parent receipt hash, never by inventing a second run.
+
+```text
+record_maven_tests.py --wsl --tests ClientContractTest,PrivacyCodecTest,ReviewPolicyTest,SecurityBoundaryTest,StageTelemetryTest,OidcBrowserTest,PlatformBrowserTest,PlatformIntegrationTest --out reports/platform-tests.json
+PASS: 15 cases, zero failures/skips; policy line/branch coverage passed and source unchanged. Real Keycloak browser: six cases; demo browser: four cases; no skipped or flaky browser tests.
+/root/mulenet-verification-runtime/bin/python scripts/record_tests.py --phase security-python --coverage
+PASS with process-local exact-checkout Git trust: 75 tests, zero failures/skips; core coverage 91.98%; source unchanged.
+.tools/runtime/Scripts/python.exe scripts/verify_frontend_image.py --wsl
+PASS: rebuilt image is non-root/read-only, drops capabilities, rejects invalid CSP/upstream origins and scrubs query logs; identity matches the clean frontend Trivy report.
+.tools/runtime/Scripts/python.exe -m pytest ml_service/tests/test_reproducibility.py -q
+PASS: seven cases, including complete Make target list, explicit synthetic opt-in and dirty-checkout refusal.
+.tools/runtime/Scripts/python.exe scripts/accept_clean_checkout.py --dataset sim --run-id dirty-refusal-check --epochs 2 --allow-synthetic
+EXPECTED REFUSAL: dirty initial checkout rejected before Make execution; no acceptance pass claimed.
+/root/mulenet-verification-runtime/bin/python scripts/eval_smoke.py --allow-synthetic --out reports/runs/linux-public-runtime-eval-smoke-20261208.json
+FAIL: native-Linux entity GNN ranking/calibration differences exceed the existing Windows-authored golden tolerances. Golden unchanged; no ranking tolerance widened. This is an open cross-platform retraining regression, not an AMLworld performance result.
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+FAIL CLOSED: backend dependency, npm, platform, Python, backend image, frontend image and unsafe-path checks pass; ML image findings remain. The secret-history input still precedes the new publication commit and must be refreshed before push.
+Vercel authenticated fetch of the existing mulenet-public production deployment
+PASS: HTTP 200, existing deployment READY. Protection unchanged; no new production deployment created and no backend production readiness claimed.
+```
+
+Remaining: fresh clean-clone Make execution, fresh history triage and publication,
+the failed cross-platform retraining smoke, complete-network temporal model
+execution, ML distribution advisories and hosted CI acceptance. Local passing
+stack/UI results do not waive any of those requirements.

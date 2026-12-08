@@ -11,15 +11,20 @@ and is **not approved for production decisions**.
 Shared as-of features, future-only labels, real message-passing models, verified
 model bundles and an authenticated, audited backend are implemented and tested.
 The replacement investigator console uses the authenticated platform API, with
-no substitute decision data. Its browser acceptance is not yet green: the latest
-run passes desktop workflows but fails mobile login. Full-network AMLworld
-evaluation, full deployment-scale load testing and clean-checkout acceptance remain
-unfinished. Local measured boundaries are detailed below. The
+no substitute decision data. Local desktop and mobile browser workflows pass
+against the Testcontainers stack with both explicit demo authentication and
+[real Keycloak PKCE through the built Nginx image](reports/frontend-oidc.json).
+These use synthetic transactions and ephemeral test users, not a production
+identity deployment. Full Compose startup acceptance remains unverified.
+Full-network AMLworld evaluation, full deployment-scale load testing and
+clean-checkout acceptance remain unfinished. Local measured boundaries are
+detailed below. The
 [completion checklist](docs/DOD_CHECKLIST.md) is authoritative.
 
-Security acceptance is **failed**, not waived: licensed Spring patches and
-unfixed distribution advisories remain open. A credential found in a retired
-deployment file must also be revoked at its provider. See
+Security acceptance is **failed**, not waived: the ML image still has unfixed
+distribution advisories. The public Spring upgrade passes local stack/browser
+and backend image/advisory checks, not production approval. Historical provider-credential rotation is operator-attested, not
+independently verified. See
 [security exceptions](docs/SECURITY_EXCEPTIONS.md).
 
 The ML service exposes authenticated, tenant-isolated drift signals tied to a
@@ -31,7 +36,7 @@ without that reference require the [documented upgrade](docs/RUNBOOK.md).
 
 ```mermaid
 flowchart LR
-  UI["React investigator console: browser acceptance incomplete"] --> API["Spring Boot: OIDC and tenant authorization"]
+  UI["React investigator console: locally verified workflows"] --> API["Spring Boot: OIDC and tenant authorization"]
   API --> K["Kafka: account-keyed ingestion"]
   K --> Ledger["Postgres: deduplication and event ledger"]
   Ledger --> ML["FastAPI: signed internal requests"]
@@ -74,11 +79,11 @@ Thresholds are selected on validation only. Report files retain the full protoco
 <!-- METRICS:START -->
 All datasets below are simulated. Values include 95% confidence intervals.
 
-| Dataset | Split | Model | Test rows | VAL threshold | PR-AUC | Recall | FPR |
-|---|---|---|---:|---:|---|---|---|
-| Local simulator | temporal | tabular_graph | 180 | 0.2500 | 0.1360 [0.0763, 0.3194] | 0.0000 [0.0000, 0.3694] exact | 0.0000 [0.0000, 0.0212] exact |
-| Local simulator | entity | tabular_graph | 340 | 0.2857 | 0.0924 [0.0644, 0.1915] | 0.0000 [0.0000, 0.1482] exact | 0.0000 [0.0000, 0.0116] exact |
-| PaySim (pre-transfer) | temporal | XGBoost | 130116 | 0.5000 | 0.8952 [0.8837, 0.9061] | 0.7446 [0.7229, 0.7656] | 0.0011 [0.0009, 0.0012] |
+| Dataset | Split | Model | Test rows | VAL threshold | ROC-AUC | PR-AUC | Recall @ FPR<=0.1% | Precision @ top-50 | Alerts/day | ECE |
+|---|---|---|---:|---:|---|---|---|---|---|---|
+| Local simulator | temporal | tabular_graph | 180 | 0.2500 | 0.8020 [0.7093, 0.9034] | 0.1360 [0.0763, 0.3194] | 0.0000 [0.0000, 0.0000] | 0.1020 [0.0735, 0.1356] | 0.0000 [0.0000, 0.0000] | 0.0466 [0.0414, 0.0732] |
+| Local simulator | entity | tabular_graph | 340 | 0.2857 | 0.5423 [0.4493, 0.6292] | 0.0924 [0.0644, 0.1915] | 0.0000 [0.0000, 0.0000] | 0.0952 [0.0586, 0.1443] | 0.0000 [0.0000, 0.0000] | 0.0386 [0.0349, 0.0482] |
+| PaySim (pre-transfer) | temporal | XGBoost | 130116 | 0.5000 | 0.9978 [0.9974, 0.9981] | 0.8952 [0.8837, 0.9061] | 0.7392 [0.6004, 0.7596] | 1.0000 [1.0000, 1.0000] | 221.3154 [214.8685, 228.0846] | 0.0013 [0.0011, 0.0015] |
 
 Simulator operating point: VAL only; maximize recall at empirical FPR <= 0.001.
 The displayed threshold is rounded; serving uses the full-precision artifact value.

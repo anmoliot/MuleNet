@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { setTimeout as wait } from "node:timers/promises";
 
 const fixture = JSON.parse(process.env.MULENET_BROWSER_FIXTURE || "null");
 if (!fixture?.backend || !fixture.passwords || !fixture.decisions)
@@ -13,13 +14,111 @@ test.beforeEach(async ({ browserName }, info) => {
   fixture.decision = fixture.decisions[info.project.name];
 });
 async function login(page, role) {
-  await page.getByLabel("Username", { exact: true }).fill(role);
-  await page
-    .getByLabel("Password", { exact: true })
-    .fill(fixture.passwords[role]);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  if (fixture.authentication === "oidc") {
+    await page
+      .getByRole("button", {
+        name: "Continue with single sign-on",
+        exact: true,
+      })
+      .click();
+    await page.waitForURL((url) => url.origin === fixture.issuer_origin);
+    await page.locator("#username").fill(role);
+    await page.locator("#password").fill(fixture.passwords[role]);
+    const session = page.waitForResponse(
+      (response) => new URL(response.url()).pathname === "/api/v1/auth/session",
+    );
+    await page.locator("#kc-login").click();
+    const response = await session;
+    if (response.status() !== 200) {
+      const authorization = response.request().headers()["authorization"] || "";
+      const parts = authorization.replace(/^Bearer /, "").split(".");
+      const claims =
+        parts.length === 3
+          ? JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"))
+          : {};
+      const header =
+        parts.length === 3
+          ? JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8"))
+          : {};
+      const direct = await fetch(`${fixture.backend}/api/v1/auth/session`, {
+        headers: { Authorization: authorization },
+      });
+      console.log(
+        JSON.stringify({
+          oidc_diagnostic: {
+            issuer_matches:
+              claims.iss === `${fixture.issuer_origin}/realms/mulenet`,
+            audience_matches: [claims.aud].flat().includes("mulenet-api"),
+            tenant_matches: claims.tenant === "oidc-test",
+            role_present: claims.realm_access?.roles?.includes(role) === true,
+            bearer_present: parts.length === 3,
+            algorithm: header.alg,
+            token_type: header.typ,
+            unexpired: claims.exp * 1000 > Date.now(),
+            subject_valid:
+              typeof claims.sub === "string" &&
+              claims.sub.length > 0 &&
+              claims.sub.length <= 256,
+            direct_status: direct.status,
+            rejection: direct.headers.get("www-authenticate")?.slice(0, 512),
+          },
+        }),
+      );
+    }
+    expect(response.status()).toBe(200);
+    await expect(
+      page.getByRole("button", { name: "Sign out", exact: true }),
+    ).toBeVisible();
+    return;
+  }
+  async function submit() {
+    await page.getByLabel("Username", { exact: true }).fill(role);
+    await page
+      .getByLabel("Password", { exact: true })
+      .fill(fixture.passwords[role]);
+    const result = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === "/api/v1/auth/login" &&
+        response.request().method() === "POST",
+    );
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    return result;
+  }
+  let response = await submit();
+  if (response.status() === 429) {
+    const seconds = Number(response.headers()["retry-after"]);
+    expect(Number.isInteger(seconds) && seconds > 0 && seconds <= 60).toBe(
+      true,
+    );
+    await expect(page.getByRole("alert")).toContainText(
+      "Request limit reached",
+    );
+    test.info().annotations.push({
+      type: "server-throttle",
+      description: `Respected Retry-After: ${seconds}s; one explicit resubmission`,
+    });
+    // Respect the real server cooldown instead of weakening or bypassing the throttle.
+    await wait(seconds * 1000 + 100);
+    response = await submit();
+  }
+  expect(response.status()).toBe(200);
   await expect(
     page.getByRole("button", { name: "Sign out", exact: true }),
+  ).toBeVisible();
+}
+async function signOut(page) {
+  const callback =
+    fixture.authentication === "oidc"
+      ? page.waitForResponse(
+          (response) =>
+            new URL(response.url()).pathname === "/auth/logout-callback" &&
+            response.request().isNavigationRequest(),
+        )
+      : null;
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  if (callback) await callback;
+  await expect(
+    page.getByRole("heading", { name: "Sign in", exact: true }),
   ).toBeVisible();
 }
 async function navigate(page, name) {
@@ -55,7 +154,9 @@ test("real login, tenant queue, evidence, notes, privileged release and policy a
   });
   await page.goto("/");
   await login(page, "analyst");
-  await expect(page.locator(".research-notice")).toContainText("SIMULATED");
+  await expect(page.locator(".research-notice")).toContainText(
+    fixture.authentication === "oidc" ? "RESEARCH ONLY" : "SIMULATED",
+  );
   await expect
     .poll(() => page.locator(".nav-foot").textContent())
     .toContain("Connected");
@@ -86,7 +187,7 @@ test("real login, tenant queue, evidence, notes, privileged release and policy a
     path: info.outputPath("case-analyst.png"),
     fullPage: true,
   });
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await signOut(page);
   await login(page, "supervisor");
   await openCase(page);
   await page.getByLabel("Action", { exact: true }).selectOption("RELEASE");
@@ -104,7 +205,7 @@ test("real login, tenant queue, evidence, notes, privileged release and policy a
   await navigate(page, "Health & drift");
   await expect(page.locator(".drift-state [role=alert]")).toBeVisible();
   await expect(page.locator(".health-state")).toContainText("false");
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await signOut(page);
   await login(page, "admin");
   await navigate(page, "Review policy");
   const previous = Number(
@@ -159,3 +260,18 @@ test("auditor is read-only and refresh does not restore a browser-stored credent
     page.getByRole("heading", { name: "Sign in", exact: true }),
   ).toBeVisible();
 });
+
+if (fixture.authentication === "oidc") {
+  test("untrusted OIDC callback state cannot create a session", async ({
+    page,
+  }) => {
+    await page.goto("/auth/callback?code=not-issued&state=not-saved");
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Sign out", exact: true }),
+    ).toHaveCount(0);
+    expect(new URL(page.url()).search).toBe("");
+    const response = await page.request.get("/api/v1/decisions");
+    expect(response.status()).toBe(401);
+  });
+}

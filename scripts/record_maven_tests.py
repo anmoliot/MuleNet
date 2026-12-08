@@ -3,11 +3,82 @@
 import argparse
 import hashlib
 import json
+import os
+import re
+import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DIAGNOSTIC = re.compile(
+    r"^\[ERROR\]|BUILD FAILURE|Caused by:|Could not resolve|Failed to execute|No tests to run|"
+    r"No compiler is provided|JAVA_HOME.*not defined|mvn: .*not found|Network access is denied|"
+    r"Network is unreachable|Temporary failure in name resolution",
+    re.IGNORECASE,
+)
+
+
+def build_maven_command(tests, *, is_windows=None, which=shutil.which):
+    command = ["mvn", "-B", "-ntp", f"-Dtest={tests}", "clean", "verify"]
+    if is_windows is None:
+        is_windows = os.name == "nt"
+    if not is_windows:
+        return command
+    executable = which("mvn.cmd") or which("mvn")
+    if not executable:
+        raise FileNotFoundError("Maven is required; no mvn.cmd or mvn executable was found")
+
+    def quote(value):
+        return "'" + value.replace("'", "''") + "'"
+
+    script = "& " + " ".join(quote(value) for value in [executable, *command[1:]]) + "; exit $LASTEXITCODE"
+    return ["powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script]
+
+
+def failure_diagnostics(output):
+    selected = []
+    for line in output.splitlines():
+        if not DIAGNOSTIC.search(line.strip()):
+            continue
+        safe = re.sub(r"(?i)((?:password|token|secret|api[_-]?key)\s*[=:]\s*)\S+", r"\1[REDACTED]", line)
+        safe = re.sub(r"(?i)(https?://)[^/@\s]+:[^/@\s]+@", r"\1[REDACTED]@", safe)
+        selected.append(safe[-1000:])
+    return selected[-30:]
+
+
+def wsl_environment(environment):
+    names = (
+        "MULENET_TEST_MODEL_DIR",
+        "MULENET_ML_TEST_IMAGE",
+        "MULENET_BROWSER_NODE",
+        "MULENET_BROWSER_FRONTEND_DIR",
+        "PLAYWRIGHT_BROWSERS_PATH",
+    )
+    return [f"{name}={environment[name]}" for name in names if environment.get(name)]
+
+
+def related_receipts(report, output):
+    for test_class, filename in (
+        ("PlatformBrowserTest", "frontend-java-tests.json"),
+        ("OidcBrowserTest", "oidc-java-tests.json"),
+    ):
+        names = {test_class, "ReviewPolicyTest"}
+        cases = [case for case in report["cases"] if case["class"].rsplit(".", 1)[-1] in names]
+        if not any(case["class"].rsplit(".", 1)[-1] == test_class for case in cases):
+            continue
+        subset = dict(
+            report,
+            cases=cases,
+            derived_from=output.name,
+            derived_from_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+            scope=f"{test_class} and policy cases from the actual parent execution; not another test run",
+        )
+        for status in ("passed", "failed", "skipped"):
+            subset[status] = sum(case["status"] == status for case in cases)
+        target = ROOT / "reports" / filename
+        if target.resolve() != output.resolve():
+            target.write_text(json.dumps(subset, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
@@ -19,9 +90,15 @@ def main():
     )
     parser.add_argument("--out", type=Path, default=ROOT / "reports/platform-tests.json")
     args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9_,$*.-]+", args.tests):
+        parser.error("--tests may contain only Java test names separated by commas")
     paths = sorted(
         [p for p in (ROOT / "backend/src").rglob("*") if p.is_file()]
         + [ROOT / "backend/pom.xml", ROOT / "contracts/ml-openapi.json"]
+        + [
+            ROOT / name
+            for name in ("KeycloakRealm.json", "docker-compose.yml", "docker-compose.oidc.yml", ".env.example")
+        ]
     )
     hashes = {
         str(path.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths
@@ -31,7 +108,7 @@ def main():
         p.name: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
         for p in report_directory.glob("TEST-*.xml")
     }
-    command = ["mvn", "-B", "-ntp", f"-Dtest={args.tests}", "clean", "verify"]
+    command = build_maven_command(args.tests, is_windows=False if args.wsl else None)
     if args.wsl:
         drive = ROOT.drive[0].lower()
         location = f"/mnt/{drive}" + ROOT.as_posix()[2:] + "/backend"
@@ -44,6 +121,7 @@ def main():
             "--exec",
             "env",
             "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
+            *wsl_environment(os.environ),
             *command,
         ]
     result = subprocess.run(
@@ -89,6 +167,8 @@ def main():
         "source_unchanged_during_run": unchanged,
         **{status: sum(case["status"] == status for case in cases) for status in ("passed", "failed", "skipped")},
     }
+    if result.returncode or not cases:
+        report["failure_diagnostics"] = failure_diagnostics(result.stdout)
     coverage_path = ROOT / "backend/target/site/jacoco/jacoco.xml"
     policy_coverage = None
     if coverage_path.exists() and result.returncode == 0:
@@ -106,6 +186,7 @@ def main():
         report["exit_code"] = 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    related_receipts(report, args.out)
     print("\n".join(line for line in result.stdout.splitlines() if "BUILD " in line or "Tests run:" in line)[-2000:])
     print(
         json.dumps({k: v for k, v in report.items() if k not in {"cases", "source_sha256", "command"}}, sort_keys=True)

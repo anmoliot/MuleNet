@@ -130,7 +130,7 @@ default attention is random. No PyG GAT/GINE/NeighborLoader implementation,
 time-isolated inductive benchmark, export, or GNN ablation was found. Neither
 absence of all message passing nor a validated temporal GNN is a justified claim.
 
-## Verification Limits and Acceptance
+## Baseline Verification Limits and Acceptance
 
 No legacy model loading/training, database mutation, demo seeding or freeze was
 invoked. Security observations require negative integration tests. Full-history
@@ -141,3 +141,18 @@ found on PATH and default Java is older than the project target.
 Acceptance: every table row resolves to an actual file:line quotation; docs-only
 diff; architecture includes competing event paths and unmeasured latency remains
 blank. Execution evidence belongs in CHANGELOG_AGENT.md, not a performance claim.
+
+## Investigator Workflow Follow-up
+
+These are later local findings/remediations, not changes to the historical
+baseline evidence above. Passing local tests do not imply production approval.
+
+| ID | Severity | Finding and Evidence | Current Disposition |
+|---|---|---|---|
+| WF-01 | P1 | The prior guard used `response.sendError(429)`, allowing an error redispatch to replace throttling with an auth rejection. Current `backend/src/main/java/com/mulenet/api/platform/RequestGuards.java:14` uses `response.setStatus(status);` and fixed no-store JSON. | Closed locally: real HTTP status/header/body and negative boundary checks in [platform tests](../reports/platform-tests.json). Login allowance unchanged. |
+| WF-02 | P1 | Explicit policy changes previously called the bootstrap-capable lock before checking version zero. Current `backend/src/main/java/com/mulenet/api/platform/PlatformService.java:186` calls `lockTenantRow(tenant);` instead. | Closed locally: `PlatformIntegrationTest.java:52` tests first save, stale conflict, one policy row and one audited change; [receipt](../reports/platform-tests.json). |
+| WF-03 | P1 | The original mobile suite exhausted the shared demo login budget. Skipping mobile mutations only weakened coverage. Current `frontend/tests/platform.spec.js` waits for the bounded server Retry-After before one explicit resubmission; both projects execute full workflows. | Closed locally: [demo browser receipt](../reports/frontend-platform.json) requires every flow on both viewports, no skips/retries, checkout parity and fresh output. Separate [Keycloak acceptance](../reports/frontend-oidc.json) verifies the non-demo identity path locally. Production identity deployment remains open. |
+| WF-04 | P1 | The pinned frontend base had vendor-fixable Alpine advisories. `frontend/Dockerfile:10` now runs `apk upgrade --no-cache`, with an explicit cache epoch. | Closed for the measured image: [smoke](../reports/frontend-image.json) and [raw scan](../reports/trivy-frontend.json) match image identity; no vulnerability exclusions. |
+| WF-05 | P1 | A fresh npm audit found the Windows batch-spawn advisory in transitive cross-spawn. Generated `frontend/package-lock.json:1792` now resolves `cross-spawn-7.1.2.tgz`. | Closed locally: [npm audit](../reports/npm-audit.json), lint and patched-lockfile browser verification pass; [maintainer advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). |
+| WF-06 | P2 | The prior default CORS origins omitted Vite's configured port. Current `backend/src/main/resources/application-platform.properties:12` and `.env.example:28` explicitly include `http://localhost:5180,http://127.0.0.1:5180`; the realm registers exact callback/logout paths, not wildcard redirects. `docker-compose.oidc.yml:21` supplies the same browser-visible issuer origin to Nginx's CSP. | Configuration mismatch closed locally: config-parity tests and Compose validation pass. [Real Keycloak/Nginx acceptance](../reports/frontend-oidc.json) verifies callbacks, CSP, roles, logout and callback-state rejection on exact fixture origins. Full Compose startup and existing-realm migration remain open; the fixture is not that acceptance. |
+| WF-07 | P1 | An explicit client-scope list without `basic` produced signed access tokens with no subject; the backend correctly rejected them as `Missing identity contract`. Current `KeycloakRealm.json:19` includes `"basic"` in `defaultClientScopes`. `frontend/src/platform/auth.mjs:41` registers `post_logout_redirect_uri` and validates the logout callback through the SDK. | Closed for fresh local imports: [OIDC Java receipt](../reports/oidc-java-tests.json) and [browser receipt](../reports/frontend-oidc.json) pass with real PKCE tokens and strict subject/issuer/audience checks retained. Existing realms require an explicit operator client update; production identity acceptance remains open. |

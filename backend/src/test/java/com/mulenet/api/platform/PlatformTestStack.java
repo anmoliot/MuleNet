@@ -11,7 +11,7 @@ import org.testcontainers.images.builder.Transferable;
 import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.utility.DockerImageName;
 
-@org.springframework.boot.test.autoconfigure.actuate.observability.AutoConfigureObservability(tracing = false)
+@org.springframework.boot.micrometer.metrics.test.autoconfigure.AutoConfigureMetrics
 abstract class PlatformTestStack {
     static final Network NETWORK = Network.newNetwork();
     static final String SERVICE_SECRET = UUID.randomUUID().toString() + UUID.randomUUID();
@@ -24,7 +24,8 @@ abstract class PlatformTestStack {
     @Container static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17.7-alpine")
         .withDatabaseName("mulenet").withUsername("migration").withPassword(UUID.randomUUID().toString())
         .withCopyToContainer(Transferable.of(INIT_SQL), "/docker-entrypoint-initdb.d/10-runtime.sql").withNetwork(NETWORK);
-    @Container static KafkaContainer kafka = new KafkaContainer(DockerImageName.parse("apache/kafka:4.1.1")).withNetwork(NETWORK);
+    @Container static KafkaContainer kafka = new KafkaContainer(DockerImageName.parse("apache/kafka:4.4.0"))
+        .withEnv("KAFKA_OPTS", "-XX:-UseBASE64Intrinsics").withNetwork(NETWORK);
     @Container static GenericContainer<?> redis = new GenericContainer<>("redis:7.4.7-alpine").withExposedPorts(6379).withNetwork(NETWORK).withNetworkAliases("redis");
     @Container static GenericContainer<?> ml = new GenericContainer<>(System.getenv().getOrDefault("MULENET_ML_TEST_IMAGE", "mulenet/ml:local"))
         .withNetwork(NETWORK).dependsOn(redis).withExposedPorts(8000)

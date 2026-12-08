@@ -41,30 +41,37 @@ coverage must remain explicit rather than disappearing from a count.
 
 ## Open Boundaries
 
-### Historical Provider Credential: Revocation Required
+### Historical Provider Credential: Operator-Attested Rotation
 
 Root cleanup found a literal Neo4j provider password in the retired Render
 deployment definition. The file is removed; the value is not reproduced here and
 was not used to access the provider. The default secret scanner missed this
 deployment-list shape. An explicit Gitleaks rule now detects it in the full
-history and has positive/negative tests. Redacted scan and triage reports retain
-the finding as blocking, not waived or silently allowlisted.
+history and has positive/negative tests.
 
-Treat it as compromised. The provider account owner must revoke it, inspect
-provider access logs and rotate any reused secret. No provider access or
-revocation evidence is available to the agent. Historical default-key triage is
-not evidence that this provider credential was revoked. Source deletion does not
-remove public history. Coordinated history cleanup needs separate authorization
-after revocation.
+Operator attestation (2026-12-07): historical Render provider credential rotated.
+The repository owner confirmed the rotation in the provider dashboard. This is
+an operator attestation, not independent provider API evidence; review access
+logs and rotate any reused secret as appropriate. The exact historical Gitleaks
+fingerprint remains visible in the generated report and is classified only
+when this attestation is present. New or changed findings continue to block the
+gate. Source deletion does not remove public history. Coordinated history
+cleanup needs separate authorization after revocation.
 
-### Spring Boot 3 Patch Access: Pending Operator Credentials
+### Public Spring Upgrade: Local Verification Passed
 
-The current public Spring Framework/Security patch line still triggers advisories.
-The operator will configure authorized Spring Enterprise repository access locally;
-no credentials are requested in chat or committed. Do not substitute an unlicensed
-download or silently migrate to a different major framework. These findings remain
-open, and the Java/image aggregate gate remains failed until patched dependencies
-are available, installed and retested. The official advisories distinguish OSS
+The operator clarified that no licensed Spring repository access is available.
+The effective Linux Maven settings contain no authenticated enterprise repository.
+ADR-032 explicitly changes the baseline to publicly available Spring Boot 4,
+using its managed Framework, Security and Tomcat dependencies. The migration's
+contract, privacy, policy and negative security suite passes. The complete local
+real-stack/demo/OIDC browser run, current backend image scan and refreshed
+Dependency-Check also pass after Kafka and vendor OS package remediation.
+Hosted checks and the separate ML-image findings still block release approval.
+Boot 3 compatibility is no longer claimed. Jackson 2 compatibility is temporary
+and requires a separately tested wire-contract migration; it is not an advisory
+waiver. See the [official migration guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide).
+The earlier advisory evidence distinguished OSS
 fixes on the newer major line from enterprise fixes on the existing line:
 [XsltView](https://spring.io/security/cve-2026-47884/) and
 [SSE view fragments](https://spring.io/security/cve-2026-47890/).
@@ -96,6 +103,18 @@ features. This is contextual triage, not a vulnerability dismissal or exploit
 test. Production deployment remains blocked pending vendor remediation or an
 organization-approved per-advisory risk review. Project maintainers own that
 review; re-scan on each image build and do not carry an exception forward silently.
+
+### Investigator Frontend Image
+
+The frontend base's Alpine packages initially had vendor-fixable advisories.
+The Dockerfile now refreshes packages from the configured signed vendor
+repositories, with an explicit OS_PATCH_EPOCH cache invalidator. The rebuilt
+image passes the [non-root/read-only smoke](../reports/frontend-image.json) and
+the [raw Trivy scan](../reports/trivy-frontend.json) reports no vulnerabilities
+in its scanned scope. The aggregate gate requires the scan image identity to
+match the smoke-tested image, and CI scans the actual built frontend image.
+This is not a waiver, production approval or a guarantee about unknown flaws.
+Refresh the patch epoch and rerun both checks for subsequent image builds.
 
 ### Scanner Reliability
 

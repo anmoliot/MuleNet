@@ -1,0 +1,40 @@
+{
+  "data_provenance": "synthetic",
+  "scope": "Real Spring HTTP + Kafka/Postgres/Redis/ML test stack; controlled ML outage creates the reviewed holds; no API mocking",
+  "authentication": "oidc",
+  "frontend_surface": "manifest-verified Nginx image",
+  "browser": {
+    "startTime": "2026-12-08T09:15:10.758Z",
+    "duration": 17624.350000000002,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "source_sha256": {
+    "Dockerfile": "84af3568d5886a2c7ff06e3cee0f3a7f4d84ab6b190fd91c6281656a521116ae",
+    "index.html": "acb01fee4cfcb2c24f51d4aeecd01e561645c1b4f63a90f6819bc0737544087f",
+    "nginx-main.conf": "d74416630f871d9edfd9b4b4259be6d900d55b38f380c41ecc620e947a29d84a",
+    "nginx.conf": "d20482273bd360b2f6dec6bc637d2b3aa22009bdb43e8bc6aba9e28e36e9b046",
+    "package-lock.json": "e7049c48a096b9817ef70fe44044b46d87222022c535298dec3f5ed97d6ab29f",
+    "package.json": "5457c74d551d36b2edc319b399cc0fd2592d73921956443ee88ee41f12b2fc2f",
+    "playwright.oidc.config.js": "c51f67a33e98da8b2d95856c90c7e06080b7553af77be038916bd83c53ffdbf6",
+    "playwright.platform.config.js": "01f47f1bd091372b0f0e4e2fc271367db36983804e6f5deabdf35919862f0529",
+    "scripts/build-console-manifest.mjs": "7a40c2ae0ab5e22a0f06ccae5a1fde99270ea40df8cb458ac434d8741652bd40",
+    "scripts/run-platform-browser.mjs": "64bd5403306fef52887833a2643f75ec9c6ca6de88b9d48fbe7b88db022f365b",
+    "src/main.jsx": "2c31b34aa2775a7907b0cd117d59f5882157d21a0eb6e1aaee218553fb310aed",
+    "src/platform/Console.jsx": "f075888fc71084815d3cabb50667bce92770e180fa89f634727320950facc1cb",
+    "src/platform/EvidenceGraph.jsx": "c6e586cc899e0ca0b55bbf5ff33168603fc6ddbbeb1d068c5181f003da1b0a00",
+    "src/platform/auth.mjs": "2fe2f81536e5b45624476bb851ad7a1ab71bbd9818911dbc399ef561b059b767",
+    "src/platform/client.mjs": "d8ab3b9c808c63c50efcb8373c45d2616005b6b3e732ad34e05b02658c6ca00f",
+    "src/platform/console.css": "4711244cf0684ac72b4d5a201ae4ba9485c8f98fa53ccaadd68080a2c91197e3",
+    "start-nginx.sh": "a12462b908d0efd776bb74bf41f7be8a4852a0c73bce5f8629bd62700927ee7e",
+    "tests/platform.spec.js": "71501b42b065b020cf90e8065150173096caa77c6e2e43a8db57f12749a59d1a",
+    "vite.config.js": "5d4ee9ee834f724d36998669d0aef45d7692b83f753c6043f09d9f089c3a18cc"
+  },
+  "source_unchanged": true,
+  "checkout_unchanged": true,
+  "exit_code": 0,
+  "required_flows_passed": true,
+  "pass": true
+}

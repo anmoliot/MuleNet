@@ -13,6 +13,8 @@ HISTORICAL_DEFAULTS = {
     "5fa54036f6a05a571f3c27e9fa1669bfac2d9fed:backend/src/main/java/com/mulenet/api/config/JwtUtil.java:generic-api-key:28",
     "5fa54036f6a05a571f3c27e9fa1669bfac2d9fed:backend/src/test/resources/application.properties:generic-api-key:21",
 }
+ROTATED_PROVIDER_CREDENTIAL = "cc68c1159c1e37a6d579634d8a76dba6cfad98b8:render.yaml:deployment-literal-secret:34"
+ROTATION_ATTESTATION = "Operator attestation (2026-12-07): historical Render provider credential rotated."
 PYTHON_PUBLIC_GPG_FINGERPRINT = "7169605F62C751356D054A26A821E680E5FA6305"
 
 
@@ -41,7 +43,7 @@ def blob(commit, path):
 
 
 def checksum_finding(finding):
-    if finding["RuleID"] != "generic-api-key" or not re.fullmatch(r"reports/[a-z-]+-tests\.json", finding["File"]):
+    if finding["RuleID"] != "generic-api-key" or not re.fullmatch(r"reports/[a-z][a-z0-9-]*\.json", finding["File"]):
         return False
     try:
         content = blob(finding["Commit"], finding["File"])
@@ -51,7 +53,8 @@ def checksum_finding(finding):
         if len(pair) != 1:
             return False
         source, digest = next(iter(pair.items()))
-        if not re.fullmatch(r"[a-f0-9]{64}", digest) or report.get("source_sha256", {}).get(source) != digest:
+        sources = report.get("source_sha256", {})
+        if not isinstance(sources, dict) or not re.fullmatch(r"[a-f0-9]{64}", digest) or sources.get(source) != digest:
             return False
         original = blob(finding["Commit"], source)
         lf = original.replace(b"\r\n", b"\n")
@@ -60,31 +63,54 @@ def checksum_finding(finding):
         return False
 
 
+def classify_finding(finding, rotation_attested):
+    if checksum_finding(finding):
+        return "verified_source_checksum_false_positive"
+    if public_fingerprint_finding(finding):
+        return "official_python_public_gpg_fingerprint"
+    if finding["Fingerprint"] in HISTORICAL_DEFAULTS:
+        return "historical_default_retired_rotate_existing_installations"
+    if (
+        finding["Fingerprint"] == ROTATED_PROVIDER_CREDENTIAL
+        and finding["Commit"] == "cc68c1159c1e37a6d579634d8a76dba6cfad98b8"
+        and finding["RuleID"] == "deployment-literal-secret"
+        and finding["File"] == "render.yaml"
+        and finding["StartLine"] == 34
+        and rotation_attested
+    ):
+        return "historical_provider_credential_rotated_operator_attested"
+    return "untriaged_blocking"
+
+
+def finding_metadata(finding, status):
+    return {key: finding[key] for key in ("RuleID", "File", "StartLine", "Commit", "Fingerprint")} | {"status": status}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=ROOT / "reports/gitleaks-history.json")
     parser.add_argument("--out", type=Path, default=ROOT / "reports/gitleaks-triage.json")
     args = parser.parse_args()
-    findings = json.loads(args.input.read_bytes())
+    input_bytes = args.input.read_bytes()
+    findings = json.loads(input_bytes)
+    rotation_attested = ROTATION_ATTESTATION in (ROOT / "docs/SECURITY_EXCEPTIONS.md").read_text(encoding="utf-8")
     results = []
     for finding in findings:
-        if checksum_finding(finding):
-            status = "verified_source_checksum_false_positive"
-        elif public_fingerprint_finding(finding):
-            status = "official_python_public_gpg_fingerprint"
-        elif finding["Fingerprint"] in HISTORICAL_DEFAULTS:
-            status = "historical_default_retired_rotate_existing_installations"
-        else:
-            status = "untriaged_blocking"
-        results.append(
-            {key: finding[key] for key in ("RuleID", "File", "StartLine", "Commit", "Fingerprint")} | {"status": status}
-        )
+        status = classify_finding(finding, rotation_attested)
+        results.append(finding_metadata(finding, status))
+    untriaged = [row for row in results if row["status"] == "untriaged_blocking"]
     report = {
         "findings": results,
-        "untriaged": sum(row["status"] == "untriaged_blocking" for row in results),
+        "untriaged": len(untriaged),
+        "untriaged_findings": untriaged,
+        "input_sha256": hashlib.sha256(input_bytes).hexdigest(),
         "public_fingerprint_source": "https://github.com/docker-library/python/blob/master/3.13/slim-trixie/Dockerfile",
         "history_rewritten": False,
-        "external_installation_rotation_verified": False,
+        "provider_credential_rotation": {
+            "attested_by_operator": rotation_attested,
+            "finding_fingerprint": ROTATED_PROVIDER_CREDENTIAL,
+            "evidence_kind": "operator_attestation_not_independent_provider_verification",
+        },
         "current_control": "Legacy signer removed; independent generated per-install signing keys required; old IDP users must be revoked by existing operators",
     }
     args.out.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
@@ -93,7 +119,8 @@ def main():
             {
                 "findings": len(results),
                 "untriaged": report["untriaged"],
-                "external_installation_rotation_verified": False,
+                "untriaged_findings": untriaged,
+                "provider_rotation_attested": rotation_attested,
             },
             sort_keys=True,
         )

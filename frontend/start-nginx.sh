@@ -11,5 +11,15 @@ if [ -n "$MULENET_OIDC_BROWSER_ORIGIN" ]; then
         exit 1
     fi
 fi
-envsubst '${MULENET_OIDC_BROWSER_ORIGIN}' < /etc/nginx/site.template > /tmp/mulenet-site.conf
+export MULENET_BACKEND_ORIGIN="${MULENET_BACKEND_ORIGIN:-http://backend:8080}"
+if [ "$MULENET_BACKEND_ORIGIN" != 'http://backend:8080' ]; then
+    case "$MULENET_BACKEND_ORIGIN" in
+        *[!a-zA-Z0-9.:/-]*) echo 'Invalid backend origin' >&2; exit 1 ;;
+    esac
+    if [ "${MULENET_ALLOW_LOCAL_TEST_UPSTREAM:-false}" != true ] || ! printf '%s' "$MULENET_BACKEND_ORIGIN" | grep -Eq '^http://host\.testcontainers\.internal:[0-9]{1,5}$'; then
+        echo 'Invalid backend origin; only the internal service or explicit local test upstream is permitted' >&2
+        exit 1
+    fi
+fi
+envsubst '${MULENET_OIDC_BROWSER_ORIGIN} ${MULENET_BACKEND_ORIGIN}' < /etc/nginx/site.template > /tmp/mulenet-site.conf
 exec nginx -g 'daemon off;'

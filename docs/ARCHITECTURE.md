@@ -5,9 +5,13 @@
 The current path below supersedes the baseline described later. It is verified
 on small local integration fixtures, not certified for bank deployment or large
 graphs. The replacement React investigator console uses the authenticated
-platform contracts, memory-only credentials and scoped bearer SSE. Desktop
-workflow acceptance passes in the latest local browser run; mobile login still
-fails. Production OIDC browser login and full Compose acceptance remain unverified.
+platform contracts, memory-only credentials and scoped bearer SSE. Local
+desktop/mobile workflows pass against a Testcontainers stack using both explicit
+demo authentication and actual Keycloak PKCE through the built Nginx image.
+Decisions and identity users are synthetic/ephemeral fixtures. The OIDC driver
+verifies the image source manifest and CSP, provider logout and forged callback
+rejection; see [local OIDC evidence](../reports/frontend-oidc.json). Production
+identity deployment and full Compose startup acceptance remain unverified.
 
 ```mermaid
 flowchart LR

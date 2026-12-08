@@ -122,7 +122,16 @@ export default function Console() {
   const logout = useCallback(() => {
     api.setCredential(null);
     setIdentity(null);
-    auth?.manager?.removeUser().catch(() => {});
+    if (auth?.manager) {
+      auth.manager.signoutRedirect().catch(async () => {
+        await auth.manager.removeUser().catch(() => {});
+        setError(
+          new Error(
+            "Local access cleared, but identity-provider sign-out failed. Sign out at the identity provider before switching users.",
+          ),
+        );
+      });
+    }
   }, [api, auth]);
   useEffect(() => {
     api.onUnauthorized(() => {
@@ -153,13 +162,15 @@ export default function Console() {
     if (!identity) return;
     const timer = setTimeout(
       () => {
-        logout();
+        api.setCredential(null);
+        setIdentity(null);
+        auth?.manager?.removeUser().catch(() => {});
         setError(new Error("Session expired. Sign in again."));
       },
       Math.max(0, identity.expires_at * 1000 - Date.now()),
     );
     return () => clearTimeout(timer);
-  }, [identity, logout]);
+  }, [identity, api, auth]);
   if (!identity)
     return (
       <Login

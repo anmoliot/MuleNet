@@ -25,6 +25,78 @@ The Java test recorder requires Docker, Maven, Java and the locally built ML
 image. Use --wsl only on Windows with the documented WSL toolchain. Mocked unit
 tests do not establish running full-stack acceptance.
 
+### Browser Runtime on Windows/WSL
+
+The actual-stack browser test normally uses Node and Playwright in the same
+environment as Maven. A Windows browser reaching a WSL backend is an explicit
+local bridge, not a deployed network test. If host policy blocks that bridge,
+do not disable the firewall or bypass authenticated APIs. From WSL,
+`bash scripts/prepare_linux_browser.sh` prepares the pinned Linux Node release
+after checksum verification, installs locked browser dependencies in the ignored
+workspace tools directory, and installs Chromium dependencies. Copied source is
+hash-compared against the checkout before and after the run; output paths are
+linked to the checkout. No alternate API or decision generator is used.
+
+Set MULENET_BROWSER_FRONTEND_DIR to ../.tools/linux-browser/frontend relative to
+backend, MULENET_BROWSER_NODE to the absolute prepared Linux node executable,
+MULENET_BROWSER_BACKEND_HOST to 127.0.0.1. On Windows forward these explicit
+values through WSLENV when running the Java
+recorder with --wsl. This is a local tooling recipe, not production setup.
+
+The browser fixture respects the real login throttle and waits only for its
+bounded Retry-After before one explicit resubmission; it does not increase the
+login allowance. Acceptance requires both complete desktop/mobile release and
+auditor flows, no retries by Playwright and no skipped tests. The test records
+server-directed cooldown annotations separately from test failures.
+
+### Local Keycloak and Serving-Image Acceptance
+
+The optional OIDC configuration uses exact loopback origins shared by the
+environment template, bootstrap, backend CORS and realm callbacks. Vite's dev
+origin and the Compose frontend origin are both registered, including their
+exact logout callback paths. The OIDC override supplies the browser-visible
+issuer origin to Nginx's CSP; do not replace it with a wildcard.
+
+The realm contains no users or default user passwords. Follow SECURITY_SETUP.md
+to configure the administrator-only tenant attribute and assign investigator
+roles. The UI client uses authorization code with PKCE, not a password grant.
+Keep its default basic scope: Keycloak uses this scope to map the access-token
+subject. A signed token missing the required identity contract must remain
+rejected, not repaired from a display name or username.
+
+Realm import does not update an existing realm on restart. Existing operators
+must explicitly review and apply the exact redirect/logout origins, default
+client scopes and managed tenant profile using authorized identity administration.
+Do not delete the Keycloak volume or replace existing users to apply this change.
+The bootstrap also deliberately preserves an existing installation's environment;
+review its old origin allowlist explicitly rather than overwriting secrets.
+
+The separate acceptance fixture starts actual Keycloak and the built Nginx image,
+with synthetic transactions, generated test-only users and a real backend, Kafka,
+Postgres, Redis and ML service. It does not start the Compose deployment or reuse
+installation identity data. Build both local images and supply a verified
+MULENET_TEST_MODEL_DIR as described above, then run:
+
+```sh
+python scripts/record_maven_tests.py --tests OidcBrowserTest,ReviewPolicyTest --out reports/oidc-java-tests.json
+```
+
+Use --wsl and the prepared same-VM browser variables on Windows. The isolated
+frontend fixture owns loopback port 5182; stop only a known conflicting process
+or select a deliberately configured test port rather than killing unrelated
+services. The driver verifies the built image's source manifest and CSP, and
+requires complete desktop/mobile review, release, policy, auditor, provider-logout
+and forged-callback checks without skips or flaky retries. Password grants are
+rejected separately. Tokens remain in memory and logs redact fixture credentials.
+
+The normal Nginx upstream remains the fixed internal backend service. Only this
+test fixture explicitly enables a restricted Testcontainers host upstream; an
+arbitrary external upstream or injected configuration is rejected. The image
+runs read-only, non-root and without Linux capabilities. These local checks do
+not establish production TLS, external IdP policy, MFA, deployed monitoring or
+full Compose startup acceptance. Access-token expiry clears local access; only
+explicit sign-out initiates provider logout.
+
 ## Models and Rollback
 
 ### Drift Reference Upgrade
@@ -131,7 +203,13 @@ backend directory; the image must already exist. Windows/WSL uses
 JAVA_TEST_FLAGS=--wsl with the Windows Python runtime. The equivalent entry point
 is scripts/bench_latency.py --mode pipeline --allow-synthetic, with optional --wsl.
 
-reports/latency-pipeline.json records raw per-request samples, bootstrap intervals,
+The Make facade now writes a new measurement to
+`reports/runs/<RUN_ID>/latency-pipeline.json` by default, matching train/eval run
+isolation. Set `BENCH_OUT=reports/latency-pipeline.json` only for an explicit
+published-evidence refresh, then run `make report` to regenerate documentation.
+Reproduction must not overwrite published benchmark inputs behind README checks.
+
+The published reports/latency-pipeline.json records raw per-request samples, bootstrap intervals,
 model/schema/image identities and exact boundaries. The hot-account workload is
 closed-loop; generator-queue time, ingress REST/outbox and external networks are
 not included in Kafka-to-SSE timing. Both committed account decisions must arrive

@@ -632,14 +632,22 @@
   },
   "rows": [
     {
-      "dataset": "Local simulator",
-      "fpr": {
+      "alerts_per_day": {
         "ci95": [
           0.0,
-          0.02121862262512599
+          0.0
         ],
-        "interval_method": "exact binomial",
+        "interval_method": "bootstrap",
         "value": 0.0
+      },
+      "dataset": "Local simulator",
+      "ece": {
+        "ci95": [
+          0.04137771631901463,
+          0.073216031698717
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.04658408727910784
       },
       "model": "tabular_graph",
       "operating_point": "VAL only; maximize recall at empirical FPR <= 0.001",
@@ -651,27 +659,51 @@
         "interval_method": "bootstrap",
         "value": 0.13604341203351106
       },
-      "recall": {
+      "precision_top_k": {
+        "ci95": [
+          0.07347585464977288,
+          0.1356119172584131
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.10204545454545455
+      },
+      "recall_at_fpr_0_001": {
         "ci95": [
           0.0,
-          0.36941664755281917
+          0.0
         ],
-        "interval_method": "exact binomial",
+        "interval_method": "bootstrap",
         "value": 0.0
+      },
+      "roc_auc": {
+        "ci95": [
+          0.7093023255813954,
+          0.9033793604651164
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.8019622093023255
       },
       "split": "temporal",
       "test_rows": 180,
       "threshold": 0.25000000000000006
     },
     {
-      "dataset": "Local simulator",
-      "fpr": {
+      "alerts_per_day": {
         "ci95": [
           0.0,
-          0.011569397511906214
+          0.0
         ],
-        "interval_method": "exact binomial",
+        "interval_method": "bootstrap",
         "value": 0.0
+      },
+      "dataset": "Local simulator",
+      "ece": {
+        "ci95": [
+          0.03493525893208297,
+          0.0482303704628173
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.03860157375388286
       },
       "model": "tabular_graph",
       "operating_point": "VAL only; maximize recall at empirical FPR <= 0.001",
@@ -683,27 +715,51 @@
         "interval_method": "bootstrap",
         "value": 0.09238064791133845
       },
-      "recall": {
+      "precision_top_k": {
+        "ci95": [
+          0.058616427026339235,
+          0.14433132102272725
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.09516981132075472
+      },
+      "recall_at_fpr_0_001": {
         "ci95": [
           0.0,
-          0.14818512891522437
+          0.0
         ],
-        "interval_method": "exact binomial",
+        "interval_method": "bootstrap",
         "value": 0.0
+      },
+      "roc_auc": {
+        "ci95": [
+          0.4492970785900425,
+          0.6292106706898917
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.5423124399945138
       },
       "split": "entity",
       "test_rows": 340,
       "threshold": 0.28571429848670965
     },
     {
-      "dataset": "PaySim (pre-transfer)",
-      "fpr": {
+      "alerts_per_day": {
         "ci95": [
-          0.000879706038053125,
-          0.0012378164606234236
+          214.86845637583895,
+          228.08456375838927
         ],
         "interval_method": "bootstrap",
-        "value": 0.0010509762401519633
+        "value": 221.31543624161074
+      },
+      "dataset": "PaySim (pre-transfer)",
+      "ece": {
+        "ci95": [
+          0.0010531327625967425,
+          0.0015432259244413005
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.0012745167827083361
       },
       "model": "XGBoost",
       "operating_point": "VAL only; empirical FPR bound in training protocol",
@@ -715,13 +771,29 @@
         "interval_method": "bootstrap",
         "value": 0.8952151454841413
       },
-      "recall": {
+      "precision_top_k": {
         "ci95": [
-          0.7229417067307692,
-          0.765625
+          0.9999999999999999,
+          1.0
         ],
         "interval_method": "bootstrap",
-        "value": 0.7445913461538461
+        "value": 1.0
+      },
+      "recall_at_fpr_0_001": {
+        "ci95": [
+          0.6003605769230769,
+          0.7596304086538461
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.7391826923076923
+      },
+      "roc_auc": {
+        "ci95": [
+          0.9974499976088232,
+          0.9980609084264527
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.9977738405987929
       },
       "split": "temporal",
       "test_rows": 130116,

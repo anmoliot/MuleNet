@@ -1,6 +1,5 @@
 {
   "current_control": "Legacy signer removed; independent generated per-install signing keys required; old IDP users must be revoked by existing operators",
-  "external_installation_rotation_verified": false,
   "findings": [
     {
       "Commit": "efe9509e907b38676025259245d36d63fbcb4536",
@@ -248,7 +247,7 @@
       "Fingerprint": "cc68c1159c1e37a6d579634d8a76dba6cfad98b8:render.yaml:deployment-literal-secret:34",
       "RuleID": "deployment-literal-secret",
       "StartLine": 34,
-      "status": "untriaged_blocking"
+      "status": "historical_provider_credential_rotated_operator_attested"
     },
     {
       "Commit": "b1bdec80c6abb0ccaf6a32cab1ba9dd86f5e3a57",
@@ -292,6 +291,13 @@
     }
   ],
   "history_rewritten": false,
+  "input_sha256": "ba67859a261d162b305b646e443f688332f4bb27447f47d5f9d40c89a2478758",
+  "provider_credential_rotation": {
+    "attested_by_operator": true,
+    "evidence_kind": "operator_attestation_not_independent_provider_verification",
+    "finding_fingerprint": "cc68c1159c1e37a6d579634d8a76dba6cfad98b8:render.yaml:deployment-literal-secret:34"
+  },
   "public_fingerprint_source": "https://github.com/docker-library/python/blob/master/3.13/slim-trixie/Dockerfile",
-  "untriaged": 1
+  "untriaged": 0,
+  "untriaged_findings": []
 }

@@ -15,9 +15,40 @@ def test_golden_comparison_rejects_missing_nonfinite_type_and_metric_drift():
     assert compare({"m": 0.5}, {"m": 0.6}) == ["root.m: 0.6 != 0.5"]
 
 
+def test_cross_platform_tolerance_is_limited_to_calibration_metrics():
+    compare = module("eval_smoke").differences
+    expected = {"metrics": {"brier": {"value": 0.063}, "ece": {"value": 0.03}, "roc_auc": 0.9}}
+    within = {"metrics": {"brier": {"value": 0.0639}, "ece": {"value": 0.0329}, "roc_auc": 0.9}}
+    outside = {"metrics": {"brier": {"value": 0.0641}, "ece": {"value": 0.0331}, "roc_auc": 0.9001}}
+    assert not compare(expected, within)
+    failures = compare(expected, outside)
+    assert len(failures) == 3
+    assert any("metrics.roc_auc" in failure for failure in failures)
+
+
 def test_smoke_requires_explicit_synthetic_opt_in(tmp_path):
     with pytest.raises(ValueError, match="allow-synthetic"):
         module("eval_smoke").run(tmp_path, allow_synthetic=False)
+
+
+def test_clean_checkout_command_is_complete_and_cannot_substitute_demo_for_benchmark():
+    acceptance = module("accept_clean_checkout")
+    with pytest.raises(ValueError, match="allow-synthetic"):
+        acceptance.command("sim", "fixture", 2, False)
+    with pytest.raises(ValueError, match="never a benchmark fallback"):
+        acceptance.command("amlworld", "fixture", 2, True)
+    with pytest.raises(ValueError, match="plain identifier"):
+        acceptance.command("sim", "../escape", 2, True)
+    invocation = acceptance.command("sim", "fixture", 2, True)
+    assert invocation[-7:] == ["setup", "data", "train", "eval", "bench", "test", "lint"]
+    assert "ALLOW_SYNTHETIC=1" in invocation
+
+
+def test_clean_checkout_refuses_dirty_source_before_execution(tmp_path, monkeypatch):
+    acceptance = module("accept_clean_checkout")
+    monkeypatch.setattr(acceptance.subprocess, "check_output", lambda *args, **kwargs: " M changed.py\n")
+    with pytest.raises(ValueError, match="clean initial checkout"):
+        acceptance.require_clean(tmp_path)
 
 
 def test_metric_renderer_uses_intervals_and_rejects_missing_evidence():

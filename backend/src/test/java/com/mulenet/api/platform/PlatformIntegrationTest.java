@@ -10,7 +10,7 @@ import org.apache.kafka.clients.consumer.*;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.*;
@@ -64,10 +64,16 @@ class PlatformIntegrationTest extends PlatformTestStack {
             .setIssuedAt(new Date()).setExpiration(Date.from(Instant.now().plusSeconds(60)))
             .claim("tenant", "initial-policy-test").claim("roles", List.of("ADMIN"))
             .signWith(io.jsonwebtoken.security.Keys.hmacShaKeyFor(Base64.getDecoder().decode(KEY)), io.jsonwebtoken.SignatureAlgorithm.HS256).compact();
+        http.perform(get("/api/v1/policy").header("Authorization", admin))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.version").value(0));
         http.perform(put("/api/v1/policy").header("Authorization", admin)
             .contentType("application/json").content(policy)).andExpect(status().isOk()).andExpect(jsonPath("$.version").value(1));
         http.perform(put("/api/v1/policy").header("Authorization", admin)
             .contentType("application/json").content(policy)).andExpect(status().isConflict());
+        assertEquals(1L, db.queryForObject("SELECT COUNT(*) FROM platform_policies WHERE tenant=?", Long.class, "initial-policy-test"));
+        var actions = platform.auditEntries("initial-policy-test", 0, 100).stream()
+            .map(row -> platform.decode((String) row.get("payload")).path("action").asText()).toList();
+        assertEquals(List.of("POLICY_CHANGED"), actions);
     }
 
     @Test void realStackReplayIdempotencyDlqDegradationAndReview() throws Exception {

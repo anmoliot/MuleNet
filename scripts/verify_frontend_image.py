@@ -80,6 +80,19 @@ def main():
             check=False,
         )
         assert newline.returncode != 0 and "Invalid explicit OIDC browser origin" in newline.stderr
+        for origin in ("https://outside.example", "http://host.testcontainers.internal:8080\ninjected"):
+            denied = docker(
+                "run",
+                "--rm",
+                *options,
+                "-e",
+                "MULENET_ALLOW_LOCAL_TEST_UPSTREAM=true",
+                "-e",
+                f"MULENET_BACKEND_ORIGIN={origin}",
+                args.image,
+                check=False,
+            )
+            assert denied.returncode != 0 and "Invalid backend origin" in denied.stderr
         assert all(
             hashlib.sha256(path.read_bytes()).hexdigest() == before[str(path.relative_to(ROOT))] for path in sources
         )

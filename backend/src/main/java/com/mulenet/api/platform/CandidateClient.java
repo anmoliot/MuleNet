@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.*;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.ResourceAccessException;
@@ -43,6 +44,7 @@ public class CandidateClient {
         factory.setConnectTimeout(300);
         factory.setReadTimeout(1500);
         transport = new RestTemplate(factory);
+        transport.getMessageConverters().add(0, new MappingJackson2HttpMessageConverter(mapper));
         circuit = CircuitBreaker.of("ml", CircuitBreakerConfig.custom().slidingWindowSize(10)
             .minimumNumberOfCalls(3).failureRateThreshold(50).waitDurationInOpenState(Duration.ofSeconds(30)).build());
         retry = Retry.of("ml", RetryConfig.custom().maxAttempts(2)

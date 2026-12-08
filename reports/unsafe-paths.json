@@ -1,5 +1,5 @@
 {
-  "files_checked": 78,
+  "files_checked": 83,
   "findings": [],
   "scope": "Python source deserialization call gate; not a complete static security analyzer"
 }

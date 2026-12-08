@@ -52,11 +52,11 @@ def hop_flows(graph: nx.DiGraph[str], account_id: str, incoming: bool) -> tuple[
         return (0.0, 0.0, 0.0)
     view = graph.reverse(copy=False) if incoming else graph
     distances = nx.single_source_shortest_path_length(view, account_id, cutoff=2)
-    # Each traversed edge is counted once, at its source's minimum directed distance.
-    return tuple(
-        float(sum(data["weight"] for u, _, data in view.edges(data=True) if distances.get(u) == depth))
-        for depth in range(3)
-    )  # type: ignore[return-value]
+    # Sum only adjacency lists reached by the bounded BFS, not all graph edges.
+    totals = [0.0, 0.0, 0.0]
+    for node, depth in distances.items():
+        totals[depth] += sum(data["weight"] for _, _, data in view.out_edges(node, data=True))
+    return tuple(totals)  # type: ignore[return-value]
 
 
 def bounded_cycle_counts(graph: nx.DiGraph[str], config: FeatureConfig) -> dict[str, int]:

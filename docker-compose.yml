@@ -28,8 +28,9 @@ services:
       timeout: 2s
       retries: 30
   kafka:
-    image: apache/kafka:4.1.1
+    image: apache/kafka:4.4.0
     environment:
+      KAFKA_OPTS: -XX:-UseBASE64Intrinsics
       CLUSTER_ID: ${KAFKA_CLUSTER_ID:?Generate .env first}
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -90,7 +91,7 @@ services:
       MULENET_DEMO_ADMIN_PASSWORD: ${MULENET_DEMO_ADMIN_PASSWORD}
       MULENET_DEMO_AUDITOR_PASSWORD: ${MULENET_DEMO_AUDITOR_PASSWORD}
       MULENET_OIDC_ISSUER: ${MULENET_OIDC_ISSUER:-}
-      MULENET_CORS_ORIGINS: ${MULENET_CORS_ORIGINS:-http://localhost:3000}
+      MULENET_CORS_ORIGINS: ${MULENET_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:5180,http://127.0.0.1:5180}
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createApi, decisionRecord } from "../src/platform/client.mjs";
+import { consoleSources } from "../scripts/build-console-manifest.mjs";
 
 test("errors never invent records; only 401 clears an authenticated session", async () => {
   let status = 403,
@@ -32,6 +33,24 @@ test("errors never invent records; only 401 clears an authenticated session", as
   assert.equal(requests[2].options.headers.Authorization, undefined);
   assert.equal(requests[0].options.credentials, "omit");
   await assert.rejects(api.request("//external.test/steal"), /Relative API/);
+});
+
+test("throttled requests remain explicit without clearing identity or retrying", async () => {
+  let calls = 0,
+    expired = 0;
+  const api = createApi(async () => {
+    calls++;
+    return new Response("", { status: 429, headers: { "Retry-After": "60" } });
+  });
+  api.setCredential("fixture-access");
+  api.onUnauthorized(() => expired++);
+  await assert.rejects(
+    api.request("/auth/login", { method: "POST", body: {} }),
+    (error) =>
+      error.status === 429 && /Request limit reached/.test(error.message),
+  );
+  assert.equal(calls, 1);
+  assert.equal(expired, 0);
 });
 
 test("decision parsing preserves unavailable scores and rejects unsupported evidence", () => {
@@ -144,4 +163,17 @@ test("active console sources do not persist access tokens, contact ML directly o
   );
   assert.match(auth, /new InMemoryWebStorage/);
   assert.match(auth, /response_type:\s*["']code["']/);
+});
+
+test("the served console manifest binds auth, lockfile and proxy source", async () => {
+  const hashes = await consoleSources();
+  for (const path of [
+    "src/platform/auth.mjs",
+    "src/platform/Console.jsx",
+    "package-lock.json",
+    "nginx.conf",
+    "start-nginx.sh",
+  ])
+    assert.match(hashes[path], /^[a-f0-9]{64}$/);
+  assert.deepEqual(await consoleSources(), hashes);
 });

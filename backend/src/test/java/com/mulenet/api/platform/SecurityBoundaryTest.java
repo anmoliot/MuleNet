@@ -80,6 +80,9 @@ class SecurityBoundaryTest {
         MockHttpServletResponse rejected = new MockHttpServletResponse();
         guard.doFilter(oversized, rejected, (request, response) -> fail("Oversized body passed guard"));
         assertEquals(413, rejected.getStatus());
+        assertNull(rejected.getErrorMessage());
+        assertEquals("application/json", rejected.getContentType());
+        assertEquals("no-store", rejected.getHeader("Cache-Control"));
         MockHttpServletRequest query = new MockHttpServletRequest("GET", "/api/v1/events"); query.addParameter("token", "not-a-bearer-header");
         MockHttpServletResponse queryRejected = new MockHttpServletResponse();
         guard.doFilter(query, queryRejected, (request, response) -> fail("Query credential passed guard"));
@@ -90,6 +93,11 @@ class SecurityBoundaryTest {
             var response = new MockHttpServletResponse();
             guard.doFilter(request, response, (r, s) -> {});
             assertEquals(attempt < 5 ? 200 : 429, response.getStatus());
+            if (attempt == 5) {
+                assertNull(response.getErrorMessage());
+                assertEquals("60", response.getHeader("Retry-After"));
+                assertEquals("request_rejected", new ObjectMapper().readTree(response.getContentAsString()).path("error").asText());
+            }
         }
     }
 
