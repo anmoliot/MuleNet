@@ -21,6 +21,13 @@ Available evidence: [audit](AUDIT.md), [architecture](ARCHITECTURE.md),
 [generated foundation receipt](../reports/phase1-foundation.json).
 
 Additional evidence: [frozen evaluation repeatability](../reports/evaluation-reproducibility.json),
+[Linux retraining comparison](../reports/runs/linux-platform-eval-smoke-20261209.json)
+and [Windows retraining comparison](../reports/runs/windows-platform-eval-smoke-20261209.json)
+pass against independently repeated platform/runtime-bound references with strict
+metric tolerances; legacy cross-platform differences remain disclosed and this
+is not primary-benchmark effectiveness evidence.
+
+Additional evaluation evidence:
 [measured evaluations and primary limitations](../reports/metrics.json),
 [isolated locked-runtime tests](../reports/platform-python-tests.json),
 [strict serving/registry tests](../reports/serving-tests.json),

@@ -25,6 +25,34 @@ The Java test recorder requires Docker, Maven, Java and the locally built ML
 image. Use --wsl only on Windows with the documented WSL toolchain. Mocked unit
 tests do not establish running full-stack acceptance.
 
+### Retraining References
+
+The smoke comparison selects the reviewed operating-system/architecture reference
+and checks exact Python/package versions and LF-normalized recipe hashes. All
+metrics, including calibration, use the same strict tolerance recorded in the
+generated report. There is no legacy or cross-platform fallback. Collection never
+counts as a passed comparison. The legacy Windows reference and differences
+remain available for diagnosis; this does not establish cross-platform numerical
+equivalence or effectiveness on real transactions.
+
+After reviewing a deliberate recipe/runtime change, collect independent fresh
+executions on each supported platform (use distinct report paths), then review
+the unchanged-source receipts and generated reference in the code review:
+
+```sh
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/reference-a.json
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/reference-b.json
+uv run --frozen --all-groups python scripts/record_smoke_golden.py reports/runs/reference-a.json reports/runs/reference-b.json
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic
+```
+
+Existing references are never overwritten implicitly. Reviewed replacements
+require `--replace-reviewed-reference`. Both input receipts must remain committed
+under `reports/runs`; their exact hashes, distinct execution identifiers, runtime,
+recipe and bit-identical measurements are verified before every comparison.
+Do not regenerate references just to accept an unexplained regression. CI uses
+comparison only; it does not collect or update references.
+
 ### Browser Runtime on Windows/WSL
 
 The actual-stack browser test normally uses Node and Playwright in the same

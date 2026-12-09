@@ -7,12 +7,11 @@ import math
 import platform
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TOLERANCE = (1e-6, 1e-5)
-# CPU platform drift was confined to calibrated probability metrics in hosted CI.
-METRIC_TOLERANCES = {"brier": (1e-3, 1e-5), "ece": (3e-3, 1e-5)}
 sys.path.insert(0, str(ROOT / "ml_service"))
 
 from eval.run_eval import evaluate
@@ -50,14 +49,76 @@ def differences(
     if type(expected) is not type(actual):
         return [f"{path}: value types differ"]
     if isinstance(expected, float):
-        metric = next((name for name in METRIC_TOLERANCES if f".metrics.{name}." in f".{path}."), None)
-        metric_atol, metric_rtol = METRIC_TOLERANCES.get(metric, (atol, rtol))
         return (
             []
-            if math.isclose(expected, actual, abs_tol=metric_atol, rel_tol=metric_rtol)
+            if math.isfinite(expected)
+            and math.isfinite(actual)
+            and math.isclose(expected, actual, abs_tol=atol, rel_tol=rtol)
             else [f"{path}: {actual} != {expected}"]
         )
     return [] if expected == actual else [f"{path}: values differ"]
+
+
+def environment():
+    machine = platform.machine().lower()
+    return {
+        "python": platform.python_version(),
+        "platform": platform.system().lower(),
+        "architecture": {"amd64": "x86_64", "aarch64": "arm64"}.get(machine, machine),
+        "packages": {
+            name: package_version(name)
+            for name in ("torch", "torch-geometric", "numpy", "scipy", "scikit-learn", "xgboost", "networkx")
+        },
+    }
+
+
+def recipe_sources(root=ROOT):
+    paths = [root / name for name in ("pyproject.toml", "uv.lock", ".python-version", "scripts/eval_smoke.py")]
+    paths += [
+        path
+        for directory in ("mulenet_core", "training", "simulation", "eval")
+        for path in (root / "ml_service" / directory).rglob("*.py")
+    ]
+    return {
+        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in sorted(paths)
+    }
+
+
+def golden_path(env, root=ROOT):
+    if env["platform"] not in {"linux", "windows"} or env["architecture"] != "x86_64":
+        raise ValueError("No reviewed golden for this platform/architecture; no cross-platform fallback")
+    return root / "reports/golden" / f"eval-smoke-{env['platform']}-{env['architecture']}.json"
+
+
+def validate_golden(golden, env, recipe, root=ROOT):
+    if golden["environment"] != env:
+        raise ValueError("Golden environment differs; review pinned runtime before regenerating")
+    if golden["recipe_sources"] != recipe:
+        raise ValueError("Golden recipe differs; review source changes before regenerating")
+    evidence = golden["evidence"]
+    if len(evidence) != 2 or len({item["execution_id"] for item in evidence}) != 2:
+        raise ValueError("Golden requires two distinct measured executions")
+    for item in evidence:
+        path = (root / item["path"]).resolve()
+        if not path.is_relative_to((root / "reports/runs").resolve()):
+            raise ValueError("Golden evidence must be retained under reports/runs")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != item["sha256"]:
+            raise ValueError("Golden evidence digest mismatch")
+        report = json.loads(raw)
+        if (
+            report["execution_id"] != item["execution_id"]
+            or report["comparison_status"] != "recorded_not_compared"
+            or report["passed"] is not False
+            or report["environment"] != env
+            or report["recipe_sources"] != recipe
+            or not report["source_unchanged_during_run"]
+            or canonical_json(report["measurement"]) != canonical_json(golden["measurement"])
+        ):
+            raise ValueError("Golden must exactly match both unchanged-source recorded executions")
+    if differences(golden["measurement"], golden["measurement"]):
+        raise ValueError("Golden contains nonfinite measurements")
 
 
 def run(directory, *, allow_synthetic):
@@ -93,48 +154,58 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-synthetic", action="store_true")
     parser.add_argument(
-        "--update-golden", action="store_true", help="Explicitly regenerate the reviewed golden; never used by CI"
+        "--record-only", action="store_true", help="Collect a non-passing reference candidate; never used by CI"
     )
     parser.add_argument("--out", type=Path, default=ROOT / "reports/eval-smoke.json")
     args = parser.parse_args()
-    golden = ROOT / "reports/golden/eval-smoke.json"
+    env = environment()
+    recipe = recipe_sources()
+    golden = golden_path(env)
     if not args.allow_synthetic:
         parser.error("Pass --allow-synthetic for this explicitly simulated check")
-    if not args.update_golden and not golden.is_file():
-        parser.error("Golden evidence is missing; it must be explicitly generated and reviewed")
+    reference = None
+    if not args.record_only:
+        if not golden.is_file():
+            parser.error("Platform golden missing; record two independent runs and review with record_smoke_golden.py")
+        reference = json.loads(golden.read_bytes())
+        validate_golden(reference, env, recipe)
     with tempfile.TemporaryDirectory(prefix="mulenet-eval-") as temporary:
         measurement = run(Path(temporary), allow_synthetic=True)
-    failures = [] if args.update_golden else differences(json.loads(golden.read_bytes()), measurement)
-    if args.update_golden:
-        golden.parent.mkdir(parents=True, exist_ok=True)
-        golden.write_bytes(canonical_json(measurement))
+    failures = [] if args.record_only else differences(reference["measurement"], measurement)
+    unchanged = recipe == recipe_sources()
+    if not unchanged:
+        failures.append("Source changed during execution")
+    passed = not args.record_only and not failures
+    legacy = ROOT / "reports/golden/eval-smoke.json"
     report = {
+        "execution_id": str(uuid.uuid4()),
         "measurement": measurement,
-        "passed": not failures,
+        "passed": passed,
         "differences": failures,
-        "golden_updated": args.update_golden,
-        "golden_sha256": hashlib.sha256(golden.read_bytes()).hexdigest(),
+        "comparison_status": "recorded_not_compared" if args.record_only else "compared",
+        "golden_updated": False,
+        "golden_sha256": None if args.record_only else hashlib.sha256(golden.read_bytes()).hexdigest(),
+        "recipe_sources": recipe,
+        "source_unchanged_during_run": unchanged,
+        "legacy_reference": {
+            "sha256": hashlib.sha256(legacy.read_bytes()).hexdigest(),
+            "differences": differences(json.loads(legacy.read_bytes()), measurement),
+            "acceptance_credit": False,
+        },
         "tolerance": {
             "default": {"absolute": DEFAULT_TOLERANCE[0], "relative": DEFAULT_TOLERANCE[1]},
-            "metric_overrides": {
-                name: {"absolute": values[0], "relative": values[1]} for name, values in METRIC_TOLERANCES.items()
-            },
-            "rationale": "Cross-platform CPU drift observed only in calibrated Brier/ECE metrics; ranking, threshold, label, and structural fields retain the strict default.",
+            "metric_overrides": {},
+            "rationale": "All metrics use the strict default within a reviewed platform and pinned runtime; no cross-platform equivalence claim.",
         },
         "scope": "Fresh CPU training and held-out evaluation; no production-effectiveness claim",
-        "environment": {
-            "python": platform.python_version(),
-            "platform": platform.system(),
-            "packages": {
-                name: package_version(name) for name in ("torch", "torch-geometric", "numpy", "scikit-learn", "xgboost")
-            },
-        },
+        "environment": env,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes(canonical_json(report))
     print(
         json.dumps(
-            {"passed": not failures, "golden_updated": args.update_golden, "differences": failures[:10]}, sort_keys=True
+            {"passed": passed, "comparison_status": report["comparison_status"], "differences": failures[:10]},
+            sort_keys=True,
         )
     )
     raise SystemExit(0 if not failures else 1)

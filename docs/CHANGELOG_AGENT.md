@@ -1545,6 +1545,58 @@ ruff check and ruff format --check ml_service scripts
 PASS: no findings; 83 source files formatted.
 scripts/security_gate.py
 FAIL CLOSED: only trivy-ml.json fails the local aggregate. No production approval; hosted CI and the cross-platform smoke remain separate acceptance requirements.
+
+## Phase 6 Continuation: Platform-Bound Retraining References
+
+Changed `scripts/eval_smoke.py`, added `scripts/record_smoke_golden.py`, expanded
+`ml_service/tests/test_reproducibility.py`, retained generated collection and
+comparison receipts under `reports/runs`, and documented ADR-036 and the
+reference-review procedure in RUNBOOK.md. The legacy reference is unchanged.
+Removed the Brier/ECE tolerance overrides; every metric now uses the strict
+default within its explicitly measured platform/runtime. Cross-platform
+numerical equivalence is not claimed. Execution identifiers and environment
+metadata are deliberately outside the deterministic measurement object.
+
+Commands and outcomes (Windows interpreter below; Linux uses the existing
+native pinned `/root/mulenet-verification-runtime/bin/python` from the checkout):
+
+```text
+python -m pytest ml_service/tests/test_reproducibility.py -q
+PASS on Windows and Linux: comparison, calibration-drift rejection, distinct-run, exact-measurement, environment, recipe, digest, path and status checks.
+python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/windows-reference-a-20261209.json
+python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/windows-reference-b-20261209.json
+python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/linux-reference-a-20261209.json
+python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/linux-reference-b-20261209.json
+COLLECTED, NOT ACCEPTED: each report explicitly has passed=false and comparison_status=recorded_not_compared; independent UUIDs, unchanged-source hashes and exact runtimes recorded.
+python scripts/record_smoke_golden.py reports/runs/windows-reference-a-20261209.json reports/runs/windows-reference-b-20261209.json
+python scripts/record_smoke_golden.py reports/runs/linux-reference-a-20261209.json reports/runs/linux-reference-b-20261209.json
+GENERATED: both pairs have bit-identical complete measurement objects. Reference generation gives no acceptance credit and binds retained report digests.
+python scripts/eval_smoke.py --allow-synthetic --out reports/runs/windows-platform-eval-smoke-20261209.json
+python scripts/eval_smoke.py --allow-synthetic --out reports/runs/linux-platform-eval-smoke-20261209.json
+PASS: fresh additional training/evaluation, comparison_status=compared, differences=[], golden_updated=false, source unchanged. Legacy differences remain in both reports for diagnosis.
+python scripts/record_tests.py --phase security-python --coverage
+INITIAL LOCAL INVOCATION FAILED: WSL Git refused the Windows-owned checkout during artifact provenance recording; no application fallback was introduced.
+env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet /root/mulenet-verification-runtime/bin/python scripts/record_tests.py --phase security-python --coverage
+PASS: complete suite, no failures/skips, unchanged source and every core module above the coverage gate; exact measured counts/coverage are in reports/security-python-tests.json. Trust is process-local to this exact checkout, not a global wildcard.
+python -m ruff check ml_service scripts
+python -m ruff format --check ml_service scripts
+python -m mypy
+PASS: source lint/format and strict core typing. An initial test-file formatting failure was corrected before the final suite.
+python scripts/render_readme_metrics.py --check
+python scripts/check_repo_hygiene.py
+PASS: generated tables match their measured inputs and hygiene checks pass.
+```
+
+Hosted checks for the preceding publication are visible in the
+[Verification run](https://github.com/anmoliot/MuleNet/actions/runs/48314665148):
+real-stack integration, investigator/Keycloak browsers, latency benchmark,
+Windows Python and both frontend jobs passed; Linux failed against the legacy
+Windows reference, matching the retained Linux measurements. These are not
+hosted acceptance of the new comparison implementation. The separate
+[Security run](https://github.com/anmoliot/MuleNet/actions/runs/48314665331)
+passed source/dependency and backend-image jobs; ML image scanning failed.
+The aggregate security gate, full-network AMLworld model evaluation and full
+Compose/deployment acceptance remain open. No production approval is implied.
 ```
 
 The source commit for clean-clone acceptance remains in branch history. The

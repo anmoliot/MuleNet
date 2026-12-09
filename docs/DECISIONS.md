@@ -187,7 +187,7 @@ Decision: Verify the deployed build and generated evidence through the authentic
 Consequence: Do not describe the site as publicly accessible; the owner must authorize a scoped protection or domain change before open public access.
 
 ## ADR-031: Keep Cross-Platform Smoke Tolerance Metric-Specific
-Status: Local tolerance tests pass; the new native-Linux retraining smoke also detected ranking drift and remains failed without a golden/tolerance change.
+Status: Superseded by ADR-036; retained as the historical decision, not the active comparison policy.
 Context: Hosted Linux and Windows runs showed small CPU numeric differences in calibrated Brier/ECE metrics against a Windows-authored smoke golden.
 Decision: Apply explicit tolerance overrides only to Brier/ECE; retain the strict default for ranking, thresholds, labels, and report structure.
 Consequence: This is a synthetic smoke comparison tolerance, not model-performance evidence; hosted Linux must pass before the CI gate is considered green.
@@ -215,3 +215,9 @@ Status: Full-history findings reviewed; new or altered findings still block publ
 Context: Receipt source paths include Windows separators and frontend-relative names; some older receipts refer to earlier source versions and two OpenAPI metadata digests are unreproducible.
 Decision: Verify actual same-path Git blobs with explicit path conventions and ancestry; give only the two immutable reviewed OpenAPI fingerprints a noncredential/no-test-credit disposition.
 Consequence: Never infer a current passing test from source-digest triage; current-source checks stay separate, arbitrary hashes remain blocking and no credential or vulnerability waiver is introduced.
+
+## ADR-036: Bind Retraining References to Measured Platforms
+Status: Implemented; local and hosted acceptance must be evidenced separately.
+Context: Repeated Linux measurements agree exactly but differ from the Windows reference, consistent with https://docs.pytorch.org/docs/2.14/notes/randomness.html.
+Decision: Generate platform references only from independent, unchanged-source, bit-identical runs; bind them to normalized recipe hashes and exact runtime versions, and apply the strict default to every metric.
+Consequence: Preserve legacy differences; collection is not acceptance, missing/mismatched references fail without fallback, and new source/runtime baselines require explicit review; cross-platform numerical equivalence is not claimed.

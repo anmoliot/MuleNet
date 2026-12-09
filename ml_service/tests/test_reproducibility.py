@@ -1,3 +1,7 @@
+import copy
+import hashlib
+import json
+
 import pytest
 from test_platform_tools import module
 
@@ -9,21 +13,97 @@ def test_golden_comparison_rejects_missing_nonfinite_type_and_metric_drift():
     assert not compare(0.5, 0.5000001)
     assert compare(expected, {"status": True})
     assert compare(0.5, float("nan"))
+    assert compare(float("inf"), float("inf"))
     assert compare(0.5, 0.6)
     assert compare(True, 1)
     assert compare([1], [1, 2])
     assert compare({"m": 0.5}, {"m": 0.6}) == ["root.m: 0.6 != 0.5"]
 
 
-def test_cross_platform_tolerance_is_limited_to_calibration_metrics():
+def test_platform_bound_comparison_has_no_calibration_tolerance_escape():
     compare = module("eval_smoke").differences
     expected = {"metrics": {"brier": {"value": 0.063}, "ece": {"value": 0.03}, "roc_auc": 0.9}}
     within = {"metrics": {"brier": {"value": 0.0639}, "ece": {"value": 0.0329}, "roc_auc": 0.9}}
     outside = {"metrics": {"brier": {"value": 0.0641}, "ece": {"value": 0.0331}, "roc_auc": 0.9001}}
-    assert not compare(expected, within)
+    assert len(compare(expected, within)) == 2
     failures = compare(expected, outside)
     assert len(failures) == 3
     assert any("metrics.roc_auc" in failure for failure in failures)
+
+
+def recorded_pair(tmp_path):
+    paths = [tmp_path / "reports/runs" / f"record-{index}.json" for index in range(2)]
+    report = {
+        "environment": {"platform": "linux", "architecture": "x86_64", "python": "test", "packages": {}},
+        "recipe_sources": {"code.py": "digest"},
+        "measurement": {"metrics": {"roc_auc": 0.5}},
+        "comparison_status": "recorded_not_compared",
+        "passed": False,
+        "source_unchanged_during_run": True,
+    }
+    for index, path in enumerate(paths):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(dict(report, execution_id=f"run-{index}")))
+    return paths, report
+
+
+def test_platform_reference_requires_two_bit_identical_independent_runs(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(module("eval_smoke").ROOT / "scripts"))
+    recorder = module("record_smoke_golden")
+    paths, report = recorded_pair(tmp_path)
+    reference = recorder.record(paths, tmp_path)
+    assert reference["measurement"] == report["measurement"]
+    assert len(reference["evidence"]) == 2
+    with pytest.raises(ValueError, match="distinct"):
+        recorder.record([paths[0], paths[0]], tmp_path)
+    changed = json.loads(paths[1].read_bytes())
+    changed["measurement"]["metrics"]["roc_auc"] += 1e-9
+    paths[1].write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="exactly match"):
+        recorder.record(paths, tmp_path)
+
+
+def test_reference_rejects_changed_environment_recipe_digest_status_and_escape(tmp_path, monkeypatch):
+    smoke = module("eval_smoke")
+    monkeypatch.syspath_prepend(str(smoke.ROOT / "scripts"))
+    paths, report = recorded_pair(tmp_path)
+    reference = module("record_smoke_golden").record(paths, tmp_path)
+
+    def validate(value, env=report["environment"], recipe=report["recipe_sources"]):
+        smoke.validate_golden(value, env, recipe, tmp_path)
+
+    with pytest.raises(ValueError, match="environment"):
+        validate(reference, env={"platform": "windows"})
+    with pytest.raises(ValueError, match="recipe"):
+        validate(reference, recipe={"code.py": "new"})
+    changed = copy.deepcopy(reference)
+    changed["evidence"][0]["path"] = "../escape.json"
+    with pytest.raises(ValueError, match="retained"):
+        validate(changed)
+    paths[0].write_text(paths[0].read_text() + " ")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        validate(reference)
+    changed = json.loads(paths[0].read_bytes())
+    changed["passed"] = True
+    paths[0].write_text(json.dumps(changed))
+    reference["evidence"][0]["sha256"] = hashlib.sha256(paths[0].read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="exactly match"):
+        validate(reference)
+    with pytest.raises(ValueError, match="no cross-platform fallback"):
+        smoke.golden_path({"platform": "darwin", "architecture": "arm64"}, tmp_path)
+
+
+def test_recipe_hash_is_line_ending_independent_but_detects_changes(tmp_path):
+    smoke = module("eval_smoke")
+    for name in ("pyproject.toml", "uv.lock", ".python-version", "scripts/eval_smoke.py"):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"line1\r\nline2\r\n")
+    before = smoke.recipe_sources(tmp_path)
+    (tmp_path / "pyproject.toml").write_bytes(b"line1\nline2\n")
+    assert smoke.recipe_sources(tmp_path) == before
+    (tmp_path / "pyproject.toml").write_bytes(b"changed\n")
+    assert smoke.recipe_sources(tmp_path) != before
 
 
 def test_smoke_requires_explicit_synthetic_opt_in(tmp_path):

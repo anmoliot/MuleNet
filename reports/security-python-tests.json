@@ -185,7 +185,19 @@
       "status": "passed"
     },
     {
-      "name": "test_cross_platform_tolerance_is_limited_to_calibration_metrics",
+      "name": "test_platform_bound_comparison_has_no_calibration_tolerance_escape",
+      "status": "passed"
+    },
+    {
+      "name": "test_platform_reference_requires_two_bit_identical_independent_runs",
+      "status": "passed"
+    },
+    {
+      "name": "test_reference_rejects_changed_environment_recipe_digest_status_and_escape",
+      "status": "passed"
+    },
+    {
+      "name": "test_recipe_hash_is_line_ending_independent_but_detects_changes",
       "status": "passed"
     },
     {
@@ -7618,7 +7630,7 @@
       "branch_coverage": true,
       "format": 3,
       "show_contexts": false,
-      "timestamp": "2026-12-08T09:49:40.450590",
+      "timestamp": "2026-12-09T13:58:05.438236",
       "version": "7.17.5"
     },
     "totals": {
@@ -7652,7 +7664,7 @@
   },
   "exit_code": 0,
   "failed": 0,
-  "passed": 77,
+  "passed": 80,
   "phase": "security-python",
   "skipped": 0,
   "source_sha256": {
@@ -7706,7 +7718,7 @@
     "ml_service/tests/test_models.py": "83d113316d44135992edfe181b37767464287c343f7aaeaeed173fe46cc626fa",
     "ml_service/tests/test_pipeline_benchmark.py": "37fca019ffc6b85044dfc22d95d2a594e4e52ef1076d57b994eaf7aa47317898",
     "ml_service/tests/test_platform_tools.py": "0d46e47b972278374e277c068c5ee7e73018dbb9ba32c9d4765189aad4a47bd3",
-    "ml_service/tests/test_reproducibility.py": "2c48b6a2181381fcf2228a14efc5df8e9b054bf5cb2d4fc8a775efbb51c9415b",
+    "ml_service/tests/test_reproducibility.py": "cbbb54c33daa7351bd628f52746b6b0882aa17b2f7f43bfc463caa1049c46f3b",
     "ml_service/tests/test_reproduction_commands.py": "74347679b5e2cb8111512fcf1ff75fedd114b49a432e12f553171f71d5feef10",
     "ml_service/tests/test_security_tools.py": "3764b02ec51813986d294e4961dad25db89b48045eb4d1c33eb528adaf91be5f",
     "ml_service/tests/test_serving.py": "55b2fc13b0c2a6f6978139b2c8f140dc4cfdd90e0114237e6bf5a1113ee1a8b7",
@@ -7731,12 +7743,13 @@
     "scripts/check_unsafe_paths.py": "122e4cd9fe64647093730c2c0fdc76962cf4976d769083cc02454b433c12b871",
     "scripts/configure_keycloak.py": "e000c987164ada20f42cea7e894659e0932150b07a433856c7b15b4513fd1962",
     "scripts/download_data.py": "9161991046329ae9ca4698fe100368470d235f3019df1b7ac22f822f3a31f854",
-    "scripts/eval_smoke.py": "9fab001a1ed2bbe8eeb863c8247fc1875db3a04206099f2d8f951e4172c93b11",
+    "scripts/eval_smoke.py": "8d380526662f8bc575ba2ee7ee35d139c031b02e60d04db33c94d6e857394bd6",
     "scripts/export_openapi.py": "bafdc71aecdcf3ea1e7aebe2dbf586c75dfd2d9535e2e092dfb728aaa336c68f",
     "scripts/profile_datasets.py": "6451f8a2057d999363d33cefa0bd87dfae5938a70d3562a91b8ebefe6526f4f9",
     "scripts/record_frontend_tests.py": "98d5b6e851e757c531d4408252dee116039939637ea4c19d1d1151517e4b2d58",
     "scripts/record_maven_tests.py": "d6a6b4a8d132460a9873a4ee65ff197d6ce682266742d8632a8bb08a4f167e60",
     "scripts/record_sampler_wheels.py": "a6fd3b67a36ecb5b0562c36b92daeadb347799f5aa2fcc4d3e8515c0206db913",
+    "scripts/record_smoke_golden.py": "2c2127e976768edfa83b6d3e47ab8f5186cd336bc1325100ae594508a668d173",
     "scripts/record_tests.py": "08ae77c3447b5366043ac675b9941d2b5712c766037b6e702fd9fa5f46328094",
     "scripts/render_readme_metrics.py": "c8179771e68e2de0a0a6d763946cc2f2ccd33c4bc494776eee9f4213da7690a8",
     "scripts/reproduce.py": "e3226d01e889d736df5938c1b6e7ab454dd5ce163a471550928ced3a0f17aed8",
