@@ -1551,3 +1551,9 @@ The source commit for clean-clone acceptance remains in branch history. The
 follow-up commits retain generated acceptance evidence and checksum-triage fixes;
 they do not rewrite the tested source commit or imply that remaining benchmark,
 security or production requirements are complete.
+
+The pre-publication history refresh scanned the current code/evidence commits.
+`scripts/triage_secrets.py` completed with no untriaged findings; the raw scan
+still includes the individually classified findings. Re-running
+`scripts/security_gate.py` leaves only the ML-image advisory check failed.
+This is a failed release gate, not a scanner exclusion or production approval.

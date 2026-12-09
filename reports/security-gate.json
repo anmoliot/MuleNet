@@ -14,8 +14,8 @@
   "input_sha256": {
     "dependency-check-report.json": "b1520492b7ae40812aefddb83a8f1aff0f91cdf2ca10df0b32d55b42830c16a2",
     "frontend-image.json": "34cdcea9bcb51a781db18b228e0f8dc86b1f0af7e05657fd546c20273129ac81",
-    "gitleaks-history.json": "ec902d366cdb32957bcd03d66625b7e9335582770192a744584ddb71dfe14589",
-    "gitleaks-triage.json": "d52a21c442ae86420043ec420e20f28b1c028b8c6b1d0bfdefed8f1867158449",
+    "gitleaks-history.json": "16ba16678e9fdb06bb792438c26c155b6f9d271317aa5f031dceb7da5cc3313e",
+    "gitleaks-triage.json": "fa44120f8bb163fd26836a8cfb1e1e00f89e3caacaf85a64feeedea9304197a5",
     "npm-audit.json": "2ee885223ca0449e1a5fa0c1115bcfd7cc7ae57f86db78dd4014fab9eec21caa",
     "platform-tests.json": "8545159ba614c52bc4571ccf754178b514eb3a1344abd3ce241082d96883c86e",
     "python-security.json": "02993ea48a07107060ade664cdc8a1fa051ece29628b7376435c66f6c1584767",
