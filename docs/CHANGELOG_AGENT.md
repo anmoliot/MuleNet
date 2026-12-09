@@ -1597,6 +1597,16 @@ hosted acceptance of the new comparison implementation. The separate
 passed source/dependency and backend-image jobs; ML image scanning failed.
 The aggregate security gate, full-network AMLworld model evaluation and full
 Compose/deployment acceptance remain open. No production approval is implied.
+
+Publication follow-up: full-history Gitleaks was rerun through the new source
+commit, followed by `scripts/triage_secrets.py`; the generated history/triage
+receipts retain no untriaged findings. `scripts/check_unsafe_paths.py` passed.
+`scripts/security_gate.py` remains failed solely on the ML image findings.
+The generated [Ubuntu candidate scan](../reports/runs/trivy-ubuntu-candidate-20261209.json)
+also found unresolved packages; no runtime migration, waiver or green-security
+claim is made from that experiment. Public Wolfi base-image downloads failed
+with HTTP 403 on the original request and one identical retry; no authentication
+or signature checks were bypassed.
 ```
 
 The source commit for clean-clone acceptance remains in branch history. The

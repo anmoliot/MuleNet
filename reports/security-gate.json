@@ -14,16 +14,16 @@
   "input_sha256": {
     "dependency-check-report.json": "b1520492b7ae40812aefddb83a8f1aff0f91cdf2ca10df0b32d55b42830c16a2",
     "frontend-image.json": "34cdcea9bcb51a781db18b228e0f8dc86b1f0af7e05657fd546c20273129ac81",
-    "gitleaks-history.json": "16ba16678e9fdb06bb792438c26c155b6f9d271317aa5f031dceb7da5cc3313e",
-    "gitleaks-triage.json": "fa44120f8bb163fd26836a8cfb1e1e00f89e3caacaf85a64feeedea9304197a5",
+    "gitleaks-history.json": "54dcb57fbe0cc901df1caac00ae045546bb3cd20a39f4dd856f06ccaa5a3893f",
+    "gitleaks-triage.json": "1ce5df341c43f94a911f3d257408baaf55914edded5533d8c2c10da8b14a673b",
     "npm-audit.json": "2ee885223ca0449e1a5fa0c1115bcfd7cc7ae57f86db78dd4014fab9eec21caa",
     "platform-tests.json": "8545159ba614c52bc4571ccf754178b514eb3a1344abd3ce241082d96883c86e",
     "python-security.json": "02993ea48a07107060ade664cdc8a1fa051ece29628b7376435c66f6c1584767",
-    "security-python-tests.json": "b34995f47003107b9c85e163e4cfd43693286224f51965c7702c55b47b7e5660",
+    "security-python-tests.json": "2b9450a95590286a60b98c69989f1c69750c18461a4629c2f4ea176e6255470a",
     "trivy-backend.json": "d521abd640e31443f3d99ec35b08e5675f81b1af05427d0b5f4767c7176eee0e",
     "trivy-frontend.json": "b2961f0bde0c5a7eb6a0dea85722456e7e9b4b78f6a1a9d986c199015d7648a1",
     "trivy-ml.json": "c7afd0efbf3927bd565988a605f52d4f9add6018b346406a4ea5e922cd9d3be0",
-    "unsafe-paths.json": "bc66a6175c4ac71d0b368bcbdbad3ed8626f4eb4574dd72f959e18d140a43818"
+    "unsafe-paths.json": "b2fb47a49282d763f46e23809c67bd3dc1373cea4b1a0842089ba30617227674"
   },
   "passed": false,
   "production_approved": false,
