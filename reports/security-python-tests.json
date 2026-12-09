@@ -269,6 +269,14 @@
       "status": "passed"
     },
     {
+      "name": "test_checksum_paths_and_ancestor_proof_remain_cryptographically_bound",
+      "status": "passed"
+    },
+    {
+      "name": "test_reviewed_unreproducible_metadata_is_exact_fingerprint_only",
+      "status": "passed"
+    },
+    {
       "name": "test_internal_auth_scope_tenant_and_cache_hash",
       "status": "passed"
     },
@@ -7610,7 +7618,7 @@
       "branch_coverage": true,
       "format": 3,
       "show_contexts": false,
-      "timestamp": "2026-12-08T09:20:52.857891",
+      "timestamp": "2026-12-08T09:49:40.450590",
       "version": "7.17.5"
     },
     "totals": {
@@ -7644,7 +7652,7 @@
   },
   "exit_code": 0,
   "failed": 0,
-  "passed": 75,
+  "passed": 77,
   "phase": "security-python",
   "skipped": 0,
   "source_sha256": {
@@ -7700,7 +7708,7 @@
     "ml_service/tests/test_platform_tools.py": "0d46e47b972278374e277c068c5ee7e73018dbb9ba32c9d4765189aad4a47bd3",
     "ml_service/tests/test_reproducibility.py": "2c48b6a2181381fcf2228a14efc5df8e9b054bf5cb2d4fc8a775efbb51c9415b",
     "ml_service/tests/test_reproduction_commands.py": "74347679b5e2cb8111512fcf1ff75fedd114b49a432e12f553171f71d5feef10",
-    "ml_service/tests/test_security_tools.py": "9797aa5b8058ed3cd05b7e174943d277b731d53624fc26ed4c84b5769a23cfe0",
+    "ml_service/tests/test_security_tools.py": "3764b02ec51813986d294e4961dad25db89b48045eb4d1c33eb528adaf91be5f",
     "ml_service/tests/test_serving.py": "55b2fc13b0c2a6f6978139b2c8f140dc4cfdd90e0114237e6bf5a1113ee1a8b7",
     "ml_service/tests/test_splits_no_leakage.py": "da22cb49ea155d89711fc267c2f1c979fed49454fcaab76455a205f8b2f830b2",
     "ml_service/training/build_dataset.py": "0bb9173e4b37c9b99dc77169b39977ac804a2dfb55b329f607f0fda52da15050",
@@ -7733,7 +7741,7 @@
     "scripts/render_readme_metrics.py": "c8179771e68e2de0a0a6d763946cc2f2ccd33c4bc494776eee9f4213da7690a8",
     "scripts/reproduce.py": "e3226d01e889d736df5938c1b6e7ab454dd5ce163a471550928ced3a0f17aed8",
     "scripts/security_gate.py": "da3865ba3056472822777cb7bccec50aadd85361e0f417d41a77e8c6a6fd3834",
-    "scripts/triage_secrets.py": "259cac124c8e3dd12de4de50b6cade9b78f969f7548b09aad7c63256d0eef33a",
+    "scripts/triage_secrets.py": "389377cbdc3c5359e5d0b63b8c0481d042a77950a4c244ac5cd0307a5b237323",
     "scripts/verify_audit.py": "b015c8eb5ec2dca853bb39799fe5dc933b2ae95bed1fb37c7207600b6b7f203f",
     "scripts/verify_data_foundation.py": "b0f3fba9649ad613d1b20de1cf656324de3fd52370798c658d0ba1d55b65bc23",
     "scripts/verify_drift.py": "d1aa4f18d1a6503aa15e6c671175346900c656cc4342047a7b77175f42f22817",

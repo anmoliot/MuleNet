@@ -17,9 +17,12 @@ signing/service/DB/IDP credentials and review access logs; external installation
 rotation has not been verified from this local checkout.
 
 Generated source_sha256 receipt entries also trigger the generic API-key rule.
-The triage script accepts these only when their values match actual source blobs
-at the scanned commit, including explicitly handled checkout line endings. They
-are verified checksums, not a global exception for anything resembling a hash.
+The triage script verifies their values against actual source blobs at the
+scanned commit or that same path's ancestry, with explicit Windows separators,
+frontend-relative paths and checkout line-ending handling. An ancestor match
+only proves a checksum is not a credential; it does not make a stale receipt
+current. Current test-source freshness is checked independently. This is not a
+global exception for anything resembling a hash.
 See the raw redacted history scan and generated triage report. No unredacted
 secret is copied into this ledger or public report.
 
@@ -138,3 +141,23 @@ configuration. Full data-principal erasure, external audit-head witnessing,
 production artifact attestation and operating-organization identity/retention
 approval remain deployment responsibilities. Do not enter real bank customer
 data or execute real-world adverse actions based on this research installation.
+
+## Historical Receipt Metadata That Cannot Validate a Run
+
+Full-history review found two immutable generic-key findings in commit
+`024f3c893bf77154b2470ba5b989e72154a524a2`: the
+`contracts/ml-openapi.json` entry in `reports/platform-tests.json` at its recorded
+line and the same source entry in `reports/pipeline-bench-tests.json`. Their
+reported digests cannot be reproduced from the committed contract or its path
+history. No old test or latency acceptance is granted from those hashes.
+
+The exact fingerprints are reviewed as historical report metadata, not active
+credentials: the entries are inside the test recorder's source-digest map, not a
+signer, environment or authentication configuration. The classifier additionally
+requires those immutable commit/path/rule/line fingerprints and the exact source
+field shape. It does not claim cryptographic source verification for these two
+entries and does not accept new, moved or changed findings. They are explicitly
+labelled `reviewed_historical_openapi_digest_not_credential_no_test_credit` in
+the generated triage report. Current real-stack and clean-clone receipts supply
+separate fresh evidence. This narrowly reviewed metadata disposition is not a
+credential-rotation waiver, a historical test repair or production approval.

@@ -209,3 +209,9 @@ Status: Complete-file HI-Small and LI-Small split audits generated; model evalua
 Context: Bounded component cohorts cannot establish full-network class balance or model effectiveness.
 Decision: Stream the entire verified input through shared ingestion, match the seeded reference component/time split, and report topology and future-only class counts with performance null.
 Consequence: Do not retune split assignment using held-out labels, sample raw edges or call feasibility a model result; temporal feature/model scaling remains required and entity metrics remain undefined for these fixed splits.
+
+## ADR-035: Separate Nonsecret Digest Triage From Test Freshness
+Status: Full-history findings reviewed; new or altered findings still block publication.
+Context: Receipt source paths include Windows separators and frontend-relative names; some older receipts refer to earlier source versions and two OpenAPI metadata digests are unreproducible.
+Decision: Verify actual same-path Git blobs with explicit path conventions and ancestry; give only the two immutable reviewed OpenAPI fingerprints a noncredential/no-test-credit disposition.
+Consequence: Never infer a current passing test from source-digest triage; current-source checks stay separate, arbitrary hashes remain blocking and no credential or vulnerability waiver is introduced.

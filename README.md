@@ -16,8 +16,9 @@ against the Testcontainers stack with both explicit demo authentication and
 [real Keycloak PKCE through the built Nginx image](reports/frontend-oidc.json).
 These use synthetic transactions and ephemeral test users, not a production
 identity deployment. Full Compose startup acceptance remains unverified.
-Full-network AMLworld evaluation, full deployment-scale load testing and
-clean-checkout acceptance remain unfinished. Local measured boundaries are
+The explicitly synthetic clean-checkout Make chain passes. Full-network AMLworld
+model evaluation, cross-platform GNN retraining consistency, hosted CI and full
+deployment-scale load testing remain unfinished. Local measured boundaries are
 detailed below. The
 [completion checklist](docs/DOD_CHECKLIST.md) is authoritative.
 
@@ -114,10 +115,10 @@ Actual-network local stack; individual request timings with 95% bootstrap interv
 
 | Boundary | Load | Requests | Concurrency | p50 | p95 | p99 |
 |---|---|---:|---:|---|---|---|
-| ML HTTP | steady | 100 | 1 | 30.5563 [29.9478, 31.3182] | 36.2333 [34.0417, 38.6967] | 38.9715 [36.2267, 39.0402] |
-| ML HTTP | burst | 100 | 8 | 210.5032 [200.8717, 218.2892] | 402.7572 [283.2599, 412.0782] | 418.7650 [384.8617, 421.1970] |
-| Kafka producer-to-SSE | steady | 100 | 1 | 499.9703 [499.7349, 500.2143] | 503.9326 [502.0501, 525.7005] | 750.3070 [503.9538, 752.9088] |
-| Kafka producer-to-SSE | burst | 100 | 8 | 1141.9945 [1016.4361, 1266.7175] | 1275.9435 [1273.5476, 1520.8901] | 1524.0605 [1278.3325, 1525.1855] |
+| ML HTTP | steady | 100 | 1 | 24.5986 [24.1152, 25.2300] | 28.5720 [27.8057, 30.7637] | 31.3102 [28.5384, 31.9841] |
+| ML HTTP | burst | 100 | 8 | 162.6566 [160.7068, 166.3449] | 215.1941 [190.4503, 221.8485] | 222.1399 [215.2487, 223.4268] |
+| Kafka producer-to-SSE | steady | 100 | 1 | 251.7098 [251.5706, 251.8640] | 253.1854 [252.7335, 253.6400] | 253.8888 [253.1807, 259.1312] |
+| Kafka producer-to-SSE | burst | 100 | 8 | 760.0919 [758.6670, 760.8117] | 767.8028 [763.6000, 769.6972] | 770.4035 [767.8019, 770.4285] |
 
 Synthetic hot-account traffic on one local stack, not a production SLO. The neural path was not selected or measured.
 Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.

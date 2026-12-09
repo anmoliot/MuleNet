@@ -16,6 +16,10 @@ HISTORICAL_DEFAULTS = {
 ROTATED_PROVIDER_CREDENTIAL = "cc68c1159c1e37a6d579634d8a76dba6cfad98b8:render.yaml:deployment-literal-secret:34"
 ROTATION_ATTESTATION = "Operator attestation (2026-12-07): historical Render provider credential rotated."
 PYTHON_PUBLIC_GPG_FINGERPRINT = "7169605F62C751356D054A26A821E680E5FA6305"
+REVIEWED_STALE_OPENAPI_DIGESTS = {
+    "024f3c893bf77154b2470ba5b989e72154a524a2:reports/platform-tests.json:generic-api-key:148",
+    "024f3c893bf77154b2470ba5b989e72154a524a2:reports/pipeline-bench-tests.json:generic-api-key:108",
+}
 
 
 def public_fingerprint_finding(finding):
@@ -37,9 +41,14 @@ def public_fingerprint_finding(finding):
 
 
 def blob(commit, path):
+    path = path.replace("\\", "/")
     if not re.fullmatch(r"[a-f0-9]{40}", commit) or path.startswith(("/", "-")) or ".." in Path(path).parts:
         raise ValueError("Invalid scanner object reference")
     return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT, stderr=subprocess.DEVNULL)
+
+
+def source_versions(commit, path):
+    return subprocess.check_output(["git", "rev-list", commit, "--", path], cwd=ROOT, text=True).splitlines()
 
 
 def checksum_finding(finding):
@@ -56,11 +65,38 @@ def checksum_finding(finding):
         sources = report.get("source_sha256", {})
         if not isinstance(sources, dict) or not re.fullmatch(r"[a-f0-9]{64}", digest) or sources.get(source) != digest:
             return False
-        original = blob(finding["Commit"], source)
-        lf = original.replace(b"\r\n", b"\n")
-        return digest in {hashlib.sha256(value).hexdigest() for value in (original, lf, lf.replace(b"\n", b"\r\n"))}
+        path = source.replace("\\", "/")
+        if finding["File"] in {"reports/frontend-platform.json", "reports/frontend-oidc.json"} and not path.startswith(
+            "frontend/"
+        ):
+            path = "frontend/" + path
+        for version in dict.fromkeys([finding["Commit"], *source_versions(finding["Commit"], path)]):
+            try:
+                original = blob(version, path)
+            except subprocess.CalledProcessError:
+                continue
+            lf = original.replace(b"\r\n", b"\n")
+            if digest in {hashlib.sha256(value).hexdigest() for value in (original, lf, lf.replace(b"\n", b"\r\n"))}:
+                return True
+        return False
     except (ValueError, KeyError, IndexError, TypeError, subprocess.CalledProcessError):
         return False
+
+
+def reviewed_stale_openapi_digest(finding):
+    fingerprint = f"{finding['Commit']}:{finding['File']}:{finding['RuleID']}:{finding['StartLine']}"
+    if fingerprint not in REVIEWED_STALE_OPENAPI_DIGESTS or finding["Fingerprint"] != fingerprint:
+        return False
+    content = blob(finding["Commit"], finding["File"])
+    report = json.loads(content)
+    line = content.decode().splitlines()[finding["StartLine"] - 1].strip().removesuffix(",")
+    pair = json.loads("{" + line + "}")
+    digest = report.get("source_sha256", {}).get("contracts/ml-openapi.json")
+    return bool(
+        isinstance(digest, str)
+        and re.fullmatch(r"[a-f0-9]{64}", digest)
+        and pair == {"contracts/ml-openapi.json": digest}
+    )
 
 
 def classify_finding(finding, rotation_attested):
@@ -68,6 +104,8 @@ def classify_finding(finding, rotation_attested):
         return "verified_source_checksum_false_positive"
     if public_fingerprint_finding(finding):
         return "official_python_public_gpg_fingerprint"
+    if reviewed_stale_openapi_digest(finding):
+        return "reviewed_historical_openapi_digest_not_credential_no_test_credit"
     if finding["Fingerprint"] in HISTORICAL_DEFAULTS:
         return "historical_default_retired_rotate_existing_installations"
     if (

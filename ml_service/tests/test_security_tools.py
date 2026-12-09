@@ -232,6 +232,7 @@ def test_untriaged_summary_contains_only_nonsecret_finding_metadata():
 
 def test_browser_receipt_checksum_triage_requires_actual_git_source(monkeypatch):
     triage = module("triage_secrets")
+    monkeypatch.setattr(triage, "source_versions", lambda _commit, _path: [])
     source = b"verified fixture source\n"
     digest = hashlib.sha256(source).hexdigest()
     receipt = json.dumps({"source_sha256": {"frontend/src/fixture.js": digest}}, indent=2).encode()
@@ -245,3 +246,46 @@ def test_browser_receipt_checksum_triage_requires_actual_git_source(monkeypatch)
     scalar = json.dumps({"source_sha256": digest}, indent=2).encode()
     monkeypatch.setattr(triage, "blob", lambda _commit, _path: scalar)
     assert not triage.checksum_finding(finding | {"StartLine": 2})
+
+
+def test_checksum_paths_and_ancestor_proof_remain_cryptographically_bound(monkeypatch):
+    triage = module("triage_secrets")
+    source = b"historical source\n"
+    digest = hashlib.sha256(source).hexdigest()
+    for receipt_path, source_path in (
+        ("reports/frontend-platform.json", "src/fixture.js"),
+        ("reports/frontend-unit-tests.json", "frontend\\src\\fixture.js"),
+    ):
+        receipt = json.dumps({"source_sha256": {source_path: digest}}, indent=2).encode()
+        line = next(i for i, value in enumerate(receipt.decode().splitlines(), 1) if digest in value)
+
+        def read(commit, path, receipt_path=receipt_path, receipt=receipt):
+            if path == receipt_path:
+                return receipt
+            assert path == "frontend/src/fixture.js"
+            return source if commit == "b" * 40 else b"current source\n"
+
+        monkeypatch.setattr(triage, "blob", read)
+        monkeypatch.setattr(triage, "source_versions", lambda _commit, _path: ["b" * 40])
+        finding = {"RuleID": "generic-api-key", "File": receipt_path, "Commit": "a" * 40, "StartLine": line}
+        assert triage.checksum_finding(finding)
+        monkeypatch.setattr(triage, "source_versions", lambda _commit, _path: [])
+        assert not triage.checksum_finding(finding)
+
+
+def test_reviewed_unreproducible_metadata_is_exact_fingerprint_only(monkeypatch):
+    triage = module("triage_secrets")
+    fingerprint = "024f3c893bf77154b2470ba5b989e72154a524a2:reports/platform-tests.json:generic-api-key:148"
+    digest = "0" * 64
+    content = ('{\n"source_sha256": {\n' + "\n" * 145 + '"contracts/ml-openapi.json": "' + digest + '"\n}}').encode()
+    monkeypatch.setattr(triage, "blob", lambda _commit, _path: content)
+    finding = {
+        "Fingerprint": fingerprint,
+        "Commit": fingerprint.split(":")[0],
+        "File": "reports/platform-tests.json",
+        "RuleID": "generic-api-key",
+        "StartLine": 148,
+    }
+    assert triage.reviewed_stale_openapi_digest(finding)
+    assert not triage.reviewed_stale_openapi_digest(finding | {"StartLine": 147})
+    assert not triage.reviewed_stale_openapi_digest(finding | {"File": "new-secret.json"})
