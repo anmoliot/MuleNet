@@ -1789,3 +1789,28 @@ The non-secret local service-state recorder confirms loopback-only bindings and
 an internal ML service. Existing data, credentials, backend and the public local
 preview were not replaced. This is local research deployment, not production
 approval or public internet hosting. New hosted checks must cover the patch.
+
+## Phase 6 Continuation: Self-Provisioning Clean Checkout (Acceptance Pending)
+
+Changed Makefile, `scripts/accept_clean_checkout.py` and focused reproducibility
+tests, plus the runbook and ADR-039. Benchmark/Java targets now build a dedicated
+current-source ML image and select the same run's synthetic account candidate.
+The recorder rejects inherited provisioning overrides and pre-existing run
+inputs, then binds actual image identity, verified image receipt and generated
+model-manifest hashes. No primary dataset is replaced by a simulator.
+
+```text
+python -m pytest ml_service/tests/test_reproducibility.py -q
+PASS: existing reproducibility checks plus fresh-image/model/override and smoke-identity rejection tests. This is targeted evidence, not full Make acceptance.
+python -m ruff check scripts/accept_clean_checkout.py ml_service/tests/test_reproducibility.py
+python -m ruff format scripts/accept_clean_checkout.py ml_service/tests/test_reproducibility.py
+PASS after formatting the new test block; no metric/reference changed.
+make -n DATASET=sim ALLOW_SYNTHETIC=1 RUN_ID=provisioning-check EPOCHS=2 bench test
+PASS: GNU Make expands a dedicated image build and source verifier before actual benchmark and Java commands. Dry-run output is not runtime acceptance.
+python scripts/record_tests.py --phase reproducibility ml_service/tests/test_reproducibility.py
+PASS: focused checks repeated with unchanged source, no failures/skips; generated receipt retained in reports/reproducibility-tests.json.
+```
+
+An implementation checkpoint is needed to clone immutable clean source for the
+literal acceptance command. The checklist remains open until that actual fresh
+clone finishes successfully, with its generated outcome retained even on failure.

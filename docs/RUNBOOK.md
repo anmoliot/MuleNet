@@ -31,6 +31,26 @@ test bundle. Do not infer automatic image/model provisioning or a clean-machine
 build from it. Current Make acceptance must cover those prerequisites before
 that broader checklist item can be closed.
 
+### Fresh-Checkout Provisioning Check
+
+GNU Make, Docker, uv, Node/npm and Java/Maven are host prerequisites. Use a
+fresh clone and a new run identifier; do not export a test-model or test-image
+override. The stdlib-only recorder invokes the complete literal Make chain:
+
+```sh
+python scripts/accept_clean_checkout.py --dataset sim --allow-synthetic --run-id clean-review --epochs 2
+```
+
+This is a short synthetic reproduction check, not primary-benchmark performance.
+Make now selects the account bundle trained under the same run identifier and
+builds a dedicated ML image before benchmark/Java acceptance. Its image verifier
+checks actual copied source, OS inventory and runtime restrictions. The recorder
+refuses a pre-existing candidate/image or inherited provisioning overrides and
+binds the resulting image smoke and model manifest into its report. Vendor
+download/BuildKit caches may still be reused; this does not claim a pristine OS
+or independent production environment. Never substitute this command for an
+AMLworld evaluation or convert a failed run into a passing receipt.
+
 ### Retraining References
 
 The smoke comparison selects the reviewed operating-system/architecture reference

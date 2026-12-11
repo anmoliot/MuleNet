@@ -131,6 +131,56 @@ def test_clean_checkout_refuses_dirty_source_before_execution(tmp_path, monkeypa
         acceptance.require_clean(tmp_path)
 
 
+def test_clean_checkout_requires_fresh_image_model_and_no_inherited_overrides(tmp_path, monkeypatch):
+    acceptance = module("accept_clean_checkout")
+    monkeypatch.setattr(acceptance, "ROOT", tmp_path)
+    monkeypatch.setattr(acceptance, "image_id", lambda image: "")
+    expected = acceptance.provisioning("fixture", {})
+    assert expected == {
+        "image": "mulenet/ml:test-fixture",
+        "model": "artifacts/fixture-sim-temporal",
+        "application_image_preexisting": False,
+    }
+    for name in ("MULENET_TEST_MODEL_DIR", "MULENET_ML_TEST_IMAGE"):
+        with pytest.raises(ValueError, match="inherited provisioning overrides"):
+            acceptance.provisioning("fixture", {name: "unrelated"})
+    model = tmp_path / expected["model"]
+    model.mkdir(parents=True)
+    with pytest.raises(FileExistsError, match="model already exists"):
+        acceptance.provisioning("fixture", {})
+    monkeypatch.setattr(acceptance, "image_id", lambda image: "sha256:prebuilt")
+    with pytest.raises(FileExistsError, match="image already exists"):
+        acceptance.provisioning("another", {})
+
+
+def test_clean_checkout_requires_the_actual_make_built_image_smoke(tmp_path, monkeypatch):
+    acceptance = module("accept_clean_checkout")
+    monkeypatch.setattr(acceptance, "ROOT", tmp_path)
+    monkeypatch.setattr(acceptance, "image_id", lambda image: "image")
+    expected = {"image": "mulenet/ml:test-fixture", "model": "artifacts/fixture-sim-temporal"}
+    manifest = tmp_path / expected["model"] / "manifest.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text("{}")
+    receipt = tmp_path / "reports/runs/fixture/ml-image.json"
+    receipt.parent.mkdir(parents=True)
+    smoke = {"pass": True, "image": expected["image"], "image_id": "image", "source_unchanged_during_run": True}
+    receipt.write_text(json.dumps(smoke))
+    assert acceptance.verify_provisioning("fixture", expected)["verified"] is True
+    for key, value in (
+        ("pass", False),
+        ("image_id", "stale"),
+        ("image", "other"),
+        ("source_unchanged_during_run", False),
+    ):
+        receipt.write_text(json.dumps(dict(smoke, **{key: value})))
+        with pytest.raises(ValueError, match="did not provision"):
+            acceptance.verify_provisioning("fixture", expected)
+    receipt.write_text(json.dumps(smoke))
+    manifest.unlink()
+    with pytest.raises(ValueError, match="did not provision"):
+        acceptance.verify_provisioning("fixture", expected)
+
+
 def test_metric_renderer_uses_intervals_and_rejects_missing_evidence():
     render = module("render_readme_metrics")
     model = {"metrics": {"recall": {"value": 0.0, "ci95": [0.0, 0.0]}}, "exact_binomial_ci95": {"recall": [0.0, 0.5]}}

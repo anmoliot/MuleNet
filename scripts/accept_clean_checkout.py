@@ -48,12 +48,55 @@ def source_hashes(root):
     }
 
 
+def image_id(image):
+    return subprocess.check_output(
+        ["docker", "image", "ls", "--no-trunc", "--quiet", image], cwd=ROOT, text=True
+    ).strip()
+
+
+def provisioning(run_id, environment):
+    overrides = [name for name in ("MULENET_TEST_MODEL_DIR", "MULENET_ML_TEST_IMAGE") if environment.get(name)]
+    if overrides:
+        raise ValueError(f"Clean acceptance refuses inherited provisioning overrides: {', '.join(overrides)}")
+    image = f"mulenet/ml:test-{run_id}"
+    if image_id(image):
+        raise FileExistsError("Run-specific application image already exists; select a fresh run id")
+    model = ROOT / "artifacts" / f"{run_id}-sim-temporal"
+    if model.exists():
+        raise FileExistsError("Run-specific model already exists; select a fresh run id")
+    return {"image": image, "model": model.relative_to(ROOT).as_posix(), "application_image_preexisting": False}
+
+
+def verify_provisioning(run_id, expected):
+    path = ROOT / "reports/runs" / run_id / "ml-image.json"
+    smoke = json.loads(path.read_bytes())
+    current_image = image_id(expected["image"])
+    model = ROOT / expected["model"]
+    manifest = model / "manifest.json"
+    if not (
+        smoke.get("pass") is True
+        and smoke.get("image") == expected["image"]
+        and smoke.get("image_id") == current_image
+        and smoke.get("source_unchanged_during_run") is True
+        and manifest.is_file()
+    ):
+        raise ValueError("Make did not provision and verify its declared image and model")
+    return dict(
+        expected,
+        image_id=current_image,
+        image_smoke_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        model_manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        verified=True,
+    )
+
+
 def run(dataset, run_id, epochs, allow_synthetic):
     invocation = command(dataset, run_id, epochs, allow_synthetic)
     require_clean(ROOT)
     missing = [name for name in ("git", "make", "uv", "npm", "docker", "mvn") if not shutil.which(name)]
     if missing:
         raise ValueError(f"Required acceptance tools missing: {', '.join(missing)}")
+    expected = provisioning(run_id, os.environ)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     before = source_hashes(ROOT)
     tools = ROOT / ".tools"
@@ -63,6 +106,13 @@ def run(dataset, run_id, epochs, allow_synthetic):
         execution = subprocess.run(invocation, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, check=False)
     after = source_hashes(ROOT)
     unchanged = before == after
+    provisioned = dict(expected, verified=False)
+    provisioning_error = None
+    if execution.returncode == 0:
+        try:
+            provisioned = verify_provisioning(run_id, expected)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            provisioning_error = str(exc)
     report = {
         "scope": "Clean-start local Make acceptance, not primary benchmark effectiveness or production approval",
         "git_sha": commit,
@@ -74,10 +124,12 @@ def run(dataset, run_id, epochs, allow_synthetic):
         "exit_code": execution.returncode,
         "source_unchanged": unchanged,
         "source_sha256": before,
-        "passed": execution.returncode == 0 and unchanged,
+        "passed": execution.returncode == 0 and unchanged and provisioned["verified"],
         "log": log.relative_to(ROOT).as_posix(),
         "environment": {"python": platform.python_version(), "platform": platform.platform()},
-        "test_model_directory": os.environ.get("MULENET_TEST_MODEL_DIR"),
+        "provisioning": provisioned,
+        "provisioning_error": provisioning_error,
+        "test_model_directory": expected["model"],
         "limitations": [
             "Generated reports intentionally dirty the output tree after a clean start",
             "Simulator success cannot stand in for AMLworld train/eval",

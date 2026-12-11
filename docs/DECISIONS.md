@@ -233,3 +233,9 @@ Status: Patched-image isolated smoke, authenticated desktop/mobile browsers and 
 Context: Fresh hosted scanning exposed Nginx findings despite a distribution-package refresh; the old image pin still selected the vulnerable server release.
 Decision: Use the official patched stable Nginx image with a registry-verified immutable digest and fresh package epoch, following https://nginx.org/en/security_advisories.html.
 Consequence: Retain the failed-image scan; require same-image runtime, authenticated browser and all-severity scan evidence without suppressions before accepting or deploying the replacement.
+
+## ADR-039: Make Clean-Checkout Application Provisioning Explicit
+Status: Targeted regression checks pass; full fresh-clone acceptance remains pending.
+Context: The earlier Make receipt reused a local application image and an inherited test-model selection, so it could not prove those prerequisites were provisioned.
+Decision: Derive the test candidate from the explicit run identifier, build and source-verify a run-specific ML image, and reject pre-existing candidates/images or inherited provisioning overrides in the clean recorder.
+Consequence: Preserve historical receipts and vendor-cache limitations; short synthetic acceptance cannot substitute for primary-dataset training, full deployment or hosted verification.

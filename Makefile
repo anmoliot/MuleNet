@@ -10,8 +10,19 @@ JAVA_TEST_FLAGS ?=
 DOCKER ?= docker
 COMPOSE_FLAGS ?=
 BENCH_OUT ?= reports/runs/$(RUN_ID)/latency-pipeline.json
+MULENET_TEST_MODEL_DIR ?= $(abspath artifacts/$(RUN_ID)-sim-temporal)
+MULENET_ML_TEST_IMAGE ?= mulenet/ml:test-$(RUN_ID)
 
-.PHONY: setup data train eval bench test test-java test-python lint lint-python lint-frontend up down eval-smoke report security
+.NOTPARALLEL:
+.PHONY: setup data train eval bench test test-java test-python ml-test-image lint lint-python lint-frontend up down eval-smoke report security
+
+bench test-java: export MULENET_TEST_MODEL_DIR := $(MULENET_TEST_MODEL_DIR)
+bench test-java: export MULENET_ML_TEST_IMAGE := $(MULENET_ML_TEST_IMAGE)
+bench test-java: ml-test-image
+
+ml-test-image:
+	$(DOCKER) build -f ml_service/Dockerfile -t "$(MULENET_ML_TEST_IMAGE)" .
+	$(PYTHON) scripts/verify_ml_image.py $(JAVA_TEST_FLAGS) --image "$(MULENET_ML_TEST_IMAGE)" --out "reports/runs/$(RUN_ID)/ml-image.json"
 
 bench:
 	$(PYTHON) scripts/bench_pipeline.py $(SYNTHETIC_FLAG) $(JAVA_TEST_FLAGS) --out "$(BENCH_OUT)"
