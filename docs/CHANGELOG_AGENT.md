@@ -1728,3 +1728,64 @@ PASS: no untriaged findings; historical rotation is operator-attested and source
 python scripts/security_gate.py
 PASS: refreshed history and triage hashes bound into the local aggregate. Hosted security/verification still require their own successful executions.
 ```
+
+## Phase 5 Follow-up: Fresh Nginx Advisory Remediation (2026-12-11)
+
+The published runtime checkpoint triggered real hosted checks. The ML image,
+backend image, source/dependencies, both platform-bound Python retraining jobs,
+public-site acceptance and real-stack/browser/latency job passed. The
+[investigator job](https://github.com/anmoliot/MuleNet/actions/runs/48774784887/job/149947751816)
+failed its image scan after a fresh build. The Java advisory job is separate;
+an in-progress check is not called passed.
+
+The local repeat identified vulnerable Nginx despite the distribution-package
+refresh. The [maintainer advisories](https://nginx.org/en/security_advisories.html)
+and official registry identify the patched stable image. Changed only the
+frontend base pin/patch epoch, its generated smoke/scan/SBOM and browser/stack
+receipts, local running-service receipt, and security/decision/audit documentation.
+Unfinished clean-provisioning changes are preserved separately and are not
+included in this security checkpoint. No advisory suppression was introduced.
+
+```text
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --quiet --timeout 30m --scanners vuln --format json --output /reports/runs/trivy-frontend-refresh-20261211.json --exit-code 1 mulenet/frontend:local
+FAILED AS EXPECTED: raw findings on the prior image retained; not overwritten or treated as scanner noise.
+docker buildx imagetools inspect nginx:1.30.9-alpine
+PASS: official multi-platform image and immutable digest verified before changing the pin.
+docker build -t mulenet/frontend:local frontend
+PASS: patched stable server, signed vendor package refresh and current application build.
+python scripts/verify_frontend_image.py --wsl
+PASS: actual non-root/read-only container, dropped capabilities, no network, headers, log scrubbing and malformed-origin rejection.
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --quiet --timeout 30m --scanners vuln --format json --output /reports/trivy-frontend.json --exit-code 1 mulenet/frontend:local
+PASS: actual replacement image; no severity exclusions or ignore file.
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --quiet --timeout 30m --format cyclonedx --output /reports/sbom-frontend-image.json mulenet/frontend:local
+PASS: replacement-image SBOM generated.
+bash scripts/prepare_linux_browser.sh --refresh-source
+PASS: existing locked isolated dependencies retained; fixture source refreshed and verified against checkout.
+```
+
+Docker/Bash commands above run in WSL with this repository as the working
+directory and its reports directory mounted into the scanner. Browser results
+come from the actual Java-launched stack, not the manually running website:
+current real-Keycloak and demo desktop/mobile receipts pass with unchanged
+source, no retries/skips and no API mocks. The complete parent Java execution
+subsequently passed with unchanged source and the policy coverage gate satisfied.
+
+```text
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 MULENET_TEST_MODEL_DIR=../artifacts/repro-phase6-drift-sim-temporal MULENET_ML_TEST_IMAGE=mulenet/ml:local MULENET_BROWSER_NODE=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/node-v22.20.0-linux-x64/bin/node MULENET_BROWSER_FRONTEND_DIR=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend /root/mulenet-verification-runtime/bin/python scripts/record_maven_tests.py --tests ClientContractTest,PrivacyCodecTest,ReviewPolicyTest,SecurityBoundaryTest,StageTelemetryTest,OidcBrowserTest,PlatformBrowserTest,PlatformIntegrationTest
+PASS: BUILD SUCCESS; no failed/skipped cases, policy line/branch coverage accepted, source unchanged. Parent and derived browser/Java receipts were generated from this execution, not assembled from unrelated runs.
+python scripts/security_gate.py
+PASS: refreshed local aggregate with the patched frontend scan/smoke and complete current parent Java receipt; hosted acceptance remains separate.
+python scripts/render_readme_metrics.py --check
+python scripts/check_repo_hygiene.py
+git diff --check
+PASS: generated metric tables unchanged, hygiene checks pass, no whitespace errors.
+```
+
+The patched image was also installed into only the local investigator frontend
+using `docker compose -f docker-compose.yml -f docker-compose.oidc.yml -f .tools/live-compose.yml up --detach --no-deps --no-build frontend`.
+Its running image identity matches the smoke/scan; a Windows
+`Invoke-WebRequest http://localhost:3000/api/health` reaches the actual backend.
+The non-secret local service-state recorder confirms loopback-only bindings and
+an internal ML service. Existing data, credentials, backend and the public local
+preview were not replaced. This is local research deployment, not production
+approval or public internet hosting. New hosted checks must cover the patch.

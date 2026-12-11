@@ -77,18 +77,6 @@
     }
   ],
   "command": [
-    "wsl",
-    "--user",
-    "root",
-    "--cd",
-    "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/backend",
-    "--exec",
-    "env",
-    "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
-    "MULENET_TEST_MODEL_DIR=../artifacts/repro-phase6-drift-sim-temporal",
-    "MULENET_ML_TEST_IMAGE=mulenet/ml:local",
-    "MULENET_BROWSER_NODE=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/node-v22.20.0-linux-x64/bin/node",
-    "MULENET_BROWSER_FRONTEND_DIR=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend",
     "mvn",
     "-B",
     "-ntp",

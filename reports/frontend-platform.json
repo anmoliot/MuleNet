@@ -4,15 +4,15 @@
   "authentication": "demo",
   "frontend_surface": "Vite production preview",
   "browser": {
-    "startTime": "2026-12-09T16:54:19.505Z",
-    "duration": 73872.606,
+    "startTime": "2026-12-11T11:50:21.456Z",
+    "duration": 74228.23700000001,
     "expected": 4,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
   },
   "source_sha256": {
-    "Dockerfile": "84af3568d5886a2c7ff06e3cee0f3a7f4d84ab6b190fd91c6281656a521116ae",
+    "Dockerfile": "c9d472c4ed6eb57de2d560b86820cbd1d35fd4dd2706d6f3aa4d51069550b8ec",
     "index.html": "acb01fee4cfcb2c24f51d4aeecd01e561645c1b4f63a90f6819bc0737544087f",
     "nginx-main.conf": "d74416630f871d9edfd9b4b4259be6d900d55b38f380c41ecc620e947a29d84a",
     "nginx.conf": "d20482273bd360b2f6dec6bc637d2b3aa22009bdb43e8bc6aba9e28e36e9b046",

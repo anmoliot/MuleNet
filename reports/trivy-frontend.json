@@ -3,43 +3,43 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a254ed-6afb-7a3e-8933-3288b80875ff",
-  "CreatedAt": "2026-12-08T09:12:55.291675614Z",
-  "ArtifactID": "sha256:f6ea02b9e4a52f6f8c7ab33cb13ee687cc4815a579f89a42586e8ba23df80286",
+  "ReportID": "01a264ea-64c7-73fc-a9e3-19bd20b5b536",
+  "CreatedAt": "2026-12-11T11:43:32.551264801Z",
+  "ArtifactID": "sha256:03794523e3ea7483c0220920c461e9518fc0b21b9e3b5d293774a87b8b26ae09",
   "ArtifactName": "mulenet/frontend:local",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 80404992,
+    "Size": 71988224,
     "OS": {
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:a8af8873acd54576354b64c0d3cc46c89ba7c05b46166dcece598c6ed34c0fd8",
+    "ImageID": "sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b",
     "DiffIDs": [
       "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
-      "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3",
-      "sha256:5f3b0e49d0a8429e28e44cbf614ef7935b46f3ec5b1d5ad7b5a23aeb52cd6c70",
-      "sha256:67dea1e05904d555221a9be26324c2fb5a832130001ab9857c083ee943e60692",
-      "sha256:0d40345c4b1e3277bfb4908f74f4864b2813754c1141cabfe149c556dab0b9e9",
-      "sha256:b55993ff897088db99a2796cebde01a2e0932052f627b8ea2a7b60bac05a5c0a",
-      "sha256:603d88934bcc536ed40b64703e2d34c9fc345fa4839db937c4d4cc67511a31b1",
-      "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c",
-      "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108",
-      "sha256:521e1e3f88be256d7a2f04d4739570ed20e10e2c9a9a32116507b2df2c3db6b7",
-      "sha256:8991b94f6a0c61eaaeb5232d87a294b70f71d58e9ee27ee07099776f7e2f2c4a",
-      "sha256:e056ea554836eefbbb9e70d3bac815270b455bba56ca02d2cb26722e9fb130a7",
+      "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97",
+      "sha256:fb4eeab0813d51496dc1bcfaf898de32864527993a44e2f1fba9b23d5a6cb00b",
+      "sha256:e5f074e6c5f71d390809b84370187f0ecccd557344e4b92769f1f2b9a7cf80a3",
+      "sha256:0adef21feb58d084d08edc797e7cebdb9f88b17657086e500035c25035241db4",
+      "sha256:182e0545671103b1b3f6655386efb7a83414b78a2c381b049590e703fcece80e",
+      "sha256:e9e58b736279395d00047bd82467e0323edc99e5e7bea9be8f1aa65172d07b2b",
+      "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2",
+      "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170",
+      "sha256:7b5ad91e4a65fff75f89ff04ed30ca48f2aa37dc103663b4f1d09fd6fee6842e",
+      "sha256:9d165efef91fe72318b7200662d803f5063d9fb0948f7f27f9a4d39c30e7b83d",
+      "sha256:43108299af8760a8aac34328ac1fd167003d2c910c4366181d5d42125183afb1",
       "sha256:0b5b4fb1290fbe6bc9199e4370c7bc2e5bfd59b02716b8b200575fa24fad5ede"
     ],
     "RepoTags": [
       "mulenet/frontend:local"
     ],
     "RepoDigests": [
-      "mulenet/frontend@sha256:a8af8873acd54576354b64c0d3cc46c89ba7c05b46166dcece598c6ed34c0fd8"
+      "mulenet/frontend@sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b"
     ],
     "Reference": "mulenet/frontend:local",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-08T09:10:21.923482633Z",
+      "created": "2026-12-11T11:42:58.171333459Z",
       "history": [
         {
           "created": "2026-11-05T18:00:28Z",
@@ -53,151 +53,151 @@
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "LABEL maintainer=NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
-          "created_by": "ENV NGINX_VERSION=1.30.8",
+          "created": "2026-12-09T21:15:42Z",
+          "created_by": "ENV NGINX_VERSION=1.30.9",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "ENV PKG_RELEASE=1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "ENV DYNPKG_RELEASE=1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
-          "created_by": "RUN /bin/sh -c set -x     \u0026\u0026 addgroup -g 101 -S nginx     \u0026\u0026 adduser -S -D -H -u 101 -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx     \u0026\u0026 apkArch=\"$(cat /etc/apk/arch)\"     \u0026\u0026 nginxPackages=\"         nginx=${NGINX_VERSION}-r${PKG_RELEASE}     \"     \u0026\u0026 apk add --no-cache --virtual .checksum-deps         openssl     \u0026\u0026 case \"$apkArch\" in         x86_64|aarch64)             set -x             \u0026\u0026 KEY_SHA512=\"e09fa32f0a0eab2b879ccbbc4d0e4fb9751486eedda75e35fac65802cc9faa266425edf83e261137a2f4d16281ce2c1a5f4502930fe75154723da014214f0655\"             \u0026\u0026 wget -O /tmp/nginx_signing.rsa.pub https://nginx.org/keys/nginx_signing.rsa.pub             \u0026\u0026 if echo \"$KEY_SHA512 */tmp/nginx_signing.rsa.pub\" | sha512sum -c -; then                 echo \"key verification succeeded!\";                 mv /tmp/nginx_signing.rsa.pub /etc/apk/keys/;             else                 echo \"key verification failed!\";                 exit 1;             fi             \u0026\u0026 DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository \"@nginxorg https://nginx.org/packages/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\"                        ${nginxPackages/=/@nginxorg=})             \u0026\u0026 apk add --no-cache $DEPS             \u0026\u0026 apk add --repositories-file /dev/null -X \"https://nginx.org/packages/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\" --no-cache $nginxPackages             ;;         *)             set -x             \u0026\u0026 tempDir=\"$(mktemp -d)\"             \u0026\u0026 chown nobody:nobody $tempDir             \u0026\u0026 apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 bash                 alpine-sdk                 findutils                 curl             \u0026\u0026 su nobody -s /bin/sh -c \"                 export HOME=${tempDir}                 \u0026\u0026 cd ${tempDir}                 \u0026\u0026 curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 PKGOSSCHECKSUM=\\\"029fd2bc1c27492fe6b095f346358692dca4fafd49c82269958ef8383a985d6b0383e5acd8af5603900d037e6f7fe569de15581873e50cc711b1f600259dfd9d *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\\\"                 \u0026\u0026 if [ \\\"\\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\\\" = \\\"\\$PKGOSSCHECKSUM\\\" ]; then                     echo \\\"pkg-oss tarball checksum verification succeeded!\\\";                 else                     echo \\\"pkg-oss tarball checksum verification failed!\\\";                     exit 1;                 fi                 \u0026\u0026 tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 \u0026\u0026 cd alpine                 \u0026\u0026 make base                 \u0026\u0026 apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 \u0026\u0026 abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 \"             \u0026\u0026 cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             \u0026\u0026 apk del --no-network .build-deps             \u0026\u0026 DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository \"@nginxorg ${tempDir}/packages/alpine/\"                        ${nginxPackages/=/@nginxorg=})             \u0026\u0026 apk add --no-cache $DEPS             \u0026\u0026 apk add --repositories-file /dev/null -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     \u0026\u0026 apk del --no-network .checksum-deps     \u0026\u0026 if [ -n \"$tempDir\" ]; then rm -rf \"$tempDir\"; fi     \u0026\u0026 if [ -f \"/etc/apk/keys/abuild-key.rsa.pub\" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     \u0026\u0026 apk add --no-cache gettext-envsubst     \u0026\u0026 apk add --no-cache tzdata     \u0026\u0026 ln -sf /dev/stdout /var/log/nginx/access.log     \u0026\u0026 ln -sf /dev/stderr /var/log/nginx/error.log     \u0026\u0026 mkdir /docker-entrypoint.d # buildkit",
+          "created": "2026-12-09T21:15:42Z",
+          "created_by": "RUN /bin/sh -c set -x     \u0026\u0026 addgroup -g 101 -S nginx     \u0026\u0026 adduser -S -D -H -u 101 -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx     \u0026\u0026 apkArch=\"$(cat /etc/apk/arch)\"     \u0026\u0026 nginxPackages=\"         nginx=${NGINX_VERSION}-r${PKG_RELEASE}     \"     \u0026\u0026 apk add --no-cache --virtual .checksum-deps         openssl     \u0026\u0026 case \"$apkArch\" in         x86_64|aarch64)             set -x             \u0026\u0026 KEY_SHA512=\"e09fa32f0a0eab2b879ccbbc4d0e4fb9751486eedda75e35fac65802cc9faa266425edf83e261137a2f4d16281ce2c1a5f4502930fe75154723da014214f0655\"             \u0026\u0026 wget -O /tmp/nginx_signing.rsa.pub https://nginx.org/keys/nginx_signing.rsa.pub             \u0026\u0026 if echo \"$KEY_SHA512 */tmp/nginx_signing.rsa.pub\" | sha512sum -c -; then                 echo \"key verification succeeded!\";                 mv /tmp/nginx_signing.rsa.pub /etc/apk/keys/;             else                 echo \"key verification failed!\";                 exit 1;             fi             \u0026\u0026 DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository \"@nginxorg https://nginx.org/packages/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\"                        ${nginxPackages/=/@nginxorg=})             \u0026\u0026 apk add --no-cache $DEPS             \u0026\u0026 apk add --repositories-file /dev/null -X \"https://nginx.org/packages/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\" --no-cache $nginxPackages             ;;         *)             set -x             \u0026\u0026 tempDir=\"$(mktemp -d)\"             \u0026\u0026 chown nobody:nobody $tempDir             \u0026\u0026 apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 bash                 alpine-sdk                 findutils                 curl             \u0026\u0026 su nobody -s /bin/sh -c \"                 export HOME=${tempDir}                 \u0026\u0026 cd ${tempDir}                 \u0026\u0026 curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 PKGOSSCHECKSUM=\\\"6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\\\"                 \u0026\u0026 if [ \\\"\\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\\\" = \\\"\\$PKGOSSCHECKSUM\\\" ]; then                     echo \\\"pkg-oss tarball checksum verification succeeded!\\\";                 else                     echo \\\"pkg-oss tarball checksum verification failed!\\\";                     exit 1;                 fi                 \u0026\u0026 tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 \u0026\u0026 cd alpine                 \u0026\u0026 make base                 \u0026\u0026 apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 \u0026\u0026 abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 \"             \u0026\u0026 cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             \u0026\u0026 apk del --no-network .build-deps             \u0026\u0026 DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository \"@nginxorg ${tempDir}/packages/alpine/\"                        ${nginxPackages/=/@nginxorg=})             \u0026\u0026 apk add --no-cache $DEPS             \u0026\u0026 apk add --repositories-file /dev/null -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     \u0026\u0026 apk del --no-network .checksum-deps     \u0026\u0026 if [ -n \"$tempDir\" ]; then rm -rf \"$tempDir\"; fi     \u0026\u0026 if [ -f \"/etc/apk/keys/abuild-key.rsa.pub\" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     \u0026\u0026 apk add --no-cache gettext-envsubst     \u0026\u0026 apk add --no-cache tzdata     \u0026\u0026 ln -sf /dev/stdout /var/log/nginx/access.log     \u0026\u0026 ln -sf /dev/stderr /var/log/nginx/error.log     \u0026\u0026 mkdir /docker-entrypoint.d # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "COPY docker-entrypoint.sh / # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "ENTRYPOINT [\"/docker-entrypoint.sh\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "EXPOSE map[80/tcp:{}]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "STOPSIGNAL SIGQUIT",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T19:54:23Z",
+          "created": "2026-12-09T21:15:42Z",
           "created_by": "CMD [\"nginx\" \"-g\" \"daemon off;\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T20:10:01Z",
+          "created": "2026-12-09T21:18:38Z",
           "created_by": "ENV NJS_VERSION=1.0.2",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T20:10:01Z",
+          "created": "2026-12-09T21:18:38Z",
           "created_by": "ENV NJS_RELEASE=1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T20:10:01Z",
+          "created": "2026-12-09T21:18:38Z",
           "created_by": "ENV ACME_VERSION=0.4.2",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-11-23T20:10:01Z",
-          "created_by": "RUN /bin/sh -c set -x     \u0026\u0026 apkArch=\"$(cat /etc/apk/arch)\"     \u0026\u0026 nginxPackages=\"         nginx=${NGINX_VERSION}-r${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}.${NJS_VERSION}-r${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}.${ACME_VERSION}-r${PKG_RELEASE}     \"     \u0026\u0026 apk add --no-cache --virtual .checksum-deps         openssl     \u0026\u0026 case \"$apkArch\" in         x86_64|aarch64)             apk add -X \"https://nginx.org/packages/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\" --no-cache $nginxPackages             ;;         *)             set -x             \u0026\u0026 tempDir=\"$(mktemp -d)\"             \u0026\u0026 chown nobody:nobody $tempDir             \u0026\u0026 apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 libxslt-dev                 gd-dev                 geoip-dev                 libedit-dev                 bash                 alpine-sdk                 findutils                 curl                 cargo                 clang-libclang             \u0026\u0026 su nobody -s /bin/sh -c \"                 export HOME=${tempDir}                 \u0026\u0026 cd ${tempDir}                 \u0026\u0026 curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 PKGOSSCHECKSUM=\\\"029fd2bc1c27492fe6b095f346358692dca4fafd49c82269958ef8383a985d6b0383e5acd8af5603900d037e6f7fe569de15581873e50cc711b1f600259dfd9d *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\\\"                 \u0026\u0026 if [ \\\"\\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\\\" = \\\"\\$PKGOSSCHECKSUM\\\" ]; then                     echo \\\"pkg-oss tarball checksum verification succeeded!\\\";                 else                     echo \\\"pkg-oss tarball checksum verification failed!\\\";                     exit 1;                 fi                 \u0026\u0026 tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 \u0026\u0026 cd alpine                 \u0026\u0026 export BUILDTARGET=\\\"module-geoip module-image-filter module-njs module-xslt module-acme\\\"                 \u0026\u0026 if [ \\\"\\$(apk --print-arch)\\\" = \\\"armhf\\\" ]; then BUILDTARGET=\\\"\\$( echo \\$BUILDTARGET | sed 's,module-acme,,' )\\\"; fi                 \u0026\u0026 make \\$BUILDTARGET                 \u0026\u0026 apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 \u0026\u0026 abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 \"             \u0026\u0026 cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             \u0026\u0026 apk del --no-network .build-deps             \u0026\u0026 if [ \"$apkArch\" = \"armhf\" ]; then nginxPackages=\"$( echo $nginxPackages | sed 's,nginx-module-acme=.*,,')\"; fi             \u0026\u0026 apk add -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     \u0026\u0026 apk del --no-network .checksum-deps     \u0026\u0026 if [ -n \"$tempDir\" ]; then rm -rf \"$tempDir\"; fi     \u0026\u0026 if [ -f \"/etc/apk/keys/abuild-key.rsa.pub\" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     \u0026\u0026 apk add --no-cache curl ca-certificates # buildkit",
+          "created": "2026-12-09T21:18:38Z",
+          "created_by": "RUN /bin/sh -c set -x     \u0026\u0026 apkArch=\"$(cat /etc/apk/arch)\"     \u0026\u0026 nginxPackages=\"         nginx=${NGINX_VERSION}-r${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-r${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}.${NJS_VERSION}-r${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}.${ACME_VERSION}-r${PKG_RELEASE}     \"     \u0026\u0026 apk add --no-cache --virtual .checksum-deps         openssl     \u0026\u0026 case \"$apkArch\" in         x86_64|aarch64)             apk add -X \"https://nginx.org/packages/alpine/v$(egrep -o '^[0-9]+\\.[0-9]+' /etc/alpine-release)/main\" --no-cache $nginxPackages             ;;         *)             set -x             \u0026\u0026 tempDir=\"$(mktemp -d)\"             \u0026\u0026 chown nobody:nobody $tempDir             \u0026\u0026 apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 libxslt-dev                 gd-dev                 geoip-dev                 libedit-dev                 bash                 alpine-sdk                 findutils                 curl                 cargo                 clang-libclang             \u0026\u0026 su nobody -s /bin/sh -c \"                 export HOME=${tempDir}                 \u0026\u0026 cd ${tempDir}                 \u0026\u0026 curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 PKGOSSCHECKSUM=\\\"6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\\\"                 \u0026\u0026 if [ \\\"\\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\\\" = \\\"\\$PKGOSSCHECKSUM\\\" ]; then                     echo \\\"pkg-oss tarball checksum verification succeeded!\\\";                 else                     echo \\\"pkg-oss tarball checksum verification failed!\\\";                     exit 1;                 fi                 \u0026\u0026 tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 \u0026\u0026 cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 \u0026\u0026 cd alpine                 \u0026\u0026 export BUILDTARGET=\\\"module-geoip module-image-filter module-njs module-xslt module-acme\\\"                 \u0026\u0026 if [ \\\"\\$(apk --print-arch)\\\" = \\\"armhf\\\" ]; then BUILDTARGET=\\\"\\$( echo \\$BUILDTARGET | sed 's,module-acme,,' )\\\"; fi                 \u0026\u0026 make \\$BUILDTARGET                 \u0026\u0026 apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 \u0026\u0026 abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 \"             \u0026\u0026 cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             \u0026\u0026 apk del --no-network .build-deps             \u0026\u0026 if [ \"$apkArch\" = \"armhf\" ]; then nginxPackages=\"$( echo $nginxPackages | sed 's,nginx-module-acme=.*,,')\"; fi             \u0026\u0026 apk add -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     \u0026\u0026 apk del --no-network .checksum-deps     \u0026\u0026 if [ -n \"$tempDir\" ]; then rm -rf \"$tempDir\"; fi     \u0026\u0026 if [ -f \"/etc/apk/keys/abuild-key.rsa.pub\" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     \u0026\u0026 apk add --no-cache curl ca-certificates # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-08T09:10:11Z",
-          "created_by": "ARG OS_PATCH_EPOCH=2026-12-08",
+          "created": "2026-12-11T11:42:57Z",
+          "created_by": "ARG OS_PATCH_EPOCH=2026-12-11",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-08T09:10:11Z",
-          "created_by": "RUN |1 OS_PATCH_EPOCH=2026-12-08 /bin/sh -c echo \"Vendor package refresh: ${OS_PATCH_EPOCH}\" \u0026\u0026 apk upgrade --no-cache # buildkit",
+          "created": "2026-12-11T11:42:57Z",
+          "created_by": "RUN |1 OS_PATCH_EPOCH=2026-12-11 /bin/sh -c echo \"Vendor package refresh: ${OS_PATCH_EPOCH}\" \u0026\u0026 apk upgrade --no-cache # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-08T09:10:21Z",
+          "created": "2026-12-11T11:42:57Z",
           "created_by": "COPY /app/dist /usr/share/nginx/html # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-08T09:10:21Z",
+          "created": "2026-12-11T11:42:58Z",
           "created_by": "COPY nginx.conf /etc/nginx/site.template # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-08T09:10:21Z",
+          "created": "2026-12-11T11:42:58Z",
           "created_by": "COPY nginx-main.conf /etc/nginx/nginx.conf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-08T09:10:21Z",
+          "created": "2026-12-11T11:42:58Z",
           "created_by": "COPY --chmod=0555 start-nginx.sh /start-nginx.sh # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-08T09:10:21Z",
+          "created": "2026-12-11T11:42:58Z",
           "created_by": "USER 101:101",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-08T09:10:21Z",
+          "created": "2026-12-11T11:42:58Z",
           "created_by": "EXPOSE [8080/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-08T09:10:21Z",
+          "created": "2026-12-11T11:42:58Z",
           "created_by": "ENTRYPOINT [\"/start-nginx.sh\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -208,17 +208,17 @@
         "type": "layers",
         "diff_ids": [
           "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
-          "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3",
-          "sha256:5f3b0e49d0a8429e28e44cbf614ef7935b46f3ec5b1d5ad7b5a23aeb52cd6c70",
-          "sha256:67dea1e05904d555221a9be26324c2fb5a832130001ab9857c083ee943e60692",
-          "sha256:0d40345c4b1e3277bfb4908f74f4864b2813754c1141cabfe149c556dab0b9e9",
-          "sha256:b55993ff897088db99a2796cebde01a2e0932052f627b8ea2a7b60bac05a5c0a",
-          "sha256:603d88934bcc536ed40b64703e2d34c9fc345fa4839db937c4d4cc67511a31b1",
-          "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c",
-          "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108",
-          "sha256:521e1e3f88be256d7a2f04d4739570ed20e10e2c9a9a32116507b2df2c3db6b7",
-          "sha256:8991b94f6a0c61eaaeb5232d87a294b70f71d58e9ee27ee07099776f7e2f2c4a",
-          "sha256:e056ea554836eefbbb9e70d3bac815270b455bba56ca02d2cb26722e9fb130a7",
+          "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97",
+          "sha256:fb4eeab0813d51496dc1bcfaf898de32864527993a44e2f1fba9b23d5a6cb00b",
+          "sha256:e5f074e6c5f71d390809b84370187f0ecccd557344e4b92769f1f2b9a7cf80a3",
+          "sha256:0adef21feb58d084d08edc797e7cebdb9f88b17657086e500035c25035241db4",
+          "sha256:182e0545671103b1b3f6655386efb7a83414b78a2c381b049590e703fcece80e",
+          "sha256:e9e58b736279395d00047bd82467e0323edc99e5e7bea9be8f1aa65172d07b2b",
+          "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2",
+          "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170",
+          "sha256:7b5ad91e4a65fff75f89ff04ed30ca48f2aa37dc103663b4f1d09fd6fee6842e",
+          "sha256:9d165efef91fe72318b7200662d803f5063d9fb0948f7f27f9a4d39c30e7b83d",
+          "sha256:43108299af8760a8aac34328ac1fd167003d2c910c4366181d5d42125183afb1",
           "sha256:0b5b4fb1290fbe6bc9199e4370c7bc2e5bfd59b02716b8b200575fa24fad5ede"
         ]
       },
@@ -228,7 +228,7 @@
         ],
         "Env": [
           "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-          "NGINX_VERSION=1.30.8",
+          "NGINX_VERSION=1.30.9",
           "PKG_RELEASE=1",
           "DYNPKG_RELEASE=1",
           "NJS_VERSION=1.0.2",
@@ -254,59 +254,59 @@
         "DiffID": "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064"
       },
       {
-        "Size": 10844672,
-        "Digest": "sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542",
-        "DiffID": "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3"
+        "Size": 10856960,
+        "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+        "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
       },
       {
         "Size": 3584,
-        "Digest": "sha256:1744e1e40983ded3e58a36699312ea020289609eb194f736477af13003b0ca19",
-        "DiffID": "sha256:5f3b0e49d0a8429e28e44cbf614ef7935b46f3ec5b1d5ad7b5a23aeb52cd6c70"
+        "Digest": "sha256:ef7bd89cd7e7008905111d91998c41b43d102413cbf80a3c5587f14a1b763154",
+        "DiffID": "sha256:fb4eeab0813d51496dc1bcfaf898de32864527993a44e2f1fba9b23d5a6cb00b"
       },
       {
         "Size": 4608,
-        "Digest": "sha256:0a2538e70241bba5e84b43c1f75b3486c473adcde07c6a597a9832f0cb5d8f28",
-        "DiffID": "sha256:67dea1e05904d555221a9be26324c2fb5a832130001ab9857c083ee943e60692"
+        "Digest": "sha256:bc6d69485e49d20fc9a69612d2b015816661ba6eaed5b5ba023d50b8b21be5e2",
+        "DiffID": "sha256:e5f074e6c5f71d390809b84370187f0ecccd557344e4b92769f1f2b9a7cf80a3"
       },
       {
         "Size": 2560,
-        "Digest": "sha256:9ef7ac29ea91ed642e7c38d283b1a160f3495aacefb05cbbbc1d0ec5020b26f1",
-        "DiffID": "sha256:0d40345c4b1e3277bfb4908f74f4864b2813754c1141cabfe149c556dab0b9e9"
+        "Digest": "sha256:5f0600ea5adb656a9d7f8f0ad9b3e2d863f165beb37b83fbbfadd010f3fa202c",
+        "DiffID": "sha256:0adef21feb58d084d08edc797e7cebdb9f88b17657086e500035c25035241db4"
       },
       {
         "Size": 5120,
-        "Digest": "sha256:a15837cd02797909a490856082cd67a5bfff5ce5d47040cef79db4dd6dec7e93",
-        "DiffID": "sha256:b55993ff897088db99a2796cebde01a2e0932052f627b8ea2a7b60bac05a5c0a"
+        "Digest": "sha256:c189d51be3ffb507101a27caab12bd75c111117d4e3a7ed27b783d072a72a4e5",
+        "DiffID": "sha256:182e0545671103b1b3f6655386efb7a83414b78a2c381b049590e703fcece80e"
       },
       {
         "Size": 7168,
-        "Digest": "sha256:4e8f70fb44a1cb0319c24d4d976222eac3e6349c497b411ea1c43f89ddf2df5c",
-        "DiffID": "sha256:603d88934bcc536ed40b64703e2d34c9fc345fa4839db937c4d4cc67511a31b1"
+        "Digest": "sha256:e38ccb9e54476267862ebe6b8e5d166e9158f9694a7a9c748e821aa20f350854",
+        "DiffID": "sha256:e9e58b736279395d00047bd82467e0323edc99e5e7bea9be8f1aa65172d07b2b"
       },
       {
-        "Size": 50188800,
-        "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-        "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+        "Size": 50156032,
+        "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+        "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
       },
       {
-        "Size": 9890304,
-        "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-        "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+        "Size": 1494016,
+        "Digest": "sha256:dbd056deac57c95518ceb365c5be7744a8822e5e4fe5e2007654610d57f8f04a",
+        "DiffID": "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170"
       },
       {
         "Size": 733696,
-        "Digest": "sha256:b1c6ed9c0faf597a0bcd13a758928d303aae2aed8a7fa9be513e26fbc10e8c34",
-        "DiffID": "sha256:521e1e3f88be256d7a2f04d4739570ed20e10e2c9a9a32116507b2df2c3db6b7"
+        "Digest": "sha256:1f8e59fdde2fd324e86547f27cd0b1b3242f9d7f7248df25f1487ebe5fa07cd4",
+        "DiffID": "sha256:7b5ad91e4a65fff75f89ff04ed30ca48f2aa37dc103663b4f1d09fd6fee6842e"
       },
       {
         "Size": 4096,
-        "Digest": "sha256:91283b07c4a120c63945ea2dfefc47de921e0f3b03231644bfee2794a6287262",
-        "DiffID": "sha256:8991b94f6a0c61eaaeb5232d87a294b70f71d58e9ee27ee07099776f7e2f2c4a"
+        "Digest": "sha256:a6983bc2c50500d3933b3ac8cab2395b4e40178ca2c7e85778196fa4343f6258",
+        "DiffID": "sha256:9d165efef91fe72318b7200662d803f5063d9fb0948f7f27f9a4d39c30e7b83d"
       },
       {
         "Size": 3584,
-        "Digest": "sha256:de83cabef7076c95a08c25d0366bb84206eb219763ea8e143709e0cb27a97a20",
-        "DiffID": "sha256:e056ea554836eefbbb9e70d3bac815270b455bba56ca02d2cb26722e9fb130a7"
+        "Digest": "sha256:92551bc075705bf2aca8cac965ca2cae944f9e769e21d79872dc01c962d29164",
+        "DiffID": "sha256:43108299af8760a8aac34328ac1fd167003d2c910c4366181d5d42125183afb1"
       },
       {
         "Size": 3072,
@@ -518,8 +518,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:fa8c19f848e5467ca7f93b9a80655fccd44fddf4",
           "InstalledFiles": [
@@ -529,32 +529,32 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "apk-tools@3.0.11-r0",
+          "ID": "apk-tools@3.0.12-r0",
           "Name": "apk-tools",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/apk-tools@3.0.11-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "6eb1ba9383b535da"
+            "PURL": "pkg:apk/alpine/apk-tools@3.0.12-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "24abbdfc31084a13"
           },
-          "Version": "3.0.11-r0",
+          "Version": "3.0.12-r0",
           "Arch": "x86_64",
           "SrcName": "apk-tools",
-          "SrcVersion": "3.0.11-r0",
+          "SrcVersion": "3.0.12-r0",
           "Licenses": [
             "GPL-2.0-only"
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "DependsOn": [
             "ca-certificates-bundle@20261020-r0",
-            "libapk@3.0.11-r0",
+            "libapk@3.0.12-r0",
             "libcrypto3@3.5.10-r0",
             "musl@1.2.6-r3",
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:dbd056deac57c95518ceb365c5be7744a8822e5e4fe5e2007654610d57f8f04a",
+            "DiffID": "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170"
           },
-          "Digest": "sha1:2d6f2c4643be202e52cc411704314967c86d54a3",
+          "Digest": "sha1:19409f67028224e3f047c320b115760f2ad916fe",
           "InstalledFiles": [
             "sbin/apk"
           ],
@@ -579,8 +579,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:f482d0e3f6ec36fd4910358472c6b48be6388584",
           "InstalledFiles": [
@@ -612,8 +612,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:dbd056deac57c95518ceb365c5be7744a8822e5e4fe5e2007654610d57f8f04a",
+            "DiffID": "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170"
           },
           "Digest": "sha1:29af674e98e874364db70732c766e279cc2aecbc",
           "InstalledFiles": [
@@ -646,8 +646,8 @@
             "busybox@1.37.0-r32"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:dbd056deac57c95518ceb365c5be7744a8822e5e4fe5e2007654610d57f8f04a",
+            "DiffID": "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170"
           },
           "Digest": "sha1:be22c7f7f0a57cede8119c81136fb00a11ed17a3",
           "InstalledFiles": [
@@ -674,8 +674,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:ed15eba84c2a3b24f9efe1941a1dd70c8b5825d2",
           "InstalledFiles": [
@@ -706,8 +706,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:bb910099b0e7b8aaf6c91497986fdca3abb13d35",
           "InstalledFiles": [
@@ -887,8 +887,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:9379b89d9475ec26adbf463deff410d01a5a7d80",
           "InstalledFiles": [
@@ -919,8 +919,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:2a28043c2b53804ee978f356124fc9630d08ef5b",
           "InstalledFiles": [
@@ -1031,8 +1031,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:8a74de09396559a888cec101d205cf488d8a49c6",
           "InstalledFiles": [
@@ -1060,8 +1060,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:9a489bd1ad29d1a003af435a706949560b53d63a",
           "InstalledFiles": [
@@ -1094,8 +1094,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542",
-            "DiffID": "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3"
+            "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+            "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
           },
           "Digest": "sha1:a262710a91302c188f0382c1f3981724ce639b39",
           "InstalledFiles": [
@@ -1104,16 +1104,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "libapk@3.0.11-r0",
+          "ID": "libapk@3.0.12-r0",
           "Name": "libapk",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/libapk@3.0.11-r0?arch=x86_64\u0026distro=3.24.4",
-            "UID": "98ed1eb659e5a1b0"
+            "PURL": "pkg:apk/alpine/libapk@3.0.12-r0?arch=x86_64\u0026distro=3.24.4",
+            "UID": "feab9cd1d5573d6"
           },
-          "Version": "3.0.11-r0",
+          "Version": "3.0.12-r0",
           "Arch": "x86_64",
           "SrcName": "apk-tools",
-          "SrcVersion": "3.0.11-r0",
+          "SrcVersion": "3.0.12-r0",
           "Licenses": [
             "GPL-2.0-only"
           ],
@@ -1125,10 +1125,10 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:dbd056deac57c95518ceb365c5be7744a8822e5e4fe5e2007654610d57f8f04a",
+            "DiffID": "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170"
           },
-          "Digest": "sha1:5a4fb1d072a9299cdc5be4de40a9b7bfd57002d8",
+          "Digest": "sha1:75f30294d6692de947ecaf8f92bea841e2a69546",
           "InstalledFiles": [
             "usr/lib/libapk.so.3.0.0"
           ],
@@ -1156,8 +1156,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:241fafd5c057bd55e542a8332e743d2cbf106183",
           "InstalledFiles": [
@@ -1186,8 +1186,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:8245ff7dfee600c9da67e3757a156bd852764251",
           "InstalledFiles": [
@@ -1215,8 +1215,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:08566ba5c7af97c25474be8b24e8b48f0116b67d",
           "InstalledFiles": [
@@ -1244,8 +1244,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+            "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
           },
           "Digest": "sha1:d83228b73d414705c7bf3b97ff4b2611211b69dc",
           "InstalledFiles": [
@@ -1291,8 +1291,8 @@
             "zstd-libs@1.6.0-r1"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:7adaabffb7d1facb5cd3de9a522b43bc63373bd4",
           "InstalledFiles": [
@@ -1320,8 +1320,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:f50308906e3796f040689e3c80119b583946bca6",
           "InstalledFiles": [
@@ -1350,8 +1350,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:4084f8ff8e83fe17ce0c9ec3f313604d6adc7481",
           "InstalledFiles": [
@@ -1379,8 +1379,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:4889307750342f42642f32fa661b441332a19468",
           "InstalledFiles": [
@@ -1409,8 +1409,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:379c156c53e0cc140e87c79c0a3dd22b6ee51552",
           "InstalledFiles": [
@@ -1446,8 +1446,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:9162e2908def65ba3eae4d96a633dd0b8e9a4898",
           "InstalledFiles": [
@@ -1475,8 +1475,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:82a7d595004c39c8f1ef4cdae1573c791690a05d",
           "InstalledFiles": [
@@ -1506,8 +1506,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:5800d14ce89e16148f4ccc2df74235ce7aedf800",
           "InstalledFiles": [
@@ -1535,8 +1535,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542",
-            "DiffID": "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3"
+            "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+            "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
           },
           "Digest": "sha1:282d6642ccac87237e43a864159d73cf5abe7550",
           "InstalledFiles": [
@@ -1566,8 +1566,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:5e85183c052743916cd987c8c305b7709accbbd9",
           "InstalledFiles": [
@@ -1600,8 +1600,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:3478a5f1c2bb99b8e01fe9f04d175c2ae86e0bf3",
           "InstalledFiles": [
@@ -1630,8 +1630,8 @@
             "ncurses-terminfo-base@6.6_p20260516-r0"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:9f318e6e324d6827274829194cf6ac6afbaded12",
           "InstalledFiles": [
@@ -1660,8 +1660,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:aadb0fae1f673f7f57c582ef75714050eca43b92",
           "InstalledFiles": [
@@ -1691,8 +1691,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:a551ddd5d6cb3913e1a1f47b02f21ae068b5e90a",
           "InstalledFiles": [
@@ -1720,8 +1720,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:b6b67d8faf3331da87f2d4bf44268a63fc189249",
           "InstalledFiles": [
@@ -1751,8 +1751,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:ac1a8703aa0fe2556edb133092921bb90f89c6c3",
           "InstalledFiles": [
@@ -1781,8 +1781,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+            "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
           },
           "Digest": "sha1:20514c8dbf0dc37e70f42e6ecfb376b699e5f7bd",
           "InstalledFiles": [
@@ -1811,8 +1811,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:5f7a2ad7646128ba02cc0d6fb94672b6845648d5",
           "InstalledFiles": [
@@ -1841,8 +1841,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:f509c801d070f8ea9f7400d5093c888ff1fee02e",
           "InstalledFiles": [
@@ -1870,8 +1870,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:8f041ef637ad75f381cc0c034f2afbbb0303264e",
           "InstalledFiles": [
@@ -1900,8 +1900,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:47c88e69c4cefde61d94174ace8b11b5298712ca",
           "InstalledFiles": [
@@ -1930,8 +1930,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:903bb9991efb9e31ebd48e7382337f853ea9e101",
           "InstalledFiles": [
@@ -2152,8 +2152,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:4fb62db473242458df6bcd46ff3ad08d2aa88038",
           "InstalledFiles": [
@@ -2183,8 +2183,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:8caa749e0d2fc4788e0706930262ac81d9cd0e10",
           "InstalledFiles": [
@@ -2261,8 +2261,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:204e413c0222b6ae7a94adc53b9057d3536fd200",
           "InstalledFiles": [
@@ -2291,8 +2291,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:6f631e2b33b664a546b3a1a7dd65805b8776bef0",
           "InstalledFiles": [
@@ -2322,8 +2322,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:774fb04f59e60ed3428dd9f724ad6653aba87dba",
           "InstalledFiles": [
@@ -2354,8 +2354,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:f8a08a4f7d1e606d76959f9693fcb5d0c8d01445",
           "InstalledFiles": [
@@ -2386,8 +2386,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:73222fcf115248e8266e608cc0864a85acd9091c",
           "InstalledFiles": [
@@ -2421,8 +2421,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:1b19464c0af82fa14093545440f5555d67c8abba",
           "InstalledFiles": [
@@ -2453,8 +2453,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:dcc5f358574313ac919f9642813831ef30016db0",
           "InstalledFiles": [
@@ -2540,8 +2540,8 @@
           ],
           "Maintainer": "Milan P. Stanić \u003cmps@arvanta.net\u003e",
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:9d551d828e9c8ee52c5801c1d6046828ebf15752",
           "InstalledFiles": [
@@ -2608,8 +2608,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:63bd319b9af1c3d3c730c96b04a889964696f367",
           "InstalledFiles": [
@@ -2619,16 +2619,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "nginx@1.30.8-r1",
+          "ID": "nginx@1.30.9-r1",
           "Name": "nginx",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx@1.30.8-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "302d27b8ceb30c32"
+            "PURL": "pkg:apk/alpine/nginx@1.30.9-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "a8929b73e9ccf812"
           },
-          "Version": "1.30.8-r1",
+          "Version": "1.30.9-r1",
           "Arch": "x86_64",
           "SrcName": "nginx",
-          "SrcVersion": "1.30.8-r1",
+          "SrcVersion": "1.30.9-r1",
           "Licenses": [
             "2-clause",
             "BSD-3-Clause",
@@ -2644,10 +2644,10 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542",
-            "DiffID": "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3"
+            "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+            "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
           },
-          "Digest": "sha1:9b8a12642e13ed9552b43903bfb5c5c6ba37b04f",
+          "Digest": "sha1:c4fd54794db1b21d2fb6998ad6342894e5125c98",
           "InstalledFiles": [
             "etc/init.d/nginx",
             "etc/init.d/nginx-debug",
@@ -2670,16 +2670,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "nginx-module-acme@1.30.8.0.4.2-r1",
+          "ID": "nginx-module-acme@1.30.9.0.4.2-r1",
           "Name": "nginx-module-acme",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-acme@1.30.8.0.4.2-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "b11728b2a86ebba6"
+            "PURL": "pkg:apk/alpine/nginx-module-acme@1.30.9.0.4.2-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "a2db25fe130c4625"
           },
-          "Version": "1.30.8.0.4.2-r1",
+          "Version": "1.30.9.0.4.2-r1",
           "Arch": "x86_64",
           "SrcName": "nginx-module-acme",
-          "SrcVersion": "1.30.8.0.4.2-r1",
+          "SrcVersion": "1.30.9.0.4.2-r1",
           "Licenses": [
             "2-clause",
             "BSD-3-Clause",
@@ -2690,13 +2690,13 @@
             "busybox-binsh@1.37.0-r32",
             "libgcc@15.2.0-r5",
             "musl@1.2.6-r3",
-            "nginx@1.30.8-r1"
+            "nginx@1.30.9-r1"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
-          "Digest": "sha1:6244e7370129f6dd1923933f06299938fc0c2437",
+          "Digest": "sha1:bb120a74cab191833f35aa5b51d5892123d1ea89",
           "InstalledFiles": [
             "usr/lib/nginx/modules/ngx_http_acme_module-debug.so",
             "usr/lib/nginx/modules/ngx_http_acme_module.so",
@@ -2705,16 +2705,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "nginx-module-geoip@1.30.8-r1",
+          "ID": "nginx-module-geoip@1.30.9-r1",
           "Name": "nginx-module-geoip",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-geoip@1.30.8-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "c570899e53b6a70d"
+            "PURL": "pkg:apk/alpine/nginx-module-geoip@1.30.9-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "802884b980c3c569"
           },
-          "Version": "1.30.8-r1",
+          "Version": "1.30.9-r1",
           "Arch": "x86_64",
           "SrcName": "nginx-module-geoip",
-          "SrcVersion": "1.30.8-r1",
+          "SrcVersion": "1.30.9-r1",
           "Licenses": [
             "2-clause",
             "BSD-3-Clause",
@@ -2725,13 +2725,13 @@
             "busybox-binsh@1.37.0-r32",
             "geoip@1.6.12-r6",
             "musl@1.2.6-r3",
-            "nginx@1.30.8-r1"
+            "nginx@1.30.9-r1"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
-          "Digest": "sha1:6d9040923e05cda5ca882109eba5b25e962131de",
+          "Digest": "sha1:8e01e613e599541361f3ac4185cb27dc22df9fe9",
           "InstalledFiles": [
             "usr/lib/nginx/modules/ngx_http_geoip_module-debug.so",
             "usr/lib/nginx/modules/ngx_http_geoip_module.so",
@@ -2742,16 +2742,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "nginx-module-image-filter@1.30.8-r1",
+          "ID": "nginx-module-image-filter@1.30.9-r1",
           "Name": "nginx-module-image-filter",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-image-filter@1.30.8-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "42bfec831e2d1994"
+            "PURL": "pkg:apk/alpine/nginx-module-image-filter@1.30.9-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "901fdd2a80981f58"
           },
-          "Version": "1.30.8-r1",
+          "Version": "1.30.9-r1",
           "Arch": "x86_64",
           "SrcName": "nginx-module-image-filter",
-          "SrcVersion": "1.30.8-r1",
+          "SrcVersion": "1.30.9-r1",
           "Licenses": [
             "2-clause",
             "BSD-3-Clause",
@@ -2762,13 +2762,13 @@
             "busybox-binsh@1.37.0-r32",
             "libgd@2.3.3-r10",
             "musl@1.2.6-r3",
-            "nginx@1.30.8-r1"
+            "nginx@1.30.9-r1"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
-          "Digest": "sha1:6e0d6925685682d50b28c3c397d66fe78ae5c002",
+          "Digest": "sha1:bdc5836f4a99f8778e54591df3024bc1dd530eff",
           "InstalledFiles": [
             "usr/lib/nginx/modules/ngx_http_image_filter_module-debug.so",
             "usr/lib/nginx/modules/ngx_http_image_filter_module.so",
@@ -2777,16 +2777,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "nginx-module-njs@1.30.8.1.0.2-r1",
+          "ID": "nginx-module-njs@1.30.9.1.0.2-r1",
           "Name": "nginx-module-njs",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-njs@1.30.8.1.0.2-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "c185f852f511ddb4"
+            "PURL": "pkg:apk/alpine/nginx-module-njs@1.30.9.1.0.2-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "e2dc1a6c23291064"
           },
-          "Version": "1.30.8.1.0.2-r1",
+          "Version": "1.30.9.1.0.2-r1",
           "Arch": "x86_64",
           "SrcName": "nginx-module-njs",
-          "SrcVersion": "1.30.8.1.0.2-r1",
+          "SrcVersion": "1.30.9.1.0.2-r1",
           "Licenses": [
             "2-clause",
             "BSD-3-Clause",
@@ -2799,15 +2799,15 @@
             "libedit@20260508.3.1-r1",
             "libxml2@2.13.9-r5",
             "musl@1.2.6-r3",
-            "nginx@1.30.8-r1",
+            "nginx@1.30.9-r1",
             "pcre2@10.49-r0",
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
-          "Digest": "sha1:a0a80b977e77614ae10023846129aec733590284",
+          "Digest": "sha1:e3b9bb27ee1b87af85b2c685dd0ddabec7a6e065",
           "InstalledFiles": [
             "usr/bin/njs",
             "usr/lib/nginx/modules/ngx_http_js_module-debug.so",
@@ -2820,16 +2820,16 @@
           "AnalyzedBy": "apk"
         },
         {
-          "ID": "nginx-module-xslt@1.30.8-r1",
+          "ID": "nginx-module-xslt@1.30.9-r1",
           "Name": "nginx-module-xslt",
           "Identifier": {
-            "PURL": "pkg:apk/alpine/nginx-module-xslt@1.30.8-r1?arch=x86_64\u0026distro=3.24.4",
-            "UID": "47c112542cccf41b"
+            "PURL": "pkg:apk/alpine/nginx-module-xslt@1.30.9-r1?arch=x86_64\u0026distro=3.24.4",
+            "UID": "5a1006c216922788"
           },
-          "Version": "1.30.8-r1",
+          "Version": "1.30.9-r1",
           "Arch": "x86_64",
           "SrcName": "nginx-module-xslt",
-          "SrcVersion": "1.30.8-r1",
+          "SrcVersion": "1.30.9-r1",
           "Licenses": [
             "2-clause",
             "BSD-3-Clause",
@@ -2841,13 +2841,13 @@
             "libxml2@2.13.9-r5",
             "libxslt@1.1.43-r4",
             "musl@1.2.6-r3",
-            "nginx@1.30.8-r1"
+            "nginx@1.30.9-r1"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
-          "Digest": "sha1:2e901caaaa973aee2d585ebc8ef119806af6540a",
+          "Digest": "sha1:fe2fa8b08771ca463d92adfd673ce5a93588fd05",
           "InstalledFiles": [
             "usr/lib/nginx/modules/ngx_http_xslt_filter_module-debug.so",
             "usr/lib/nginx/modules/ngx_http_xslt_filter_module.so",
@@ -2874,8 +2874,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542",
-            "DiffID": "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3"
+            "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+            "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
           },
           "Digest": "sha1:ec992b00baf71bba1dd9e2179613f9233af35c8d",
           "InstalledFiles": [
@@ -2935,8 +2935,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:dbd056deac57c95518ceb365c5be7744a8822e5e4fe5e2007654610d57f8f04a",
+            "DiffID": "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170"
           },
           "Digest": "sha1:16e763e3dbf295a5a7046c1e1610f4657744b016",
           "InstalledFiles": [
@@ -2967,8 +2967,8 @@
             "zstd-libs@1.6.0-r1"
           ],
           "Layer": {
-            "Digest": "sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752",
-            "DiffID": "sha256:e5dea09ea79292394a7c8d965222c6f595a666ad062441d1f47d5bc314a3c87c"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:018e1b7069199c5d6414a9c3191b0b0e7b99546c",
           "InstalledFiles": [
@@ -2993,8 +2993,8 @@
           ],
           "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
           "Layer": {
-            "Digest": "sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542",
-            "DiffID": "sha256:08c939f272fbd2d7e4687922ec3a9347cbffb332a947da38445967dfa937f4f3"
+            "Digest": "sha256:4f92eff53a2dc28791a4fc31aeab84821eedd9d62c681b6ba58e404b5b8f6df0",
+            "DiffID": "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97"
           },
           "Digest": "sha1:08b3827f55f9cc5691e27f68d03d741bf9422a0b",
           "InstalledFiles": [
@@ -3626,8 +3626,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:6ed2d7756078e89c67006a596e56fcc1d0a7c0e8",
           "InstalledFiles": [
@@ -3655,8 +3655,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:dbd056deac57c95518ceb365c5be7744a8822e5e4fe5e2007654610d57f8f04a",
+            "DiffID": "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170"
           },
           "Digest": "sha1:e23f9ce4e32cbdd27bf1c89d84e83ba61c4290bc",
           "InstalledFiles": [
@@ -3685,8 +3685,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:2b3828545db708d8d4061ee8540d741a40c5b8635985ccf12f8f2c9a6d3ca20d",
-            "DiffID": "sha256:f035f7fe8e4f7aa035873f7e3a7cc9e3b583a68072ef674eda4ddfb9b4b3e108"
+            "Digest": "sha256:39a3c6f8fe828c83a4334c379a0a3b35bd383c7692332ec191df78e10b405f8b",
+            "DiffID": "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2"
           },
           "Digest": "sha1:7cb33099659c4a33a4f6bd6438c1aab4390b9090",
           "InstalledFiles": [

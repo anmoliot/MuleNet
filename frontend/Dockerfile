@@ -5,8 +5,8 @@ RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund --fetch-ret
 COPY . .
 RUN npm run build
 
-FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
-ARG OS_PATCH_EPOCH=2026-12-03
+FROM nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5
+ARG OS_PATCH_EPOCH=2026-12-11
 RUN echo "Vendor package refresh: ${OS_PATCH_EPOCH}" && apk upgrade --no-cache
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/site.template

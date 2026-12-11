@@ -33,7 +33,7 @@
   },
   "passed": true,
   "public_internet_deployment": false,
-  "recorded_at": "2026-12-10T06:39:24.262972+00:00",
+  "recorded_at": "2026-12-11T11:50:02.261476+00:00",
   "scope": "Running local research installation; not production approval",
   "service_count_running": 7,
   "services": [

@@ -124,6 +124,17 @@ match the smoke-tested image, and CI scans the actual built frontend image.
 This is not a waiver, production approval or a guarantee about unknown flaws.
 Refresh the patch epoch and rerun both checks for subsequent image builds.
 
+The later hosted verification run for `e68baf9` failed its frontend image scan.
+A fresh local scan of the previous image reproduced Nginx findings in the
+[retained refresh report](../reports/runs/trivy-frontend-refresh-20261211.json).
+Updating Alpine packages alone did not replace the pinned vulnerable Nginx
+release. The Dockerfile now pins the official patched Nginx image by immutable
+digest, following the [maintainer advisories](https://nginx.org/en/security_advisories.html).
+The replacement image passes the same isolated runtime smoke and an unsuppressed
+all-severity scan; authenticated browser and hosted acceptance must also match
+that replacement. Prior clean results remain historical evidence, not a reason
+to suppress newly disclosed findings.
+
 ### Scanner Reliability
 
 The image report repeats the Python base image's public GPG fingerprint, which

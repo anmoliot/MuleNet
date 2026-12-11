@@ -227,3 +227,9 @@ Status: Current-source hardened-image, real-stack/browser and unsuppressed scan 
 Context: Updated Debian ML images retain unresolved vendor advisories; a public prebuilt Wolfi image download failed and the Ubuntu candidate also retained findings.
 Decision: Assemble an empty runtime root from public signature-verified Wolfi packages with a fingerprint-pinned signing key, exact OS inventory pins and frozen Python wheels; retain package metadata and no build tools in the final scratch image.
 Consequence: This is a project-built runtime, not a vendor support contract; require copied-source/OS-lock identity smoke, complete real-stack tests and same-image scans, and review explicit lock refreshes without vulnerability suppressions.
+
+## ADR-038: Refresh the Frontend Server Pin for Disclosed Advisories
+Status: Patched-image isolated smoke, authenticated desktop/mobile browsers and unsuppressed scan pass locally; hosted acceptance is separate.
+Context: Fresh hosted scanning exposed Nginx findings despite a distribution-package refresh; the old image pin still selected the vulnerable server release.
+Decision: Use the official patched stable Nginx image with a registry-verified immutable digest and fresh package epoch, following https://nginx.org/en/security_advisories.html.
+Consequence: Retain the failed-image scan; require same-image runtime, authenticated browser and all-severity scan evidence without suppressions before accepting or deploying the replacement.
