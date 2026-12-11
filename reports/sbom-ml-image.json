@@ -1,0 +1,4652 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:26b6db39-1be7-44b4-a833-ab9661f471af",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-09T16:49:13+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.76.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "pkg:oci/ml@sha256:b593ebf0b836cd9f64d06686e31de5f21f03ff497cf66f34ab392d68db41867f?arch=amd64&repository_url=index.docker.io%2Fmulenet%2Fml",
+      "type": "container",
+      "name": "mulenet/ml:local",
+      "purl": "pkg:oci/ml@sha256:b593ebf0b836cd9f64d06686e31de5f21f03ff497cf66f34ab392d68db41867f?arch=amd64&repository_url=index.docker.io%2Fmulenet%2Fml",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:42142a8468cbf673cfff0c89fca6b366494ca5da4cd5e68d917248302f0feb75"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:ee55982e96e55f6442fc687b1437167bc44900afb3213c27a95876930145ec48"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:ee6b2a9eb39704db89fff7978556d4862e19a3fec46be317b6aca7e0f90417d5"
+        },
+        {
+          "name": "aquasecurity:trivy:ImageID",
+          "value": "sha256:b593ebf0b836cd9f64d06686e31de5f21f03ff497cf66f34ab392d68db41867f"
+        },
+        {
+          "name": "aquasecurity:trivy:Reference",
+          "value": "mulenet/ml:local"
+        },
+        {
+          "name": "aquasecurity:trivy:RepoDigest",
+          "value": "mulenet/ml@sha256:b593ebf0b836cd9f64d06686e31de5f21f03ff497cf66f34ab392d68db41867f"
+        },
+        {
+          "name": "aquasecurity:trivy:RepoTag",
+          "value": "mulenet/ml:local"
+        },
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        },
+        {
+          "name": "aquasecurity:trivy:Size",
+          "value": "1114571264"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "b7046ae9-650c-4665-aee9-7ad4235d0b21",
+      "type": "operating-system",
+      "name": "wolfi",
+      "version": "20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "os-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "wolfi"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/ca-certificates-bundle@20261118-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "ca-certificates-bundle",
+      "version": "20261118-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "3013d13e4f6f59c65c8b61c55a805fe701630a78"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/ca-certificates-bundle@20261118-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ca-certificates-bundle@20261118-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ca-certificates"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "20261118-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/gdbm@1.26-r10?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "gdbm",
+      "version": "1.26-r10",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "1f3dd1430b0c178da863afd7751f9cbee3ef69a2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/gdbm@1.26-r10?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "gdbm@1.26-r10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gdbm"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.26-r10"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r32?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "glibc-2.44-locale-posix",
+      "version": "2.44-r32",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5265748f2505f7c750cb8d4d5b1ce257891d8c73"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r32?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "glibc-2.44-locale-posix@2.44-r32"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "glibc-2.44"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.44-r32"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "glibc-2.44",
+      "version": "2.44-r32",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "057268d13d2dd5f54bde4d717e21db2a1053726e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "glibc-2.44@2.44-r32"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "glibc-2.44"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.44-r32"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "ld-linux-2.44",
+      "version": "2.44-r32",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "2345d5a4f66480b1417c5f0924160a2767968aaf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ld-linux-2.44@2.44-r32"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "glibc-2.44"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.44-r32"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libbrotlicommon1",
+      "version": "1.2.1-r4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "08e652af1fc5bdf633ecff00e62f047e4f937b86"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libbrotlicommon1@1.2.1-r4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "brotli"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.2.1-r4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libbrotlidec1",
+      "version": "1.2.1-r4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "cada71049321066dcf4049eccdb25f1e09634038"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libbrotlidec1@1.2.1-r4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "brotli"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.2.1-r4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libbrotlienc1",
+      "version": "1.2.1-r4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5af323aa13f1b6ea48ce9b5f1798acc6187faacf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libbrotlienc1@1.2.1-r4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "brotli"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.2.1-r4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libbz2-1@1.0.8-r31?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libbz2-1",
+      "version": "1.0.8-r31",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c3794f34844ed87822705a99ad1d9dfdadb44a15"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "bzip-2-1.0.6"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libbz2-1@1.0.8-r31?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libbz2-1@1.0.8-r31"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "bzip2"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.0.8-r31"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libexpat1@2.11.0-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libexpat1",
+      "version": "2.11.0-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "611eb4030fecd440af0cd6588db1231a3a8a2b36"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libexpat1@2.11.0-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libexpat1@2.11.0-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "expat"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.11.0-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libffi@3.8.3-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libffi",
+      "version": "3.8.3-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "3a52f40dbc6efc130b170aa32bca7ae283c70930"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libffi@3.8.3-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libffi@3.8.3-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "libffi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.8.3-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libgcc",
+      "version": "16.2.0-r5",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "bbe3ccec4b4ead2f0141aac776c079edb80bfeaa"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libgcc@16.2.0-r5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "16.2.0-r5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libgomp@16.2.0-r5?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libgomp",
+      "version": "16.2.0-r5",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "3c636878ed3d38cfef42ca7bd1d6dbb8c1760741"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libgomp@16.2.0-r5?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libgomp@16.2.0-r5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "16.2.0-r5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libstdc%2B%2B@16.2.0-r5?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libstdc++",
+      "version": "16.2.0-r5",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c0dbe60e521c8bbc100bb22a400064db65897e64"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libstdc%2B%2B@16.2.0-r5?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libstdc++@16.2.0-r5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "16.2.0-r5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libuuid@2.42.4-r4?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "libuuid",
+      "version": "2.42.4-r4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "49849b1fa88a241f1abc48ec4e61cda709150081"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-1-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause-UC"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "id": "CC-PDDC"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/libuuid@2.42.4-r4?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libuuid@2.42.4-r4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "util-linux"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.42.4-r4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/mpdecimal@4.0.1-r7?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "mpdecimal",
+      "version": "4.0.1-r7",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "b03dce63c74a36eb4f81dd9cdf2aa484f8a883a0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/mpdecimal@4.0.1-r7?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "mpdecimal@4.0.1-r7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "mpdecimal"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "4.0.1-r7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/ncurses-terminfo-base@6.6.20261205-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "ncurses-terminfo-base",
+      "version": "6.6.20261205-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "3e9274576684ed1a7cb2e107cfc323e6d4437ff0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/ncurses-terminfo-base@6.6.20261205-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ncurses-terminfo-base@6.6.20261205-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ncurses"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "6.6.20261205-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/ncurses@6.6.20261205-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "ncurses",
+      "version": "6.6.20261205-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "120b1496564a35058818c61886d0ba5a19f67dbc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/ncurses@6.6.20261205-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ncurses@6.6.20261205-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ncurses"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "6.6.20261205-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r1?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "openssl-4.0-libcrypto",
+      "version": "4.0.4-r1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c9bfa0d0b090042fc23e2676576f9153767716e1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r1?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "openssl-4.0-libcrypto@4.0.4-r1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl-4.0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "4.0.4-r1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r1?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "openssl-4.0-libssl",
+      "version": "4.0.4-r1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "547a717e1e784b2246a804cfb090a85251714561"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r1?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "openssl-4.0-libssl@4.0.4-r1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl-4.0"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "4.0.4-r1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "openssl-provider-legacy-allowed",
+      "version": "4.1.1-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "59d64258eec4ed2406e23fc2b28a98dd28d5a4ef"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "openssl-provider-legacy-allowed@4.1.1-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl-provider-legacy-allowed"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "4.1.1-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/py3-pip-wheel@26.3-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "py3-pip-wheel",
+      "version": "26.3-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "6f7d01aaceecfd905fb6f374a7aac3354ba23e34"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/py3-pip-wheel@26.3-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "py3-pip-wheel@26.3-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "py3-pip"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "26.3-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/python-3.13-base@3.13.18_git20261130-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "python-3.13-base",
+      "version": "3.13.18_git20261130-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c0f4afad52fdb368fa77528b1167435f2bef6f30"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/python-3.13-base@3.13.18_git20261130-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python-3.13-base@3.13.18_git20261130-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python-3.13"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.13.18_git20261130-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "python-3.13",
+      "version": "3.13.18_git20261130-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "0d81240b5235304753d32b56f3ff4440facea329"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "python-3.13@3.13.18_git20261130-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "python-3.13"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.13.18_git20261130-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/readline@8.3-r4?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "readline",
+      "version": "8.3-r4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "6791160bee34bdb46c60275a4520a0bb374a75fa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/readline@8.3-r4?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "readline@8.3-r4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "readline"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "8.3-r4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/sqlite-libs@3.55.0-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "sqlite-libs",
+      "version": "3.55.0-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "fba1ba395df255f7d580ccdf9d0ccd5c665ca4a5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "blessing"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/sqlite-libs@3.55.0-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqlite-libs@3.55.0-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "sqlite"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.55.0-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "wolfi-baselayout",
+      "version": "20230201-r31",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5b87dfefc8736ed0e7e89f492514706e32a6291e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "wolfi-baselayout@20230201-r31"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "20230201-r31"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/xz@5.8.5-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "xz",
+      "version": "5.8.5-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c3f2c30fb1c177b22e5b7504f5a0683153a6a076"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/xz@5.8.5-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "xz@5.8.5-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "xz"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "5.8.5-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=20230201",
+      "type": "library",
+      "supplier": {
+        "name": "wolfi"
+      },
+      "name": "zlib",
+      "version": "1.4-r0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "a95c138829248b399e41df0a3f4e1ad82a91fb7f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=20230201",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "zlib@1.4-r0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "wolfi"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "zlib"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "1.4-r0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "type": "library",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "fcc5f2ecb1472e4f9023bb5cf9a03f5ca33f2355"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Python-Software-Foundation-License"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/aiohappyeyeballs-2.7.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aiohttp@3.14.5",
+      "type": "library",
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "09c627f2554b01e51b31c0a33a0834719162fdd7"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
+      "purl": "pkg:pypi/aiohttp@3.14.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/aiohttp-3.14.5.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aiosignal@1.4.0",
+      "type": "library",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "8752e41cfbbc924405ef6bf9a9ff761cb9a6dbe3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aiosignal@1.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/aiosignal-1.4.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "a214d4c8c86894daf7fd2c31f120baaa0d276e50"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/annotated_doc-0.0.7.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "9f4a4af24c230c3e14e1ab4b0a91a0f42026b5a4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/annotated_types-0.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "8fdb8dbef84ce2235fb36d529ed7b29d784ce570"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/anyio-4.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/attrs@26.1.0",
+      "type": "library",
+      "name": "attrs",
+      "version": "26.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "89068272cc1dc340d8fd910a62be241c42414339"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/attrs-26.1.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/autocommand@2.2.2",
+      "type": "library",
+      "name": "autocommand",
+      "version": "2.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "4310db58f98c12b23286e5fa37f0e27abefb6a4a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/autocommand@2.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/backports.tarfile@1.2.0",
+      "type": "library",
+      "name": "backports.tarfile",
+      "version": "1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "3dd8d93cf7695d1c9d7574751ab5b0dee5dd7f9a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/backports.tarfile@1.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "7a7324febd30b11ec1b268bca06ceca77f1f62f5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/certifi-2026.11.20.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "fd2efdd5697202fb2c977dcf9b57708867a51f3a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/charset_normalizer-3.5.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "a6caa17b43059d98b1d43f1b743b8861515d83b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/click-8.5.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/cloudpickle@3.1.3",
+      "type": "library",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "330380e48cbb4323f7d2126bbcc2afb6fa5458a4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/cloudpickle@3.1.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/cloudpickle-3.1.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/fastapi@0.136.3",
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.136.3",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "506db22169dc9715915f2eb81eb53c7a746af07a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.136.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/fastapi-0.136.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/filelock@4.3.1",
+      "type": "library",
+      "name": "filelock",
+      "version": "4.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "825bcaecb26496e1e32d8163a90757fd99a831bc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/filelock@4.3.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/filelock-4.3.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/frozenlist@1.8.0",
+      "type": "library",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "4a37873aab1c5eaffcecd2aa93be12e9e4b2a19c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/frozenlist@1.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/frozenlist-1.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/fsspec@2026.9.0",
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "b4a127dbc93f2a7a91eaa2f877d5452e834fffbf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/fsspec@2026.9.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/fsspec-2026.9.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5d41eddffefef5f6e8ff383a2537e81a38a37807"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/h11-0.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "2981d359ae33f31d339189a9680db85785339a56"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/httpcore-1.0.9.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/httpx@0.28.1",
+      "type": "library",
+      "name": "httpx",
+      "version": "0.28.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "537da7e4f29438278e124e10e02d1a500fe33bcc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/httpx-0.28.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/idna@3.20",
+      "type": "library",
+      "name": "idna",
+      "version": "3.20",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "87f7ee3eff90651bc93b49565c95ec526a2f9f5f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.20",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/idna-3.20.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/importlib-metadata@8.7.1",
+      "type": "library",
+      "name": "importlib_metadata",
+      "version": "8.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "1df950968870ceb8a6c0c0f002236727c4790c90"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/importlib-metadata@8.7.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco.context@6.1.0",
+      "type": "library",
+      "name": "jaraco.context",
+      "version": "6.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c1ba70653abadb34b0a0e792b9b7025b6a4d7b3e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/jaraco.context@6.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco.functools@4.4.0",
+      "type": "library",
+      "name": "jaraco.functools",
+      "version": "4.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "2f136269b38b6ac2c408b362bc4706822dc08a33"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/jaraco.functools@4.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/jaraco.text@4.0.0",
+      "type": "library",
+      "name": "jaraco.text",
+      "version": "4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "81ff14310f9fb1979db497369ad9d0f4b912206f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/jaraco.text@4.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/jinja2@3.1.6",
+      "type": "library",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "01c4dcfd579104dd8f5b937e1511e9371b4367d3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/jinja2-3.1.6.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/joblib@1.6.0",
+      "type": "library",
+      "name": "joblib",
+      "version": "1.6.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "0245bb4744097b9f3602e30a25295b0f17326ea5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/joblib@1.6.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/joblib-1.6.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "type": "library",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5a28e1a8ee95fe09a38e05f89a1cea95c93427c7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/markupsafe-3.0.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/more-itertools@10.8.0",
+      "type": "library",
+      "name": "more-itertools",
+      "version": "10.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "55aef894a0f39f280471306f0c5ecf3730ff5863"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/more-itertools@10.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/mpmath@1.3.0",
+      "type": "library",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "ba6fcb9ace9d4236cfdb12ec41963f1bdd027d10"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/mpmath@1.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/mpmath-1.3.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/multidict@7.2.1",
+      "type": "library",
+      "name": "multidict",
+      "version": "7.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "e07436250e2890af939f03b16ce8129cfa345424"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/multidict@7.2.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/multidict-7.2.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/networkx@3.6.1",
+      "type": "library",
+      "name": "networkx",
+      "version": "3.6.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "0251436c4501e7e70936dba1798c648dd7f17498"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/networkx@3.6.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/networkx-3.6.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/numpy@2.4.4",
+      "type": "library",
+      "name": "numpy",
+      "version": "2.4.4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "676c4852f14bd9cf8f58538f34295b25a47533b7"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        }
+      ],
+      "purl": "pkg:pypi/numpy@2.4.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/numpy-2.4.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.3",
+      "type": "library",
+      "name": "packaging",
+      "version": "26.3",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "bfab4082ca00cad0a8dee224dc23ea675d4abbb6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/packaging@26.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/packaging-26.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f430dcd48b8deaf29ff91141811ae7a8a75a9daa"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/packaging@26.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/packaging-26.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/platformdirs@4.4.0",
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f7653d31842957feff06f3f009dc8595eab53a06"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/platformdirs@4.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/prettytable@3.19.0",
+      "type": "library",
+      "name": "prettytable",
+      "version": "3.19.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "96c4dc91eec85435117a4964375400e06f338a2b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/prettytable@3.19.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/prettytable-3.19.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/prometheus-client@0.24.1",
+      "type": "library",
+      "name": "prometheus_client",
+      "version": "0.24.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f5748401e92593525092fe117cd6fc850142f9f5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/prometheus-client@0.24.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/prometheus_client-0.24.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/propcache@0.5.4",
+      "type": "library",
+      "name": "propcache",
+      "version": "0.5.4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "d67b2504033c39adc2e777fb85024d3ef520796c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/propcache@0.5.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/propcache-0.5.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/psutil@7.2.2",
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f895b70f4603d386e379ecf8e003832546a524fe"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/psutil-7.2.2.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-core@2.46.4",
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.46.4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f44318e9ae79f745f1f5a7a59b43044ab6fff485"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.46.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/pydantic_core-2.46.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.13.4",
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.13.4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "291e482df82749c7e52c21e8275551f04de3034b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.13.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/pydantic-2.13.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pyjwt@2.15.1",
+      "type": "library",
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "7915533583350a012e5fb6665bc91b1f1d48fd58"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/pyjwt-2.15.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pyparsing@3.3.3",
+      "type": "library",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "b176a90e2a8fdf4151460aa300794591487ed4c3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/pyparsing-3.3.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/redis@5.0.4",
+      "type": "library",
+      "name": "redis",
+      "version": "5.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "6afac1cb95a7152a069fc76fc6a1b267ae0a8b53"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/redis@5.0.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/redis-5.0.4.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "abbc8d33a3bfeb767d3208566b9a0e217062f8aa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.34.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/requests-2.34.2.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/scikit-learn@1.6.1",
+      "type": "library",
+      "name": "scikit-learn",
+      "version": "1.6.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "559f83e2a8c608d5e5bf58d6d02102b36e70362c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/scikit-learn@1.6.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/scikit_learn-1.6.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/scipy@1.17.1",
+      "type": "library",
+      "name": "scipy",
+      "version": "1.17.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "189bcf4be10817f96487018aca6aa2db8bfdd036"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/scipy@1.17.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/scipy-1.17.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/setuptools@84.2.1",
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f0fde93cc652d084b26d987b38e414a0da49cf08"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/setuptools@84.2.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools-84.2.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/skops@0.16.0",
+      "type": "library",
+      "name": "skops",
+      "version": "0.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "3ba0488662bd96d6485deec7e60ea287d79b5e8c"
+        }
+      ],
+      "purl": "pkg:pypi/skops@0.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/skops-0.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
+      "type": "library",
+      "name": "starlette",
+      "version": "1.10.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "0ddf386111c4ef3a9de177c333f27cec0095799d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/starlette-1.10.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/sympy@1.14.0",
+      "type": "library",
+      "name": "sympy",
+      "version": "1.14.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "7c83bcdf21f5dd6c706435dc381a71ec3a0e30e6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/sympy@1.14.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/sympy-1.14.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/threadpoolctl@3.8.0",
+      "type": "library",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5844b7a2ac3ae0269481c9d363a8d300409184c5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/threadpoolctl@3.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/threadpoolctl-3.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/tomli@2.4.0",
+      "type": "library",
+      "name": "tomli",
+      "version": "2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "51657e0b3dbf2a523310d8544f49b7bcfd9fa671"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/tomli@2.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/torch-geometric@2.8.1",
+      "type": "library",
+      "name": "torch-geometric",
+      "version": "2.8.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c5ea0c26b45945f2533b7fbfa097bb1752496546"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/torch-geometric@2.8.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/torch_geometric-2.8.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/torch@2.14.0%2Bcpu",
+      "type": "library",
+      "name": "torch",
+      "version": "2.14.0+cpu",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "1e35bea0c5dc4bb18eec6bf09ae0c2baac957fa3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT"
+        }
+      ],
+      "purl": "pkg:pypi/torch@2.14.0%2Bcpu",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/torch-2.14.0+cpu.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/tqdm@4.70.1",
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "ffb89f671e373e6492871d55be07ae226362bfa6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0 AND MIT"
+        }
+      ],
+      "purl": "pkg:pypi/tqdm@4.70.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/tqdm-4.70.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "510f2798ee23c416b9c396ef607b3da53555e29a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/typing_extensions-4.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "2929ba20b6b8766d588d9ce9a44239f97575ee66"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/typing_inspection-0.4.5.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "253a570671fee329e22c78477e5a98745c827b1b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/urllib3-2.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/uvicorn@0.49.0",
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.49.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "0316e78c8dda04b9d47f2ce0895653210af3cd6d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.49.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/uvicorn-0.49.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/wcwidth@0.9.5",
+      "type": "library",
+      "name": "wcwidth",
+      "version": "0.9.5",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f339881f13faf6bbb8d343d50cb5d4703d8da88b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/wcwidth@0.9.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/wcwidth-0.9.5.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/wheel@0.46.3",
+      "type": "library",
+      "name": "wheel",
+      "version": "0.46.3",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "241e26c983f51b16a8c352de6e874712a4b70e52"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/wheel@0.46.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/xgboost-cpu@3.4.1",
+      "type": "library",
+      "name": "xgboost-cpu",
+      "version": "3.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "914d4830e00c062e5ec75a911d59c0bcfc930ccf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/xgboost-cpu@3.4.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/xgboost_cpu-3.4.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/xxhash@4.1.0",
+      "type": "library",
+      "name": "xxhash",
+      "version": "4.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "9c6cdb56944815aca6f6b30224570602d1409418"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/xxhash@4.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/xxhash-4.1.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/yarl@1.25.1",
+      "type": "library",
+      "name": "yarl",
+      "version": "1.25.1",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "b4c42857e647ac8b2f73232de032c8a90e4609d5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/yarl@1.25.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/yarl-1.25.1.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/zipp@3.23.0",
+      "type": "library",
+      "name": "zipp",
+      "version": "3.23.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "d7974cc6cd5ace30ae2bf7e89ed458fc7e46a194"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/zipp@3.23.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:FilePath",
+          "value": "app/.venv/lib/python3.13/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/METADATA"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:90d237d1f809ffef07492ce525f58adb5cd4a57dc224942fa09b9b59b3471b7c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "python-pkg"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "b7046ae9-650c-4665-aee9-7ad4235d0b21",
+      "dependsOn": [
+        "pkg:apk/wolfi/libgomp@16.2.0-r5?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/ca-certificates-bundle@20261118-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/gdbm@1.26-r10?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r32?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libbz2-1@1.0.8-r31?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libexpat1@2.11.0-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libffi@3.8.3-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libgomp@16.2.0-r5?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libstdc%2B%2B@16.2.0-r5?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libuuid@2.42.4-r4?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/mpdecimal@4.0.1-r7?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libstdc%2B%2B@16.2.0-r5?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/ncurses-terminfo-base@6.6.20261205-r0?arch=x86_64&distro=20230201",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:apk/wolfi/ncurses@6.6.20261205-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ncurses-terminfo-base@6.6.20261205-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r1?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r1?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r1?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/py3-pip-wheel@26.3-r0?arch=x86_64&distro=20230201",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:apk/wolfi/python-3.13-base@3.13.18_git20261130-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/gdbm@1.26-r10?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libbz2-1@1.0.8-r31?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libexpat1@2.11.0-r0?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libffi@3.8.3-r0?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/libuuid@2.42.4-r4?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/mpdecimal@4.0.1-r7?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ncurses@6.6.20261205-r0?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r1?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r1?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/py3-pip-wheel@26.3-r0?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/readline@8.3-r4?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/sqlite-libs@3.55.0-r0?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/xz@5.8.5-r0?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/python-3.13-base@3.13.18_git20261130-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/readline@8.3-r4?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ncurses@6.6.20261205-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/sqlite-libs@3.55.0-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/ca-certificates-bundle@20261118-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/xz@5.8.5-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=20230201",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "pkg:oci/ml@sha256:b593ebf0b836cd9f64d06686e31de5f21f03ff497cf66f34ab392d68db41867f?arch=amd64&repository_url=index.docker.io%2Fmulenet%2Fml",
+      "dependsOn": [
+        "b7046ae9-650c-4665-aee9-7ad4235d0b21",
+        "pkg:pypi/aiohappyeyeballs@2.7.1",
+        "pkg:pypi/aiohttp@3.14.5",
+        "pkg:pypi/aiosignal@1.4.0",
+        "pkg:pypi/annotated-doc@0.0.7",
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/autocommand@2.2.2",
+        "pkg:pypi/backports.tarfile@1.2.0",
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/charset-normalizer@3.5.3",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/cloudpickle@3.1.3",
+        "pkg:pypi/fastapi@0.136.3",
+        "pkg:pypi/filelock@4.3.1",
+        "pkg:pypi/frozenlist@1.8.0",
+        "pkg:pypi/fsspec@2026.9.0",
+        "pkg:pypi/h11@0.16.0",
+        "pkg:pypi/httpcore@1.0.9",
+        "pkg:pypi/httpx@0.28.1",
+        "pkg:pypi/idna@3.20",
+        "pkg:pypi/importlib-metadata@8.7.1",
+        "pkg:pypi/jaraco.context@6.1.0",
+        "pkg:pypi/jaraco.functools@4.4.0",
+        "pkg:pypi/jaraco.text@4.0.0",
+        "pkg:pypi/jinja2@3.1.6",
+        "pkg:pypi/joblib@1.6.0",
+        "pkg:pypi/markupsafe@3.0.4",
+        "pkg:pypi/more-itertools@10.8.0",
+        "pkg:pypi/mpmath@1.3.0",
+        "pkg:pypi/multidict@7.2.1",
+        "pkg:pypi/networkx@3.6.1",
+        "pkg:pypi/numpy@2.4.4",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/platformdirs@4.4.0",
+        "pkg:pypi/prettytable@3.19.0",
+        "pkg:pypi/prometheus-client@0.24.1",
+        "pkg:pypi/propcache@0.5.4",
+        "pkg:pypi/psutil@7.2.2",
+        "pkg:pypi/pydantic-core@2.46.4",
+        "pkg:pypi/pydantic@2.13.4",
+        "pkg:pypi/pyjwt@2.15.1",
+        "pkg:pypi/pyparsing@3.3.3",
+        "pkg:pypi/redis@5.0.4",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/scikit-learn@1.6.1",
+        "pkg:pypi/scipy@1.17.1",
+        "pkg:pypi/setuptools@84.2.1",
+        "pkg:pypi/skops@0.16.0",
+        "pkg:pypi/starlette@1.10.0",
+        "pkg:pypi/sympy@1.14.0",
+        "pkg:pypi/threadpoolctl@3.8.0",
+        "pkg:pypi/tomli@2.4.0",
+        "pkg:pypi/torch-geometric@2.8.1",
+        "pkg:pypi/torch@2.14.0%2Bcpu",
+        "pkg:pypi/tqdm@4.70.1",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5",
+        "pkg:pypi/urllib3@2.8.0",
+        "pkg:pypi/uvicorn@0.49.0",
+        "pkg:pypi/wcwidth@0.9.5",
+        "pkg:pypi/wheel@0.46.3",
+        "pkg:pypi/xgboost-cpu@3.4.1",
+        "pkg:pypi/xxhash@4.1.0",
+        "pkg:pypi/yarl@1.25.1",
+        "pkg:pypi/zipp@3.23.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aiohttp@3.14.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aiosignal@1.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/annotated-doc@0.0.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/annotated-types@0.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/anyio@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/attrs@26.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/autocommand@2.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/backports.tarfile@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.11.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/click@8.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cloudpickle@3.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/fastapi@0.136.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/filelock@4.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/frozenlist@1.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/fsspec@2026.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/h11@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpcore@1.0.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpx@0.28.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/idna@3.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/importlib-metadata@8.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jaraco.context@6.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jaraco.functools@4.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jaraco.text@4.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jinja2@3.1.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/joblib@1.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/markupsafe@3.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/more-itertools@10.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mpmath@1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/multidict@7.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/networkx@3.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/numpy@2.4.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/platformdirs@4.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/prettytable@3.19.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/prometheus-client@0.24.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/propcache@0.5.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psutil@7.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic-core@2.46.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic@2.13.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyjwt@2.15.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyparsing@3.3.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/redis@5.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/requests@2.34.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/scikit-learn@1.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/scipy@1.17.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/setuptools@84.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/skops@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/starlette@1.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sympy@1.14.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/threadpoolctl@3.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tomli@2.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/torch-geometric@2.8.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/torch@2.14.0%2Bcpu",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tqdm@4.70.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-inspection@0.4.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@2.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/uvicorn@0.49.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/wcwidth@0.9.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/wheel@0.46.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/xgboost-cpu@3.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/xxhash@4.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/yarl@1.25.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/zipp@3.23.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

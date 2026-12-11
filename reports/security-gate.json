@@ -8,7 +8,7 @@
     "security-python-tests.json": "passed",
     "trivy-backend.json": "passed",
     "trivy-frontend.json": "passed",
-    "trivy-ml.json": "failed",
+    "trivy-ml.json": "passed",
     "unsafe-paths.json": "passed"
   },
   "input_sha256": {
@@ -16,16 +16,17 @@
     "frontend-image.json": "34cdcea9bcb51a781db18b228e0f8dc86b1f0af7e05657fd546c20273129ac81",
     "gitleaks-history.json": "54dcb57fbe0cc901df1caac00ae045546bb3cd20a39f4dd856f06ccaa5a3893f",
     "gitleaks-triage.json": "1ce5df341c43f94a911f3d257408baaf55914edded5533d8c2c10da8b14a673b",
+    "ml-image.json": "c970fe64c38b60fda3c7fcd9c3b3787582ee9156fd5be44354161ff71425efa2",
     "npm-audit.json": "2ee885223ca0449e1a5fa0c1115bcfd7cc7ae57f86db78dd4014fab9eec21caa",
-    "platform-tests.json": "8545159ba614c52bc4571ccf754178b514eb3a1344abd3ce241082d96883c86e",
+    "platform-tests.json": "7c474d6388ce02357e522e9a66b21a0ad52b1f1f54e25bf14abab26aca5c759a",
     "python-security.json": "02993ea48a07107060ade664cdc8a1fa051ece29628b7376435c66f6c1584767",
-    "security-python-tests.json": "2b9450a95590286a60b98c69989f1c69750c18461a4629c2f4ea176e6255470a",
+    "security-python-tests.json": "1e18be5536a26915584c28e9a231f930f6066d751d4fd3f0654d9fac1183df39",
     "trivy-backend.json": "d521abd640e31443f3d99ec35b08e5675f81b1af05427d0b5f4767c7176eee0e",
     "trivy-frontend.json": "b2961f0bde0c5a7eb6a0dea85722456e7e9b4b78f6a1a9d986c199015d7648a1",
-    "trivy-ml.json": "c7afd0efbf3927bd565988a605f52d4f9add6018b346406a4ea5e922cd9d3be0",
-    "unsafe-paths.json": "b2fb47a49282d763f46e23809c67bd3dc1373cea4b1a0842089ba30617227674"
+    "trivy-ml.json": "7b162f538986804c868903999d8bd96950b6861be7fc1e8701f9f2bf2d066d33",
+    "unsafe-paths.json": "b3c21c64f41b00bf9f9730535ea2c2260dbcf9d84b3481bd61aa42009df7bd33"
   },
-  "passed": false,
+  "passed": true,
   "production_approved": false,
   "scope": "Local receipt aggregation; not proof of hosted CI or production approval"
 }

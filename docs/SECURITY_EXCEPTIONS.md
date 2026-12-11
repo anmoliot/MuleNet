@@ -70,7 +70,7 @@ using its managed Framework, Security and Tomcat dependencies. The migration's
 contract, privacy, policy and negative security suite passes. The complete local
 real-stack/demo/OIDC browser run, current backend image scan and refreshed
 Dependency-Check also pass after Kafka and vendor OS package remediation.
-Hosted checks and the separate ML-image findings still block release approval.
+Complete hosted verification and remaining evaluation/deployment gates still block release approval.
 Boot 3 compatibility is no longer claimed. Jackson 2 compatibility is temporary
 and requires a separately tested wire-contract migration; it is not an advisory
 waiver. See the [official migration guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide).
@@ -81,31 +81,36 @@ fixes on the newer major line from enterprise fixes on the existing line:
 The current JSON REST/SSE path does not render XSLT or view fragments; that does
 not resolve every other Spring advisory or justify a blanket suppression.
 
-### Container Distribution Advisories: Open, Not Suppressed
+### Container Distribution Remediation: No Advisory Waiver
 
-The refreshed ML image uses a security-maintenance Python base and updated
-Debian packages; the global pip installer was removed. Its latest Trivy report
-still lists distribution advisories with no vendor fix. These are not accepted
-as a clean scan and are not excluded by severity or an ignore file. Exact package,
-version, advisory, vendor status and image identity remain in
-[the raw image report](../reports/trivy-ml.json). The aggregate gate stays failed.
+The earlier updated Debian image retained unresolved vendor findings; those raw
+reports remain in Git history and were never accepted as clean or excluded by
+severity. The [Ubuntu experiment](../reports/runs/trivy-ubuntu-candidate-20261209.json)
+also retained findings and was not adopted. Public Wolfi prebuilt-image downloads
+failed; no authentication restrictions were bypassed.
 
-Each OS patch refresh must invalidate the package-install cache using the
-Dockerfile's OS_PATCH_EPOCH build argument, followed by an actual image scan.
-The continuation scan detected a newly fixable libzstd advisory hidden by a
-cached package-update layer. That layer is refreshed explicitly; neither a
-successful cached build nor an older image report is proof of current patches.
+ADR-037 instead assembles a minimal project-owned runtime from Wolfi's openly
+available, signed packages, with a pinned public signing-key fingerprint and
+an exact generated OS inventory. Debian/Alpine builders and package tools do
+not enter the final scratch image. Package metadata is preserved for scanning.
+The [isolated candidate scan](../reports/runs/trivy-ml-wolfi-candidate-20261209.json)
+passed without severity exclusions or an ignore file; that candidate result
+alone is not acceptance for a different source/image identity.
 
-The remaining high-severity families include privileged mount/cgroup operations,
-ACL traversal, terminal parsing, SQLite extensions, OpenSSL QUIC, systemd-homed,
-and archive parsing. The service is non-root, drops Linux capabilities, has a
-read-only filesystem and internal authenticated ingress; those constraints reduce
-exposure but do not prove each library flaw unreachable. SQLite database uploads,
-QUIC listeners, shell commands and arbitrary archive uploads are not scoring API
-features. This is contextual triage, not a vulnerability dismissal or exploit
-test. Production deployment remains blocked pending vendor remediation or an
-organization-approved per-advisory risk review. Project maintainers own that
-review; re-scan on each image build and do not carry an exception forward silently.
+Current acceptance requires [the actual image scan](../reports/trivy-ml.json),
+the copied-source/OS-lock [image smoke](../reports/ml-image.json) and complete
+real-stack/browser checks. The aggregate gate binds scan and smoke identities,
+rejects stale source or inventory-collection receipts, and continues to fail
+for every unresolved finding. No organization risk exception or production
+approval is introduced. Update package pins deliberately and repeat the full
+checks; an older image report cannot cover a changed runtime.
+
+The current local receipts satisfy that gate. The image smoke was repeated and
+the actual ML image rescanned after a fresh advisory-database download; no
+severity filter or ignore file was applied. See the generated
+[aggregate result](../reports/security-gate.json), not the isolated candidate
+scan. Hosted CI and publication-history verification are separate requirements;
+this closes the measured local runtime finding, not the entire release gate.
 
 ### Investigator Frontend Image
 

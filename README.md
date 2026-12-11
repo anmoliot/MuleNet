@@ -15,16 +15,20 @@ no substitute decision data. Local desktop and mobile browser workflows pass
 against the Testcontainers stack with both explicit demo authentication and
 [real Keycloak PKCE through the built Nginx image](reports/frontend-oidc.json).
 These use synthetic transactions and ephemeral test users, not a production
-identity deployment. Full Compose startup acceptance remains unverified.
-The explicitly synthetic clean-checkout Make chain passes. Full-network AMLworld
-model evaluation, cross-platform GNN retraining consistency, hosted CI and full
+identity deployment. A separate [local Compose startup and browser smoke](reports/live-local-stack.json)
+passes for its declared same-timestamp synthetic fixture; general cross-partition
+event ordering remains an [open observation](docs/AUDIT.md#local-launch-observation-stream-ordering-remains-open).
+The recorded synthetic clean-checkout Make chain passed using a prebuilt local
+ML image. It does not establish clean-machine image provisioning. Full-network AMLworld
+model evaluation, complete hosted CI and full
 deployment-scale load testing remain unfinished. Local measured boundaries are
 detailed below. The
 [completion checklist](docs/DOD_CHECKLIST.md) is authoritative.
 
-Security acceptance is **failed**, not waived: the ML image still has unfixed
-distribution advisories. The public Spring upgrade passes local stack/browser
-and backend image/advisory checks, not production approval. Historical provider-credential rotation is operator-attested, not
+The [local security receipt gate](reports/security-gate.json) passes for its
+recorded inputs, including the source-verified minimal ML image. This is not
+green hosted CI or production approval. The public Spring upgrade passes local
+stack/browser and backend image/advisory checks. Historical provider-credential rotation is operator-attested, not
 independently verified. See
 [security exceptions](docs/SECURITY_EXCEPTIONS.md).
 
@@ -68,9 +72,11 @@ uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic
 
 The smoke check trains fresh seeded models and compares generated results against
 reviewed golden evidence. It is a regression check, not a banking-effectiveness
-claim. Read [data licensing](data/README.md), [security setup](docs/SECURITY_SETUP.md)
+claim. Fresh comparisons pass on reviewed Windows and Linux runtime references;
+cross-platform numerical equivalence is not claimed. Read [data licensing](data/README.md), [security setup](docs/SECURITY_SETUP.md)
 and [the runbook](docs/RUNBOOK.md) before starting services. A verified one-command
-full-stack demo is still pending UI and deployment checks.
+full-stack demo remains pending; the local Compose smoke is not clean-machine
+or production-deployment acceptance.
 
 ## Evaluation
 
@@ -150,8 +156,8 @@ their JSON reports record the identities. Do not compare them as the same worklo
 - [Model card](docs/MODEL_CARD.md), [feature contract](docs/FEATURE_CONTRACT.md), [runbook](docs/RUNBOOK.md)
 - [Threat model](docs/THREAT_MODEL.md), [privacy](docs/PRIVACY.md), [security exceptions](docs/SECURITY_EXCEPTIONS.md)
 
-Roadmap: primary topology evaluation, full-path load measurements, observability
-and hosted CI, investigator UI migration, independently reviewed deployment
+Roadmap: primary topology evaluation, deployment-scale load measurements, observability
+and hosted CI, production identity deployment, independently reviewed deployment
 security. Historical pitch documents and unsafe launchers have been retired.
 
 ## License

@@ -1,0 +1,37 @@
+{
+  "credentials_printed": false,
+  "issuer": "http://localhost:8081/realms/mulenet",
+  "profile": {
+    "tenant_edit": "admin_only",
+    "unmanaged_attributes": "disabled",
+    "users_created": false
+  },
+  "scope": "Local research identities only",
+  "tenant": "demo",
+  "users": [
+    {
+      "created": true,
+      "password_env": "MULENET_DEMO_ANALYST_PASSWORD",
+      "role": "analyst",
+      "username": "analyst"
+    },
+    {
+      "created": true,
+      "password_env": "MULENET_DEMO_SUPERVISOR_PASSWORD",
+      "role": "supervisor",
+      "username": "supervisor"
+    },
+    {
+      "created": true,
+      "password_env": "MULENET_DEMO_ADMIN_PASSWORD",
+      "role": "admin",
+      "username": "admin"
+    },
+    {
+      "created": true,
+      "password_env": "MULENET_DEMO_AUDITOR_PASSWORD",
+      "role": "auditor",
+      "username": "auditor"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "identity_provider": "http://localhost:8081",
+  "loopback_bindings": {
+    "backend": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8080"
+        }
+      ]
+    },
+    "frontend": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3000"
+        }
+      ]
+    },
+    "kafka": {},
+    "keycloak": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8081"
+        }
+      ]
+    },
+    "migrate": {},
+    "ml_service": {},
+    "postgres": {},
+    "redis": {}
+  },
+  "passed": true,
+  "public_internet_deployment": false,
+  "recorded_at": "2026-12-10T06:39:24.262972+00:00",
+  "scope": "Running local research installation; not production approval",
+  "service_count_running": 7,
+  "services": [
+    {
+      "exit_code": 0,
+      "health": null,
+      "image": "mulenet/backend:local",
+      "service": "backend",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": null,
+      "image": "mulenet/frontend:local",
+      "service": "frontend",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "healthy",
+      "image": "apache/kafka:4.4.0",
+      "service": "kafka",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": null,
+      "image": "quay.io/keycloak/keycloak:26.8.2",
+      "service": "keycloak",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": null,
+      "image": "mulenet/backend:local",
+      "service": "migrate",
+      "state": "exited"
+    },
+    {
+      "exit_code": 0,
+      "health": null,
+      "image": "mulenet/ml:local",
+      "service": "ml_service",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "healthy",
+      "image": "postgres:17.7-alpine",
+      "service": "postgres",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "healthy",
+      "image": "redis:7.4.7-alpine",
+      "service": "redis",
+      "state": "running"
+    }
+  ],
+  "serving_registry": "artifacts/drift-registry",
+  "website": "http://localhost:3000"
+}

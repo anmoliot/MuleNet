@@ -1545,6 +1545,7 @@ ruff check and ruff format --check ml_service scripts
 PASS: no findings; 83 source files formatted.
 scripts/security_gate.py
 FAIL CLOSED: only trivy-ml.json fails the local aggregate. No production approval; hosted CI and the cross-platform smoke remain separate acceptance requirements.
+```
 
 ## Phase 6 Continuation: Platform-Bound Retraining References
 
@@ -1607,7 +1608,6 @@ also found unresolved packages; no runtime migration, waiver or green-security
 claim is made from that experiment. Public Wolfi base-image downloads failed
 with HTTP 403 on the original request and one identical retry; no authentication
 or signature checks were bypassed.
-```
 
 The source commit for clean-clone acceptance remains in branch history. The
 follow-up commits retain generated acceptance evidence and checksum-triage fixes;
@@ -1619,3 +1619,98 @@ The pre-publication history refresh scanned the current code/evidence commits.
 still includes the individually classified findings. Re-running
 `scripts/security_gate.py` leaves only the ML-image advisory check failed.
 This is a failed release gate, not a scanner exclusion or production approval.
+
+## Local Live Website Request: 2026-12-10
+
+This entry covers the later request to run all services, not resumption or
+completion of the paused full-project goal. Existing code/evidence changes were
+preserved and have not been committed or pushed by this launch operation.
+
+Started the real investigator console, backend, ML service, Kafka, Postgres,
+Redis and Keycloak. The migration job completed successfully. The local-only
+override `.tools/live-compose.yml` explicitly uses the verified, evaluated
+`artifacts/drift-registry`, retains its synthetic provenance, adds restart
+policies, and uses a separate identity-data volume without altering the older
+Keycloak volume. Existing installation secrets were not overwritten or printed.
+
+WSL initially stopped after the launch client exited, taking the services down.
+A hidden Windows-launched WSL keep-alive was then started and verified alive;
+the subsequent service checks remain running. Microsoft documents that systemd
+services alone do not keep a WSL instance alive:
+https://learn.microsoft.com/windows/wsl/systemd.
+Local launcher ownership and Compose files are recorded privately in
+`.tools/live-runtime.json`.
+
+```text
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker compose -f docker-compose.yml -f docker-compose.oidc.yml -f .tools/live-compose.yml up --detach --no-build --wait --wait-timeout 240
+PASS after the keep-alive/restart correction: running states, completed migration and loopback-only bindings are recorded in reports/live-local-services.json. ML, Kafka, Redis and Postgres have no published host ports.
+Start-Process wsl.exe --user root --exec sleep infinity (PowerShell ArgumentList, WindowStyle Hidden)
+PASS: hidden keep-alive ownership verified outside the restricted process view; no system-wide WSL configuration or firewall was changed.
+/root/mulenet-verification-runtime/bin/python .tools/configure-live-users.py
+PASS: local analyst/supervisor/admin/auditor identities and admin-only tenant attributes verified; generated passwords remain in .env, not the report. Existing identities are not silently reset.
+node .tools/verify-live-website.mjs
+INITIAL CHECK FAILED: the probe treated the API's stored JSON string as an object. Inspection confirmed healthy tabular-graph decisions; the probe was corrected to use frontend/src/platform/client.mjs decisionRecord, the application's actual parser.
+SUBSEQUENT MULTI-TIMESTAMP CHECK FAILED: not every newly accepted transaction yielded its expected decisions before the check deadline. This run does not certify cross-partition event ordering; that observation remains open for investigation rather than being called resolved.
+PASS for the explicitly declared same-timestamp synthetic fixture: real PKCE login, accepted ingestion, matching new transaction IDs, healthy ML decisions, authenticated event stream, visible decision detail/evidence graph, desktop/mobile screenshots and no uncaught browser errors. Unauthorized decisions and the disabled demo seed route are rejected. Exact observed values are in reports/live-local-stack.json; no model-effectiveness or latency claim is made from this smoke.
+Windows Invoke-WebRequest http://localhost:3000/api/health (outside restricted tool network)
+PASS: the user-facing Windows URL reaches the frontend proxy and actual backend health endpoint.
+/root/mulenet-verification-runtime/bin/python .tools/record-live-runtime.py --keep-alive-windows-pid <verified owned PID>
+PASS: actual service states and private-only bindings recorded without container environment values or credentials.
+```
+
+Live local URL: http://localhost:3000. This is not a public internet deployment,
+does not operate real bank accounts and remains clearly marked research/synthetic.
+Read the generated [browser/data-flow receipt](../reports/live-local-stack.json),
+[service-state receipt](../reports/live-local-services.json) and
+[non-secret identity receipt](../reports/live-local-users.json).
+
+## Phase 5 Continuation: Current Minimal Runtime Acceptance (2026-12-11)
+
+Files changed: the ML Dockerfile and generated OS inventory lock; hardened
+Testcontainers ML configuration; image verifier and negative gate tests; CI's
+actual-image smoke; generated image/SBOM/scan, Python and stack/browser receipts;
+README, security ledger, runbook, decisions and checklist. The public preview
+and protected local stack were preserved. No credentials or auth controls were
+weakened, and no vulnerability exception was added.
+
+The former Debian image finding is closed for the measured project-built Wolfi
+image, not for every possible future image. The retained candidate/inventory
+collection reports are explicitly not substituted for current-source acceptance.
+Existing generated real-stack/browser receipts match the current source; their
+execution dates and synthetic scope remain visible. The local aggregate is not
+a hosted CI result or production approval.
+
+Commands and observed output summaries (Windows uses the existing locked
+`.tools/runtime/Scripts/python.exe`; the full suite uses the existing frozen
+Linux runtime with process-local trust for this exact checkout):
+
+```text
+python scripts/verify_ml_image.py --wsl
+PASS: actual network-isolated, non-root, read-only image; dropped capabilities, no-new-privileges, imports, copied-source hashes and reviewed OS lock verified in reports/ml-image.json.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/reports:/reports -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --timeout 30m --scanners vuln --format json --output /reports/trivy-ml.json --exit-code 1 mulenet/ml:local
+PASS: advisory database downloaded successfully; actual image scanned without severity exclusions or an ignore file. Raw result is reports/trivy-ml.json.
+python -m pytest ml_service/tests/test_ml_image.py ml_service/tests/test_security_tools.py -q
+PASS: targeted inventory, runtime identity, copied-source and fail-closed gate regression checks.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet /root/mulenet-verification-runtime/bin/python scripts/record_tests.py --phase security-python --coverage
+PASS: complete suite, no failures/skips; unchanged-source and per-module coverage gates pass. Measured outcomes and warnings are retained in reports/security-python-tests.json. Deprecated dependency APIs remain warnings, not hidden skips.
+python -m ruff check ml_service scripts
+python -m ruff format --check ml_service scripts
+python -m mypy
+PASS: lint, formatting and strict core typing.
+python scripts/render_readme_metrics.py --check
+python scripts/check_repo_hygiene.py
+PASS: measured tables unchanged and README/link/retired-path checks pass.
+python scripts/security_gate.py
+PASS: local receipt aggregate; source freshness, same-image identity and unresolved-finding checks remain enforced. No production approval.
+git diff --check
+PASS: no whitespace errors; existing checkout line-ending warnings remain visible.
+```
+
+Claims corrected: README no longer calls the accepted current ML image an
+unresolved Debian finding. Clean-machine reproduction is explicitly still open:
+the earlier clean-clone receipt reused a local image and selected its test model.
+The historical successful Make receipt is preserved without inflating its scope.
+Local Compose startup is documented only for its same-timestamp synthetic smoke;
+the cross-partition ordering observation remains open. Full-network AMLworld,
+fresh clean-machine provisioning, hosted CI and production deployment are not
+completed by this checkpoint.

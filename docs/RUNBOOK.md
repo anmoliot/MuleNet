@@ -25,6 +25,12 @@ The Java test recorder requires Docker, Maven, Java and the locally built ML
 image. Use --wsl only on Windows with the documented WSL toolchain. Mocked unit
 tests do not establish running full-stack acceptance.
 
+The retained clean-checkout receipt started from clean source and a fresh Python
+environment, but reused a prebuilt local ML image and explicitly selected its
+test bundle. Do not infer automatic image/model provisioning or a clean-machine
+build from it. Current Make acceptance must cover those prerequisites before
+that broader checklist item can be closed.
+
 ### Retraining References
 
 The smoke comparison selects the reviewed operating-system/architecture reference
@@ -52,6 +58,38 @@ under `reports/runs`; their exact hashes, distinct execution identifiers, runtim
 recipe and bit-identical measurements are verified before every comparison.
 Do not regenerate references just to accept an unexplained regression. CI uses
 comparison only; it does not collect or update references.
+
+### ML Runtime Verification
+
+The ML Dockerfile installs public, signed Wolfi packages into an empty root in
+a builder stage. The final image contains that root, the locked Python wheels
+and application source, not the Debian/Alpine builders or their tooling. The
+signing key's pinned fingerprint and package signatures must verify; missing
+versions fail the build. No private image repository is required. This is a
+project-built runtime, not a commercial support or production-security claim.
+
+```sh
+docker build -f ml_service/Dockerfile -t mulenet/ml:local .
+python scripts/verify_ml_image.py
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --timeout 30m --format cyclonedx --output /reports/sbom-ml-image.json mulenet/ml:local
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --timeout 30m --scanners vuln --format json --output /reports/trivy-ml.json --exit-code 1 mulenet/ml:local
+```
+
+Use the locked host Python runtime for the recorder; on Windows pass `--wsl`
+to access Docker in WSL. The recorder checks the actual container's unprivileged
+identity, read-only application root, dropped capabilities, no-new-privileges,
+network isolation, absent shell/package tools, imports, installed OS pins and
+copied source hashes. Its generated receipt is not an HTTP or model benchmark;
+run the full Java integration/browser suite separately with the same image.
+
+OS package maintenance is deliberate: build an isolated reviewed candidate
+against the public signed repository, then record its installed inventory with
+`python scripts/verify_ml_image.py --image mulenet/ml:review-candidate --write-runtime-lock --replace-reviewed-lock --out reports/runs/runtime-inventory-review.json`.
+This collection mode explicitly reports `pass=false` and cannot satisfy the
+security gate. Review the exact package changes, rebuild the primary image with
+the generated pins, rerun smoke/integration/scan acceptance, and commit the lock
+and receipts together. Do not remove package metadata, ignore advisories or
+reuse an older scan after a failed database download.
 
 ### Browser Runtime on Windows/WSL
 

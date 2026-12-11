@@ -109,6 +109,14 @@
       "status": "passed"
     },
     {
+      "name": "test_os_inventory_is_complete_deterministic_and_rejects_unsafe_pins",
+      "status": "passed"
+    },
+    {
+      "name": "test_ml_image_acceptance_binds_os_source_identity_and_runtime_restrictions",
+      "status": "passed"
+    },
+    {
       "name": "test_real_gnn_uses_edges_and_exports_dynamic_shapes",
       "status": "passed"
     },
@@ -246,6 +254,10 @@
     },
     {
       "name": "test_security_receipts_fail_closed_for_missing_and_vulnerable_scans",
+      "status": "passed"
+    },
+    {
+      "name": "test_ml_scan_requires_current_matching_hardened_image",
       "status": "passed"
     },
     {
@@ -7630,7 +7642,7 @@
       "branch_coverage": true,
       "format": 3,
       "show_contexts": false,
-      "timestamp": "2026-12-09T13:58:05.438236",
+      "timestamp": "2026-12-11T11:34:00.680288",
       "version": "7.17.5"
     },
     "totals": {
@@ -7664,7 +7676,7 @@
   },
   "exit_code": 0,
   "failed": 0,
-  "passed": 80,
+  "passed": 83,
   "phase": "security-python",
   "skipped": 0,
   "source_sha256": {
@@ -7715,12 +7727,13 @@
     "ml_service/tests/test_features_parity.py": "42dadbd1b835ea1bbcec28f635a922235f0481270c28bc4c9b18e3382b9564d4",
     "ml_service/tests/test_feedback.py": "f15cce8dc0e81fdda5bee87178355e28ca35462d357e3cc8ef0aed5701e48bbe",
     "ml_service/tests/test_live_drift.py": "f824049ada312071ac350a43d88b4076ce693294654d7f8c4f9652b0eff4e1ba",
+    "ml_service/tests/test_ml_image.py": "ac9cd02a6d983a46c852574f4ddaa1683a8362cc4876fc9901f04559b117b990",
     "ml_service/tests/test_models.py": "83d113316d44135992edfe181b37767464287c343f7aaeaeed173fe46cc626fa",
     "ml_service/tests/test_pipeline_benchmark.py": "37fca019ffc6b85044dfc22d95d2a594e4e52ef1076d57b994eaf7aa47317898",
     "ml_service/tests/test_platform_tools.py": "0d46e47b972278374e277c068c5ee7e73018dbb9ba32c9d4765189aad4a47bd3",
     "ml_service/tests/test_reproducibility.py": "cbbb54c33daa7351bd628f52746b6b0882aa17b2f7f43bfc463caa1049c46f3b",
     "ml_service/tests/test_reproduction_commands.py": "74347679b5e2cb8111512fcf1ff75fedd114b49a432e12f553171f71d5feef10",
-    "ml_service/tests/test_security_tools.py": "3764b02ec51813986d294e4961dad25db89b48045eb4d1c33eb528adaf91be5f",
+    "ml_service/tests/test_security_tools.py": "d2104f817f645993c9d385b63c2eeaf598e616f0d09c8dd946096269c3a5fd52",
     "ml_service/tests/test_serving.py": "55b2fc13b0c2a6f6978139b2c8f140dc4cfdd90e0114237e6bf5a1113ee1a8b7",
     "ml_service/tests/test_splits_no_leakage.py": "da22cb49ea155d89711fc267c2f1c979fed49454fcaab76455a205f8b2f830b2",
     "ml_service/training/build_dataset.py": "0bb9173e4b37c9b99dc77169b39977ac804a2dfb55b329f607f0fda52da15050",
@@ -7753,13 +7766,14 @@
     "scripts/record_tests.py": "08ae77c3447b5366043ac675b9941d2b5712c766037b6e702fd9fa5f46328094",
     "scripts/render_readme_metrics.py": "c8179771e68e2de0a0a6d763946cc2f2ccd33c4bc494776eee9f4213da7690a8",
     "scripts/reproduce.py": "e3226d01e889d736df5938c1b6e7ab454dd5ce163a471550928ced3a0f17aed8",
-    "scripts/security_gate.py": "da3865ba3056472822777cb7bccec50aadd85361e0f417d41a77e8c6a6fd3834",
+    "scripts/security_gate.py": "ee7cc8198c83af573e077cb8295cc678e51bb6b3d173e8ecc85acb0eba4a2f61",
     "scripts/triage_secrets.py": "389377cbdc3c5359e5d0b63b8c0481d042a77950a4c244ac5cd0307a5b237323",
     "scripts/verify_audit.py": "b015c8eb5ec2dca853bb39799fe5dc933b2ae95bed1fb37c7207600b6b7f203f",
     "scripts/verify_data_foundation.py": "b0f3fba9649ad613d1b20de1cf656324de3fd52370798c658d0ba1d55b65bc23",
     "scripts/verify_drift.py": "d1aa4f18d1a6503aa15e6c671175346900c656cc4342047a7b77175f42f22817",
     "scripts/verify_evaluation.py": "abe4fd6d4b18cfc4200d5e3751872b4dca14a182f789568de9a99d35b8c33b5e",
     "scripts/verify_frontend_image.py": "82b17838386eb0c6f96b2d1b208709dff7916c9e0a94b834dcb0f7e0c9b7169f",
+    "scripts/verify_ml_image.py": "c39252c274a0cbdc529389e4e2db323b0122264334c969eeedd3b3fd62b1880f",
     "uv.lock": "afe7c5432dfd94c304faded6d2dfd583bb7abb4f69a07b1ceec639a582759f12"
   },
   "source_unchanged_during_run": true

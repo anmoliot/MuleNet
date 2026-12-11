@@ -4,8 +4,8 @@
   "authentication": "oidc",
   "frontend_surface": "manifest-verified Nginx image",
   "browser": {
-    "startTime": "2026-12-08T09:15:10.758Z",
-    "duration": 17624.350000000002,
+    "startTime": "2026-12-09T16:52:17.425Z",
+    "duration": 22327.353000000003,
     "expected": 6,
     "skipped": 0,
     "unexpected": 0,

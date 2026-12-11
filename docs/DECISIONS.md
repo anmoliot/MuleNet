@@ -221,3 +221,9 @@ Status: Implemented; local and hosted acceptance must be evidenced separately.
 Context: Repeated Linux measurements agree exactly but differ from the Windows reference, consistent with https://docs.pytorch.org/docs/2.14/notes/randomness.html.
 Decision: Generate platform references only from independent, unchanged-source, bit-identical runs; bind them to normalized recipe hashes and exact runtime versions, and apply the strict default to every metric.
 Consequence: Preserve legacy differences; collection is not acceptance, missing/mismatched references fail without fallback, and new source/runtime baselines require explicit review; cross-platform numerical equivalence is not claimed.
+
+## ADR-037: Assemble a Signed, Minimal ML Runtime
+Status: Current-source hardened-image, real-stack/browser and unsuppressed scan checks pass locally; hosted verification remains separate.
+Context: Updated Debian ML images retain unresolved vendor advisories; a public prebuilt Wolfi image download failed and the Ubuntu candidate also retained findings.
+Decision: Assemble an empty runtime root from public signature-verified Wolfi packages with a fingerprint-pinned signing key, exact OS inventory pins and frozen Python wheels; retain package metadata and no build tools in the final scratch image.
+Consequence: This is a project-built runtime, not a vendor support contract; require copied-source/OS-lock identity smoke, complete real-stack tests and same-image scans, and review explicit lock refreshes without vulnerability suppressions.

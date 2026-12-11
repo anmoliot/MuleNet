@@ -7,3 +7,4 @@
 Dockerfile text eol=lf
 *.json text eol=lf
 *.md text eol=lf
+ml_service/runtime-packages.lock text eol=lf

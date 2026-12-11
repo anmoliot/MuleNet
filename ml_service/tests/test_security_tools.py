@@ -63,6 +63,69 @@ def test_security_receipts_fail_closed_for_missing_and_vulnerable_scans(tmp_path
     assert gate.assess(tmp_path)["checks"]["trivy-ml.json"] == "missing_or_invalid"
 
 
+def test_ml_scan_requires_current_matching_hardened_image(tmp_path, monkeypatch):
+    gate = module("security_gate")
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    current = {}
+    for name in (
+        "ml_service/serving.py",
+        "ml_service/Dockerfile",
+        "ml_service/runtime-packages.lock",
+        "uv.lock",
+        "pyproject.toml",
+    ):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("fixture")
+        current[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    scan = {"ArtifactName": "mulenet/ml:local", "Metadata": {"ImageID": "image"}, "Results": [{"Vulnerabilities": []}]}
+    target = tmp_path / "trivy-ml.json"
+    target.write_text(json.dumps(scan))
+    assert gate.assess(tmp_path)["checks"]["trivy-ml.json"] == "missing_or_invalid"
+    smoke = dict.fromkeys(
+        (
+            "pass",
+            "source_unchanged_during_run",
+            "read_only_verified",
+            "tools_absent",
+            "imports_verified",
+            "no_new_privileges",
+        ),
+        True,
+    )
+    smoke.update(
+        {
+            "uid": 10001,
+            "gid": 10001,
+            "network": "none",
+            "capabilities_dropped": "ALL",
+            "image": "mulenet/ml:local",
+            "image_id": "image",
+            "source_sha256": current,
+            "copied_source_sha256": current,
+            "lock_sha256": current["ml_service/runtime-packages.lock"],
+        }
+    )
+    receipt = tmp_path / "ml-image.json"
+    receipt.write_text(json.dumps(smoke))
+    assert gate.assess(tmp_path)["checks"]["trivy-ml.json"] == "passed"
+    for key, value in (
+        ("pass", False),
+        ("source_unchanged_during_run", False),
+        ("image_id", "other"),
+        ("uid", 0),
+        ("network", "bridge"),
+        ("no_new_privileges", False),
+        ("copied_source_sha256", {}),
+        ("lock_sha256", "changed"),
+    ):
+        receipt.write_text(json.dumps(dict(smoke, **{key: value})))
+        assert gate.assess(tmp_path)["checks"]["trivy-ml.json"] == "failed"
+    receipt.write_text(json.dumps(smoke))
+    (tmp_path / "ml_service/serving.py").write_text("changed")
+    assert gate.assess(tmp_path)["checks"]["trivy-ml.json"] == "failed"
+
+
 def test_platform_gate_rejects_passing_unit_only_receipt(tmp_path, monkeypatch):
     gate = module("security_gate")
     monkeypatch.setattr(gate, "ROOT", tmp_path)

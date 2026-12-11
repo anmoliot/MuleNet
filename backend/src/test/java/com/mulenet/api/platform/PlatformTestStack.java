@@ -29,6 +29,10 @@ abstract class PlatformTestStack {
     @Container static GenericContainer<?> redis = new GenericContainer<>("redis:7.4.7-alpine").withExposedPorts(6379).withNetwork(NETWORK).withNetworkAliases("redis");
     @Container static GenericContainer<?> ml = new GenericContainer<>(System.getenv().getOrDefault("MULENET_ML_TEST_IMAGE", "mulenet/ml:local"))
         .withNetwork(NETWORK).dependsOn(redis).withExposedPorts(8000)
+        .withCreateContainerCmdModifier(command -> command.getHostConfig()
+            .withReadonlyRootfs(true).withTmpFs(Map.of("/tmp", "rw,noexec,nosuid,size=256m"))
+            .withCapDrop(com.github.dockerjava.api.model.Capability.ALL)
+            .withSecurityOpts(List.of("no-new-privileges:true")))
         .withFileSystemBind(Path.of(System.getenv().getOrDefault("MULENET_TEST_MODEL_DIR", "../artifacts/demo-temporal-v3")).toAbsolutePath().normalize().toString(), "/models", BindMode.READ_ONLY)
         .withEnv("MULENET_MODEL_DIR", "/models").withEnv("MULENET_ALLOW_SYNTHETIC", "true")
         .withEnv("MULENET_SERVICE_SECRET", SERVICE_SECRET).withEnv("MULENET_REDIS_URL", "redis://redis:6379/0")

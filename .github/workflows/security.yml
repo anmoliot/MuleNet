@@ -17,6 +17,7 @@ jobs:
         working-directory: backend
         shell: bash
         run: |
+          rm -f ../reports/dependency-check-report.json ../reports/sbom-backend.json
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           mvn -B -ntp cyclonedx:makeAggregateBom
@@ -45,9 +46,13 @@ jobs:
         env:
           SERVICE: ${{ matrix.service }}
         run: |
+          rm -f "reports/trivy-$SERVICE.json" "reports/sbom-$SERVICE-image.json" "reports/$SERVICE-image.json"
           dockerfile=backend/Dockerfile
           if test "$SERVICE" = ml; then dockerfile=ml_service/Dockerfile; fi
           docker build --build-arg OS_PATCH_EPOCH="$(date -u +%F)" -f "$dockerfile" -t "mulenet/$SERVICE:local" .
+      - name: Verify minimal ML runtime and exact copied source
+        if: matrix.service == 'ml'
+        run: python3 scripts/verify_ml_image.py
       - name: Generate image SBOM and scan every severity
         shell: bash
         env:
@@ -66,6 +71,7 @@ jobs:
           path: |
             reports/trivy-${{ matrix.service }}.json
             reports/sbom-${{ matrix.service }}-image.json
+            reports/${{ matrix.service }}-image.json
           if-no-files-found: error
   source-and-dependencies:
     runs-on: ubuntu-24.04

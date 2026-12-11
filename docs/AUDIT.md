@@ -156,3 +156,20 @@ baseline evidence above. Passing local tests do not imply production approval.
 | WF-05 | P1 | A fresh npm audit found the Windows batch-spawn advisory in transitive cross-spawn. Generated `frontend/package-lock.json:1792` now resolves `cross-spawn-7.1.2.tgz`. | Closed locally: [npm audit](../reports/npm-audit.json), lint and patched-lockfile browser verification pass; [maintainer advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). |
 | WF-06 | P2 | The prior default CORS origins omitted Vite's configured port. Current `backend/src/main/resources/application-platform.properties:12` and `.env.example:28` explicitly include `http://localhost:5180,http://127.0.0.1:5180`; the realm registers exact callback/logout paths, not wildcard redirects. `docker-compose.oidc.yml:21` supplies the same browser-visible issuer origin to Nginx's CSP. | Configuration mismatch closed locally: config-parity tests and Compose validation pass. [Real Keycloak/Nginx acceptance](../reports/frontend-oidc.json) verifies callbacks, CSP, roles, logout and callback-state rejection on exact fixture origins. Full Compose startup and existing-realm migration remain open; the fixture is not that acceptance. |
 | WF-07 | P1 | An explicit client-scope list without `basic` produced signed access tokens with no subject; the backend correctly rejected them as `Missing identity contract`. Current `KeycloakRealm.json:19` includes `"basic"` in `defaultClientScopes`. `frontend/src/platform/auth.mjs:41` registers `post_logout_redirect_uri` and validates the logout callback through the SDK. | Closed for fresh local imports: [OIDC Java receipt](../reports/oidc-java-tests.json) and [browser receipt](../reports/frontend-oidc.json) pass with real PKCE tokens and strict subject/issuer/audience checks retained. Existing realms require an explicit operator client update; production identity acceptance remains open. |
+
+### Local Launch Observation: Stream Ordering Remains Open
+
+The local-site probe's multi-timestamp fan-in batch did not produce all expected
+new decisions within its deadline. The exact rejection cause was not established
+by that probe and must not be called fixed. Relevant code evidence is
+`PlatformService.java:129`: `if (ts < watermark) throw new IllegalArgumentException`
+with the message `Late event requires explicit historical replay, not an altered online snapshot`.
+Ingestion partitions by source-account key, while the watermark is held per
+tenant. These different ordering domains require explicit investigation and a
+dedicated regression test before claiming general cross-partition live-stream
+acceptance. This is a Phase 4 follow-up, not a weakened security or leakage gate.
+
+The subsequent [local website smoke](../reports/live-local-stack.json) explicitly
+uses same-timestamp synthetic transactions and verifies their actual accepted
+IDs through the complete healthy path. It proves a usable local research site,
+not a resolution of the preceding ordering observation or production readiness.

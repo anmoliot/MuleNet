@@ -1,0 +1,23 @@
+{
+  "website": "http://localhost:3000",
+  "authentication": "Keycloak OIDC authorization code + PKCE",
+  "data_provenance": "synthetic",
+  "passed": true,
+  "ingestion_status": 202,
+  "decisions_observed": 12,
+  "degraded_decisions": 0,
+  "model_versions": [
+    "ef1a63163a91d92e"
+  ],
+  "authenticated_event_stream": true,
+  "evidence_graph_nodes": 7,
+  "unauthorized_decisions_status": 401,
+  "disabled_demo_seed_status": 403,
+  "browser_errors": [],
+  "screenshots": [
+    ".tools/live-website/desktop.png",
+    ".tools/live-website/decision.png",
+    ".tools/live-website/mobile.png"
+  ],
+  "scope": "Actual local Compose UI to OIDC, ingestion, Kafka, ML, database and authenticated stream; synthetic same-timestamp transactions only, not cross-partition event-ordering certification"
+}
