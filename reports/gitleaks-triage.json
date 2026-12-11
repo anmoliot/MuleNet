@@ -2,6 +2,22 @@
   "current_control": "Legacy signer removed; independent generated per-install signing keys required; old IDP users must be revoked by existing operators",
   "findings": [
     {
+      "Commit": "2fdd1fe62a2e9105ff5336de94f600941f49bb16",
+      "File": "reports/ml-image.json",
+      "Fingerprint": "2fdd1fe62a2e9105ff5336de94f600941f49bb16:reports/ml-image.json:generic-api-key:18",
+      "RuleID": "generic-api-key",
+      "StartLine": 18,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
+      "Commit": "2fdd1fe62a2e9105ff5336de94f600941f49bb16",
+      "File": "reports/ml-image.json",
+      "Fingerprint": "2fdd1fe62a2e9105ff5336de94f600941f49bb16:reports/ml-image.json:generic-api-key:123",
+      "RuleID": "generic-api-key",
+      "StartLine": 123,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
       "Commit": "c42792a0ea2ccf7a8411bb98f9829771b265bd3b",
       "File": "reports/pipeline-bench-tests.json",
       "Fingerprint": "c42792a0ea2ccf7a8411bb98f9829771b265bd3b:reports/pipeline-bench-tests.json:generic-api-key:59",
@@ -163,18 +179,18 @@
     },
     {
       "Commit": "40bc454da284b3808a7addacfb52dac4f127c627",
-      "File": "reports/frontend-unit-tests.json",
-      "Fingerprint": "40bc454da284b3808a7addacfb52dac4f127c627:reports/frontend-unit-tests.json:generic-api-key:39",
-      "RuleID": "generic-api-key",
-      "StartLine": 39,
-      "status": "verified_source_checksum_false_positive"
-    },
-    {
-      "Commit": "40bc454da284b3808a7addacfb52dac4f127c627",
       "File": "reports/frontend-oidc.json",
       "Fingerprint": "40bc454da284b3808a7addacfb52dac4f127c627:reports/frontend-oidc.json:generic-api-key:28",
       "RuleID": "generic-api-key",
       "StartLine": 28,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
+      "Commit": "40bc454da284b3808a7addacfb52dac4f127c627",
+      "File": "reports/frontend-unit-tests.json",
+      "Fingerprint": "40bc454da284b3808a7addacfb52dac4f127c627:reports/frontend-unit-tests.json:generic-api-key:39",
+      "RuleID": "generic-api-key",
+      "StartLine": 39,
       "status": "verified_source_checksum_false_positive"
     },
     {
@@ -307,18 +323,18 @@
     },
     {
       "Commit": "024f3c893bf77154b2470ba5b989e72154a524a2",
-      "File": "reports/frontend-platform.json",
-      "Fingerprint": "024f3c893bf77154b2470ba5b989e72154a524a2:reports/frontend-platform.json:generic-api-key:21",
-      "RuleID": "generic-api-key",
-      "StartLine": 21,
-      "status": "verified_source_checksum_false_positive"
-    },
-    {
-      "Commit": "024f3c893bf77154b2470ba5b989e72154a524a2",
       "File": "reports/frontend-unit-tests.json",
       "Fingerprint": "024f3c893bf77154b2470ba5b989e72154a524a2:reports/frontend-unit-tests.json:generic-api-key:31",
       "RuleID": "generic-api-key",
       "StartLine": 31,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
+      "Commit": "024f3c893bf77154b2470ba5b989e72154a524a2",
+      "File": "reports/frontend-platform.json",
+      "Fingerprint": "024f3c893bf77154b2470ba5b989e72154a524a2:reports/frontend-platform.json:generic-api-key:21",
+      "RuleID": "generic-api-key",
+      "StartLine": 21,
       "status": "verified_source_checksum_false_positive"
     },
     {
@@ -635,6 +651,38 @@
     },
     {
       "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
+      "File": "reports/platform-python-tests.json",
+      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:177",
+      "RuleID": "generic-api-key",
+      "StartLine": 177,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
+      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
+      "File": "reports/platform-python-tests.json",
+      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:230",
+      "RuleID": "generic-api-key",
+      "StartLine": 230,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
+      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
+      "File": "reports/platform-python-tests.json",
+      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:234",
+      "RuleID": "generic-api-key",
+      "StartLine": 234,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
+      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
+      "File": "reports/platform-python-tests.json",
+      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:236",
+      "RuleID": "generic-api-key",
+      "StartLine": 236,
+      "status": "verified_source_checksum_false_positive"
+    },
+    {
+      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
       "File": "reports/platform-tests.json",
       "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-tests.json:generic-api-key:45",
       "RuleID": "generic-api-key",
@@ -679,38 +727,6 @@
       "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-tests.json:generic-api-key:135",
       "RuleID": "generic-api-key",
       "StartLine": 135,
-      "status": "verified_source_checksum_false_positive"
-    },
-    {
-      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
-      "File": "reports/platform-python-tests.json",
-      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:177",
-      "RuleID": "generic-api-key",
-      "StartLine": 177,
-      "status": "verified_source_checksum_false_positive"
-    },
-    {
-      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
-      "File": "reports/platform-python-tests.json",
-      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:230",
-      "RuleID": "generic-api-key",
-      "StartLine": 230,
-      "status": "verified_source_checksum_false_positive"
-    },
-    {
-      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
-      "File": "reports/platform-python-tests.json",
-      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:234",
-      "RuleID": "generic-api-key",
-      "StartLine": 234,
-      "status": "verified_source_checksum_false_positive"
-    },
-    {
-      "Commit": "93c4fab467c79151190e4dc37690460152a65f1b",
-      "File": "reports/platform-python-tests.json",
-      "Fingerprint": "93c4fab467c79151190e4dc37690460152a65f1b:reports/platform-python-tests.json:generic-api-key:236",
-      "RuleID": "generic-api-key",
-      "StartLine": 236,
       "status": "verified_source_checksum_false_positive"
     },
     {
@@ -763,7 +779,7 @@
     }
   ],
   "history_rewritten": false,
-  "input_sha256": "54dcb57fbe0cc901df1caac00ae045546bb3cd20a39f4dd856f06ccaa5a3893f",
+  "input_sha256": "a266d6d492dde7de40c6b18f5ced8412aab1b0f082fe166efb78ade341d2a5c6",
   "provider_credential_rotation": {
     "attested_by_operator": true,
     "evidence_kind": "operator_attestation_not_independent_provider_verification",

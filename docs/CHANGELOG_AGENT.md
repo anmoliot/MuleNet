@@ -1714,3 +1714,17 @@ Local Compose startup is documented only for its same-timestamp synthetic smoke;
 the cross-partition ordering observation remains open. Full-network AMLworld,
 fresh clean-machine provisioning, hosted CI and production deployment are not
 completed by this checkpoint.
+
+Publication evidence: implementation commit
+`2fdd1fe62a2e9105ff5336de94f600941f49bb16` was scanned before publication.
+The following evidence-only checkpoint preserves the generated scan and its
+triage; it does not rewrite or amend the scanned implementation commit.
+
+```text
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker run --rm -v /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet:/repo:ro -v /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/reports:/reports zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --log-opts=--all --redact --report-format json --report-path /reports/gitleaks-history.json
+FINDINGS RETAINED: scanner completed with its findings status, not a clean raw scan; redacted historical fingerprints and generated-checksum findings remain in reports/gitleaks-history.json.
+python scripts/triage_secrets.py
+PASS: no untriaged findings; historical rotation is operator-attested and source checksums are verified against actual Git blobs. No new exemption added.
+python scripts/security_gate.py
+PASS: refreshed history and triage hashes bound into the local aggregate. Hosted security/verification still require their own successful executions.
+```
