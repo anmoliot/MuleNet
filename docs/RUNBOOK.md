@@ -25,11 +25,12 @@ The Java test recorder requires Docker, Maven, Java and the locally built ML
 image. Use --wsl only on Windows with the documented WSL toolchain. Mocked unit
 tests do not establish running full-stack acceptance.
 
-The retained clean-checkout receipt started from clean source and a fresh Python
-environment, but reused a prebuilt local ML image and explicitly selected its
-test bundle. Do not infer automatic image/model provisioning or a clean-machine
-build from it. Current Make acceptance must cover those prerequisites before
-that broader checklist item can be closed.
+The current clean-checkout receipt starts from clean source and a fresh Python
+environment, trains its own candidates and automatically builds/source-verifies
+its run-specific ML image. The earlier receipt, retained in Git history, reused
+a prebuilt image and an explicit test-bundle override; that narrower historical
+result must not be used to certify provisioning. Neither run certifies a
+pristine OS or production deployment.
 
 ### Fresh-Checkout Provisioning Check
 

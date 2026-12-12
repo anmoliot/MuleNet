@@ -318,6 +318,8 @@ def test_checksum_paths_and_ancestor_proof_remain_cryptographically_bound(monkey
     for receipt_path, source_path in (
         ("reports/frontend-platform.json", "src/fixture.js"),
         ("reports/frontend-unit-tests.json", "frontend\\src\\fixture.js"),
+        ("reports/runs/clean-fixture/frontend-platform.json", "src/fixture.js"),
+        ("reports/runs/clean-fixture/platform-tests.json", "frontend/src/fixture.js"),
     ):
         receipt = json.dumps({"source_sha256": {source_path: digest}}, indent=2).encode()
         line = next(i for i, value in enumerate(receipt.decode().splitlines(), 1) if digest in value)
@@ -332,6 +334,15 @@ def test_checksum_paths_and_ancestor_proof_remain_cryptographically_bound(monkey
         monkeypatch.setattr(triage, "source_versions", lambda _commit, _path: ["b" * 40])
         finding = {"RuleID": "generic-api-key", "File": receipt_path, "Commit": "a" * 40, "StartLine": line}
         assert triage.checksum_finding(finding)
+        for invalid in (
+            "/reports/platform-tests.json",
+            "reports/runs/../platform-tests.json",
+            "reports/runs/.hidden/platform-tests.json",
+            "reports/runs/fixture/extra/platform-tests.json",
+            "reports/archive/platform-tests.json",
+        ):
+            assert not triage.checksum_finding(finding | {"File": invalid})
+        assert not triage.checksum_finding(finding | {"RuleID": "deployment-literal-secret"})
         monkeypatch.setattr(triage, "source_versions", lambda _commit, _path: [])
         assert not triage.checksum_finding(finding)
 

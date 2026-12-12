@@ -26,6 +26,13 @@ global exception for anything resembling a hash.
 See the raw redacted history scan and generated triage report. No unredacted
 secret is copied into this ledger or public report.
 
+The same Git-blob proof also covers canonical `reports/runs/<run-id>/*.json`
+receipts, using the reproduction command's bounded run-identifier syntax. No
+directory is excluded from scanning. Traversal, arbitrary/deeper directories,
+non-checksum rules and unverifiable values remain blocking; a run folder or a
+hash-shaped value alone never earns a disposition. This triage grants no test
+credit and does not make an older receipt current.
+
 ## Runtime Dependency Remediation
 
 The first locked-runtime audit found JWT and build-tool vulnerabilities. Updating

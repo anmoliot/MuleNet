@@ -18,16 +18,21 @@ These use synthetic transactions and ephemeral test users, not a production
 identity deployment. A separate [local Compose startup and browser smoke](reports/live-local-stack.json)
 passes for its declared same-timestamp synthetic fixture; general cross-partition
 event ordering remains an [open observation](docs/AUDIT.md#local-launch-observation-stream-ordering-remains-open).
-The recorded synthetic clean-checkout Make chain passed using a prebuilt local
-ML image. It does not establish clean-machine image provisioning. Full-network AMLworld
-model evaluation, complete hosted CI and full
+The recorded [synthetic clean-checkout Make chain](reports/clean-checkout.json)
+passes with fresh candidates and an automatically built, source-verified ML
+image; inherited test-model/image overrides are rejected. Host toolchains and
+vendor caches are prerequisites, not a pristine-machine certification.
+Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/48777553835)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/48777553704)
+passed for the published security checkpoint; later source changes require their
+own checks. Full-network AMLworld model evaluation and full
 deployment-scale load testing remain unfinished. Local measured boundaries are
 detailed below. The
 [completion checklist](docs/DOD_CHECKLIST.md) is authoritative.
 
 The [local security receipt gate](reports/security-gate.json) passes for its
 recorded inputs, including the source-verified minimal ML image. This is not
-green hosted CI or production approval. The public Spring upgrade passes local
+production approval or acceptance of untested later source. The public Spring upgrade passes local
 stack/browser and backend image/advisory checks. Historical provider-credential rotation is operator-attested, not
 independently verified. See
 [security exceptions](docs/SECURITY_EXCEPTIONS.md).
@@ -121,10 +126,10 @@ Actual-network local stack; individual request timings with 95% bootstrap interv
 
 | Boundary | Load | Requests | Concurrency | p50 | p95 | p99 |
 |---|---|---:|---:|---|---|---|
-| ML HTTP | steady | 100 | 1 | 24.5986 [24.1152, 25.2300] | 28.5720 [27.8057, 30.7637] | 31.3102 [28.5384, 31.9841] |
-| ML HTTP | burst | 100 | 8 | 162.6566 [160.7068, 166.3449] | 215.1941 [190.4503, 221.8485] | 222.1399 [215.2487, 223.4268] |
-| Kafka producer-to-SSE | steady | 100 | 1 | 251.7098 [251.5706, 251.8640] | 253.1854 [252.7335, 253.6400] | 253.8888 [253.1807, 259.1312] |
-| Kafka producer-to-SSE | burst | 100 | 8 | 760.0919 [758.6670, 760.8117] | 767.8028 [763.6000, 769.6972] | 770.4035 [767.8019, 770.4285] |
+| ML HTTP | steady | 100 | 1 | 26.1263 [25.6209, 26.7823] | 30.1936 [29.9354, 31.9153] | 32.3468 [30.1739, 32.4770] |
+| ML HTTP | burst | 100 | 8 | 188.4469 [182.1583, 195.8399] | 388.0285 [257.7680, 408.5461] | 413.2195 [388.0872, 476.7984] |
+| Kafka producer-to-SSE | steady | 100 | 1 | 251.6959 [251.5626, 251.8362] | 252.8839 [252.3932, 253.0891] | 253.2366 [252.8806, 253.4656] |
+| Kafka producer-to-SSE | burst | 100 | 8 | 764.0282 [763.4072, 765.2040] | 1022.3451 [1018.6013, 1025.8914] | 1027.0198 [1022.3733, 1027.1196] |
 
 Synthetic hot-account traffic on one local stack, not a production SLO. The neural path was not selected or measured.
 Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.

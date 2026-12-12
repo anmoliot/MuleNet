@@ -221,6 +221,14 @@
       "status": "passed"
     },
     {
+      "name": "test_clean_checkout_requires_fresh_image_model_and_no_inherited_overrides",
+      "status": "passed"
+    },
+    {
+      "name": "test_clean_checkout_requires_the_actual_make_built_image_smoke",
+      "status": "passed"
+    },
+    {
       "name": "test_metric_renderer_uses_intervals_and_rejects_missing_evidence",
       "status": "passed"
     },
@@ -7642,7 +7650,7 @@
       "branch_coverage": true,
       "format": 3,
       "show_contexts": false,
-      "timestamp": "2026-12-11T11:34:00.680288",
+      "timestamp": "2026-12-12T05:03:35.739447",
       "version": "7.17.5"
     },
     "totals": {
@@ -7676,7 +7684,7 @@
   },
   "exit_code": 0,
   "failed": 0,
-  "passed": 83,
+  "passed": 85,
   "phase": "security-python",
   "skipped": 0,
   "source_sha256": {
@@ -7731,9 +7739,9 @@
     "ml_service/tests/test_models.py": "83d113316d44135992edfe181b37767464287c343f7aaeaeed173fe46cc626fa",
     "ml_service/tests/test_pipeline_benchmark.py": "37fca019ffc6b85044dfc22d95d2a594e4e52ef1076d57b994eaf7aa47317898",
     "ml_service/tests/test_platform_tools.py": "0d46e47b972278374e277c068c5ee7e73018dbb9ba32c9d4765189aad4a47bd3",
-    "ml_service/tests/test_reproducibility.py": "cbbb54c33daa7351bd628f52746b6b0882aa17b2f7f43bfc463caa1049c46f3b",
+    "ml_service/tests/test_reproducibility.py": "3e8a32c41eb5411d3de30de0afd915ad489289479a2bddbaca93234fe84281fc",
     "ml_service/tests/test_reproduction_commands.py": "74347679b5e2cb8111512fcf1ff75fedd114b49a432e12f553171f71d5feef10",
-    "ml_service/tests/test_security_tools.py": "d2104f817f645993c9d385b63c2eeaf598e616f0d09c8dd946096269c3a5fd52",
+    "ml_service/tests/test_security_tools.py": "6d7b7fc4ced8ffd723e2fc1c5a338d1e5ef98e284b449a12782399683e350728",
     "ml_service/tests/test_serving.py": "55b2fc13b0c2a6f6978139b2c8f140dc4cfdd90e0114237e6bf5a1113ee1a8b7",
     "ml_service/tests/test_splits_no_leakage.py": "da22cb49ea155d89711fc267c2f1c979fed49454fcaab76455a205f8b2f830b2",
     "ml_service/training/build_dataset.py": "0bb9173e4b37c9b99dc77169b39977ac804a2dfb55b329f607f0fda52da15050",
@@ -7743,7 +7751,7 @@
     "ml_service/training/train_tabular.py": "8b3cb3583b5f561b62086656e1b2406c8a2c68fdedc14c49e4e8c17b5563e44d",
     "ml_service/watchlist.py": "5defe74b104e5fa3c643ff3bdd136b1dbce97d1be01a0264ee1f10b86a2dc148",
     "pyproject.toml": "20ee0bbc0e9ea1130188748fa443b90adae961f6eb99ab60e8651e6d03060ffc",
-    "scripts/accept_clean_checkout.py": "410341c29a197ef10e537530bb4c16647e1824fcae98f454c874c1a016e21b78",
+    "scripts/accept_clean_checkout.py": "4410342829b24f60abe7d8c6da28a11023cf9ace2dfac07d03628dd4f593fa88",
     "scripts/aggregate_reports.py": "241fbae1e62035a99a1d6692a11b28918d4301488ecf15fd32a68a8305225b00",
     "scripts/audit_amlworld_network.py": "b3a43efadb6e372c664c961b285d6e960845f222c09776211be3956ab994d41e",
     "scripts/audit_frontend.py": "6dda6e07cf87b296af61fdca34cfa0e1d5d37d767189caefae5c75eca4a8d3ba",
@@ -7767,7 +7775,7 @@
     "scripts/render_readme_metrics.py": "c8179771e68e2de0a0a6d763946cc2f2ccd33c4bc494776eee9f4213da7690a8",
     "scripts/reproduce.py": "e3226d01e889d736df5938c1b6e7ab454dd5ce163a471550928ced3a0f17aed8",
     "scripts/security_gate.py": "ee7cc8198c83af573e077cb8295cc678e51bb6b3d173e8ecc85acb0eba4a2f61",
-    "scripts/triage_secrets.py": "389377cbdc3c5359e5d0b63b8c0481d042a77950a4c244ac5cd0307a5b237323",
+    "scripts/triage_secrets.py": "9b421c401ec777fdfded23b919fe0ce426d71a5f723edd744aa4cffb60e0842e",
     "scripts/verify_audit.py": "b015c8eb5ec2dca853bb39799fe5dc933b2ae95bed1fb37c7207600b6b7f203f",
     "scripts/verify_data_foundation.py": "b0f3fba9649ad613d1b20de1cf656324de3fd52370798c658d0ba1d55b65bc23",
     "scripts/verify_drift.py": "d1aa4f18d1a6503aa15e6c671175346900c656cc4342047a7b77175f42f22817",

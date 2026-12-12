@@ -52,7 +52,9 @@ def source_versions(commit, path):
 
 
 def checksum_finding(finding):
-    if finding["RuleID"] != "generic-api-key" or not re.fullmatch(r"reports/[a-z][a-z0-9-]*\.json", finding["File"]):
+    if finding["RuleID"] != "generic-api-key" or not re.fullmatch(
+        r"reports/(?:runs/[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}/)?[a-z][a-z0-9-]*\.json", finding["File"]
+    ):
         return False
     try:
         content = blob(finding["Commit"], finding["File"])
@@ -66,7 +68,7 @@ def checksum_finding(finding):
         if not isinstance(sources, dict) or not re.fullmatch(r"[a-f0-9]{64}", digest) or sources.get(source) != digest:
             return False
         path = source.replace("\\", "/")
-        if finding["File"] in {"reports/frontend-platform.json", "reports/frontend-oidc.json"} and not path.startswith(
+        if Path(finding["File"]).name in {"frontend-platform.json", "frontend-oidc.json"} and not path.startswith(
             "frontend/"
         ):
             path = "frontend/" + path

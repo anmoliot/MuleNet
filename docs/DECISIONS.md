@@ -235,7 +235,13 @@ Decision: Use the official patched stable Nginx image with a registry-verified i
 Consequence: Retain the failed-image scan; require same-image runtime, authenticated browser and all-severity scan evidence without suppressions before accepting or deploying the replacement.
 
 ## ADR-039: Make Clean-Checkout Application Provisioning Explicit
-Status: Targeted regression checks pass; full fresh-clone acceptance remains pending.
+Status: Targeted checks and the complete native-Linux fresh-clone Make chain pass for the recorded source checkpoint; publication checks remain source-specific.
 Context: The earlier Make receipt reused a local application image and an inherited test-model selection, so it could not prove those prerequisites were provisioned.
 Decision: Derive the test candidate from the explicit run identifier, build and source-verify a run-specific ML image, and reject pre-existing candidates/images or inherited provisioning overrides in the clean recorder.
 Consequence: Preserve historical receipts and vendor-cache limitations; short synthetic acceptance cannot substitute for primary-dataset training, full deployment or hosted verification.
+
+## ADR-040: Verify Run-Isolated Checksum Receipts by the Same Git Proof
+Status: Canonical-path and negative regression checks pass; full-history publication verification remains separate.
+Context: Retained clean-run receipts contain source checksums flagged by the generic key detector, but the existing metadata verifier recognizes top-level reports only.
+Decision: Admit only the bounded canonical reports/runs identifier shape, then require the same actual source SHA, Git blob/ancestry and finding-rule proof used for top-level receipts.
+Consequence: No folder is ignored and no arbitrary hash is exempted; invalid paths, credential rules and unverifiable values remain blocking, and checksum triage gives no test credit.
