@@ -2062,3 +2062,33 @@ feature-schema hashes, plus the evaluation report hash in its manifest. The
 current local [security gate](../reports/security-gate.json) remains red only
 for the stale ML image receipt; hosted runs for the earlier `ea158e5` checkpoint
 passed, but the current source still needs a fresh hosted workflow result.
+
+### Smoke Reference Regeneration Gate (2026-12-14)
+
+Added a manually gated CI path that records two independent synthetic smoke
+runs per pinned hosted platform, requires exact agreement, retains both raw
+reports, and emits a candidate reference without changing the acceptance
+goldens. The regular smoke test remains authoritative and will be rerun after
+the candidates are reviewed. Local evaluation was not used to create these
+references because this checkout has Python 3.13.7 instead of the locked
+3.13.18 runtime, and DNS prevents downloading the pinned runtime.
+
+```text
+.venv\Scripts\python.exe -m pytest ml_service/tests/test_reproducibility.py -q
+PASS: 12 passed, 0 failed in 32.25s.
+.tools\runtime\Scripts\ruff.exe check scripts\generate_smoke_candidates.py
+PASS: all checks passed.
+.tools\runtime\Scripts\ruff.exe format --check scripts\generate_smoke_candidates.py
+PASS: 1 file already formatted.
+.venv\Scripts\python.exe -m py_compile scripts\generate_smoke_candidates.py
+PASS: exit 0; no syntax errors.
+.venv\Scripts\python.exe -c "import yaml; yaml.safe_load(open('.github/workflows/verification.yml', encoding='utf-8')); print('workflow YAML parses')"
+PASS: workflow YAML parses.
+git diff --check
+PASS: exit 0; no whitespace errors.
+.venv\Scripts\uv.exe run --frozen --all-groups python --version
+BLOCKED: Python 3.13.18 download failed after retries because DNS could not resolve the upstream host; local metrics were not recorded.
+```
+
+Hosted candidate generation and final reviewed-golden comparison are pending;
+no existing golden or benchmark metric was edited to mask the recipe mismatch.

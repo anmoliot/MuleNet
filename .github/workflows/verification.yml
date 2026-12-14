@@ -3,6 +3,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      record_smoke_candidates:
+        description: Generate two non-accepting smoke-reference candidates per platform
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -177,4 +183,28 @@ jobs:
           name: python-${{ matrix.os }}
           path: .tools/ci/*.json
           include-hidden-files: true
+          if-no-files-found: error
+  smoke-reference-candidates:
+    if: contains(github.event.head_commit.message || '', '[record-smoke-candidates]') || (github.event_name == 'workflow_dispatch' && inputs.record_smoke_candidates)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
+        with:
+          version: '0.13.9'
+      - run: uv sync --frozen --all-groups
+      - name: Generate two independent candidate runs and verify exact agreement
+        run: uv run --frozen --all-groups python scripts/generate_smoke_candidates.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: smoke-reference-candidates-${{ matrix.os }}
+          path: reports/runs/eval-smoke-*.json
           if-no-files-found: error
