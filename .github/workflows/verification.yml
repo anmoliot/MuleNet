@@ -184,6 +184,31 @@ jobs:
           path: .tools/ci/*.json
           include-hidden-files: true
           if-no-files-found: error
+  clean-checkout-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
+        with:
+          version: '0.13.9'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Run literal clean-checkout Make acceptance
+        run: python3 scripts/accept_clean_checkout.py --dataset sim --run-id ci-clean-${{ github.run_id }} --epochs 2 --allow-synthetic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: clean-checkout-acceptance
+          path: |
+            reports/clean-checkout.json
+            reports/runs/ci-clean-${{ github.run_id }}/
+            .tools/clean-checkout.log
+          include-hidden-files: true
+          if-no-files-found: warn
   smoke-reference-candidates:
     if: contains(github.event.head_commit.message || '', '[record-smoke-candidates]') || (github.event_name == 'workflow_dispatch' && inputs.record_smoke_candidates)
     strategy:
