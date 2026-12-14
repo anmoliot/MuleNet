@@ -210,8 +210,9 @@ numpy==2.4.4 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') a
     #   torch-geometric
     #   xgboost
     #   xgboost-cpu
-nvidia-nccl-cu13==2.32.6 ; platform_machine == 'aarch64' and sys_platform == 'linux' \
-    --hash=sha256:ee63091d0c00f5a0419e04d7f59f6dd6ebd54b14931cb0f9e3a626b91243233d
+nvidia-nccl-cu13==2.32.7 ; platform_machine == 'aarch64' and sys_platform == 'linux' \
+    --hash=sha256:aeb74cd018c1825f5bd5a7c3420a288c648001368b85ac3c5569aa4e7658d4ca \
+    --hash=sha256:b0635c3c752847f063926726e872d6282ad7c2058ea725e53a482f1088155a28
     # via xgboost
 packaging==26.4 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or sys_platform == 'win32' \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2 \
