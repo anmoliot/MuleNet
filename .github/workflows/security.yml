@@ -15,9 +15,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Require authenticated NVD feed access
+        shell: bash
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          if [[ -z "$NVD_API_KEY" ]]; then
+            echo "::error::Configure the NVD_API_KEY Actions secret to run the Java advisory gate."
+            exit 1
+          fi
       - name: Runtime SBOM and dependency advisory gate
         working-directory: backend
         shell: bash
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
           rm -f ../reports/dependency-check-report.json ../reports/sbom-backend.json
           export JAVA_HOME="$JAVA_HOME_17_X64"

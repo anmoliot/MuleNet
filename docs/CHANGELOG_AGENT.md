@@ -2072,7 +2072,7 @@ measurement exactly matched its previous platform reference (zero differences);
 the recipe hash changed only because the new AMLworld evaluator is included in
 the hashed source set. The existing recorder generated the replacement
 references from the retained reports. The normal smoke comparison is still the
-acceptance gate and will be rerun against them. Local evaluation was not used
+acceptance gate and has now passed against both refreshed references. Local evaluation was not used
 because this checkout has Python 3.13.7 instead of the locked 3.13.18 runtime,
 and DNS prevents downloading the pinned runtime.
 
@@ -2111,9 +2111,58 @@ PASS: Linux and Windows each have 0 metric differences from their prior golden; 
 PASS: recorded reports/golden/eval-smoke-linux-x86_64.json; 2 report hashes verified; candidate generator correctly reports acceptance_passed=false.
 .venv\Scripts\python.exe scripts\record_smoke_golden.py reports\runs\eval-smoke-windows-59cade7ec3834e47befdfd3df5d520d2-1.json reports\runs\eval-smoke-windows-59cade7ec3834e47befdfd3df5d520d2-2.json --replace-reviewed-reference
 PASS: recorded reports/golden/eval-smoke-windows-x86_64.json; 2 report hashes verified; candidate generator correctly reports acceptance_passed=false.
-.venv\Scripts\python.exe -c "... validate_golden for Linux and Windows using current recipe_sources() ..."
+@'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from eval_smoke import recipe_sources, validate_golden
+for platform in ('linux', 'windows'):
+    path = Path(f'reports/golden/eval-smoke-{platform}-x86_64.json')
+    golden = json.loads(path.read_bytes())
+    validate_golden(golden, golden['environment'], recipe_sources())
+    print(platform, {'evidence_reports': len(golden['evidence']), 'evidence_hashes_valid': True, 'recipe_matches_current_source': True})
+'@ | .\.venv\Scripts\python.exe -
 PASS: both current-source recipe hashes match; all four evidence report digests verify.
 ```
 
-Final hosted smoke comparison against the regenerated references is pending;
-no benchmark metric was edited to mask the recipe mismatch.
+No benchmark metric was edited to mask the recipe mismatch.
+
+### Hosted Acceptance and NVD Credential Wiring (2026-12-14)
+
+The [Verification workflow](https://github.com/anmoliot/MuleNet/actions/runs/49231095598)
+completed successfully after the refreshed Linux and Windows references were
+committed. Both Python platform jobs passed lint, formatting, strict typing,
+the unit/coverage suite and the generated smoke comparison with no differences.
+The actual-stack Java job passed platform policy, investigator browser,
+Keycloak/PKCE and latency test phases; both frontend/site jobs passed. The
+latency output remains a CI artifact and is not promoted into the README or
+reports without its raw timing ledger.
+
+The OWASP Java advisory check is a separate security workflow. Its source,
+history and current-image jobs passed, but Dependency-Check failed closed: the
+runner reported no NVD API key, then the NVD update returned a gateway timeout
+with no data. Added fail-fast enforcement for `NVD_API_KEY` and configured
+Dependency-Check to read the masked secret by environment-variable name, not a
+command-line argument. This follows the [official Maven plugin guidance](https://dependency-check.github.io/DependencyCheck/dependency-check-maven/configuration.html).
+A fresh security run is required after the repository secret is configured;
+the failed unauthenticated scan is not represented as green.
+
+```text
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic --out .tools/ci/eval-smoke.json (ubuntu-24.04 and windows-2025)
+PASS: both reports say comparison_status=compared, passed=true, differences=[].
+uv run --frozen --all-groups python scripts/record_tests.py --phase python --coverage --out .tools/ci/python-tests.json (ubuntu-24.04 and windows-2025)
+PASS: both platform test/coverage receipts passed.
+uv run --frozen --all-groups python scripts/record_maven_tests.py --out .tools/ci/platform-tests.json
+uv run --frozen --all-groups python scripts/record_maven_tests.py --tests PlatformBrowserTest,ReviewPolicyTest --out reports/frontend-java-tests.json
+uv run --frozen --all-groups python scripts/record_maven_tests.py --tests OidcBrowserTest,ReviewPolicyTest --out reports/oidc-java-tests.json
+uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --out .tools/ci/latency-pipeline.json
+PASS: all four actual-stack phases exited 0 with zero failed/skipped tests; latency report status=measured.
+mvn -o -B -ntp -f backend\pom.xml validate
+PASS: BUILD SUCCESS.
+mvn -B -ntp dependency-check:check (security run before NVD secret wiring)
+FAIL CLOSED: no NVD API key; NVD update returned a gateway timeout and no vulnerability documents; no stale report was accepted.
+.venv\Scripts\python.exe -c "import yaml; yaml.safe_load(open('.github/workflows/security.yml', encoding='utf-8')); print('security workflow YAML parses')"
+PASS: security workflow YAML parses.
+git diff --check
+PASS: exit 0; no whitespace errors.
+```
