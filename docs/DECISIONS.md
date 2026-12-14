@@ -245,3 +245,15 @@ Status: Canonical-path and negative regression checks pass; full-history publica
 Context: Retained clean-run receipts contain source checksums flagged by the generic key detector, but the existing metadata verifier recognizes top-level reports only.
 Decision: Admit only the bounded canonical reports/runs identifier shape, then require the same actual source SHA, Git blob/ancestry and finding-rule proof used for top-level receipts.
 Consequence: No folder is ignored and no arbitrary hash is exempted; invalid paths, credential rules and unverifiable values remain blocking, and checksum triage gives no test credit.
+
+## ADR-041: Keep Image Scanners Outside the Docker Trust Boundary
+Status: Implemented; current-source local and hosted acceptance are recorded separately.
+Context: A third-party scanner does not need daemon control to inspect an image; a Windows-mounted database cache also failed its required permission operation.
+Decision: Export with the trusted Docker CLI, verify Docker/OCI config and layer digest links, then scan only the read-only archive using a digest-pinned non-root container with dropped capabilities and private native-Linux cache/output directories.
+Consequence: Bind raw scan/SBOM hashes to the verified image and scanner source; fail on findings, missing coverage, stale identity or execution failure without filtering severities, and never let an older report supersede a failed archive scan.
+
+## ADR-042: Retry Transient Maven Central Throttling Within a Bound
+Status: Implemented in CI and the backend build; the next hosted run must verify behavior.
+Context: Current published jobs failed before compilation/tests when Maven Central returned HTTP 429 resolving the Spring Boot parent; prior image evidence also showed stale Alpine SQLite packages.
+Decision: Configure Maven Resolver to retry only its transient HTTP classes up to eight times with exponential delay starting at ten seconds and capped at two minutes; refresh the backend OS package upgrade step with a current build epoch and rescan its image.
+Consequence: Persistent registry, dependency or advisory failures still fail acceptance; retries do not turn a missing/failed build into a passing test or suppress scan findings.

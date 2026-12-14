@@ -55,6 +55,8 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      args:
+        OS_PATCH_EPOCH: ${OS_PATCH_EPOCH:?Set OS_PATCH_EPOCH to the current UTC build date}
     environment:
       SPRING_PROFILES_ACTIVE: migrate
       SPRING_MAIN_WEB_APPLICATION_TYPE: none
@@ -70,6 +72,8 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      args:
+        OS_PATCH_EPOCH: ${OS_PATCH_EPOCH:?Set OS_PATCH_EPOCH to the current UTC build date}
     ports: ['127.0.0.1:8080:8080']
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-platform}

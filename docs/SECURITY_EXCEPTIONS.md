@@ -144,6 +144,31 @@ to suppress newly disclosed findings.
 
 ### Scanner Reliability
 
+Current image scanning uses `scripts/scan_image_archive.py`, following the
+[upstream archive input interface](https://trivy.dev/docs/latest/guide/references/configuration/cli/trivy_image/).
+Only the trusted Docker CLI exports and inspects the local image. The scanner
+container receives its archive read-only and private writable cache/output
+directories, not the Docker socket or repository. Its non-root runtime has a
+read-only filesystem, dropped capabilities and no-new-privileges. Native-Linux
+temporary storage is required; a prior Windows-mounted cache failed `chmod`,
+which was recorded as a scanner failure rather than a clean result.
+
+The verifier checks Docker/OCI digest links and layer bytes before scanning.
+Because containerd can identify an image by its index while Trivy reports its
+config digest, a generated `image-scan-*.json` receipt binds both identities,
+the raw report/SBOM hashes and the scanner source. The gate rejects mismatches,
+findings, unsuccessful execution and stale inherited reports. This changes the
+scanner's access, not vulnerability policy; no severity or advisory is excluded.
+
+The later clean-provisioning publication's
+[Verification](https://github.com/anmoliot/MuleNet/actions/runs/48934748747) and
+[Security](https://github.com/anmoliot/MuleNet/actions/runs/48934748731) workflows
+failed on Maven Central HTTP 429 while resolving the parent POM, before Java
+compilation/tests and the backend image build. Their other jobs passed,
+including Java advisories, ML image scanning and full-history secret triage.
+Those partial outcomes are not a green publication gate; a later run must pass
+the full workflows without treating dependency-download failures as test passes.
+
 The image report repeats the Python base image's public GPG fingerprint, which
 Gitleaks flags as a generic API key. The triage script accepts only that exact
 public fingerprint in the parsed image environment/history fields, backed by the

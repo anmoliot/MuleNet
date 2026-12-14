@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "ac618ef939c73a74710c7854b4b1bea9cf2f4d74ef8e18edf4a699e27cd28458",
+  "config_id": "sha256:b487bccdc814c36384299b3bce7c9f5cf607e91a6a16e5887dd026f63b44a5ac",
+  "docker_socket_mounted": false,
+  "image": "mulenet/backend:local",
+  "image_id": "sha256:51502e78583aa979bb355f96dcc50576a461b9a1ca643c3a82373da9ed007a86",
+  "image_unchanged_during_scan": true,
+  "mode": "read_only_archive",
+  "passed": false,
+  "sbom_sha256": "6783fcf5c59b5358caa18571de20de9ed1fcecfbc736b3e67a4bc6118b4fcdd1",
+  "scan_sha256": "4de1f165398f4065ae42a47cd6bcf3e501d8a2fa004ffee51f2a449b1f7789bc",
+  "scanner": "aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+  "scanner_exit_codes": [
+    1,
+    0
+  ],
+  "scanner_uid": 65532,
+  "source_sha256": {
+    "scripts/scan_image_archive.py": "92bc499645d269eed37dcd8f26910458ef4c58f5c5db6f778dd908dd51f29ac4"
+  }
+}

@@ -112,6 +112,28 @@ the generated pins, rerun smoke/integration/scan acceptance, and commit the lock
 and receipts together. Do not remove package metadata, ignore advisories or
 reuse an older scan after a failed database download.
 
+### Archive-Only Image Scanning
+
+Run on Linux or inside WSL after building the current-source images. The trusted
+Docker CLI exports each image; the scanner has no daemon socket or source-tree
+mount. Use native-Linux temporary storage. An optional `--cache-dir` must be a
+dedicated native-Linux directory, never the Windows-mounted checkout.
+
+```sh
+python scripts/scan_image_archive.py --service ml
+python scripts/scan_image_archive.py --service backend
+python scripts/scan_image_archive.py --service frontend
+python scripts/security_gate.py
+```
+
+Each command retains raw Trivy JSON, a CycloneDX SBOM and an image-identity
+receipt in `reports/`. Docker/OCI metadata and layer digests are verified before
+scanning. Missing output, execution failure, changed image identity and any
+vulnerability findings fail acceptance. Do not edit reports, exclude severities,
+mount the Docker socket into the scanner, or replace a failed run with an older
+scan. The aggregate gate also needs current tests and dependency/history scans;
+image scans alone do not certify the whole project or its deployment.
+
 ### Browser Runtime on Windows/WSL
 
 The actual-stack browser test normally uses Node and Playwright in the same

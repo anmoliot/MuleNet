@@ -22,14 +22,12 @@ jobs:
       - run: npm --prefix frontend run lint
       - run: npm --prefix frontend run build
       - run: python3 scripts/record_frontend_tests.py
+      - name: Discard inherited image receipts before building
+        run: rm -f reports/frontend-image.json reports/trivy-frontend.json reports/sbom-frontend-image.json reports/image-scan-frontend.json
       - run: docker build -t mulenet/frontend:local frontend
       - run: python3 scripts/verify_frontend_image.py
-      - name: Scan the actual frontend image
-        run: >-
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
-          -v "$PWD/reports:/reports" aquasec/trivy:0.76.2 image
-          --timeout 30m --scanners vuln --format json
-          --output /reports/trivy-frontend.json --exit-code 1 mulenet/frontend:local
+      - name: Scan the actual frontend image without daemon access
+        run: python3 scripts/scan_image_archive.py --service frontend
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -38,6 +36,8 @@ jobs:
             reports/frontend-unit-tests.json
             reports/frontend-image.json
             reports/trivy-frontend.json
+            reports/sbom-frontend-image.json
+            reports/image-scan-frontend.json
           if-no-files-found: error
   public-site:
     runs-on: ubuntu-24.04
@@ -84,6 +84,7 @@ jobs:
     timeout-minutes: 40
     env:
       MULENET_TEST_MODEL_DIR: ../artifacts/ci-sim-temporal
+      MAVEN_OPTS: -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.intervalMax=120000
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

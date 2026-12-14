@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:4410d30e-b6ac-46ce-a1d4-9c7e74fce05c",
+  "serialNumber": "urn:uuid:dfadcbb3-4700-421c-996e-c71c6a0dc33f",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-11T11:46:28+00:00",
+    "timestamp": "2026-12-14T04:28:19+00:00",
     "tools": {
       "components": [
         {
@@ -20,10 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "pkg:oci/frontend@sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b?arch=amd64&repository_url=index.docker.io%2Fmulenet%2Ffrontend",
+      "bom-ref": "7ac6e63d-5d46-4e56-aa94-56947eafb519",
       "type": "container",
-      "name": "mulenet/frontend:local",
-      "purl": "pkg:oci/frontend@sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b?arch=amd64&repository_url=index.docker.io%2Fmulenet%2Ffrontend",
+      "name": "/input/image.tar",
       "properties": [
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -79,7 +78,7 @@
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b"
+          "value": "sha256:1e1474e09f91507d4bcb92c0e49b9fc47a31fb7336374054f66013a75db14a21"
         },
         {
           "name": "aquasecurity:trivy:Labels:maintainer",
@@ -88,10 +87,6 @@
         {
           "name": "aquasecurity:trivy:Reference",
           "value": "mulenet/frontend:local"
-        },
-        {
-          "name": "aquasecurity:trivy:RepoDigest",
-          "value": "mulenet/frontend@sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b"
         },
         {
           "name": "aquasecurity:trivy:RepoTag",
@@ -110,7 +105,7 @@
   },
   "components": [
     {
-      "bom-ref": "5b2ba6dd-6c0d-4445-9514-9cdfbcc9b090",
+      "bom-ref": "b05f9c70-0f40-4c8b-8dfa-da84b7f5902e",
       "type": "operating-system",
       "name": "alpine",
       "version": "3.24.4",
@@ -3782,7 +3777,13 @@
   ],
   "dependencies": [
     {
-      "ref": "5b2ba6dd-6c0d-4445-9514-9cdfbcc9b090",
+      "ref": "7ac6e63d-5d46-4e56-aa94-56947eafb519",
+      "dependsOn": [
+        "b05f9c70-0f40-4c8b-8dfa-da84b7f5902e"
+      ]
+    },
+    {
+      "ref": "b05f9c70-0f40-4c8b-8dfa-da84b7f5902e",
       "dependsOn": [
         "pkg:apk/alpine/alpine-baselayout@3.7.2-r1?arch=x86_64&distro=3.24.4",
         "pkg:apk/alpine/alpine-release@3.24.4-r0?arch=x86_64&distro=3.24.4",
@@ -4315,12 +4316,6 @@
       "ref": "pkg:apk/alpine/zstd-libs@1.6.0-r1?arch=x86_64&distro=3.24.4",
       "dependsOn": [
         "pkg:apk/alpine/musl@1.2.6-r3?arch=x86_64&distro=3.24.4"
-      ]
-    },
-    {
-      "ref": "pkg:oci/frontend@sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b?arch=amd64&repository_url=index.docker.io%2Fmulenet%2Ffrontend",
-      "dependsOn": [
-        "5b2ba6dd-6c0d-4445-9514-9cdfbcc9b090"
       ]
     }
   ],

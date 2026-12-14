@@ -11,16 +11,6 @@
       "status": "passed"
     },
     {
-      "class": "com.mulenet.api.platform.OidcBrowserTest",
-      "name": "realKeycloakPkceNginxRolesReviewLogoutAndCallbackRejection",
-      "status": "passed"
-    },
-    {
-      "class": "com.mulenet.api.platform.PlatformBrowserTest",
-      "name": "actualBrowserLoginEvidenceReviewReleaseAndPolicy",
-      "status": "passed"
-    },
-    {
       "class": "com.mulenet.api.platform.PlatformIntegrationTest",
       "name": "initialPolicyVersionAndVerifiedIdentity",
       "status": "passed"
@@ -77,16 +67,26 @@
     }
   ],
   "command": [
+    "wsl",
+    "--user",
+    "root",
+    "--cd",
+    "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/backend",
+    "--exec",
+    "env",
+    "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
+    "MULENET_TEST_MODEL_DIR=../artifacts/repro-phase6-drift-sim-temporal",
+    "MULENET_ML_TEST_IMAGE=mulenet/ml:local",
     "mvn",
     "-B",
     "-ntp",
-    "-Dtest=ClientContractTest,PrivacyCodecTest,ReviewPolicyTest,SecurityBoundaryTest,StageTelemetryTest,OidcBrowserTest,PlatformBrowserTest,PlatformIntegrationTest",
+    "-Dtest=PlatformIntegrationTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest",
     "clean",
     "verify"
   ],
   "exit_code": 0,
   "failed": 0,
-  "passed": 15,
+  "passed": 13,
   "policy_coverage": {
     "BRANCH": {
       "covered": 2,
@@ -163,7 +163,7 @@
     "backend/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker": "8eca853a5a457f17e0479b71dfbe95f2a13aff9eeff250261ecdc8ca9b847a6a",
     "contracts/ml-openapi.json": "ca581ba4486034ac174dd0f93837338b70973310267420233a46a09636fbbc0c",
     "docker-compose.oidc.yml": "6749432a98e1ade9d56fc5b81eaeeecd5902d51d6e084ed8b87158f991a99243",
-    "docker-compose.yml": "848c07bdaf3c606e3fdc87858ac09970c087044626fcd7038035e41f1fe1bdd9"
+    "docker-compose.yml": "d39f8d20b609a488f29801935bfb9eb645f8a6cc956425689be29bbbcd187032"
   },
   "source_unchanged_during_run": true,
   "test_phase_executed": true

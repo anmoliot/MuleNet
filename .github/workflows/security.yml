@@ -9,6 +9,8 @@ jobs:
   java-advisories:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    env:
+      MAVEN_OPTS: -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.intervalMax=120000
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -46,24 +48,18 @@ jobs:
         env:
           SERVICE: ${{ matrix.service }}
         run: |
-          rm -f "reports/trivy-$SERVICE.json" "reports/sbom-$SERVICE-image.json" "reports/$SERVICE-image.json"
+          rm -f "reports/trivy-$SERVICE.json" "reports/sbom-$SERVICE-image.json" "reports/$SERVICE-image.json" "reports/image-scan-$SERVICE.json"
           dockerfile=backend/Dockerfile
           if test "$SERVICE" = ml; then dockerfile=ml_service/Dockerfile; fi
           docker build --build-arg OS_PATCH_EPOCH="$(date -u +%F)" -f "$dockerfile" -t "mulenet/$SERVICE:local" .
       - name: Verify minimal ML runtime and exact copied source
         if: matrix.service == 'ml'
         run: python3 scripts/verify_ml_image.py
-      - name: Generate image SBOM and scan every severity
+      - name: Generate image SBOM and scan every severity without daemon access
         shell: bash
         env:
           SERVICE: ${{ matrix.service }}
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" \
-            aquasec/trivy:0.76.2 image --timeout 30m --format cyclonedx \
-            --output "/reports/sbom-$SERVICE-image.json" "mulenet/$SERVICE:local"
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" \
-            aquasec/trivy:0.76.2 image --timeout 30m --scanners vuln --format json \
-            --output "/reports/trivy-$SERVICE.json" --exit-code 1 "mulenet/$SERVICE:local"
+        run: python3 scripts/scan_image_archive.py --service "$SERVICE"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -72,6 +68,7 @@ jobs:
             reports/trivy-${{ matrix.service }}.json
             reports/sbom-${{ matrix.service }}-image.json
             reports/${{ matrix.service }}-image.json
+            reports/image-scan-${{ matrix.service }}.json
           if-no-files-found: error
   source-and-dependencies:
     runs-on: ubuntu-24.04

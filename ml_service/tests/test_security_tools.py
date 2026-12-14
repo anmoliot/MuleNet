@@ -20,6 +20,14 @@ def test_deployment_secret_rule_detects_literals_not_environment_references():
     assert not regex.search(f"  - key: PUBLIC_LABEL\n    value: {fixture}\n")
 
 
+def test_compose_build_refreshes_runtime_packages_with_current_utc_epoch():
+    root = Path(__file__).resolve().parents[2]
+    compose = (root / "docker-compose.yml").read_text(encoding="utf-8")
+    makefile = (root / "Makefile").read_text(encoding="utf-8")
+    assert compose.count("OS_PATCH_EPOCH: ${OS_PATCH_EPOCH:?") == 2
+    assert "OS_PATCH_EPOCH=$$(date -u +%F)" in makefile
+
+
 def test_deserialization_gate_resolves_aliases_and_requires_weights_only():
     gate = module("check_unsafe_paths")
     assert gate.inspect("import pickle as p\np.load(f)", "test.py")

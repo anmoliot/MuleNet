@@ -1884,3 +1884,101 @@ PASS: README tables match measured JSON reports.
 git diff --check
 PASS: no whitespace errors; Git noted LF normalization for the generated ML-image receipt.
 ```
+
+## Phase 5 Follow-up: Archive-Only Scanner Boundary (2026-12-13)
+
+Changed `scripts/scan_image_archive.py`, `scripts/security_gate.py`, focused
+archive regression tests, both hosted workflows, ADR-041, runbook/security notes
+and generated receipts. The trusted Docker CLI exports the image. The pinned
+scanner receives no daemon socket or repository mount: only the verified archive
+read-only plus private native-Linux cache/output. The verifier checks config,
+index/manifest and layer digests without extracting untrusted paths, then binds
+the raw scan/SBOM to the actual image and scanner source. Failed archive attempts
+cannot be superseded by an older tag-based scan. CI discards inherited image
+receipts before rebuilding. No severity exclusion or vulnerability waiver added.
+
+Observed hosted source checkpoint `d9dc204` is not green:
+[Verification](https://github.com/anmoliot/MuleNet/actions/runs/48934748747) and
+[Security](https://github.com/anmoliot/MuleNet/actions/runs/48934748731) failed
+because Maven Central returned HTTP 429 resolving the parent POM. The Java test
+phase never ran in the failing job; the backend runtime build also failed before
+its scan. Other jobs passed, including Java advisories and full-history secret
+triage. These logs do not establish a passing publication or a code regression.
+
+Commands below use the existing frozen Linux interpreter in WSL from the repo
+root, except the explicitly shown Windows interpreter checks. They do not rotate
+credentials, replace live services or change model decisions.
+
+```text
+.tools/runtime/Scripts/python.exe -m pytest ml_service/tests/test_image_archive.py ml_service/tests/test_security_tools.py -q
+PASS: archive identity/layer tampering, links/duplicates, no-socket command construction, scan mismatch, source/SBOM binding and stale failed-receipt rejection checks.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet /root/mulenet-verification-runtime/bin/python scripts/record_tests.py --phase security-python --coverage
+PASS: reports/security-python-tests.json records the complete current-source suite, no failures/skips, unchanged source and coverage above the configured per-module/overall gates. Existing dependency warnings remain visible.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker build -f ml_service/Dockerfile -t mulenet/ml:local .
+PASS: final source image rebuilt after the last regression-test edit.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec /root/mulenet-verification-runtime/bin/python scripts/verify_ml_image.py
+PASS: exact copied source, OS inventory, isolated non-root/read-only container and required imports verified; generated image ID retained in reports/ml-image.json.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: lint, formatting and strict core typing.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+git diff --check
+PASS: repository/link checks, unchanged generated metric tables and no whitespace errors. Existing checkout EOL warnings are not suppressed.
+```
+
+### Current-Source Local Security Gate (2026-12-14)
+
+Refreshed stale ML image and platform-test evidence after the latest scanner,
+Compose patch-epoch and test changes. No severity exclusions, manual metric edits,
+Docker-socket scanner mounts or stale receipt substitutions were used.
+
+```text
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker build -f ml_service/Dockerfile -t mulenet/ml:local .
+PASS: BuildKit produced mulenet/ml:local with image ID sha256:c7bae8cd53b8dd1835b60e4eae1b55ac0355f803c266638a2a1521f34efe5cc0.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec /root/mulenet-verification-runtime/bin/python scripts/verify_ml_image.py
+PASS: {"pass":true,"image_id":"sha256:c7bae8cd53b8dd1835b60e4eae1b55ac0355f803c266638a2a1521f34efe5cc0","network":"none"}.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec /root/mulenet-verification-runtime/bin/python scripts/scan_image_archive.py --service ml --cache-dir /root/mulenet-archive-scan-80cb606a/cache
+PASS: no-socket, read-only archive scan; exit codes [0,0], zero findings; receipt binds the exact image/config/archive, SBOM, Trivy digest and scanner source. SHA-256 report 93951d0de533a39cf63f7e86b019e85a4ddb921290cb4508fdaecea6d8417813.
+$env:MULENET_TEST_MODEL_DIR='../artifacts/repro-phase6-drift-sim-temporal'
+$env:MULENET_ML_TEST_IMAGE='mulenet/ml:local'
+$env:MAVEN_OPTS='-Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.intervalMax=120000'
+$env:WSLENV='MULENET_TEST_MODEL_DIR/u:MULENET_ML_TEST_IMAGE/u:MAVEN_OPTS/u'
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl
+PASS: BUILD SUCCESS; 13 passed, 0 failed, 0 skipped across PlatformIntegrationTest, ClientContractTest, PrivacyCodecTest, ReviewPolicyTest, SecurityBoundaryTest and StageTelemetryTest; source unchanged; ReviewPolicy line/branch coverage 100% (4/4, 2/2).
+.tools/runtime/Scripts/python.exe scripts/security_gate.py
+PASS: all 10 local receipt checks passed: dependency-check, Gitleaks triage, npm audit, platform tests, Python security, Python security tests, backend/frontend/ML Trivy scans and unsafe-call paths. production_approved=false; scope is local receipt aggregation, not hosted CI or deployment approval.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured JSON reports.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: no retired-path, README-link or claim hygiene findings.
+.tools/runtime/Scripts/python.exe -m ruff check ml_service scripts
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe -m ruff format --check ml_service scripts
+PASS: 88 files already formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: no issues in 13 source files.
+```
+
+The current generated evidence is in [security-gate.json](../reports/security-gate.json),
+[platform-tests.json](../reports/platform-tests.json), [image-scan-ml.json](../reports/image-scan-ml.json)
+and the corresponding raw Trivy/SBOM reports. Backend and frontend archive receipts
+also pass. The backend image's first rebuild compiled and upgraded sqlite to its
+vendor-fixed package, but BuildKit returned a nonzero final snapshot-export error;
+its resulting image passed the isolated Java runtime smoke and current archive scan.
+That Docker build command is not counted as a clean build pass.
+
+This is not a green hosted workflow: the current source checkpoint still needs to
+be committed/pushed and its Verification/Security Actions runs observed. The
+full-network AMLworld model evaluation remains unimplemented; the existing
+full-file reports are topology/split feasibility audits only, not model metrics.
+
+A preliminary manual archive scan initially failed because a Windows-mounted
+cache could not apply required permissions. The subsequent native-Linux scan
+passed; no failed execution was called clean. The approval-review service then
+temporarily stopped new executions at its usage limit. A later transport
+interruption left no new full-suite/build receipt; process/session checks showed
+those commands were gone before restarting them. The completed frontend scan
+was retained rather than restarted. Current-image scan completion and publication
+evidence are recorded below, separately from these source checks.

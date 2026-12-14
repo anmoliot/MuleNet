@@ -56,7 +56,7 @@ lint-frontend:
 	$(NPM) --prefix frontend run lint
 
 up:
-	$(DOCKER) compose $(COMPOSE_FLAGS) up --detach --build --wait
+	OS_PATCH_EPOCH=$$(date -u +%F) $(DOCKER) compose $(COMPOSE_FLAGS) up --detach --build --wait
 
 down:
 	$(DOCKER) compose $(COMPOSE_FLAGS) down
