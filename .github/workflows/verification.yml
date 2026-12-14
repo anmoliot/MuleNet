@@ -34,7 +34,7 @@ jobs:
       - run: python3 scripts/verify_frontend_image.py
       - name: Scan the actual frontend image without daemon access
         run: python3 scripts/scan_image_archive.py --service frontend
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: investigator-console
@@ -75,7 +75,7 @@ jobs:
           npm run test:site
       - run: node scripts/package-site.mjs
       - run: node scripts/record-site-checks.mjs
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: public-site-evidence
@@ -134,7 +134,7 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --out .tools/ci/latency-pipeline.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: java-integration
@@ -177,7 +177,7 @@ jobs:
       - run: uv run --frozen --all-groups python scripts/render_readme_metrics.py --check
       - run: uv run --frozen --all-groups python scripts/record_tests.py --phase python --coverage --out .tools/ci/python-tests.json
       - run: uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic --out .tools/ci/eval-smoke.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: python-${{ matrix.os }}
@@ -202,7 +202,7 @@ jobs:
       - run: uv sync --frozen --all-groups
       - name: Generate two independent candidate runs and verify exact agreement
         run: uv run --frozen --all-groups python scripts/generate_smoke_candidates.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: smoke-reference-candidates-${{ matrix.os }}
