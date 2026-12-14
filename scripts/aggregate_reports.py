@@ -8,16 +8,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     reports = ROOT / "reports"
-    experiments = {
-        name: json.loads((reports / f"metrics-{name}.json").read_bytes())
-        for name in ("sim-temporal", "sim-entity", "paysim-temporal", "amlworld-HI-Small", "amlworld-LI-Small")
-    }
+    experiment_files = {name: f"metrics-{name}.json" for name in ("sim-temporal", "sim-entity", "paysim-temporal")}
+    experiment_files.update(
+        {
+            name: filename
+            for variant in ("HI-Small", "LI-Small")
+            for name, filename in (
+                (f"amlworld-{variant}-small-component-diagnostic", f"metrics-amlworld-{variant}.json"),
+                (f"amlworld-{variant}-temporal", f"metrics-amlworld-{variant}-temporal.json"),
+            )
+        }
+    )
+    experiments = {name: json.loads((reports / filename).read_bytes()) for name, filename in experiment_files.items()}
     (reports / "metrics.json").write_text(
         json.dumps(
             {
                 "experiments": experiments,
                 "production_approved": False,
-                "scope": "Explicitly disclosed simulations, diagnostics and non-estimable primary cohorts",
+                "scope": "Simulated datasets; full-network AMLworld temporal flow results; entity split non-estimable",
             },
             sort_keys=True,
             indent=2,

@@ -20,17 +20,43 @@ def test_simulator_reproduction_requires_opt_in_preserves_input_and_is_determini
     assert path.read_text() == "changed"
 
 
-def test_reproduction_rejects_unsafe_run_ids_and_incomplete_primary_benchmark(tmp_path, monkeypatch):
+def test_reproduction_rejects_unsafe_run_ids_and_unknown_commands(tmp_path, monkeypatch):
     reproduce = module("reproduce")
     monkeypatch.setattr(reproduce, "ROOT", tmp_path)
     with pytest.raises(ValueError, match="identifier"):
         reproduce.execute("data", "sim", run_id="../escape", allow_synthetic=True)
     with pytest.raises(ValueError, match="Unknown"):
         reproduce.execute("other", "sim")
-    monkeypatch.setattr(reproduce, "benchmark_input", lambda *args: (tmp_path / "input.csv", {"sha256": "fixture"}))
-    with pytest.raises(RuntimeError, match="NOT a replacement"):
-        reproduce.execute("train", "amlworld")
-    assert not (tmp_path / "reports/runs/repro-v1/train-amlworld.json").exists()
+
+
+def test_amlworld_reproduction_routes_both_full_network_variants(tmp_path, monkeypatch):
+    reproduce = module("reproduce")
+    from eval import amlworld_full
+
+    monkeypatch.setattr(reproduce, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        reproduce,
+        "benchmark_input",
+        lambda dataset, variant: (tmp_path / f"{variant}.csv", {"sha256": variant}),
+    )
+    calls = []
+
+    def run_variant(action, path, variant, receipt, model_directory, output):
+        calls.append((action, path.name, variant, receipt["sha256"], model_directory.name, output.name))
+        model_directory.mkdir(parents=True)
+        (model_directory / "manifest.json").write_text("{}")
+        return {"action": action, "variant": variant, "passed": True}
+
+    monkeypatch.setattr(amlworld_full, "run_variant", run_variant)
+    result = reproduce.execute("train", "amlworld", run_id="baseline")
+    assert result["passed"] is True
+    assert [call[2] for call in calls] == ["HI-Small", "LI-Small"]
+    assert all(call[0] == "train" for call in calls)
+    assert (tmp_path / "reports/runs/baseline/train-amlworld.json").is_file()
+    assert all(
+        (tmp_path / "reports/runs/baseline" / f"manifest-amlworld-{variant}.json").is_file()
+        for variant in ("HI-Small", "LI-Small")
+    )
 
 
 def test_benchmark_reproduction_verifies_data_and_supplier_metadata(tmp_path, monkeypatch):

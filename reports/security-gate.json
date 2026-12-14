@@ -8,7 +8,7 @@
     "security-python-tests.json": "passed",
     "trivy-backend.json": "passed",
     "trivy-frontend.json": "passed",
-    "trivy-ml.json": "passed",
+    "trivy-ml.json": "failed",
     "unsafe-paths.json": "passed"
   },
   "input_sha256": {
@@ -26,13 +26,13 @@
     "sbom-backend-image.json": "5dbc28e0c1bc3ab70e3faa68ebc9382921a0722613e95c9d3c2da181c3e510e4",
     "sbom-frontend-image.json": "44fb33b4c744e0622bb29e54b766ddc8dbbffcce73519fed693495638e17b4c0",
     "sbom-ml-image.json": "26e44eed53468a6b1375a22a05fd783f4cae2d9a082c6eb4ae42ca86c5f2d928",
-    "security-python-tests.json": "8ea99614529631b9df97345e42674516efa04b2c327dfed8711b2c0d04860c33",
+    "security-python-tests.json": "227a73c46688a730a29ea4010711df10cd420d37435bac7a161c9e970686bf0a",
     "trivy-backend.json": "f0ffbb27668ba6959c29413bfce040a8efdecadbf27fa2ee5f0fb39ebedf21f3",
     "trivy-frontend.json": "b3c2369c4a8861fa48708cf2505f65ba21b7a4da91d791045ab8b9d792124eb1",
     "trivy-ml.json": "93951d0de533a39cf63f7e86b019e85a4ddb921290cb4508fdaecea6d8417813",
-    "unsafe-paths.json": "15bc50e008d731bfa1fcd3fcdc7dd81862ebbf30aada9c96923fd56cc439205e"
+    "unsafe-paths.json": "4ddc2544cc0af699670b386d73824ee3abe53063b57d60aaeff1f796c1e25087"
   },
-  "passed": true,
+  "passed": false,
   "production_approved": false,
   "scope": "Local receipt aggregation; not proof of hosted CI or production approval"
 }

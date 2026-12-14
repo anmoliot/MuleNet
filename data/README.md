@@ -19,8 +19,22 @@ terms before use or redistribution; this is a provenance note, not legal advice.
 
 Generated [HI-Small](../reports/profile-HI-Small.json) and
 [LI-Small](../reports/profile-LI-Small.json) raw-file inventories record source
-hashes and dataset composition. `scripts/profile_datasets.py` regenerates them;
-they describe input data, not model performance or full-network evaluation.
+hashes and dataset composition. `scripts/profile_datasets.py` regenerates them.
+The full-network USD temporal flow baseline is trained and evaluated without
+edge sampling by:
+
+```text
+python scripts/reproduce.py train --dataset amlworld --run-id amlworld-full-v1
+python scripts/reproduce.py eval --dataset amlworld --run-id amlworld-full-v1
+```
+
+This evaluates every USD edge/account at the audited daily as-of points using a
+first-order XGBoost flow model, not a GNN or a claim of full topological
+coverage. Metrics, source hashes, uncertainty intervals and explicit limitations
+are written to `reports/metrics-amlworld-{HI-Small,LI-Small}-temporal.json`;
+the entity-disjoint result stays not estimable when its fixed split lacks enough
+independent positives. The input remains simulated AMLworld data, not production
+ground truth.
 
 ```text
 python scripts/download_data.py --dataset amlworld --variant HI-Small --license-acknowledged CDLA-Sharing-1.0 --public

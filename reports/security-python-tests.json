@@ -1,6 +1,26 @@
 {
   "cases": [
     {
+      "name": "test_streamed_full_network_features_match_shared_asof_flow_semantics",
+      "status": "passed"
+    },
+    {
+      "name": "test_future_flagged_edge_changes_labels_but_not_asof_features",
+      "status": "passed"
+    },
+    {
+      "name": "test_unordered_rows_are_sorted_without_dropping_or_sampling_edges",
+      "status": "passed"
+    },
+    {
+      "name": "test_training_partition_materialization_never_reads_test_labels",
+      "status": "passed"
+    },
+    {
+      "name": "test_evaluation_manifest_binds_model_data_schema_and_metrics",
+      "status": "passed"
+    },
+    {
       "name": "test_streamed_full_network_balance_matches_reference_split",
       "status": "passed"
     },
@@ -293,7 +313,11 @@
       "status": "passed"
     },
     {
-      "name": "test_reproduction_rejects_unsafe_run_ids_and_incomplete_primary_benchmark",
+      "name": "test_reproduction_rejects_unsafe_run_ids_and_unknown_commands",
+      "status": "passed"
+    },
+    {
+      "name": "test_amlworld_reproduction_routes_both_full_network_variants",
       "status": "passed"
     },
     {
@@ -398,7 +422,7 @@
     }
   ],
   "command": [
-    "/root/mulenet-verification-runtime/bin/python",
+    "C:\\Users\\Anmol\\OneDrive\\Desktop\\MuleNet\\.tools\\runtime\\Scripts\\python.exe",
     "-m",
     "pytest",
     "ml_service/tests",
@@ -410,7 +434,7 @@
   ],
   "coverage": {
     "files": {
-      "ml_service/mulenet_core/__init__.py": {
+      "ml_service\\mulenet_core\\__init__.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -497,7 +521,7 @@
           "percent_statements_covered_display": "100"
         }
       },
-      "ml_service/mulenet_core/artifacts.py": {
+      "ml_service\\mulenet_core\\artifacts.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -1032,7 +1056,7 @@
           "percent_statements_covered_display": "89"
         }
       },
-      "ml_service/mulenet_core/calibration.py": {
+      "ml_service\\mulenet_core\\calibration.py": {
         "classes": {
           "": {
             "excluded_lines": [
@@ -1287,7 +1311,7 @@
           "percent_statements_covered_display": "100"
         }
       },
-      "ml_service/mulenet_core/drift_reference.py": {
+      "ml_service\\mulenet_core\\drift_reference.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -1680,7 +1704,7 @@
           "percent_statements_covered_display": "94"
         }
       },
-      "ml_service/mulenet_core/environment.py": {
+      "ml_service\\mulenet_core\\environment.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -1867,7 +1891,7 @@
           "percent_statements_covered_display": "89"
         }
       },
-      "ml_service/mulenet_core/features.py": {
+      "ml_service\\mulenet_core\\features.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -3542,7 +3566,7 @@
           "percent_statements_covered_display": "95"
         }
       },
-      "ml_service/mulenet_core/graph.py": {
+      "ml_service\\mulenet_core\\graph.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -4208,7 +4232,7 @@
           "percent_statements_covered_display": "98"
         }
       },
-      "ml_service/mulenet_core/io.py": {
+      "ml_service\\mulenet_core\\io.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -4980,7 +5004,7 @@
           "percent_statements_covered_display": "90"
         }
       },
-      "ml_service/mulenet_core/labels.py": {
+      "ml_service\\mulenet_core\\labels.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -5406,7 +5430,7 @@
           "percent_statements_covered_display": "100"
         }
       },
-      "ml_service/mulenet_core/models.py": {
+      "ml_service\\mulenet_core\\models.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -5958,7 +5982,7 @@
           "percent_statements_covered_display": "98"
         }
       },
-      "ml_service/mulenet_core/schema.py": {
+      "ml_service\\mulenet_core\\schema.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -6463,7 +6487,7 @@
           "percent_statements_covered_display": "97"
         }
       },
-      "ml_service/mulenet_core/splits.py": {
+      "ml_service\\mulenet_core\\splits.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -7445,7 +7469,7 @@
           "percent_statements_covered_display": "92"
         }
       },
-      "ml_service/mulenet_core/transaction_features.py": {
+      "ml_service\\mulenet_core\\transaction_features.py": {
         "classes": {
           "": {
             "excluded_lines": [],
@@ -7706,7 +7730,7 @@
       "branch_coverage": true,
       "format": 3,
       "show_contexts": false,
-      "timestamp": "2026-12-14T04:26:50.363963",
+      "timestamp": "2026-12-14T11:59:39.054482",
       "version": "7.17.5"
     },
     "totals": {
@@ -7740,7 +7764,7 @@
   },
   "exit_code": 0,
   "failed": 0,
-  "passed": 99,
+  "passed": 105,
   "phase": "security-python",
   "skipped": 0,
   "source_sha256": {
@@ -7756,6 +7780,7 @@
     "ml_service/eval/__init__.py": "ff3d3e3d6035d74708264cb39d251abeaa9647ca0586d02c9d7981ec25258c7f",
     "ml_service/eval/adversarial.py": "88f664c343b60e38987bc9fa9d37c1da37c3a7469435e365855784f8b76a3b56",
     "ml_service/eval/amlworld.py": "8dd81d2985a5b79b446e91b47d6cc63b14a1754bc02782ad8d17c137c5becbac",
+    "ml_service/eval/amlworld_full.py": "b55ea3de1bbd9ecb3699c426f839f63ab519e41f9039dd70ce77f05e96816985",
     "ml_service/eval/lead_time.py": "be807085a1db6d6d50ede7cf21a858c9c0eada4abc62ea488183881be1db7d6a",
     "ml_service/eval/metrics.py": "9c5c97b58c74336faeaab93f1c4b1be393f8148da1f727222d6541170d2b37f5",
     "ml_service/eval/paysim.py": "1320e455313fae55e2b9382a9ed19b4a3f14412854c413e241334244d143b63b",
@@ -7784,6 +7809,7 @@
     "ml_service/serving_contract.py": "a01ad9e1c637c43f8f9cfabdc4eb1baaf552cfc7174b8be9b46a2842ca54ab71",
     "ml_service/simulation/__init__.py": "898d14b56937527971b6ce5628f232d08c0003a377b1a64f9173770a9f629aba",
     "ml_service/simulation/generator.py": "5d1f2f4237222a93f0b3f8c41654b10cb50c7664ea77ddb39465649c24e78a76",
+    "ml_service/tests/test_amlworld_full_eval.py": "64653e80ee4639b2af98e869141bc153bdf7a3a5d9af6d19caa31374fa50e918",
     "ml_service/tests/test_amlworld_network.py": "210d7e3f97014bbd697baddafbfbe4bab92a12c1c239ffd47a4b309ba977b7bd",
     "ml_service/tests/test_data_download.py": "893aef97ea6611a1152dfd4c60e304cb806ac63aa6debcdc1ec6fab1b87b7be6",
     "ml_service/tests/test_dataset_io.py": "ddcd6202b7fce872ddf6f4f57ae57e3eb9b837fb64b625a461c56360e59bc9fe",
@@ -7797,7 +7823,7 @@
     "ml_service/tests/test_pipeline_benchmark.py": "37fca019ffc6b85044dfc22d95d2a594e4e52ef1076d57b994eaf7aa47317898",
     "ml_service/tests/test_platform_tools.py": "0d46e47b972278374e277c068c5ee7e73018dbb9ba32c9d4765189aad4a47bd3",
     "ml_service/tests/test_reproducibility.py": "3e8a32c41eb5411d3de30de0afd915ad489289479a2bddbaca93234fe84281fc",
-    "ml_service/tests/test_reproduction_commands.py": "74347679b5e2cb8111512fcf1ff75fedd114b49a432e12f553171f71d5feef10",
+    "ml_service/tests/test_reproduction_commands.py": "02266cd56ff2ecfa38c7c4a9f28b8f2f5dc69f6c4a0feada6aedb7ade290fd7c",
     "ml_service/tests/test_security_tools.py": "fee19d5d87266e2ac7d7cc40e006cfe856343ad914fae839473fa2369b5c8134",
     "ml_service/tests/test_serving.py": "55b2fc13b0c2a6f6978139b2c8f140dc4cfdd90e0114237e6bf5a1113ee1a8b7",
     "ml_service/tests/test_splits_no_leakage.py": "da22cb49ea155d89711fc267c2f1c979fed49454fcaab76455a205f8b2f830b2",
@@ -7809,7 +7835,7 @@
     "ml_service/watchlist.py": "5defe74b104e5fa3c643ff3bdd136b1dbce97d1be01a0264ee1f10b86a2dc148",
     "pyproject.toml": "20ee0bbc0e9ea1130188748fa443b90adae961f6eb99ab60e8651e6d03060ffc",
     "scripts/accept_clean_checkout.py": "4410342829b24f60abe7d8c6da28a11023cf9ace2dfac07d03628dd4f593fa88",
-    "scripts/aggregate_reports.py": "241fbae1e62035a99a1d6692a11b28918d4301488ecf15fd32a68a8305225b00",
+    "scripts/aggregate_reports.py": "d94b65eeabd36d07ec1daef03fd3e42c0a7220d5a4fc270359912d038a9e27a9",
     "scripts/audit_amlworld_network.py": "b3a43efadb6e372c664c961b285d6e960845f222c09776211be3956ab994d41e",
     "scripts/audit_frontend.py": "6dda6e07cf87b296af61fdca34cfa0e1d5d37d767189caefae5c75eca4a8d3ba",
     "scripts/audit_python.py": "10b51b931f0f718a59c9685f7b1b51dacd86a302605a5171d9583dae2f6ba973",
@@ -7829,8 +7855,8 @@
     "scripts/record_sampler_wheels.py": "a6fd3b67a36ecb5b0562c36b92daeadb347799f5aa2fcc4d3e8515c0206db913",
     "scripts/record_smoke_golden.py": "2c2127e976768edfa83b6d3e47ab8f5186cd336bc1325100ae594508a668d173",
     "scripts/record_tests.py": "08ae77c3447b5366043ac675b9941d2b5712c766037b6e702fd9fa5f46328094",
-    "scripts/render_readme_metrics.py": "c8179771e68e2de0a0a6d763946cc2f2ccd33c4bc494776eee9f4213da7690a8",
-    "scripts/reproduce.py": "e3226d01e889d736df5938c1b6e7ab454dd5ce163a471550928ced3a0f17aed8",
+    "scripts/render_readme_metrics.py": "f290039ae0b1eb4ec1fee7e75826aac9bd28b929d2aeac513d6eb1886de5a870",
+    "scripts/reproduce.py": "f85afa0b045823b7287c6fda13427d2529b37d02cc016feb7554f0b94a49199e",
     "scripts/scan_image_archive.py": "b4e882babcecac69b7d831264a392f5137cd5b09009b6a2bc9fb4f3e1af4948f",
     "scripts/security_gate.py": "f2d059cad2e553938dc5c5d508f17ecc67318503ee32eefbdddbca4ba96f703d",
     "scripts/triage_secrets.py": "9b421c401ec777fdfded23b919fe0ce426d71a5f723edd744aa4cffb60e0842e",

@@ -94,6 +94,31 @@ def build(reports):
             "ece": estimate(paysim, "ece"),
         }
     )
+    amlworld_names = [f"metrics-amlworld-{variant}-temporal.json" for variant in ("HI-Small", "LI-Small")]
+    amlworld_present = [(reports / name).exists() for name in amlworld_names]
+    if any(amlworld_present) and not all(amlworld_present):
+        raise ValueError("README requires both full-network AMLworld variant reports or neither")
+    for name, variant in zip(amlworld_names, ("HI-Small", "LI-Small"), strict=True):
+        if not (reports / name).exists():
+            continue
+        report = read(name)
+        model = report["models"]["xgb_flow"]
+        rows.append(
+            {
+                "dataset": f"AMLworld {variant} (USD)",
+                "split": "fixed temporal",
+                "model": "XGBoost flow baseline",
+                "threshold": report["metadata"]["threshold"],
+                "test_rows": model["n"],
+                "operating_point": report["metadata"]["threshold_selection"],
+                "roc_auc": estimate(model, "roc_auc"),
+                "pr_auc": estimate(model, "pr_auc"),
+                "recall_at_fpr_0_001": estimate(model, "recall_at_fpr_0_001"),
+                "precision_top_k": estimate(model, "precision_top_k"),
+                "alerts_per_day": estimate(model, "alerts_per_day"),
+                "ece": estimate(model, "ece"),
+            }
+        )
     latency = read("latency.json")
     if latency["mode"] != "model":
         raise ValueError("README latency block currently supports explicitly model-only measurements")

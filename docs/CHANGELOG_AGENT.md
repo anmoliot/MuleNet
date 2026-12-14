@@ -2010,3 +2010,55 @@ capacity or AMLworld effectiveness results. Evidence is retained in
 [clean-checkout.json](../reports/clean-checkout.json),
 [latency-pipeline.json](../reports/latency-pipeline.json) and
 [run-isolated artifacts](../reports/runs/clean-ea158e5/).
+
+### Full-Network AMLworld Temporal Baseline (2026-12-14)
+
+Added an all-edge/all-account USD temporal XGBoost flow baseline for HI-Small
+and LI-Small. Training materializes only train/validation snapshots and never
+calls the future-label function for test snapshots. Evaluation is a separate
+command. The fixed entity split remains `not_estimable`; these reports are not
+GNN, typology, cash-out lead-time, or production-effectiveness evidence. The
+legacy small-component diagnostic files are preserved under their original
+unsuffixed names.
+
+```text
+.venv\Scripts\python.exe scripts/reproduce.py train --dataset amlworld --run-id amlworld-full-v3
+PASS: exit 0; immutable HI-Small and LI-Small USD flow bundles trained; VAL-only early stopping, calibration and threshold selection recorded.
+.tools\runtime\Scripts\python.exe scripts/reproduce.py eval --dataset amlworld --run-id amlworld-full-v3
+PASS: exit 0; full fixed temporal test partitions evaluated and reports written to reports/metrics-amlworld-HI-Small-temporal.json and reports/metrics-amlworld-LI-Small-temporal.json. Both reports include 1,000-resample 95% intervals, test class balance, the non-estimable entity split and explicit limitations. Repeated runs produced identical metric values.
+.tools\runtime\Scripts\python.exe -m pytest -q ml_service/tests/test_reproduction_commands.py ml_service/tests/test_amlworld_full_eval.py
+PASS: 9 passed, 0 failed; feature parity, future-label isolation, train/test partition separation, immutable bundle/metrics hashes, both-variant routing and run-scoped manifest retention.
+.tools\runtime\Scripts\python.exe scripts/record_tests.py --phase security-python --coverage
+PASS: reports/security-python-tests.json records 105 passed, 0 failed, 0 skipped; coverage 91.98%, no core module below 80%, source unchanged.
+.tools\runtime\Scripts\python.exe -m mypy
+PASS: no issues in 13 strict core source files.
+.venv\Scripts\python.exe scripts/render_readme_metrics.py
+PASS: regenerated README and architecture metrics from reports; no values hand-edited.
+.tools\runtime\Scripts\python.exe scripts/aggregate_reports.py
+PASS: aggregated simulated and full-network reports while preserving entity-split non-estimability.
+.tools\runtime\Scripts\python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured JSON reports.
+.tools\runtime\Scripts\python.exe scripts/check_unsafe_paths.py
+PASS: no unsafe Python deserialization findings.
+.tools\runtime\Scripts\python.exe scripts/check_repo_hygiene.py
+PASS: no retired-path, README-link or claim hygiene findings.
+.venv\Scripts\python.exe scripts/security_gate.py
+FAIL: 9 of 10 local receipt checks pass; trivy-ml is stale against the new ML source tree and requires a rebuilt image. This Windows environment has no Docker CLI and WSL launch is denied; no old receipt was relabeled as current.
+.tools\runtime\Scripts\ruff.exe check ml_service scripts
+PASS: all Python source checks passed.
+.tools\runtime\Scripts\ruff.exe format --check ml_service scripts
+PASS: 90 files already formatted.
+Get-FileHash artifacts/amlworld-full-v3-amlworld-HI-Small-temporal/manifest.json,reports/runs/amlworld-full-v3/manifest-amlworld-HI-Small.json,artifacts/amlworld-full-v3-amlworld-LI-Small-temporal/manifest.json,reports/runs/amlworld-full-v3/manifest-amlworld-LI-Small.json
+PASS: each artifact manifest SHA-256 matches its run-scoped copy.
+git diff --cached --check
+PASS: no whitespace errors; Git reported only existing CRLF-to-LF normalization notices for generated JSON files.
+```
+
+The [generated AMLworld reports](../reports/metrics.json) retain the weak and
+variant-dependent measured performance, sparse-label uncertainty, and cost
+assumptions marked as hypothetical. Each evaluation-only bundle includes XGBoost
+UBJ, skops calibration, policy binding, Git SHA/dirty marker, timestamp, data and
+feature-schema hashes, plus the evaluation report hash in its manifest. The
+current local [security gate](../reports/security-gate.json) remains red only
+for the stale ML image receipt; hosted runs for the earlier `ea158e5` checkpoint
+passed, but the current source still needs a fresh hosted workflow result.

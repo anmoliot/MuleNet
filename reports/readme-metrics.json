@@ -798,11 +798,125 @@
       "split": "temporal",
       "test_rows": 130116,
       "threshold": 0.5
+    },
+    {
+      "alerts_per_day": {
+        "ci95": [
+          1.5,
+          6.5
+        ],
+        "interval_method": "bootstrap",
+        "value": 4.0
+      },
+      "dataset": "AMLworld HI-Small (USD)",
+      "ece": {
+        "ci95": [
+          0.00011780611654334251,
+          0.00013754883603100398
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.00012436315031974456
+      },
+      "model": "XGBoost flow baseline",
+      "operating_point": "VAL only; maximize recall at empirical FPR <= 0.1%",
+      "pr_auc": {
+        "ci95": [
+          0.037529542168118525,
+          0.4010968296324367
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.1764418336916385
+      },
+      "precision_top_k": {
+        "ci95": [
+          0.043490088463449116,
+          0.18317541211536256
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.10537313432835821
+      },
+      "recall_at_fpr_0_001": {
+        "ci95": [
+          0.1111111111111111,
+          0.5
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.2777777777777778
+      },
+      "roc_auc": {
+        "ci95": [
+          0.5961224213282525,
+          0.8566921596488587
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.7263541689559705
+      },
+      "split": "fixed temporal",
+      "test_rows": 394364,
+      "threshold": 0.4285714626312256
+    },
+    {
+      "alerts_per_day": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.0
+      },
+      "dataset": "AMLworld LI-Small (USD)",
+      "ece": {
+        "ci95": [
+          5.482988518177261e-05,
+          5.5604551508324996e-05
+        ],
+        "interval_method": "bootstrap",
+        "value": 5.5196448922955475e-05
+      },
+      "model": "XGBoost flow baseline",
+      "operating_point": "VAL only; maximize recall at empirical FPR <= 0.1%",
+      "pr_auc": {
+        "ci95": [
+          0.00010305910855170646,
+          0.0019195742353221468
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.00040304545193615786
+      },
+      "precision_top_k": {
+        "ci95": [
+          0.0,
+          0.004081632653061225
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.0013297872340425532
+      },
+      "recall_at_fpr_0_001": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.0
+      },
+      "roc_auc": {
+        "ci95": [
+          0.6457484521596287,
+          0.9237036252409399
+        ],
+        "interval_method": "bootstrap",
+        "value": 0.8126420456822655
+      },
+      "split": "fixed temporal",
+      "test_rows": 534676,
+      "threshold": 0.02222222276031971
     }
   ],
   "source_canonical_json_sha256": {
     "latency-pipeline.json": "007aa892f56aedcdd6232a356b5e8fb83ad0153669e7a6f43aa17727e1ce7789",
     "latency.json": "7c4f8e3e2e28ff686f175bd5b13e31aa4ed5d44ceb3f4284aab6e9cefb975aa9",
+    "metrics-amlworld-HI-Small-temporal.json": "901fec525e4d6d53b97e31fbec7c20aebeb11654e06334d055055ad4cfdf836f",
+    "metrics-amlworld-LI-Small-temporal.json": "0024390ec1c35e8445ee67f65119a07d8c5f72e074b8fc94bc23474516121e78",
     "metrics-paysim-temporal.json": "25174a1f65620d66e2c99177a48bcb439d8f3a87ead9ebfaf47ccd4307b255fc",
     "metrics-sim-entity.json": "36e6ecc93ef077f0752ae8742b1efad5c34b2eefeafae52790347518e6fd54ab",
     "metrics-sim-temporal.json": "bdc18d47b48ada95ae4c1708bfd5261e2071f9e1a875d6364ebbf924b1c69bf3"
