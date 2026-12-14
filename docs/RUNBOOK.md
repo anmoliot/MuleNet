@@ -1,0 +1,353 @@
+# Research Runbook
+
+## Installation Boundary
+
+This is not a production deployment guide. Read SECURITY_SETUP.md and
+SECURITY_EXCEPTIONS.md first. Resolve credentials and vendor findings before
+considering live deployment. Never use real customer data in this installation.
+The retired Render file and Windows launcher must not be reused.
+
+Use the locked environment and generated per-install secrets. Bootstrap preserves
+existing secrets unless its documented upgrade mode is explicitly selected.
+Restrict .env permissions; never paste its contents into logs or issues.
+
+## Verify
+
+```sh
+uv sync --frozen --all-groups
+uv run --frozen --all-groups python scripts/record_tests.py --phase local
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic
+uv run --frozen --all-groups python scripts/check_unsafe_paths.py
+uv run --frozen --all-groups python scripts/render_readme_metrics.py --check
+```
+
+The Java test recorder requires Docker, Maven, Java and the locally built ML
+image. Use --wsl only on Windows with the documented WSL toolchain. Mocked unit
+tests do not establish running full-stack acceptance.
+
+The current clean-checkout receipt starts from clean source and a fresh Python
+environment, trains its own candidates and automatically builds/source-verifies
+its run-specific ML image. The earlier receipt, retained in Git history, reused
+a prebuilt image and an explicit test-bundle override; that narrower historical
+result must not be used to certify provisioning. Neither run certifies a
+pristine OS or production deployment.
+
+### Fresh-Checkout Provisioning Check
+
+GNU Make, Docker, uv, Node/npm and Java/Maven are host prerequisites. Use a
+fresh clone and a new run identifier; do not export a test-model or test-image
+override. The stdlib-only recorder invokes the complete literal Make chain:
+
+```sh
+python scripts/accept_clean_checkout.py --dataset sim --allow-synthetic --run-id clean-review --epochs 2
+```
+
+This is a short synthetic reproduction check, not primary-benchmark performance.
+Make now selects the account bundle trained under the same run identifier and
+builds a dedicated ML image before benchmark/Java acceptance. Its image verifier
+checks actual copied source, OS inventory and runtime restrictions. The recorder
+refuses a pre-existing candidate/image or inherited provisioning overrides and
+binds the resulting image smoke and model manifest into its report. Vendor
+download/BuildKit caches may still be reused; this does not claim a pristine OS
+or independent production environment. Never substitute this command for an
+AMLworld evaluation or convert a failed run into a passing receipt.
+
+### Retraining References
+
+The smoke comparison selects the reviewed operating-system/architecture reference
+and checks exact Python/package versions and LF-normalized recipe hashes. All
+metrics, including calibration, use the same strict tolerance recorded in the
+generated report. There is no legacy or cross-platform fallback. Collection never
+counts as a passed comparison. The legacy Windows reference and differences
+remain available for diagnosis; this does not establish cross-platform numerical
+equivalence or effectiveness on real transactions.
+
+After reviewing a deliberate recipe/runtime change, collect independent fresh
+executions on each supported platform (use distinct report paths), then review
+the unchanged-source receipts and generated reference in the code review:
+
+```sh
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/reference-a.json
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/reference-b.json
+uv run --frozen --all-groups python scripts/record_smoke_golden.py reports/runs/reference-a.json reports/runs/reference-b.json
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic
+```
+
+Existing references are never overwritten implicitly. Reviewed replacements
+require `--replace-reviewed-reference`. Both input receipts must remain committed
+under `reports/runs`; their exact hashes, distinct execution identifiers, runtime,
+recipe and bit-identical measurements are verified before every comparison.
+Do not regenerate references just to accept an unexplained regression. CI uses
+comparison only; it does not collect or update references.
+
+### ML Runtime Verification
+
+The ML Dockerfile installs public, signed Wolfi packages into an empty root in
+a builder stage. The final image contains that root, the locked Python wheels
+and application source, not the Debian/Alpine builders or their tooling. The
+signing key's pinned fingerprint and package signatures must verify; missing
+versions fail the build. No private image repository is required. This is a
+project-built runtime, not a commercial support or production-security claim.
+
+```sh
+docker build -f ml_service/Dockerfile -t mulenet/ml:local .
+python scripts/verify_ml_image.py
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --timeout 30m --format cyclonedx --output /reports/sbom-ml-image.json mulenet/ml:local
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" -v mulenet-trivy-cache:/root/.cache aquasec/trivy:0.76.2 image --timeout 30m --scanners vuln --format json --output /reports/trivy-ml.json --exit-code 1 mulenet/ml:local
+```
+
+Use the locked host Python runtime for the recorder; on Windows pass `--wsl`
+to access Docker in WSL. The recorder checks the actual container's unprivileged
+identity, read-only application root, dropped capabilities, no-new-privileges,
+network isolation, absent shell/package tools, imports, installed OS pins and
+copied source hashes. Its generated receipt is not an HTTP or model benchmark;
+run the full Java integration/browser suite separately with the same image.
+
+OS package maintenance is deliberate: build an isolated reviewed candidate
+against the public signed repository, then record its installed inventory with
+`python scripts/verify_ml_image.py --image mulenet/ml:review-candidate --write-runtime-lock --replace-reviewed-lock --out reports/runs/runtime-inventory-review.json`.
+This collection mode explicitly reports `pass=false` and cannot satisfy the
+security gate. Review the exact package changes, rebuild the primary image with
+the generated pins, rerun smoke/integration/scan acceptance, and commit the lock
+and receipts together. Do not remove package metadata, ignore advisories or
+reuse an older scan after a failed database download.
+
+### Archive-Only Image Scanning
+
+Run on Linux or inside WSL after building the current-source images. The trusted
+Docker CLI exports each image; the scanner has no daemon socket or source-tree
+mount. Use native-Linux temporary storage. An optional `--cache-dir` must be a
+dedicated native-Linux directory, never the Windows-mounted checkout.
+
+```sh
+python scripts/scan_image_archive.py --service ml
+python scripts/scan_image_archive.py --service backend
+python scripts/scan_image_archive.py --service frontend
+python scripts/security_gate.py
+```
+
+Each command retains raw Trivy JSON, a CycloneDX SBOM and an image-identity
+receipt in `reports/`. Docker/OCI metadata and layer digests are verified before
+scanning. Missing output, execution failure, changed image identity and any
+vulnerability findings fail acceptance. Do not edit reports, exclude severities,
+mount the Docker socket into the scanner, or replace a failed run with an older
+scan. The aggregate gate also needs current tests and dependency/history scans;
+image scans alone do not certify the whole project or its deployment.
+
+### Browser Runtime on Windows/WSL
+
+The actual-stack browser test normally uses Node and Playwright in the same
+environment as Maven. A Windows browser reaching a WSL backend is an explicit
+local bridge, not a deployed network test. If host policy blocks that bridge,
+do not disable the firewall or bypass authenticated APIs. From WSL,
+`bash scripts/prepare_linux_browser.sh` prepares the pinned Linux Node release
+after checksum verification, installs locked browser dependencies in the ignored
+workspace tools directory, and installs Chromium dependencies. Copied source is
+hash-compared against the checkout before and after the run; output paths are
+linked to the checkout. No alternate API or decision generator is used.
+
+Set MULENET_BROWSER_FRONTEND_DIR to ../.tools/linux-browser/frontend relative to
+backend, MULENET_BROWSER_NODE to the absolute prepared Linux node executable,
+MULENET_BROWSER_BACKEND_HOST to 127.0.0.1. On Windows forward these explicit
+values through WSLENV when running the Java
+recorder with --wsl. This is a local tooling recipe, not production setup.
+
+The browser fixture respects the real login throttle and waits only for its
+bounded Retry-After before one explicit resubmission; it does not increase the
+login allowance. Acceptance requires both complete desktop/mobile release and
+auditor flows, no retries by Playwright and no skipped tests. The test records
+server-directed cooldown annotations separately from test failures.
+
+### Local Keycloak and Serving-Image Acceptance
+
+The optional OIDC configuration uses exact loopback origins shared by the
+environment template, bootstrap, backend CORS and realm callbacks. Vite's dev
+origin and the Compose frontend origin are both registered, including their
+exact logout callback paths. The OIDC override supplies the browser-visible
+issuer origin to Nginx's CSP; do not replace it with a wildcard.
+
+The realm contains no users or default user passwords. Follow SECURITY_SETUP.md
+to configure the administrator-only tenant attribute and assign investigator
+roles. The UI client uses authorization code with PKCE, not a password grant.
+Keep its default basic scope: Keycloak uses this scope to map the access-token
+subject. A signed token missing the required identity contract must remain
+rejected, not repaired from a display name or username.
+
+Realm import does not update an existing realm on restart. Existing operators
+must explicitly review and apply the exact redirect/logout origins, default
+client scopes and managed tenant profile using authorized identity administration.
+Do not delete the Keycloak volume or replace existing users to apply this change.
+The bootstrap also deliberately preserves an existing installation's environment;
+review its old origin allowlist explicitly rather than overwriting secrets.
+
+The separate acceptance fixture starts actual Keycloak and the built Nginx image,
+with synthetic transactions, generated test-only users and a real backend, Kafka,
+Postgres, Redis and ML service. It does not start the Compose deployment or reuse
+installation identity data. Build both local images and supply a verified
+MULENET_TEST_MODEL_DIR as described above, then run:
+
+```sh
+python scripts/record_maven_tests.py --tests OidcBrowserTest,ReviewPolicyTest --out reports/oidc-java-tests.json
+```
+
+Use --wsl and the prepared same-VM browser variables on Windows. The isolated
+frontend fixture owns loopback port 5182; stop only a known conflicting process
+or select a deliberately configured test port rather than killing unrelated
+services. The driver verifies the built image's source manifest and CSP, and
+requires complete desktop/mobile review, release, policy, auditor, provider-logout
+and forged-callback checks without skips or flaky retries. Password grants are
+rejected separately. Tokens remain in memory and logs redact fixture credentials.
+
+The normal Nginx upstream remains the fixed internal backend service. Only this
+test fixture explicitly enables a restricted Testcontainers host upstream; an
+arbitrary external upstream or injected configuration is rejected. The image
+runs read-only, non-root and without Linux capabilities. These local checks do
+not establish production TLS, external IdP policy, MFA, deployed monitoring or
+full Compose startup acceptance. Access-token expiry clears local access; only
+explicit sign-out initiates provider logout.
+
+## Models and Rollback
+
+### Drift Reference Upgrade
+
+New serving bundles require drift-reference.json, included in the manifest hash
+checks. Missing, tampered or schema-mismatched references fail loading, including
+on the explicit demo path. Do not invent a baseline or edit a manifest to make an
+old bundle appear compatible. Retrain into a new immutable version and evaluate
+it before registry publication. Keep old artifacts/configuration for historical
+reproduction with their matching code, not rollback into an incompatible runtime.
+
+The continuation's evaluated examples are under artifacts/repro-phase6-drift-*
+and a separate local artifacts/drift-registry. Originals were not overwritten.
+Set MULENET_REGISTRY_ROOT to that evaluated compatible registry when using Compose;
+the default still points to the existing artifacts directory, not an automatic
+migration. The registry's registry.json, not MULENET_ACTIVE_MODEL bootstrap
+metadata, selects the active candidate. An old root pointer is not silently repaired.
+
+```sh
+python scripts/verify_drift.py --models artifacts/repro-phase6-drift-sim-temporal --allow-synthetic
+python scripts/verify_evaluation.py --run-id repro-phase6-drift --allow-synthetic
+```
+
+The first command writes a constructed replay/shift probe to
+reports/drift-validation.json. It is not a live false-alarm or fraud-effectiveness
+measurement. The second checks frozen numerical evaluation bytes within the named
+run, without replacing published benchmark reports. Run probes sequentially when
+they verify immutable artifact checksums; evaluation re-seals its evidence manifest.
+
+### Live Drift Signals
+
+The signed, metrics-scoped ML endpoint exports PSI, KS, KS p-values, observation
+count, readiness and review-required signals for the token's tenant only. Process
+operational counters remain global to privileged service monitoring; drift windows
+do not aggregate tenants. No tenant/account identifier is used as a drift label.
+Model and reference hashes distinguish changed baselines even if weights match.
+
+Default live windows retain a bounded observation count and expire samples by a
+monotonic age limit. Expiry is applied on collection; it is not a scheduled privacy
+erasure guarantee. The implementation caps total window keys and explicitly counts
+evictions. Restarts lose these in-memory windows, so readiness must build again.
+With insufficient or expired observations, no PSI/KS or review verdict is emitted;
+absence is not a healthy/no-drift result. Alert rules must gate on readiness.
+
+Reference rows and score inputs come only from TRAIN. Score references use the
+fitted/calibrated model on those rows, so they can differ from validation and
+deployment distributions. The default PSI/KS review thresholds are monitoring
+heuristics, not validated fraud or customer-harm operating points. Correlated
+requests, many feature comparisons and small samples can produce misleading flags.
+References contain derived features, not account identifiers, but remain sensitive
+model data: do not commit artifacts or expose the reference arrays via metrics.
+
+On review_required, check completeness, ingestion/source changes, model version and
+reference hash first. Obtain independently adjudicated labels and apply existing
+feedback-quality filters before retraining. Evaluate on held-out splits, shadow
+the candidate and require approval before promotion. Do not automatically change
+thresholds, hold customers, relabel decisions or promote weights from this signal.
+
+The reproduction entry point has no default dataset. The following explicitly
+simulated research run creates fresh temporal and entity-disjoint candidates:
+
+```sh
+make setup
+make DATASET=sim ALLOW_SYNTHETIC=1 RUN_ID=research-run data train eval
+```
+
+The input generator is seeded and existing differing input is never replaced.
+Training refuses to overwrite candidate weights; choose a new RUN_ID for another
+training run. Evaluation can repeat against frozen candidates and writes under
+reports/runs, leaving published benchmark evidence unchanged. This is not the
+complete clean-checkout acceptance command or a working frontend demo.
+
+`make DATASET=paysim data` and `make DATASET=amlworld data` verify local raw data
+and supplier metadata against their receipts. They do not silently download or
+accept licenses. Missing inputs require the documented download_data.py workflow
+and explicit supplier-license acknowledgment. PaySim train/eval uses its separate
+transaction protocol. AMLworld train/eval refuses to substitute bounded cohorts
+for the currently unimplemented full-network evaluation.
+
+`make test` executes Python and Java acceptance checks. On the Windows/WSL setup,
+pass `JAVA_TEST_FLAGS=--wsl` when invoking the Windows Python runtime. Java policy
+line and branch coverage are gated; this is not a claim of complete backend
+coverage. Integration tests require a verified test-model directory, selected
+with MULENET_TEST_MODEL_DIR relative to backend, and an actual local ML image.
+
+Train into a new immutable directory. Require held-out evaluation, manifest
+verification and schema parity before registry publication. From ml_service,
+`python -m model_registry --help` describes init, shadow, canary, promote and
+rollback. Synthetic candidates require explicit opt-in. Preserve previous
+weights and evidence. Rollback changes selection, not historical decisions or
+audit entries. Feedback filtering does not replace retraining approval.
+
+## Incidents
+
+### Local Latency Measurements
+
+```sh
+make ALLOW_SYNTHETIC=1 bench
+```
+
+This starts an ephemeral Kafka/Postgres/Redis/ML Testcontainers stack and a real
+HTTP backend. Select the test model with MULENET_TEST_MODEL_DIR relative to the
+backend directory; the image must already exist. Windows/WSL uses
+JAVA_TEST_FLAGS=--wsl with the Windows Python runtime. The equivalent entry point
+is scripts/bench_latency.py --mode pipeline --allow-synthetic, with optional --wsl.
+
+The Make facade now writes a new measurement to
+`reports/runs/<RUN_ID>/latency-pipeline.json` by default, matching train/eval run
+isolation. Set `BENCH_OUT=reports/latency-pipeline.json` only for an explicit
+published-evidence refresh, then run `make report` to regenerate documentation.
+Reproduction must not overwrite published benchmark inputs behind README checks.
+
+The published reports/latency-pipeline.json records raw per-request samples, bootstrap intervals,
+model/schema/image identities and exact boundaries. The hot-account workload is
+closed-loop; generator-queue time, ingress REST/outbox and external networks are
+not included in Kafka-to-SSE timing. Both committed account decisions must arrive
+over HTTP SSE, without degraded scoring. ML HTTP includes cache/feature/model
+execution and client parsing; snapshot preparation is outside that boundary.
+Token creation is included in the HTTP measurement. The default graph-tabular
+path is measured, not the unselected GNN. This is not a bank deployment SLO.
+
+The benchmark refreshes short-lived SSE credentials and resumes by cursor. It
+rejects missing, failed or degraded runs; it does not reuse earlier measurements.
+Stage Prometheus histograms use only bounded stage/outcome labels. Backend JSON
+logs carry correlation IDs during ML processing without logging event bodies or
+credentials. A production collector/dashboard and complete OpenTelemetry traces
+are still pending; the timer instrumentation alone does not complete that work.
+
+Stop ingestion when authenticity or tenant isolation is doubtful. Preserve the
+ledger, append-only audit chain and trusted external audit head. Revoke leaked
+provider credentials at the provider; rotate affected installation keys and
+sessions and prove old tokens fail. Source deletion is not credential revocation.
+Git history is not rewritten automatically.
+
+ML outages must produce explicit degraded decisions and internal SOFT_HOLD
+review, not fabricated scores. Review expiry/release and audit every override.
+Replay a DLQ item only after fixing its cause and checking its original identity.
+Deduplication does not authorize changing a transaction.
+
+## Remaining Operations Work
+
+Full Compose/UI smoke acceptance, cross-stage traces, live load measurement,
+retention/erasure, authenticated metrics collection and complete retraining
+approval remain unfinished. Follow DOD_CHECKLIST.md, not the existence of this
+document, when assessing readiness.

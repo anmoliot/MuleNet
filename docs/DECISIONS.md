@@ -119,3 +119,141 @@ Status: Accepted; functional assertions alone do not identify the tested snapsho
 Context: Long-running checks can overlap ongoing edits and otherwise produce misleading final-state acceptance claims.
 Decision: Record pre-run source hashes and reject receipts whose post-run source differs; rerun the final snapshot.
 Consequence: An intermediate BUILD SUCCESS or passing pytest output is insufficient when the receipt reports changed source.
+
+## ADR-020: Retire Superseded Repository-Root Paths
+Status: Accepted following the operator's repository-listing cleanup request.
+Context: Duplicate pytest config shadows current settings; old launchers and notebook call retired code, and a deployment file embeds a provider credential.
+Decision: Remove superseded root files; centralize configuration/docs; render README values from reports; add hygiene and deployment-secret gates.
+Consequence: Old commands are unsupported; provider revocation remains required and historical claims remain only in baseline audit evidence.
+
+## ADR-021: Strict Core Types and Fresh Evaluation Regression
+Status: Implemented locally; cross-platform and hosted acceptance remain separately verified.
+Context: Dynamic graph/model boundaries and environment-dependent tooling can hide regressions.
+Decision: Require strict core typing, explicit lint, branch-aware coverage and fresh seeded training/evaluation against generated golden JSON.
+Consequence: Missing dependencies or changed evidence fail; golden regeneration requires explicit review, never an automatic CI fallback.
+
+## ADR-022: Explicit Reproduction Scope and Self-Contained Integration Fixtures
+Status: Implemented; local execution evidence is separate from hosted CI acceptance.
+Context: Independent scripts and locally prepared models do not establish a clean-checkout reproduction path.
+Decision: Require a named dataset and explicit simulator opt-in, verify raw/supplier hashes, preserve immutable candidates and train CI fixtures before integration tests.
+Consequence: Full-network AMLworld evaluation fails explicitly until implemented; research command success does not close end-to-end deployment, load or security gates.
+
+## ADR-023: Measure Actual Network Decision Delivery
+Status: Implemented with local Testcontainers evidence, not a production SLO.
+Context: Model-only and amortized batch timings do not measure Kafka, persistence or investigator delivery.
+Decision: Use a real HTTP SSE reader, signed Kafka input and per-transaction monotonic clocks ending after both committed account decisions; bootstrap individual request quantiles.
+Consequence: Disclose closed-loop hot-account traffic and excluded ingress/network boundaries; fail degraded runs; never attribute graph-tabular timing to an unselected neural path.
+
+## ADR-024: Bound Telemetry Labels and Preserve Correlation Context
+Status: Local stage instrumentation; production collection and full OpenTelemetry tracing remain pending.
+Context: Per-account or per-request metric labels leak identifiers and cause unbounded cardinality.
+Decision: Use a fixed stage enum, success/error outcomes and framework-generated fixed histogram bounds; emit structured stage logs with scoped correlation IDs, not event bodies or credentials.
+Consequence: Verify authenticated metric access and label bounds; restore worker correlation context; histogram instrumentation alone does not establish distributed tracing or a deployed dashboard.
+
+## ADR-025: Bind Drift Monitoring to Training Evidence and Tenant Scope
+Status: Implemented locally; production collection and drift-alarm calibration remain separate acceptance work.
+Context: An offline drift function or production-derived baseline cannot establish monitored, leakage-audited distribution change.
+Decision: Require a hash/schema-verified TRAIN-row reference, bounded tenant/model/reference-specific windows and authenticated tenant-filtered PSI/KS metrics with explicit readiness and expiry.
+Consequence: Missing references require retraining; old artifacts remain archived; drift requests data review and controlled shadow retraining, never an automatic freeze, label or promotion.
+
+## ADR-026: Isolate the Approved Public Website from the Fraud Platform
+Status: Implemented as a separate static entry; provider deployment receipt records the actual target and retained access protection.
+Context: Publishing a landing page must not expose the unfinished investigator UI, internal scoring endpoints or unsupported claims.
+Decision: Build only the approved research website, generate displayed evidence from measured reports, label all illustrations, and upload a strict static-file allowlist to a separate Vercel project.
+Consequence: No backend or private environment is deployed; customer testimonials and commercial plans are replaced by clearly attributed project principles and research setups; production platform acceptance remains open.
+
+## ADR-027: Replace Substitute Investigator Data with Authenticated Contracts
+Status: Local desktop/mobile browser acceptance passed; production identity/deployment acceptance remains incomplete.
+Context: Retired UI contracts, stored credentials and generated fallback values could misrepresent actual decisions.
+Decision: Use verified backend identity/roles, memory-only credentials, scoped header-based SSE and API-only evidence/review/policy/drift views; test against the actual stack.
+Consequence: Missing or degraded data remains explicit; local real-Keycloak OIDC is separately tested with synthetic fixtures, but production identity and deployment remain unverified.
+
+## ADR-028: Preserve Rejection Status and Full Browser Coverage
+Status: Complete local viewport acceptance, broader backend regression and patched-lockfile browser recheck passed.
+Context: Servlet sendError redispatch can hide guard statuses behind authentication, while skipping mobile mutations weakens acceptance.
+Decision: Return fixed no-store JSON statuses directly; retain the login limit, honor bounded Retry-After in tests, and require both complete viewport flows without skips.
+Consequence: Do not relax auth/firewall controls or substitute mocked APIs; use a same-VM Linux browser runtime when the Windows bridge is unavailable.
+
+## ADR-029: Verify OIDC Through the Actual Serving Image
+Status: Local Keycloak/Nginx browser acceptance passed; production identity and full Compose startup remain unverified.
+Context: A passing demo login does not exercise PKCE, token subject mapping, provider logout, callback origins or the serving image's CSP.
+Decision: Align exact loopback origins and callback paths, retain the basic subject scope and strict JWT validators, and exercise ephemeral Keycloak users through the manifest-verified non-root read-only Nginx image.
+Consequence: Reject forged callback state and password grants without fallback; keep credentials ephemeral, preserve deployment protection and require explicit operator migration of existing realms.
+
+## ADR-030: Preserve Vercel Deployment Protection
+Status: Existing static-site production deployment verified; SSO gates its `vercel.app` aliases.
+Context: The production aliases are covered by Vercel SSO, and disabling that protection would change the site's access policy.
+Decision: Verify the deployed build and generated evidence through the authenticated Vercel path; leave SSO protection unchanged.
+Consequence: Do not describe the site as publicly accessible; the owner must authorize a scoped protection or domain change before open public access.
+
+## ADR-031: Keep Cross-Platform Smoke Tolerance Metric-Specific
+Status: Superseded by ADR-036; retained as the historical decision, not the active comparison policy.
+Context: Hosted Linux and Windows runs showed small CPU numeric differences in calibrated Brier/ECE metrics against a Windows-authored smoke golden.
+Decision: Apply explicit tolerance overrides only to Brier/ECE; retain the strict default for ranking, thresholds, labels, and report structure.
+Consequence: This is a synthetic smoke comparison tolerance, not model-performance evidence; hosted Linux must pass before the CI gate is considered green.
+
+## ADR-032: Use Publicly Available Spring Security Maintenance
+Status: Complete local stack/browser suite and backend dependency/image gates pass; hosted verification remains pending.
+Context: The operator confirmed no licensed Spring repository access is available; Boot 3 patches cannot be reproduced from Maven Central.
+Decision: Move to published Boot 4.1.3 and its managed Framework/Security/Tomcat versions; temporarily retain Boot's Jackson 2 compatibility module to preserve strict existing wire/audit contracts.
+Consequence: Boot 3 compatibility is no longer claimed; require contract, authorization, real-stack, browser and dependency/image verification before release, and track removal of deprecated Jackson 2 support.
+
+## ADR-033: Use a Supported Kafka Runtime and Explicit JDK Mitigation
+Status: Local Kafka replay/idempotency/DLQ suite and backend advisory gate pass; no ACL/TLS or production-cluster certification.
+Context: Dependency-Check flagged the managed client and Apache marks the old broker line unsupported; its published broker image also carries an affected Base64 intrinsic.
+Decision: Pin client and test/Compose broker to public Kafka 4.4.0; apply Apache's portable -XX:-UseBASE64Intrinsics mitigation to the broker image while retaining KRaft.
+Consequence: Re-run idempotency/DLQ/replay and load tests, retain internal-network limitations, and upgrade the broker JDK when a vendor-patched image is verified; see https://kafka.apache.org/blog/2026/11/19/mitigating-cve-2026-114938-java4shell-in-apache-kafka-deployments/.
+
+## ADR-034: Audit Complete Network Splits Without Manufacturing Performance
+Status: Complete-file HI-Small and LI-Small split audits generated; model evaluation remains open.
+Context: Bounded component cohorts cannot establish full-network class balance or model effectiveness.
+Decision: Stream the entire verified input through shared ingestion, match the seeded reference component/time split, and report topology and future-only class counts with performance null.
+Consequence: Do not retune split assignment using held-out labels, sample raw edges or call feasibility a model result; temporal feature/model scaling remains required and entity metrics remain undefined for these fixed splits.
+
+## ADR-035: Separate Nonsecret Digest Triage From Test Freshness
+Status: Full-history findings reviewed; new or altered findings still block publication.
+Context: Receipt source paths include Windows separators and frontend-relative names; some older receipts refer to earlier source versions and two OpenAPI metadata digests are unreproducible.
+Decision: Verify actual same-path Git blobs with explicit path conventions and ancestry; give only the two immutable reviewed OpenAPI fingerprints a noncredential/no-test-credit disposition.
+Consequence: Never infer a current passing test from source-digest triage; current-source checks stay separate, arbitrary hashes remain blocking and no credential or vulnerability waiver is introduced.
+
+## ADR-036: Bind Retraining References to Measured Platforms
+Status: Implemented; local and hosted acceptance must be evidenced separately.
+Context: Repeated Linux measurements agree exactly but differ from the Windows reference, consistent with https://docs.pytorch.org/docs/2.14/notes/randomness.html.
+Decision: Generate platform references only from independent, unchanged-source, bit-identical runs; bind them to normalized recipe hashes and exact runtime versions, and apply the strict default to every metric.
+Consequence: Preserve legacy differences; collection is not acceptance, missing/mismatched references fail without fallback, and new source/runtime baselines require explicit review; cross-platform numerical equivalence is not claimed.
+
+## ADR-037: Assemble a Signed, Minimal ML Runtime
+Status: Current-source hardened-image, real-stack/browser and unsuppressed scan checks pass locally; hosted verification remains separate.
+Context: Updated Debian ML images retain unresolved vendor advisories; a public prebuilt Wolfi image download failed and the Ubuntu candidate also retained findings.
+Decision: Assemble an empty runtime root from public signature-verified Wolfi packages with a fingerprint-pinned signing key, exact OS inventory pins and frozen Python wheels; retain package metadata and no build tools in the final scratch image.
+Consequence: This is a project-built runtime, not a vendor support contract; require copied-source/OS-lock identity smoke, complete real-stack tests and same-image scans, and review explicit lock refreshes without vulnerability suppressions.
+
+## ADR-038: Refresh the Frontend Server Pin for Disclosed Advisories
+Status: Patched-image isolated smoke, authenticated desktop/mobile browsers and unsuppressed scan pass locally; hosted acceptance is separate.
+Context: Fresh hosted scanning exposed Nginx findings despite a distribution-package refresh; the old image pin still selected the vulnerable server release.
+Decision: Use the official patched stable Nginx image with a registry-verified immutable digest and fresh package epoch, following https://nginx.org/en/security_advisories.html.
+Consequence: Retain the failed-image scan; require same-image runtime, authenticated browser and all-severity scan evidence without suppressions before accepting or deploying the replacement.
+
+## ADR-039: Make Clean-Checkout Application Provisioning Explicit
+Status: Targeted checks and the complete native-Linux fresh-clone Make chain pass for the recorded source checkpoint; publication checks remain source-specific.
+Context: The earlier Make receipt reused a local application image and an inherited test-model selection, so it could not prove those prerequisites were provisioned.
+Decision: Derive the test candidate from the explicit run identifier, build and source-verify a run-specific ML image, and reject pre-existing candidates/images or inherited provisioning overrides in the clean recorder.
+Consequence: Preserve historical receipts and vendor-cache limitations; short synthetic acceptance cannot substitute for primary-dataset training, full deployment or hosted verification.
+
+## ADR-040: Verify Run-Isolated Checksum Receipts by the Same Git Proof
+Status: Canonical-path and negative regression checks pass; full-history publication verification remains separate.
+Context: Retained clean-run receipts contain source checksums flagged by the generic key detector, but the existing metadata verifier recognizes top-level reports only.
+Decision: Admit only the bounded canonical reports/runs identifier shape, then require the same actual source SHA, Git blob/ancestry and finding-rule proof used for top-level receipts.
+Consequence: No folder is ignored and no arbitrary hash is exempted; invalid paths, credential rules and unverifiable values remain blocking, and checksum triage gives no test credit.
+
+## ADR-041: Keep Image Scanners Outside the Docker Trust Boundary
+Status: Implemented; current-source local and hosted acceptance are recorded separately.
+Context: A third-party scanner does not need daemon control to inspect an image; a Windows-mounted database cache also failed its required permission operation.
+Decision: Export with the trusted Docker CLI, verify Docker/OCI config and layer digest links, then scan only the read-only archive using a digest-pinned non-root container with dropped capabilities and private native-Linux cache/output directories.
+Consequence: Bind raw scan/SBOM hashes to the verified image and scanner source; fail on findings, missing coverage, stale identity or execution failure without filtering severities, and never let an older report supersede a failed archive scan.
+
+## ADR-042: Retry Transient Maven Central Throttling Within a Bound
+Status: Implemented in CI and the backend build; the next hosted run must verify behavior.
+Context: Current published jobs failed before compilation/tests when Maven Central returned HTTP 429 resolving the Spring Boot parent; prior image evidence also showed stale Alpine SQLite packages.
+Decision: Configure Maven Resolver to retry only its transient HTTP classes up to eight times with exponential delay starting at ten seconds and capped at two minutes; refresh the backend OS package upgrade step with a current build epoch and rescan its image.
+Consequence: Persistent registry, dependency or advisory failures still fail acceptance; retries do not turn a missing/failed build into a passing test or suppress scan findings.

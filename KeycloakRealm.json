@@ -16,9 +16,10 @@
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
       "implicitFlowEnabled": false,
-      "redirectUris": ["http://localhost:3000/auth/callback", "http://localhost:5173/auth/callback"],
-      "webOrigins": ["http://localhost:3000", "http://localhost:5173"],
-      "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://localhost:3000/##http://localhost:5173/"},
+      "defaultClientScopes": ["basic", "profile", "roles", "web-origins"],
+      "redirectUris": ["http://localhost:3000/auth/callback", "http://127.0.0.1:3000/auth/callback", "http://localhost:5180/auth/callback", "http://127.0.0.1:5180/auth/callback"],
+      "webOrigins": ["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5180", "http://127.0.0.1:5180"],
+      "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://localhost:3000/auth/logout-callback##http://127.0.0.1:3000/auth/logout-callback##http://localhost:5180/auth/logout-callback##http://127.0.0.1:5180/auth/logout-callback"},
       "protocolMappers": [
         {"name": "backend-audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper", "config": {"included.custom.audience": "mulenet-api", "access.token.claim": "true", "id.token.claim": "false"}},
         {"name": "tenant", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-attribute-mapper", "config": {"user.attribute": "tenant", "claim.name": "tenant", "jsonType.label": "String", "access.token.claim": "true", "id.token.claim": "false", "userinfo.token.claim": "false"}}

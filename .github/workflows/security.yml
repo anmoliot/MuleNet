@@ -6,6 +6,81 @@ on:
 permissions:
   contents: read
 jobs:
+  java-advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      MAVEN_OPTS: -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.intervalMax=120000
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require authenticated NVD feed access
+        shell: bash
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          if [[ -z "$NVD_API_KEY" ]]; then
+            echo "::error::Configure the NVD_API_KEY Actions secret to run the Java advisory gate."
+            exit 1
+          fi
+      - name: Runtime SBOM and dependency advisory gate
+        working-directory: backend
+        shell: bash
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          rm -f ../reports/dependency-check-report.json ../reports/sbom-backend.json
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          mvn -B -ntp cyclonedx:makeAggregateBom
+          mvn -B -ntp dependency-check:check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: backend-advisory-evidence
+          path: |
+            reports/dependency-check-report.json
+            reports/sbom-backend.json
+          if-no-files-found: error
+  runtime-images:
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, ml]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build current-source runtime image
+        shell: bash
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: |
+          rm -f "reports/trivy-$SERVICE.json" "reports/sbom-$SERVICE-image.json" "reports/$SERVICE-image.json" "reports/image-scan-$SERVICE.json"
+          dockerfile=backend/Dockerfile
+          if test "$SERVICE" = ml; then dockerfile=ml_service/Dockerfile; fi
+          docker build --build-arg OS_PATCH_EPOCH="$(date -u +%F)" -f "$dockerfile" -t "mulenet/$SERVICE:local" .
+      - name: Verify minimal ML runtime and exact copied source
+        if: matrix.service == 'ml'
+        run: python3 scripts/verify_ml_image.py
+      - name: Generate image SBOM and scan every severity without daemon access
+        shell: bash
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: python3 scripts/scan_image_archive.py --service "$SERVICE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-image-${{ matrix.service }}
+          path: |
+            reports/trivy-${{ matrix.service }}.json
+            reports/sbom-${{ matrix.service }}-image.json
+            reports/${{ matrix.service }}-image.json
+            reports/image-scan-${{ matrix.service }}.json
+          if-no-files-found: error
   source-and-dependencies:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -24,6 +99,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: uv sync --frozen --all-groups
       - run: uv run --frozen --all-groups python scripts/check_unsafe_paths.py
+      - run: uv run --frozen --all-groups python scripts/check_repo_hygiene.py
+      - run: uv run --frozen --all-groups python scripts/render_readme_metrics.py --check
       - run: uv run --frozen --all-groups python scripts/audit_python.py
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: frontend
@@ -32,7 +109,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          docker run --rm -v "$PWD:/repo:ro" -v "$PWD/reports:/reports" zricethezav/gitleaks:v8.30.1 git /repo --log-opts=--all --redact --report-format json --report-path /reports/gitleaks-history.json
+          docker run --rm -v "$PWD:/repo:ro" -v "$PWD/reports:/reports" zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --log-opts=--all --redact --report-format json --report-path /reports/gitleaks-history.json
           result=$?
           set -e
           test "$result" -eq 0 -o "$result" -eq 1

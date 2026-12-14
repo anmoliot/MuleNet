@@ -37,6 +37,13 @@ the configuration back before writing its verification receipt. Administrators
 must assign each investigator's tenant and appropriate realm role through the
 identity provider. Self-service tenant editing must remain disabled.
 
+Fresh imports register exact frontend/dev login and logout callback paths and
+include the basic client scope that maps the token subject. Existing realms are
+not updated by restarting the importer. Review those client settings explicitly
+through authorized identity administration; do not delete identity volumes or
+relax subject validation. Follow RUNBOOK.md for local serving-image PKCE evidence
+and the distinction between that fixture and full Compose startup acceptance.
+
 The optional Compose override deliberately enables local HTTP OIDC for loopback
 and the internal Keycloak service. Normal configuration requires HTTPS. Keycloak
 `start-dev`, its local storage, loopback URLs and this explicit override are not
