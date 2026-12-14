@@ -103,7 +103,7 @@
     "backend/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker": "8eca853a5a457f17e0479b71dfbe95f2a13aff9eeff250261ecdc8ca9b847a6a",
     "contracts/ml-openapi.json": "32bab6324fb97472ebb3cdc6bf72547ab3547ba800f87763445d9a738dc3c181",
     "docker-compose.oidc.yml": "6749432a98e1ade9d56fc5b81eaeeecd5902d51d6e084ed8b87158f991a99243",
-    "docker-compose.yml": "848c07bdaf3c606e3fdc87858ac09970c087044626fcd7038035e41f1fe1bdd9"
+    "docker-compose.yml": "d39f8d20b609a488f29801935bfb9eb645f8a6cc956425689be29bbbcd187032"
   },
   "source_unchanged_during_run": true,
   "test_phase_executed": true

@@ -126,10 +126,10 @@ Actual-network local stack; individual request timings with 95% bootstrap interv
 
 | Boundary | Load | Requests | Concurrency | p50 | p95 | p99 |
 |---|---|---:|---:|---|---|---|
-| ML HTTP | steady | 100 | 1 | 26.1263 [25.6209, 26.7823] | 30.1936 [29.9354, 31.9153] | 32.3468 [30.1739, 32.4770] |
-| ML HTTP | burst | 100 | 8 | 188.4469 [182.1583, 195.8399] | 388.0285 [257.7680, 408.5461] | 413.2195 [388.0872, 476.7984] |
-| Kafka producer-to-SSE | steady | 100 | 1 | 251.6959 [251.5626, 251.8362] | 252.8839 [252.3932, 253.0891] | 253.2366 [252.8806, 253.4656] |
-| Kafka producer-to-SSE | burst | 100 | 8 | 764.0282 [763.4072, 765.2040] | 1022.3451 [1018.6013, 1025.8914] | 1027.0198 [1022.3733, 1027.1196] |
+| ML HTTP | steady | 100 | 1 | 24.1856 [23.5904, 25.4889] | 148.8531 [79.5607, 262.7864] | 451.1373 [148.3648, 923.4576] |
+| ML HTTP | burst | 100 | 8 | 211.3241 [189.5522, 246.0480] | 1731.5161 [1686.6238, 1759.2752] | 1764.4703 [1731.2349, 1774.7644] |
+| Kafka producer-to-SSE | steady | 100 | 1 | 317.1403 [255.5471, 504.4320] | 1093.6864 [767.5475, 1259.4128] | 1390.3079 [1093.6661, 3112.2117] |
+| Kafka producer-to-SSE | burst | 100 | 8 | 1803.0315 [1798.0925, 2056.2276] | 3122.4876 [2858.3437, 3371.9340] | 3378.6943 [3124.6824, 3380.3191] |
 
 Synthetic hot-account traffic on one local stack, not a production SLO. The neural path was not selected or measured.
 Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.
