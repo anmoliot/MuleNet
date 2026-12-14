@@ -2066,12 +2066,15 @@ passed, but the current source still needs a fresh hosted workflow result.
 ### Smoke Reference Regeneration Gate (2026-12-14)
 
 Added a manually gated CI path that records two independent synthetic smoke
-runs per pinned hosted platform, requires exact agreement, retains both raw
-reports, and emits a candidate reference without changing the acceptance
-goldens. The regular smoke test remains authoritative and will be rerun after
-the candidates are reviewed. Local evaluation was not used to create these
-references because this checkout has Python 3.13.7 instead of the locked
-3.13.18 runtime, and DNS prevents downloading the pinned runtime.
+runs per pinned hosted platform, requires exact agreement, and retains both
+raw reports. The hosted Linux and Windows candidate jobs both passed. Each new
+measurement exactly matched its previous platform reference (zero differences);
+the recipe hash changed only because the new AMLworld evaluator is included in
+the hashed source set. The existing recorder generated the replacement
+references from the retained reports. The normal smoke comparison is still the
+acceptance gate and will be rerun against them. Local evaluation was not used
+because this checkout has Python 3.13.7 instead of the locked 3.13.18 runtime,
+and DNS prevents downloading the pinned runtime.
 
 ```text
 .venv\Scripts\python.exe -m pytest ml_service/tests/test_reproducibility.py -q
@@ -2086,9 +2089,31 @@ PASS: exit 0; no syntax errors.
 PASS: workflow YAML parses.
 git diff --check
 PASS: exit 0; no whitespace errors.
-.venv\Scripts\uv.exe run --frozen --all-groups python --version
+$env:UV_CACHE_DIR=(Join-Path $env:TEMP 'mulenet-uv-cache'); $env:UV_PYTHON_INSTALL_DIR=(Join-Path $env:TEMP 'mulenet-uv-python'); .\.venv\Scripts\uv.exe run --frozen --all-groups python --version
 BLOCKED: Python 3.13.18 download failed after retries because DNS could not resolve the upstream host; local metrics were not recorded.
+uv run --frozen --all-groups python scripts/generate_smoke_candidates.py (ubuntu-24.04 and windows-2025 matrix)
+PASS: both hosted jobs recorded two independent runs, exact candidate agreement, and uploaded the raw reports; acceptance_credit=false.
+@'
+import json, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from eval_smoke import differences, recipe_sources, validate_golden
+for platform in ('linux', 'windows'):
+    old_raw = subprocess.check_output(['git', 'show', f'848ab5f^:reports/golden/eval-smoke-{platform}-x86_64.json'])
+    golden = json.loads(Path(f'reports/golden/eval-smoke-{platform}-x86_64.json').read_bytes())
+    old = json.loads(old_raw)
+    metric_differences = len(differences(old['measurement'], golden['measurement']))
+    validate_golden(golden, golden['environment'], recipe_sources())
+    print(platform, {'old_metric_differences': metric_differences, 'recipe_matches_current_source': True, 'evidence_hashes_valid': True})
+'@ | .\.venv\Scripts\python.exe -
+PASS: Linux and Windows each have 0 metric differences from their prior golden; current recipe and all four evidence digests validate.
+.venv\Scripts\python.exe scripts\record_smoke_golden.py reports\runs\eval-smoke-linux-9676b77a8d3c419eb68ff2e24e96afd0-1.json reports\runs\eval-smoke-linux-9676b77a8d3c419eb68ff2e24e96afd0-2.json --replace-reviewed-reference
+PASS: recorded reports/golden/eval-smoke-linux-x86_64.json; 2 report hashes verified; candidate generator correctly reports acceptance_passed=false.
+.venv\Scripts\python.exe scripts\record_smoke_golden.py reports\runs\eval-smoke-windows-59cade7ec3834e47befdfd3df5d520d2-1.json reports\runs\eval-smoke-windows-59cade7ec3834e47befdfd3df5d520d2-2.json --replace-reviewed-reference
+PASS: recorded reports/golden/eval-smoke-windows-x86_64.json; 2 report hashes verified; candidate generator correctly reports acceptance_passed=false.
+.venv\Scripts\python.exe -c "... validate_golden for Linux and Windows using current recipe_sources() ..."
+PASS: both current-source recipe hashes match; all four evidence report digests verify.
 ```
 
-Hosted candidate generation and final reviewed-golden comparison are pending;
-no existing golden or benchmark metric was edited to mask the recipe mismatch.
+Final hosted smoke comparison against the regenerated references is pending;
+no benchmark metric was edited to mask the recipe mismatch.
