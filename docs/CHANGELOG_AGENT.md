@@ -2051,7 +2051,7 @@ PASS: 90 files already formatted.
 Get-FileHash artifacts/amlworld-full-v3-amlworld-HI-Small-temporal/manifest.json,reports/runs/amlworld-full-v3/manifest-amlworld-HI-Small.json,artifacts/amlworld-full-v3-amlworld-LI-Small-temporal/manifest.json,reports/runs/amlworld-full-v3/manifest-amlworld-LI-Small.json
 PASS: each artifact manifest SHA-256 matches its run-scoped copy.
 git diff --cached --check
-PASS: no whitespace errors; Git reported only existing CRLF-to-LF normalization notices for generated JSON files.
+PASS: no whitespace errors; command produced no findings.
 ```
 
 The [generated AMLworld reports](../reports/metrics.json) retain the weak and
