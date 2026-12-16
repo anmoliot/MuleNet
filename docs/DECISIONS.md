@@ -257,3 +257,9 @@ Status: Implemented in CI and the backend build; the next hosted run must verify
 Context: Current published jobs failed before compilation/tests when Maven Central returned HTTP 429 resolving the Spring Boot parent; prior image evidence also showed stale Alpine SQLite packages.
 Decision: Configure Maven Resolver to retry only its transient HTTP classes up to eight times with exponential delay starting at ten seconds and capped at two minutes; refresh the backend OS package upgrade step with a current build epoch and rescan its image.
 Consequence: Persistent registry, dependency or advisory failures still fail acceptance; retries do not turn a missing/failed build into a passing test or suppress scan findings.
+
+## ADR-043: Bind Retry Configuration to the Pinned Resolver Generation
+Status: Real local Maven fault-injection checks pass; fresh hosted build and scans remain required.
+Context: The pinned Maven 3.9 Resolver 1.9 uses connector-prefixed keys, not the newer transport-prefixed configuration, so ADR-042 did not change its default retry bound.
+Decision: Share backend/.mvn/maven.config across local, CI and Docker builds; inject transient/persistent 429, 404 and 401 responses into real Maven with only test delays shortened.
+Consequence: Recover only within the finite configured retry count; missing artifacts and authorization failures fail immediately, and no advisory/image acceptance is inferred from repository retry tests.

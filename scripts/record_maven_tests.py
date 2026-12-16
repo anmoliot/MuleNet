@@ -94,7 +94,7 @@ def main():
         parser.error("--tests may contain only Java test names separated by commas")
     paths = sorted(
         [p for p in (ROOT / "backend/src").rglob("*") if p.is_file()]
-        + [ROOT / "backend/pom.xml", ROOT / "contracts/ml-openapi.json"]
+        + [ROOT / "backend/pom.xml", ROOT / "backend/.mvn/maven.config", ROOT / "contracts/ml-openapi.json"]
         + [
             ROOT / name
             for name in ("KeycloakRealm.json", "docker-compose.yml", "docker-compose.oidc.yml", ".env.example")

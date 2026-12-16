@@ -163,3 +163,18 @@ def test_related_java_receipts_filter_actual_cases_and_bind_parent(tmp_path, mon
 def test_maven_diagnostics_preserve_network_blocker_without_credentials():
     maven = module("record_maven_tests")
     assert maven.failure_diagnostics("Network access is denied.") == ["Network access is denied."]
+
+
+def test_maven_retry_configuration_matches_the_pinned_resolver_generation():
+    verifier = module("verify_maven_retries")
+    raw = verifier.CONFIG.read_bytes()
+    assert verifier.configuration(raw)["count"] == "8"
+    with pytest.raises(ValueError, match="Resolver 1.9"):
+        verifier.configuration(raw.replace(b"connector.http", b"transport.http"))
+    with pytest.raises(ValueError, match="Unexpected retry bounds"):
+        verifier.configuration(raw.replace(b"count=8", b"count=80"))
+    with pytest.raises(ValueError, match="Resolver 1.9"):
+        verifier.configuration(raw + b"-Dunreviewed=true\n")
+    dockerfile = (ROOT / "backend/Dockerfile").read_text()
+    assert "COPY backend/.mvn ./.mvn" in dockerfile
+    assert "aether.transport.http" not in dockerfile

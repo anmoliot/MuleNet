@@ -9,12 +9,14 @@ jobs:
   java-advisories:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
-    env:
-      MAVEN_OPTS: -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.intervalMax=120000
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Discard inherited Java advisory receipts
+        run: rm -f reports/dependency-check-report.json reports/sbom-backend.json reports/maven-retries.json
+      - name: Verify Maven retries with injected repository failures
+        run: python3 scripts/verify_maven_retries.py
       - name: Require authenticated NVD feed access
         shell: bash
         env:
@@ -42,6 +44,7 @@ jobs:
           path: |
             reports/dependency-check-report.json
             reports/sbom-backend.json
+            reports/maven-retries.json
           if-no-files-found: error
   runtime-images:
     strategy:

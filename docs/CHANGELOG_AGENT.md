@@ -2166,3 +2166,57 @@ PASS: security workflow YAML parses.
 git diff --check
 PASS: exit 0; no whitespace errors.
 ```
+
+### Hosted Clean-Checkout Acceptance and Resolver Retry Correction (2026-12-16)
+
+The [complete Verification run](https://github.com/anmoliot/MuleNet/actions/runs/49236694616)
+passed for `d105252`, including the newly added clean-checkout job, both Python
+platforms, both frontend jobs and all real-stack Java/browser/latency phases.
+The [original artifact](https://github.com/anmoliot/MuleNet/actions/runs/49236694616/artifacts/16727354233)
+was downloaded and its ZIP SHA-256 matched the upload log. Its generated
+clean-checkout receipt and run-isolated reports were copied byte-for-byte into
+`reports/`; no metric was edited. The archive includes the full Make log but
+omits the separate raw network timing ledger, so its latency numbers were not
+promoted into the README. Future workflow uploads include the raw ledger and
+associated test receipts.
+
+The separate [Security run](https://github.com/anmoliot/MuleNet/actions/runs/49236694466)
+passed source/dependency/history checks and current-source ML image scanning,
+but remains failed: the NVD key was absent and the backend image build failed
+on a Maven Central HTTP 429 before compilation. Inspection of the [pinned
+Resolver 1.9 source](https://github.com/apache/maven-resolver/blob/maven-resolver-1.9.22/maven-resolver-api/src/main/java/org/eclipse/aether/ConfigurationProperties.java)
+showed that ADR-042 used newer transport-prefixed properties that this build
+does not read. Replaced them with shared connector-prefixed properties in
+`backend/.mvn/maven.config`, copied into Docker and used by CI/local Maven.
+Added a real Maven/local-repository fault-injection verifier; it shortens only
+test delays, never overrides the configured retry count, and does not contact
+an external artifact repository. Fresh hosted build/scan acceptance is required
+for this correction. The NVD secret remains an external requirement.
+
+```text
+python3 scripts/accept_clean_checkout.py --dataset sim --run-id ci-clean-49236694616 --epochs 2 --allow-synthetic (hosted Ubuntu)
+PASS: make DATASET=sim RUN_ID=ci-clean-49236694616 EPOCHS=2 ALLOW_SYNTHETIC=1 setup data train eval bench test lint; exit_code=0, passed=true, initial_git_clean=true, source_unchanged=true, provisioning.verified=true.
+Get-FileHash .tools/clean-checkout-d105252.zip -Algorithm SHA256
+PASS: f9f6bb83da041faf3cee525ddd426d9049e809dd7f3a83892404a28be535300a, equal to GitHub's uploaded artifact digest.
+Get-FileHash reports/clean-checkout.json; Get-FileHash .tools/hosted-clean-d105252/reports/clean-checkout.json
+PASS: both be7e300242871ae0999320335d7e05e094186f334d97a7b6712093b4a09bf9b7.
+python scripts/verify_maven_retries.py
+PASS: reports/maven-retries.json records all scenarios passing: transient 429 recovered, persistent 429 exhausted the finite bound, and 404/401 failed without retries. Real Maven; not model or advisory acceptance.
+.venv/Scripts/python.exe scripts/record_tests.py --phase maven-retry-config --out reports/runs/phase6-hosted/maven-tools-tests.json ml_service/tests/test_platform_tools.py
+PASS: 10 tests, no failures or skips; source_unchanged_during_run=true. Local targeted checks, not a frozen-runtime full-suite claim. Python's existing pyreadline3 emitted a teardown warning after pytest; recorder and process returned 0.
+.tools/agent-lint/bin/ruff.exe check ml_service scripts
+PASS: All checks passed.
+.tools/agent-lint/bin/ruff.exe format --check ml_service scripts
+PASS: 92 files already formatted. The repository-pinned formatter was installed only in ignored workspace tooling; the inherited venv lacked its executable.
+python -c "import yaml; from pathlib import Path; [yaml.safe_load(p.read_text(encoding='utf-8')) for p in Path('.github/workflows').glob('*.yml')]; print('PASS: workflow YAML parses')"
+PASS: workflow YAML parses.
+.venv/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured JSON reports.
+git diff --check
+PASS: no whitespace errors; Git notes normal Dockerfile CRLF-to-LF normalization.
+```
+
+Claim changes: the DOD no longer says current AMLworld changes lack hosted
+Verification or that the hosted ML image scan is unverified. Security is still
+explicitly failed, and synthetic clean-checkout success is not AMLworld efficacy
+or production deployment approval.

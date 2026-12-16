@@ -90,7 +90,6 @@ jobs:
     timeout-minutes: 40
     env:
       MULENET_TEST_MODEL_DIR: ../artifacts/ci-sim-temporal
-      MAVEN_OPTS: -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.intervalMax=120000
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -141,6 +140,7 @@ jobs:
           path: |
             .tools/ci/*.json
             .tools/platform-test.log
+            .tools/pipeline-latency-raw.json
             reports/pipeline-bench-tests.json
             reports/frontend-platform.json
             reports/frontend-browser-tests.json
@@ -206,6 +206,10 @@ jobs:
           path: |
             reports/clean-checkout.json
             reports/runs/ci-clean-${{ github.run_id }}/
+            reports/pipeline-bench-tests.json
+            reports/platform-tests.json
+            reports/security-python-tests.json
+            .tools/pipeline-latency-raw.json
             .tools/clean-checkout.log
           include-hidden-files: true
           if-no-files-found: warn
