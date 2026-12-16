@@ -269,3 +269,9 @@ Status: Local real-Maven injection checks pass; the retained first hosted verifi
 Context: The Docker build/scan passed after ADR-043, but the hosted verifier still observed default retry behavior under its independently supplied Maven runtime.
 Decision: Configure equal finite bounds for Resolver 1.9 connector keys and Resolver 2.x transport keys; record the actual Maven runtime and test both using only shortened test delays.
 Consequence: Each runtime must independently pass real response-count assertions; unknown behavior remains failing and older successful local receipts never replace a failed hosted result.
+
+## ADR-045: Probe the Actual Local Website Boundary Without Credentials
+Status: Existing local stack probe and negative port-conflict check pass; this is not installation or production acceptance.
+Context: Windows port 8080 belongs to an unrelated application while the investigator frontend reaches its backend through the internal same-origin proxy.
+Decision: Verify exact console, JSON API, OIDC issuer, loopback bindings, migration and unauthenticated-alert contracts; refuse redirects and record no credentials or response bodies on failure.
+Consequence: Preserve the unrelated service, direct local users through the frontend origin and explicitly withhold model-freshness, login-workflow and public-deployment claims from this availability probe.

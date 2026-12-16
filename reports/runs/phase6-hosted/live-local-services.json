@@ -1,0 +1,159 @@
+{
+  "auth_mode": "oidc",
+  "credentials_read_or_changed": false,
+  "health": {
+    "status": "alive"
+  },
+  "oidc_issuer": "http://localhost:8081/realms/mulenet",
+  "passed": true,
+  "public_internet_deployment": false,
+  "recorded_at": "2026-12-16T07:02:17.985287+00:00",
+  "scope": "Existing local installation availability and unauthenticated alert boundary; not login, model freshness, benchmark or production acceptance",
+  "services": [
+    {
+      "exit_code": 0,
+      "health": "",
+      "image_reference": "sha256:51502e78583aa979bb355f96dcc50576a461b9a1ca643c3a82373da9ed007a86",
+      "name": "mulenet-backend-1",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 8080,
+          "TargetPort": 8080,
+          "URL": "127.0.0.1"
+        }
+      ],
+      "service": "backend",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "",
+      "image_reference": "mulenet/frontend:local",
+      "name": "mulenet-frontend-1",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 0,
+          "TargetPort": 80,
+          "URL": ""
+        },
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 3000,
+          "TargetPort": 8080,
+          "URL": "127.0.0.1"
+        }
+      ],
+      "service": "frontend",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "healthy",
+      "image_reference": "apache/kafka:4.4.0",
+      "name": "mulenet-kafka-1",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 0,
+          "TargetPort": 9092,
+          "URL": ""
+        }
+      ],
+      "service": "kafka",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "",
+      "image_reference": "quay.io/keycloak/keycloak:26.8.2",
+      "name": "mulenet-keycloak-1",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 8081,
+          "TargetPort": 8080,
+          "URL": "127.0.0.1"
+        },
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 0,
+          "TargetPort": 8443,
+          "URL": ""
+        },
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 0,
+          "TargetPort": 9000,
+          "URL": ""
+        }
+      ],
+      "service": "keycloak",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "",
+      "image_reference": "sha256:51502e78583aa979bb355f96dcc50576a461b9a1ca643c3a82373da9ed007a86",
+      "name": "mulenet-migrate-1",
+      "publishers": [],
+      "service": "migrate",
+      "state": "exited"
+    },
+    {
+      "exit_code": 0,
+      "health": "",
+      "image_reference": "sha256:b593ebf0b836cd9f64d06686e31de5f21f03ff497cf66f34ab392d68db41867f",
+      "name": "mulenet-ml_service-1",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 0,
+          "TargetPort": 8000,
+          "URL": ""
+        }
+      ],
+      "service": "ml_service",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "healthy",
+      "image_reference": "postgres:17.7-alpine",
+      "name": "mulenet-postgres-1",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 0,
+          "TargetPort": 5432,
+          "URL": ""
+        }
+      ],
+      "service": "postgres",
+      "state": "running"
+    },
+    {
+      "exit_code": 0,
+      "health": "healthy",
+      "image_reference": "redis:7.4.7-alpine",
+      "name": "mulenet-redis-1",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 0,
+          "TargetPort": 6379,
+          "URL": ""
+        }
+      ],
+      "service": "redis",
+      "state": "running"
+    }
+  ],
+  "source_sha256": {
+    "scripts/record_live_services.py": "5e2d16d72b40ba811396bde171ff576ee8d6574a359c7b6646f33ffedf109d11"
+  },
+  "source_unchanged_during_run": true,
+  "unauthenticated_alert_status": 401,
+  "website": "http://localhost:3000"
+}

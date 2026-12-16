@@ -178,3 +178,16 @@ def test_maven_retry_configuration_matches_the_pinned_resolver_generation():
     dockerfile = (ROOT / "backend/Dockerfile").read_text()
     assert "COPY backend/.mvn ./.mvn" in dockerfile
     assert "aether.transport.http" not in dockerfile
+
+
+def test_live_probe_rejects_nonlocal_credentials_and_html_api_impostors():
+    probe = module("record_live_services")
+    assert probe.loopback_origin("http://localhost:3000").hostname == "localhost"
+    for value in ("https://example.com", "http://user:password@localhost", "http://localhost/?token=secret"):
+        with pytest.raises(ValueError, match="loopback"):
+            probe.loopback_origin(value)
+    with pytest.raises(ValueError, match="unrelated local service"):
+        probe.json_response((200, "text/html", b"<title>Not MuleNet</title>"))
+    with pytest.raises(ValueError, match="unrelated local service"):
+        probe.json_response((503, "application/json", b"{}"))
+    assert probe.json_response((200, "application/json", b'{"status":"alive"}')) == {"status": "alive"}

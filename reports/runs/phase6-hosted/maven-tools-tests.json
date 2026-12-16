@@ -39,6 +39,10 @@
     {
       "name": "test_maven_retry_configuration_matches_the_pinned_resolver_generation",
       "status": "passed"
+    },
+    {
+      "name": "test_live_probe_rejects_nonlocal_credentials_and_html_api_impostors",
+      "status": "passed"
     }
   ],
   "command": [
@@ -63,7 +67,7 @@
   },
   "exit_code": 0,
   "failed": 0,
-  "passed": 10,
+  "passed": 11,
   "phase": "maven-retry-config",
   "skipped": 0,
   "source_sha256": {
@@ -120,7 +124,7 @@
     "ml_service/tests/test_ml_image.py": "ac9cd02a6d983a46c852574f4ddaa1683a8362cc4876fc9901f04559b117b990",
     "ml_service/tests/test_models.py": "83d113316d44135992edfe181b37767464287c343f7aaeaeed173fe46cc626fa",
     "ml_service/tests/test_pipeline_benchmark.py": "37fca019ffc6b85044dfc22d95d2a594e4e52ef1076d57b994eaf7aa47317898",
-    "ml_service/tests/test_platform_tools.py": "cded9a1617bbfd72d21d805011bc9e8924d065ead4b6abb7f385ef95895ce2cc",
+    "ml_service/tests/test_platform_tools.py": "885d5e189a4edb51ead6d252cc405521287b448ae3c61c50c030e0a2157aa8b8",
     "ml_service/tests/test_reproducibility.py": "3e8a32c41eb5411d3de30de0afd915ad489289479a2bddbaca93234fe84281fc",
     "ml_service/tests/test_reproduction_commands.py": "02266cd56ff2ecfa38c7c4a9f28b8f2f5dc69f6c4a0feada6aedb7ade290fd7c",
     "ml_service/tests/test_security_tools.py": "fee19d5d87266e2ac7d7cc40e006cfe856343ad914fae839473fa2369b5c8134",
@@ -151,6 +155,7 @@
     "scripts/generate_smoke_candidates.py": "0c6730fefa19563884c123b891ddfb635ffa1e68154fa3308a08b03ba08900f7",
     "scripts/profile_datasets.py": "6451f8a2057d999363d33cefa0bd87dfae5938a70d3562a91b8ebefe6526f4f9",
     "scripts/record_frontend_tests.py": "98d5b6e851e757c531d4408252dee116039939637ea4c19d1d1151517e4b2d58",
+    "scripts/record_live_services.py": "5e2d16d72b40ba811396bde171ff576ee8d6574a359c7b6646f33ffedf109d11",
     "scripts/record_maven_tests.py": "97d298d2c6f22b18bdbc8cee592d7e213f8ce1b7f881decf18ff5f257c4999ed",
     "scripts/record_sampler_wheels.py": "a6fd3b67a36ecb5b0562c36b92daeadb347799f5aa2fcc4d3e8515c0206db913",
     "scripts/record_smoke_golden.py": "2c2127e976768edfa83b6d3e47ab8f5186cd336bc1325100ae594508a668d173",

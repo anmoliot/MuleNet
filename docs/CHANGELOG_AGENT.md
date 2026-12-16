@@ -2245,3 +2245,77 @@ PASS locally: all injected 429/404/401 scenarios satisfy the exact bounds; actua
 .venv/Scripts/python.exe scripts/record_tests.py --phase maven-retry-config --out reports/runs/phase6-hosted/maven-tools-tests.json ml_service/tests/test_platform_tools.py
 PASS: 10 tests, zero failed/skipped; unchanged source during run. Existing pyreadline3 teardown warning remains visible; exit code 0.
 ```
+
+### Verified Hosted Checkpoint and Local Website Probe (2026-12-16)
+
+The [complete Verification run](https://github.com/anmoliot/MuleNet/actions/runs/49738522991)
+passed for `5f81c3b`: clean-checkout Make acceptance, Linux/Windows Python,
+investigator console, public site and all real-stack Java/browser/latency steps.
+The newer [clean artifact](https://github.com/anmoliot/MuleNet/actions/runs/49738522991/artifacts/16972115650)
+includes the raw timing ledger and associated test receipts. Its ZIP checksum
+was verified against GitHub metadata; generated files were retained unchanged
+under `reports/runs/ci-clean-49738522991/`. The root clean receipt now points to
+this checkpoint. Raw timing and test-receipt hashes match the generated latency
+report. The README latency numbers were not hand-edited or opportunistically
+replaced with a different host's result.
+
+The hosted retry verifier now passes on Maven 3.10.2, while the local verifier
+passes on Maven 3.9.11. The original failed hosted report remains retained. The
+[current Security run](https://github.com/anmoliot/MuleNet/actions/runs/49738522987)
+passes source/dependency/history and ML-image checks, but is not green: the NVD
+secret is still absent and persistent HTTP 429 responses exhausted the backend
+Docker build's configured retry bound. The preceding backend scan success is
+not substituted for this failed current-source build. The prior hosted Java
+integration failure on `029af56` was also dependency-resolution throttling with
+no tests executed, not a passed integration run.
+
+Authorized WSL status/Docker inspection succeeded after the sandbox-only check
+returned access denied. The existing restart-configured local stack is running.
+Windows port 8080 is owned by Burp Suite and returns its HTML, not the backend;
+the investigator frontend correctly proxies its API internally on port 3000.
+No unrelated process, credentials, identity account or service binding was
+changed. Added and executed a credential-free probe with strict JSON/issuer,
+readiness, migration, loopback and unauthenticated-alert checks. It records
+image references as references, not immutable identity attestations. The in-app
+browser could not initialize its kernel assets, so no new live-browser-render
+or login-workflow acceptance is claimed from these HTTP checks. The existing
+Vercel static deployment was independently observed READY through its provider
+API; it does not deploy the fraud backend.
+
+```text
+python3 scripts/verify_maven_retries.py (hosted Maven 3.10.2)
+PASS: transient 429 recovered; persistent 429 exhausted exactly the declared bound; 404 and 401 were not retried. The unchanged report is reports/runs/phase6-hosted/maven-retries-linux.json.
+Get-FileHash .tools/maven-retries-linux.zip
+PASS: d78d073acb7cf3e6a95ea6429a9a2ed8fc641c30ab7efbb2c11c11bda1fb7a86, equal to GitHub's artifact digest.
+Get-FileHash .tools/maven-retries-linux/maven-retries.json; Get-FileHash reports/runs/phase6-hosted/maven-retries-linux.json
+PASS: both 6bc26bdd52a36573322bb7ddf4b069b1f528992b1b36eb1421116e7276f4ff6c.
+python3 scripts/accept_clean_checkout.py --dataset sim --run-id ci-clean-49738522991 --epochs 2 --allow-synthetic
+PASS: literal setup/data/train/eval/bench/test/lint chain; initially clean checkout, unchanged source, fresh model and verified run-specific image. Full original Make log is in the hosted artifact.
+Get-FileHash .tools/clean-checkout-5f81c3b.zip
+PASS: ac25334f4ad0f2404fa94212c6d524d5b902181f6b1340f8065f3500c55bcdba, equal to GitHub's artifact digest.
+Structured PowerShell clean-receipt invariant and raw timing/test-receipt SHA-256 assertions, then Copy-Item of generated artifact files
+PASS: clean/provisioning invariants and both digests verify; generated run reports, raw timings, test receipts and root clean receipt retained without metric edits.
+wsl --status (authorized host execution)
+PASS: Ubuntu WSL2 available; the sandbox-only invocation returned Wsl/E_ACCESSDENIED and was not represented as runtime absence.
+python scripts/record_live_services.py --wsl
+PASS: reports/runs/phase6-hosted/live-local-services.json records the actual console and JSON API, expected OIDC discovery, loopback-only published services, successful migration and HTTP 401 for an unauthenticated alert read. No credentials read/changed. Existing images are not current-source attestations.
+python scripts/record_live_services.py --wsl --base-url http://localhost:8080 --out reports/runs/phase6-hosted/live-port-conflict.json
+EXPECTED FAILURE: exit 1, Expected the actual investigator console. Retained the negative result; no unrelated response body or credential was recorded.
+.venv/Scripts/python.exe scripts/record_tests.py --phase maven-retry-config --out reports/runs/phase6-hosted/maven-tools-tests.json ml_service/tests/test_platform_tools.py
+PASS: 11 tests, zero failed/skipped, unchanged source; includes refusal of external/credential-bearing URLs and HTML API impostors. Existing pyreadline3 teardown warning remains visible; exit code 0.
+.tools/agent-lint/bin/ruff.exe check ml_service scripts
+PASS: All checks passed.
+.tools/agent-lint/bin/ruff.exe format --check ml_service scripts
+PASS: 93 files already formatted.
+.venv/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured JSON reports.
+git diff --check
+PASS: no whitespace errors; normal generated-JSON line-ending normalization warning only.
+GitHub draft PR creation for phase-6-hosted-acceptance -> main
+BLOCKED: connector returned HTTP 403 Resource not accessible by integration. Branch push succeeded; no PR was created and main was not merged.
+```
+
+Claim changes: the DOD cites the newer verified clean checkpoint with raw timing
+evidence. Whole-project completion, current full security acceptance, model/image
+freshness for the existing local installation and public deployment of the full
+platform remain unclaimed. The local website URL is `http://localhost:3000/`.

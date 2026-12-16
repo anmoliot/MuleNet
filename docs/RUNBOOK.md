@@ -52,6 +52,26 @@ download/BuildKit caches may still be reused; this does not claim a pristine OS
 or independent production environment. Never substitute this command for an
 AMLworld evaluation or convert a failed run into a passing receipt.
 
+### Existing Local Website Probe
+
+For an already configured loopback OIDC installation, check the investigator
+console and its actual same-origin API without reading credentials or seeding
+transactions:
+
+```sh
+python scripts/record_live_services.py --wsl --base-url http://localhost:3000
+```
+
+Omit `--wsl` when Docker runs natively. This does not provision a stack or create
+users. It requires all declared services, successful schema migration, loopback
+bindings, the real console, JSON health/auth APIs, matching OIDC discovery and
+rejection of an unauthenticated alert request. It refuses redirects and HTML
+responses masquerading as API success; a failed probe writes a failed receipt.
+It does not verify model/image freshness, authenticated browser workflows or
+production readiness. Use existing operator-managed Keycloak accounts, not
+default credentials. If Windows port 8080 belongs to another application, use
+the frontend's `/api` proxy on port 3000; do not terminate the unrelated process.
+
 ### Retraining References
 
 The smoke comparison selects the reviewed operating-system/architecture reference
