@@ -1,4 +1,4 @@
-"""Exercise the pinned Maven 3.9 retry configuration against a local HTTP repository."""
+"""Exercise the shared Resolver 1.9/2.x retry configuration against a local HTTP repository."""
 
 import argparse
 import hashlib
@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "backend/.mvn/maven.config"
 PREFIX = "-Daether.connector.http.retryHandler."
+PREFIXES = (PREFIX, "-Daether.transport.http.retryHandler.")
 PARENT = b"""<project xmlns="http://maven.apache.org/POM/4.0.0">
 <modelVersion>4.0.0</modelVersion><groupId>org.mulenet.retry.fixture</groupId>
 <artifactId>parent</artifactId><version>1</version><packaging>pom</packaging></project>"""
@@ -24,12 +25,15 @@ CHILD = """<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.
 
 def configuration(raw):
     lines = raw.decode("utf-8").splitlines()
-    if len(lines) != 3 or any(not line.startswith(PREFIX) for line in lines):
-        raise ValueError("Expected only Maven Resolver 1.9 connector retry properties")
-    values = dict(line.removeprefix(PREFIX).split("=", 1) for line in lines)
-    if values != {"count": "8", "interval": "10000", "intervalMax": "120000"}:
-        raise ValueError("Unexpected retry bounds; review the fixture and build configuration together")
-    return values
+    if len(lines) != 6 or any(not line.startswith(PREFIXES) for line in lines):
+        raise ValueError("Expected only explicit Resolver 1.9/2.x retry properties")
+    generations = {}
+    for prefix in PREFIXES:
+        values = dict(line.removeprefix(prefix).split("=", 1) for line in lines if line.startswith(prefix))
+        if values != {"count": "8", "interval": "10000", "intervalMax": "120000"}:
+            raise ValueError("Unexpected retry bounds; review the fixture and build configuration together")
+        generations[prefix] = values
+    return generations
 
 
 def maven_command(executable, arguments):
@@ -89,8 +93,8 @@ def exercise(executable, raw, name, status, failures, expected_attempts, expecte
                     "-s",
                     str(settings),
                     f"-Dmaven.repo.local={folder / 'repository'}",
-                    f"{PREFIX}interval=1",
-                    f"{PREFIX}intervalMax=10",
+                    *(f"{prefix}interval=1" for prefix in PREFIXES),
+                    *(f"{prefix}intervalMax=10" for prefix in PREFIXES),
                     "validate",
                 ]
                 environment = dict(os.environ)
@@ -130,6 +134,15 @@ def main():
     executable = shutil.which("mvn")
     if not executable:
         parser.exit(1, "Maven is required; retry verification cannot be skipped\n")
+    runtime = subprocess.run(
+        maven_command(executable, ["--version"]),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=True,
+        timeout=30,
+    ).stdout.strip()
     cases = [
         exercise(executable, raw, "transient_429", 429, 5, 6, True),
         exercise(executable, raw, "persistent_429", 429, 100, 9, False),
@@ -139,6 +152,7 @@ def main():
     report = {
         "scope": "Real Maven against injected local repository responses; not remote availability or advisory acceptance",
         "configuration_sha256": hashlib.sha256(raw).hexdigest(),
+        "maven_runtime": runtime,
         "source_sha256": {"scripts/verify_maven_retries.py": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
         "source_unchanged": CONFIG.read_bytes() == raw,
         "interval_override_for_test_ms": 1,

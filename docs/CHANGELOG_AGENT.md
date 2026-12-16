@@ -2220,3 +2220,28 @@ Claim changes: the DOD no longer says current AMLworld changes lack hosted
 Verification or that the hosted ML image scan is unverified. Security is still
 explicitly failed, and synthetic clean-checkout success is not AMLworld efficacy
 or production deployment approval.
+
+### Cross-Runtime Retry Failure Retained (2026-12-16)
+
+The backend image build and scan passed in the [fresh Security run](https://github.com/anmoliot/MuleNet/actions/runs/49738001826)
+for `029af56`. However, the real-Maven injection verifier failed on the hosted
+runtime: both 429 scenarios stopped at the default bound, unlike the local
+Maven run. Its unchanged [failure receipt](../reports/runs/phase6-hosted/maven-retries-resolver-mismatch.json)
+is retained from artifact `16970124680`; this failure is not relabeled as an
+NVD-only problem. The NVD secret check was not reached in that job.
+
+Configured both explicit Resolver 1.9 connector and Resolver 2.x transport
+namespaces with equal bounds, and extended the verifier to record Maven's
+actual runtime. The next hosted result must verify this correction; local
+Maven cannot establish hosted behavior. The locally installed Java runtime
+used for the parent-POM fixture is not Java backend compilation evidence.
+
+```text
+Copy-Item .tools/maven-retry-mismatch/maven-retries.json reports/runs/phase6-hosted/maven-retries-resolver-mismatch.json
+Get-FileHash .tools/maven-retry-mismatch/maven-retries.json; Get-FileHash reports/runs/phase6-hosted/maven-retries-resolver-mismatch.json
+PASS: both b7add8119212de70014a320c5be7ebf3112b9d14812a9139f1211e5b03187b41; failed hosted measurements are unchanged.
+python scripts/verify_maven_retries.py
+PASS locally: all injected 429/404/401 scenarios satisfy the exact bounds; actual Maven runtime is recorded in reports/maven-retries.json. Hosted acceptance remains pending.
+.venv/Scripts/python.exe scripts/record_tests.py --phase maven-retry-config --out reports/runs/phase6-hosted/maven-tools-tests.json ml_service/tests/test_platform_tools.py
+PASS: 10 tests, zero failed/skipped; unchanged source during run. Existing pyreadline3 teardown warning remains visible; exit code 0.
+```

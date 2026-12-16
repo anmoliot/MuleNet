@@ -54,14 +54,15 @@
       ]
     }
   ],
-  "configuration_sha256": "4153fb91ab4f122fa4f1528b6f13c901363dcbaecc7a1fe4f62f2ce1d47af26e",
+  "configuration_sha256": "862f25311fc91d2322a54411908a651494af07a4abc94a7aa2f791adf1ad3232",
   "interval_max_override_for_test_ms": 10,
   "interval_override_for_test_ms": 1,
+  "maven_runtime": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: C:\\Program Files\\apache-maven-3.9.11\nJava version: 1.8.0_492, vendor: Temurin, runtime: C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\jre\nDefault locale: en_IN, platform encoding: Cp1252\nOS name: \"windows 11\", version: \"10.0\", arch: \"amd64\", family: \"windows\"",
   "passed": true,
   "retry_count_overridden": false,
   "scope": "Real Maven against injected local repository responses; not remote availability or advisory acceptance",
   "source_sha256": {
-    "scripts/verify_maven_retries.py": "8d1895be5a0a22f36ff6039b3794cbb194d371c2f871925bc6f7e8d2a4f67d93"
+    "scripts/verify_maven_retries.py": "5cef28057d9af633cd0db8ccada6523e17acce3790a6531a3f244618cdf2a21f"
   },
   "source_unchanged": true
 }

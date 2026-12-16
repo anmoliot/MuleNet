@@ -168,12 +168,12 @@ def test_maven_diagnostics_preserve_network_blocker_without_credentials():
 def test_maven_retry_configuration_matches_the_pinned_resolver_generation():
     verifier = module("verify_maven_retries")
     raw = verifier.CONFIG.read_bytes()
-    assert verifier.configuration(raw)["count"] == "8"
-    with pytest.raises(ValueError, match="Resolver 1.9"):
+    assert all(values["count"] == "8" for values in verifier.configuration(raw).values())
+    with pytest.raises(ValueError, match="Unexpected retry bounds"):
         verifier.configuration(raw.replace(b"connector.http", b"transport.http"))
     with pytest.raises(ValueError, match="Unexpected retry bounds"):
         verifier.configuration(raw.replace(b"count=8", b"count=80"))
-    with pytest.raises(ValueError, match="Resolver 1.9"):
+    with pytest.raises(ValueError, match="Resolver 1.9/2.x"):
         verifier.configuration(raw + b"-Dunreviewed=true\n")
     dockerfile = (ROOT / "backend/Dockerfile").read_text()
     assert "COPY backend/.mvn ./.mvn" in dockerfile

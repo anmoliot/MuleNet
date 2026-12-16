@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "exit_code": 1,
+      "expected_attempts": 6,
+      "expected_success": true,
+      "name": "transient_429",
+      "passed": false,
+      "responses": [
+        429,
+        429,
+        429,
+        429
+      ]
+    },
+    {
+      "exit_code": 1,
+      "expected_attempts": 9,
+      "expected_success": false,
+      "name": "persistent_429",
+      "passed": false,
+      "responses": [
+        429,
+        429,
+        429,
+        429
+      ]
+    },
+    {
+      "exit_code": 1,
+      "expected_attempts": 1,
+      "expected_success": false,
+      "name": "missing_artifact_404",
+      "passed": true,
+      "responses": [
+        404
+      ]
+    },
+    {
+      "exit_code": 1,
+      "expected_attempts": 1,
+      "expected_success": false,
+      "name": "unauthorized_401",
+      "passed": true,
+      "responses": [
+        401
+      ]
+    }
+  ],
+  "configuration_sha256": "4153fb91ab4f122fa4f1528b6f13c901363dcbaecc7a1fe4f62f2ce1d47af26e",
+  "interval_max_override_for_test_ms": 10,
+  "interval_override_for_test_ms": 1,
+  "passed": false,
+  "retry_count_overridden": false,
+  "scope": "Real Maven against injected local repository responses; not remote availability or advisory acceptance",
+  "source_sha256": {
+    "scripts/verify_maven_retries.py": "8d1895be5a0a22f36ff6039b3794cbb194d371c2f871925bc6f7e8d2a4f67d93"
+  },
+  "source_unchanged": true
+}

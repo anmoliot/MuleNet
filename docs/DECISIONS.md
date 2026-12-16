@@ -263,3 +263,9 @@ Status: Real local Maven fault-injection checks pass; fresh hosted build and sca
 Context: The pinned Maven 3.9 Resolver 1.9 uses connector-prefixed keys, not the newer transport-prefixed configuration, so ADR-042 did not change its default retry bound.
 Decision: Share backend/.mvn/maven.config across local, CI and Docker builds; inject transient/persistent 429, 404 and 401 responses into real Maven with only test delays shortened.
 Consequence: Recover only within the finite configured retry count; missing artifacts and authorization failures fail immediately, and no advisory/image acceptance is inferred from repository retry tests.
+
+## ADR-044: Verify Both Explicit Resolver Property Namespaces
+Status: Local real-Maven injection checks pass; the retained first hosted verifier failure remains evidence, not acceptance.
+Context: The Docker build/scan passed after ADR-043, but the hosted verifier still observed default retry behavior under its independently supplied Maven runtime.
+Decision: Configure equal finite bounds for Resolver 1.9 connector keys and Resolver 2.x transport keys; record the actual Maven runtime and test both using only shortened test delays.
+Consequence: Each runtime must independently pass real response-count assertions; unknown behavior remains failing and older successful local receipts never replace a failed hosted result.
