@@ -162,15 +162,41 @@ baseline evidence above. Passing local tests do not imply production approval.
 
 The local-site probe's multi-timestamp fan-in batch did not produce all expected
 new decisions within its deadline. The exact rejection cause was not established
-by that probe and must not be called fixed. Relevant code evidence is
+by that probe alone. Relevant historical code evidence at `c57a7fe` is
 `PlatformService.java:129`: `if (ts < watermark) throw new IllegalArgumentException`
 with the message `Late event requires explicit historical replay, not an altered online snapshot`.
-Ingestion partitions by source-account key, while the watermark is held per
+Ingestion partitions by source-account key, while that watermark was held per
 tenant. These different ordering domains require explicit investigation and a
-dedicated regression test before claiming general cross-partition live-stream
-acceptance. This is a Phase 4 follow-up, not a weakened security or leakage gate.
+dedicated regression before claiming acceptance. This is a Phase 4 follow-up,
+not a weakened security or leakage gate.
 
 The subsequent [local website smoke](../reports/live-local-stack.json) explicitly
 uses same-timestamp synthetic transactions and verifies their actual accepted
 IDs through the complete healthy path. It proves a usable local research site,
 not a resolution of the preceding ordering observation or production readiness.
+
+#### Current-Source Remediation
+
+The unchanged handler reproduced the failure in a dedicated real-stack test:
+the newer event created a healthy snapshot, but the subsequent valid older
+event did not produce decisions. The [failing receipt](../reports/runs/phase4-ordering/red-ordering.json)
+is retained, and its exact test revision is preserved in `a0abd03`.
+
+Current source replaces the rejection with `boolean outOfOrder = ts < watermark;`
+and `long frontier = Math.max(watermark, ts);`. The context query now requires
+`event_time<=? AND observation_sequence<=?`. The additive migration's database
+trigger allocates observation order with the ledger transaction; prior rows keep
+an explicit unsequenced baseline. Decisions record their cutoff and late-arrival
+reason without changing earlier results. Ledger UPDATE/DELETE is revoked from
+the runtime role. See [the observed-data contract](PLATFORM_CONTRACT.md).
+
+The [targeted ordering/upgrade checks](../reports/runs/phase4-ordering/ordering-tests.json)
+and [expanded complete local backend suite](../reports/runs/phase4-ordering/platform-tests.json)
+pass with no failed/skipped cases and unchanged source during execution. They
+verify actual distinct Kafka partitions, no future-time edges in snapshots,
+immutable previous decisions/cache values, prefix reconstruction, duplicate
+idempotency, tenant isolation, transactional rollback and additive upgrade.
+This resolves the reproduced source defect locally. Hosted acceptance and
+upgrading the existing local installation remain separate; no global upstream
+completeness, production capacity or retroactive reconstruction of pre-upgrade
+decision knowledge is claimed.

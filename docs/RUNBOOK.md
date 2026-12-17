@@ -72,6 +72,25 @@ production readiness. Use existing operator-managed Keycloak accounts, not
 default credentials. If Windows port 8080 belongs to another application, use
 the frontend's `/api` proxy on port 3000; do not terminate the unrelated process.
 
+### Observation-Order Upgrade
+
+The observation-order migration is additive and must run through the privileged
+migration path before starting the updated backend. It preserves event payloads
+and existing decisions; legacy ledger rows are assigned the explicit baseline
+sequence zero, not a fabricated processing order. New insertions receive a
+tenant-local sequence transactionally, including when an older writer omits the
+new column. The runtime role loses ledger UPDATE/DELETE rights; any future
+authorized retention/erasure job must use a separate audited operational path.
+
+New decisions include their observed-prefix cutoff, event-time frontier and a
+late-arrival reason when applicable. Replay context by tenant, `as_of` and
+`context_observation_sequence`, not event time alone. Do not rewrite old decisions
+or guess a cutoff for decisions created before the upgrade. Previously dead-lettered
+valid events are not automatically resubmitted: use the existing admin-only replay
+operation with an audited rationale after investigating the original failure.
+The dedicated local upgrade/ordering tests do not certify an existing installation
+has been migrated, a new backend image scanned or a public service deployed.
+
 ### Retraining References
 
 The smoke comparison selects the reviewed operating-system/architecture reference

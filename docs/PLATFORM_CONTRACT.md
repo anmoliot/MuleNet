@@ -28,10 +28,36 @@ exactly-once claim. Arbitrary producer input cannot bypass the signed envelope.
 Dead letters contain encrypted bodies and hashes, not cleartext identifiers.
 Admin replay re-signs only previously accepted tenant-bound input and is audited.
 
-The reference implementation deliberately rejects late events behind the tenant
-watermark. Reordering across account partitions can therefore produce DLQ entries;
-global event-time reordering/backfill remains a deployment limitation. Historical
-replay must not silently rewrite previously recorded decisions.
+Kafka partition order is not tenant-global event-time order. Valid older events
+are now recorded as out-of-order observations, not discarded merely because a
+different account partition was processed first. The tenant event-time frontier
+is the maximum observed timestamp and never regresses. Invalid signatures,
+conflicting IDs, malformed inputs and genuine processing failures still use the
+bounded retry/DLQ path; no security or schema check is bypassed.
+
+A database trigger allocates a tenant-local `observation_sequence` in the same
+transaction as each ledger insertion. Failure rolls back the allocation; duplicate
+deliveries return before allocation. The runtime role cannot update or delete
+ledger history. Each new decision records `context_observation_sequence`,
+`context_knowledge_basis=processed_ledger_prefix`, `out_of_order`,
+`event_time_frontier` and `event_time_lag_seconds`. The lag is a difference between
+event timestamps, not measured network latency. Late decisions carry an
+`OUT_OF_ORDER_OBSERVATION` reason code.
+
+Reconstruct a decision's context with both `event_time <= as_of` and
+`observation_sequence <= context_observation_sequence`, scoped to its tenant.
+Future-time edges are excluded even when already in the ledger. Later-arriving
+older edges cannot retrospectively enter an earlier recorded context. Existing
+decisions, outbox bodies and cached snapshots are not rewritten. A later decision
+can incorporate the newly observed history. This is an observed-data contract,
+not a claim that every upstream event has arrived or that predictions are
+independent of arrival order.
+
+The additive migration marks pre-existing ledger rows with sequence zero: they
+are a known-at-upgrade baseline, not reconstructed historical arrival order.
+Pre-upgrade decisions lacking the cutoff must not be given an invented one.
+The dedicated real-stack ordering and upgrade tests pass locally; broader hosted
+and existing-installation deployment acceptance remain separate.
 
 ## Features and Degradation
 

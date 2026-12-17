@@ -1,7 +1,7 @@
 {
   "capabilities_dropped": "ALL",
   "headers_verified": true,
-  "image_id": "sha256:c6790e581efa6e2b6cff6f7b0adee3f1cc5590fd17b65f33d6a697c04cc2814b",
+  "image_id": "sha256:b8a61bcda94b34f71cccbdacdf6bee5f42ca1042f5183f28fd41aa021f28f007",
   "invalid_csp_origin_rejected": true,
   "network": "none",
   "pass": true,
@@ -10,9 +10,9 @@
   "runtime_user": "101:101",
   "scope": "Actual static container smoke; does not certify OIDC login, live API proxy or vulnerability freedom",
   "source_sha256": {
-    "frontend\\Dockerfile": "c9d472c4ed6eb57de2d560b86820cbd1d35fd4dd2706d6f3aa4d51069550b8ec",
-    "frontend\\nginx-main.conf": "d74416630f871d9edfd9b4b4259be6d900d55b38f380c41ecc620e947a29d84a",
-    "frontend\\nginx.conf": "d20482273bd360b2f6dec6bc637d2b3aa22009bdb43e8bc6aba9e28e36e9b046",
-    "frontend\\start-nginx.sh": "a12462b908d0efd776bb74bf41f7be8a4852a0c73bce5f8629bd62700927ee7e"
+    "frontend/Dockerfile": "f7eb488c62b747866af4a579388db2465ef34d8edeb1e4ec306b5e2f5d7461c9",
+    "frontend/nginx-main.conf": "d74416630f871d9edfd9b4b4259be6d900d55b38f380c41ecc620e947a29d84a",
+    "frontend/nginx.conf": "d20482273bd360b2f6dec6bc637d2b3aa22009bdb43e8bc6aba9e28e36e9b046",
+    "frontend/start-nginx.sh": "a12462b908d0efd776bb74bf41f7be8a4852a0c73bce5f8629bd62700927ee7e"
   }
 }

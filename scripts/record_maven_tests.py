@@ -86,7 +86,7 @@ def main():
     parser.add_argument("--wsl", action="store_true")
     parser.add_argument(
         "--tests",
-        default="PlatformIntegrationTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest",
+        default="PlatformIntegrationTest,EventOrderingIntegrationTest,LedgerObservationMigrationTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest",
     )
     parser.add_argument("--out", type=Path, default=ROOT / "reports/platform-tests.json")
     args = parser.parse_args()

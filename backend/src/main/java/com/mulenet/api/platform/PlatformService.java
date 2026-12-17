@@ -126,15 +126,18 @@ public class PlatformService {
             return;
         }
         long watermark = db.queryForObject("SELECT watermark FROM platform_tenants WHERE tenant=?", Long.class, tenant);
-        if (ts < watermark) throw new IllegalArgumentException("Late event requires explicit historical replay, not an altered online snapshot");
+        boolean outOfOrder = ts < watermark;
+        long frontier = Math.max(watermark, ts);
         if (!id.matches("[a-f0-9]{64}") || !event.path("source").asText().matches("[a-f0-9]{64}") || !event.path("target").asText().matches("[a-f0-9]{64}") ||
             !event.path("amount").isNumber() || !Double.isFinite(event.path("amount").asDouble()) || event.path("amount").asDouble() <= 0 ||
             !event.path("currency").asText().equals("INR") || ts < 0 || ts > now() + 300)
             throw new IllegalArgumentException("Invalid signed event contract");
-        db.update("INSERT INTO platform_ledger(tenant,transaction_id,source_account,target_account,event_time,payload_hash,payload) VALUES (?,?,?,?,?,?,?)",
+        Long observationSequence = db.queryForObject("INSERT INTO platform_ledger(tenant,transaction_id,source_account,target_account,event_time,payload_hash,payload) VALUES (?,?,?,?,?,?,?) RETURNING observation_sequence", Long.class,
             tenant, id, event.path("source").asText(), event.path("target").asText(), ts, hash, body);
-        db.update("UPDATE platform_tenants SET watermark=? WHERE tenant=?", ts, tenant);
-        List<JsonNode> context = db.query("SELECT payload FROM platform_ledger WHERE tenant=? AND event_time<=? ORDER BY event_time,transaction_id LIMIT 8193", (rs, n) -> decode(rs.getString(1)), tenant, ts);
+        if (observationSequence == null || observationSequence <= 0)
+            throw new IllegalStateException("Ledger observation sequence was not assigned");
+        db.update("UPDATE platform_tenants SET watermark=? WHERE tenant=?", frontier, tenant);
+        List<JsonNode> context = db.query("SELECT payload FROM platform_ledger WHERE tenant=? AND event_time<=? AND observation_sequence<=? ORDER BY event_time,transaction_id LIMIT 8193", (rs, n) -> decode(rs.getString(1)), tenant, ts, observationSequence);
         Map<String, Object> policyRow = policy(tenant);
         ReviewPolicy policy = json.convertValue(decode((String) policyRow.get("config")), ReviewPolicy.class);
         int policyVersion = ((Number) policyRow.get("version")).intValue();
@@ -167,6 +170,12 @@ public class PlatformService {
             result.put("decision_id", decisionId).put("account_id", account).put("transaction_id", id)
                 .put("as_of", ts).put("correlation_id", correlation).put("thresholds_version", policyVersion)
                 .put("policy_threshold", threshold).put("policy_action", status).put("external_intervention", false);
+            result.put("context_observation_sequence", observationSequence.longValue())
+                .put("context_knowledge_basis", "processed_ledger_prefix")
+                .put("out_of_order", outOfOrder).put("event_time_frontier", frontier)
+                .put("event_time_lag_seconds", Math.max(0, watermark - ts));
+            if (outOfOrder) result.withArray("reason_codes").addObject()
+                .put("code", "OUT_OF_ORDER_OBSERVATION").put("event_time_lag_seconds", watermark - ts);
             result.set("cost_assumptions", json.valueToTree(policy));
             db.update("INSERT INTO platform_decisions(decision_id,tenant,transaction_id,account_id,as_of,result,status,expires_at,created_at) VALUES (?,?,?,?,?,?,?,?,?)",
                 decisionId, tenant, id, account, ts, encode(result), status, expiry, now());
@@ -174,6 +183,7 @@ public class PlatformService {
             outbox(tenant, decisionId, tenant + ":" + account, "decision", encode(result));
             meters.counter("mulenet.decisions", "model", result.path("model").asText()).increment();
         }
+        if (outOfOrder) meters.counter("mulenet.ingestion.out_of_order").increment();
     }
 
     public Map<String, Object> policy(String tenant) {

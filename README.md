@@ -16,8 +16,10 @@ against the Testcontainers stack with both explicit demo authentication and
 [real Keycloak PKCE through the built Nginx image](reports/frontend-oidc.json).
 These use synthetic transactions and ephemeral test users, not a production
 identity deployment. A separate [local Compose startup and browser smoke](reports/live-local-stack.json)
-passes for its declared same-timestamp synthetic fixture; general cross-partition
-event ordering remains an [open observation](docs/AUDIT.md#local-launch-observation-stream-ordering-remains-open).
+passes for its declared same-timestamp synthetic fixture. The cross-partition
+ordering defect has a [locally tested source fix](docs/AUDIT.md#current-source-remediation)
+that preserves observed-prefix snapshots; it is not yet deployed to that existing
+installation and does not establish global upstream completeness.
 The recorded [synthetic clean-checkout Make chain](reports/clean-checkout.json)
 passes with fresh candidates and an automatically built, source-verified ML
 image; inherited test-model/image overrides are rejected. Host toolchains and

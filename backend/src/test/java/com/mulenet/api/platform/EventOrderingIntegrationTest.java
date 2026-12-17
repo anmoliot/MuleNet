@@ -101,6 +101,9 @@ class EventOrderingIntegrationTest extends PlatformTestStack {
             assertEquals(earlier + 60, result.path("event_time_frontier").asLong());
             assertEquals(earlier, result.path("as_of").asLong());
             assertEquals(2, result.path("context_observation_sequence").asLong());
+            assertEquals("processed_ledger_prefix", result.path("context_knowledge_basis").asText());
+            assertTrue(java.util.stream.StreamSupport.stream(result.path("reason_codes").spliterator(), false)
+                .anyMatch(reason -> reason.path("code").asText().equals("OUT_OF_ORDER_OBSERVATION")));
             assertEquals(Set.of(older), edgeIds(snapshot(result)), "No later-time edge may enter an earlier feature snapshot");
         }
         assertEquals(unchangedResults, results(newer), "Recorded decisions must not be retrospectively rewritten");

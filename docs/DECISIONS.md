@@ -275,3 +275,9 @@ Status: Existing local stack probe and negative port-conflict check pass; this i
 Context: Windows port 8080 belongs to an unrelated application while the investigator frontend reaches its backend through the internal same-origin proxy.
 Decision: Verify exact console, JSON API, OIDC issuer, loopback bindings, migration and unauthenticated-alert contracts; refuse redirects and record no credentials or response bodies on failure.
 Consequence: Preserve the unrelated service, direct local users through the frontend origin and explicitly withhold model-freshness, login-workflow and public-deployment claims from this availability probe.
+
+## ADR-046: Separate Observation Order From Event Time
+Status: Reproduced before the fix; targeted and expanded complete local backend acceptance pass. Hosted/deployment acceptance remains separate.
+Context: Account-keyed Kafka partitions cannot satisfy a tenant-global event-time watermark, so valid older events are currently dead-lettered.
+Decision: Allocate immutable tenant-local observation sequences in the ledger transaction; score the observed prefix with event_time <= as_of, retain the maximum event-time frontier and stamp late arrivals without rewriting prior decisions.
+Consequence: Historical migration rows retain an explicit unsequenced baseline, not invented arrival history; snapshots remain content-addressed, no future edge is admitted and global event-time completeness is not claimed.

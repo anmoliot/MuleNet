@@ -41,8 +41,16 @@ Kafka partition keys include tenant and source account. Logical deduplication,
 durable outbox publication and audit persistence are tested; this is not a claim
 of global ordering or exactly-once external bank actions. Context is built from
 the tenant ledger and cached as a complete bounded snapshot, not an unlimited
-production adjacency service. An over-budget graph fails explicitly. Late events
-behind the current tenant watermark are rejected rather than silently reordered.
+production adjacency service. An over-budget graph fails explicitly. Event time
+and observation order are separate: a tenant-local sequence is allocated with the
+ledger insertion, and each decision stores that prefix cutoff alongside its
+event-time `as_of`. The snapshot query applies both cutoffs, so already observed
+future edges and subsequently arriving older edges cannot change a previously
+recorded context. The event-time frontier remains a maximum, not a completeness
+watermark. Out-of-order observations are flagged and audited, not automatically
+discarded. Pre-upgrade rows have an explicit unsequenced baseline. See
+[the contract](PLATFORM_CONTRACT.md) for migration and reconstruction boundaries;
+this does not establish global event-time completeness or deployment-scale order.
 
 The registry checks evaluated candidates and supports graph-tabular shadow,
 canary, promotion and rollback. Neural multi-version rollout is rejected until

@@ -11,6 +11,16 @@
       "status": "passed"
     },
     {
+      "class": "com.mulenet.api.platform.EventOrderingIntegrationTest",
+      "name": "crossPartitionLateObservationPreservesCausalSnapshotsAndEarlierDecisions",
+      "status": "passed"
+    },
+    {
+      "class": "com.mulenet.api.platform.LedgerObservationMigrationTest",
+      "name": "additiveUpgradePreservesBaselineAndAllocatesTransactionalTenantSequences",
+      "status": "passed"
+    },
+    {
       "class": "com.mulenet.api.platform.PlatformIntegrationTest",
       "name": "initialPolicyVersionAndVerifiedIdentity",
       "status": "passed"
@@ -67,26 +77,16 @@
     }
   ],
   "command": [
-    "wsl",
-    "--user",
-    "root",
-    "--cd",
-    "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/backend",
-    "--exec",
-    "env",
-    "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
-    "MULENET_TEST_MODEL_DIR=../artifacts/repro-phase6-drift-sim-temporal",
-    "MULENET_ML_TEST_IMAGE=mulenet/ml:local",
     "mvn",
     "-B",
     "-ntp",
-    "-Dtest=PlatformIntegrationTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest",
+    "-Dtest=PlatformIntegrationTest,EventOrderingIntegrationTest,LedgerObservationMigrationTest,PrivacyCodecTest,ClientContractTest,SecurityBoundaryTest,ReviewPolicyTest,StageTelemetryTest",
     "clean",
     "verify"
   ],
   "exit_code": 0,
   "failed": 0,
-  "passed": 13,
+  "passed": 15,
   "policy_coverage": {
     "BRANCH": {
       "covered": 2,
@@ -117,7 +117,8 @@
   "source_sha256": {
     ".env.example": "19bd1746bae297016e3bf60dfd969d8e58662589798e4ddc5b632d957b94958a",
     "KeycloakRealm.json": "5c8cbad8345f1324c3f96b21f7f649284de3e9d2786a893db11d6442836bc699",
-    "backend/pom.xml": "c675287e3e944ecee323e9fccb9304d9cdb7b76f6449814ce8aecd07cf9cabfb",
+    "backend/.mvn/maven.config": "862f25311fc91d2322a54411908a651494af07a4abc94a7aa2f791adf1ad3232",
+    "backend/pom.xml": "295e5ee60fa39135932cc5ec6b3d0a7b4586863bcd81d5a3132098e3b7760a62",
     "backend/src/main/java/com/mulenet/api/ApiApplication.java": "7745ab39447ee4c404573a039d800988ee02989e212f9edda87c635f7f95a154",
     "backend/src/main/java/com/mulenet/api/exception/GlobalExceptionHandler.java": "8cbcb0b9e4250940798c434c1ffca35e2081659eed3c0bc80965a227c9c96a13",
     "backend/src/main/java/com/mulenet/api/platform/AuthenticationConfiguration.java": "8358e9880ae54ae8df7cdcb402419709726a091875edd31f439fa4ec57fde819",
@@ -132,7 +133,7 @@
     "backend/src/main/java/com/mulenet/api/platform/PlatformController.java": "bf0a0a1af7e1751db83d20b8e91f0851ceb28913a8e55afa407a984080c541b3",
     "backend/src/main/java/com/mulenet/api/platform/PlatformKafka.java": "78dd6059ebc1a0ba8b6321f27e37cf09adf588294dcd0adea6c3294425a7ecb6",
     "backend/src/main/java/com/mulenet/api/platform/PlatformSecurity.java": "25c1c389df57f89b8e2570273e51678e78994f1d99ab952ff661b8f6e1813703",
-    "backend/src/main/java/com/mulenet/api/platform/PlatformService.java": "06f04a13b882a46487a04865a2bf74257428687c54a40994f42900cc50908d8f",
+    "backend/src/main/java/com/mulenet/api/platform/PlatformService.java": "44d4e851d0770aa9dc1ec89fee143c22ff7300c51a123f0593f48ef460246f64",
     "backend/src/main/java/com/mulenet/api/platform/PrivacyCodec.java": "ffe618e262c592dbcdeaa53fb83475645a42714878e435378a57f506183fc7c5",
     "backend/src/main/java/com/mulenet/api/platform/RequestGuards.java": "82c5e742fbf4ab2a9c75427f8bb7bfee3ce8e7f0c4a3798b39b196a78d614bfc",
     "backend/src/main/java/com/mulenet/api/platform/ReviewPolicy.java": "1117c9fe41c3e5ede26741e60c19405e933dfee6c92d226b4b912169321a2b78",
@@ -148,7 +149,10 @@
     "backend/src/main/resources/db/migration/V3__Add_Complaints_Actions_And_Case_Fields.sql": "eb35005f1039a00ecdc92d070fa9b4d709375d5c577c0a27bd7ad9ebd91188c0",
     "backend/src/main/resources/db/migration/V4__versioned_platform.sql": "a023a557e23095acd2c88ad7dc16ced3f642a0e1e01fa99ee39cf67bb68b1076",
     "backend/src/main/resources/db/migration/V5__restrict_legacy_storage.sql": "3849943d310f5318d52e544d49977baa8eea3ea1728e8060a86d9d41dc3703f8",
+    "backend/src/main/resources/db/migration/V6__ledger_observation_order.sql": "a43c44af06a872a8b5a5722379c89a3ffa2ce771842d83cc05e49e35bb2400e9",
     "backend/src/test/java/com/mulenet/api/platform/ClientContractTest.java": "87d29ef363cb41e3edbe7c1a397fdaf17528eb0f2ee2b709a954398774a1cf62",
+    "backend/src/test/java/com/mulenet/api/platform/EventOrderingIntegrationTest.java": "0518a2685fab1ddf4f5f848cc2ebe18419642448760aef86c7ab00e93e58d751",
+    "backend/src/test/java/com/mulenet/api/platform/LedgerObservationMigrationTest.java": "38937d86fba6abf25a632da590defceb7799c6e17b0c20dcc64d79232def4299",
     "backend/src/test/java/com/mulenet/api/platform/OidcBrowserTest.java": "c5ce141c9d6ca6128b776f1b290ccd66ca6feebe0055d41e1c41021e8369736e",
     "backend/src/test/java/com/mulenet/api/platform/PlatformBrowserTest.java": "a970a9b16b2540d1de7b55302655f8bd645cede9376b479023a43864615fb39c",
     "backend/src/test/java/com/mulenet/api/platform/PlatformIntegrationTest.java": "b144dc3ebb81873859110b30ed83049cf83a30297b27f10d9bcc7aa61af0c4d1",
