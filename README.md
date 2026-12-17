@@ -15,20 +15,22 @@ no substitute decision data. Local desktop and mobile browser workflows pass
 against the Testcontainers stack with both explicit demo authentication and
 [real Keycloak PKCE through the built Nginx image](reports/frontend-oidc.json).
 These use synthetic transactions and ephemeral test users, not a production
-identity deployment. A separate [local Compose startup and browser smoke](reports/live-local-stack.json)
-passes for its declared same-timestamp synthetic fixture. The cross-partition
-ordering defect has a [locally tested source fix](docs/AUDIT.md#current-source-remediation)
-that preserves observed-prefix snapshots; it is not yet deployed to that existing
-installation and does not establish global upstream completeness.
+identity deployment. The existing local Compose installation now passes a
+[data-preserving upgrade check](reports/runs/phase6-local-upgrade/after.json) and
+[actual browser login and late-arrival smoke](reports/runs/phase6-local-upgrade/live-browser.json).
+The [ordering fix](docs/AUDIT.md#current-source-remediation) is deployed there:
+observed-prefix snapshots and earlier decisions remain immutable. This is a
+loopback research installation, not global upstream completeness or a public
+fraud-backend deployment. The earlier same-timestamp smoke remains historical.
 The recorded [synthetic clean-checkout Make chain](reports/clean-checkout.json)
 passes with fresh candidates and an automatically built, source-verified ML
 image; inherited test-model/image overrides are rejected. Host toolchains and
 vendor caches are prerequisites, not a pristine-machine certification.
-Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/48777553835)
-and [Security](https://github.com/anmoliot/MuleNet/actions/runs/48777553704)
-passed for the published security checkpoint; later source changes require their
-own checks. Full-network AMLworld model evaluation and full
-deployment-scale load testing remain unfinished. Local measured boundaries are
+Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/49993005215)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/49993005148)
+passed for checkpoint `0a8de7c`; later source changes require their own checks.
+AMLworld GNN/topology ablations, entity generalization and deployment-scale load
+testing remain unfinished. Local measured boundaries are
 detailed below. The
 [completion checklist](docs/DOD_CHECKLIST.md) is authoritative.
 

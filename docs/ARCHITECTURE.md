@@ -10,8 +10,12 @@ desktop/mobile workflows pass against a Testcontainers stack using both explicit
 demo authentication and actual Keycloak PKCE through the built Nginx image.
 Decisions and identity users are synthetic/ephemeral fixtures. The OIDC driver
 verifies the image source manifest and CSP, provider logout and forged callback
-rejection; see [local OIDC evidence](../reports/frontend-oidc.json). Production
-identity deployment and full Compose startup acceptance remain unverified.
+rejection; see [local OIDC evidence](../reports/frontend-oidc.json). The existing
+local Compose installation separately passes a
+[preserved-data upgrade observation](../reports/runs/phase6-local-upgrade/after.json)
+and [existing-identity browser smoke](../reports/runs/phase6-local-upgrade/live-browser.json).
+These do not establish fresh-machine provisioning, public production identity
+deployment, MFA/TLS policy or deployment-scale capacity.
 
 ```mermaid
 flowchart LR

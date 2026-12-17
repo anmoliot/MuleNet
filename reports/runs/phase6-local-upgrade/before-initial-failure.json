@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "reason": "Docker observation failed with exit code 1",
+  "scope": "Upgrade observation failed; prior results are not reused"
+}

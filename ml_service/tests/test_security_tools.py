@@ -371,3 +371,38 @@ def test_reviewed_unreproducible_metadata_is_exact_fingerprint_only(monkeypatch)
     assert triage.reviewed_stale_openapi_digest(finding)
     assert not triage.reviewed_stale_openapi_digest(finding | {"StartLine": 147})
     assert not triage.reviewed_stale_openapi_digest(finding | {"File": "new-secret.json"})
+
+
+def test_live_manifest_checksum_requires_the_expected_field_and_actual_frontend_blob(monkeypatch):
+    triage = module("triage_secrets")
+    source = b"export const authentication = 'OIDC';\n"
+    digest = hashlib.sha256(source).hexdigest()
+    content = json.dumps({"console_source_sha256": {"src/platform/auth.mjs": digest}}, indent=2).encode()
+    line = next(index for index, text in enumerate(content.decode().splitlines(), 1) if "auth.mjs" in text)
+    paths = []
+
+    def read(_commit, path):
+        paths.append(path)
+        return content if path.endswith(".json") else source
+
+    monkeypatch.setattr(triage, "blob", read)
+    monkeypatch.setattr(triage, "source_versions", lambda _commit, _path: [])
+    finding = {
+        "RuleID": "generic-api-key",
+        "File": "reports/runs/local-upgrade/live-browser.json",
+        "Commit": "a" * 40,
+        "StartLine": line,
+    }
+    assert triage.checksum_finding(finding)
+    assert "frontend/src/platform/auth.mjs" in paths
+    assert not triage.checksum_finding(finding | {"File": "reports/runs/local-upgrade/other.json"})
+    assert not triage.checksum_finding(finding | {"RuleID": "deployment-literal-secret"})
+    monkeypatch.setattr(
+        triage, "blob", lambda _commit, path: content if path.endswith(".json") else b"different source"
+    )
+    assert not triage.checksum_finding(finding)
+    for key in ("console_source_sha256", "unrelated_metadata"):
+        for path in ("../src/platform/auth.mjs", "/src/platform/auth.mjs", "frontend/src/platform/auth.mjs"):
+            bad = json.dumps({key: {path: digest}}, indent=2).encode()
+            monkeypatch.setattr(triage, "blob", lambda _commit, _path, value=bad: value)
+            assert not triage.checksum_finding(finding | {"StartLine": 3})

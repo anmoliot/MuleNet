@@ -65,13 +65,24 @@ def checksum_finding(finding):
             return False
         source, digest = next(iter(pair.items()))
         sources = report.get("source_sha256", {})
-        if not isinstance(sources, dict) or not re.fullmatch(r"[a-f0-9]{64}", digest) or sources.get(source) != digest:
+        if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
             return False
         path = source.replace("\\", "/")
-        if Path(finding["File"]).name in {"frontend-platform.json", "frontend-oidc.json"} and not path.startswith(
-            "frontend/"
+        if isinstance(sources, dict) and sources.get(source) == digest:
+            if Path(finding["File"]).name in {"frontend-platform.json", "frontend-oidc.json"} and not path.startswith(
+                "frontend/"
+            ):
+                path = "frontend/" + path
+        elif (
+            Path(finding["File"]).name == "live-browser.json"
+            and isinstance(report.get("console_source_sha256"), dict)
+            and report["console_source_sha256"].get(source) == digest
+            and not path.startswith(("/", "frontend/"))
+            and ".." not in Path(path).parts
         ):
             path = "frontend/" + path
+        else:
+            return False
         for version in dict.fromkeys([finding["Commit"], *source_versions(finding["Commit"], path)]):
             try:
                 original = blob(version, path)

@@ -158,7 +158,7 @@ baseline evidence above. Passing local tests do not imply production approval.
 | WF-07 | P1 | An explicit client-scope list without `basic` produced signed access tokens with no subject; the backend correctly rejected them as `Missing identity contract`. Current `KeycloakRealm.json:19` includes `"basic"` in `defaultClientScopes`. `frontend/src/platform/auth.mjs:41` registers `post_logout_redirect_uri` and validates the logout callback through the SDK. | Closed for fresh local imports: [OIDC Java receipt](../reports/oidc-java-tests.json) and [browser receipt](../reports/frontend-oidc.json) pass with real PKCE tokens and strict subject/issuer/audience checks retained. Existing realms require an explicit operator client update; production identity acceptance remains open. |
 | WF-08 | P1 | The later hosted frontend scan failed after a fresh build; the [local repeat](../reports/runs/trivy-frontend-refresh-20261211.json) identifies vulnerable Nginx even after distribution package refresh. `frontend/Dockerfile:8` now starts with `FROM nginx:1.30.9-alpine@sha256:` and a verified immutable digest. | Closed for the measured local image: [runtime smoke](../reports/frontend-image.json), [all-severity scan](../reports/trivy-frontend.json), [real Keycloak browsers](../reports/frontend-oidc.json) and [demo browsers](../reports/frontend-platform.json) pass without skips/retries. Hosted verification remains separate; no finding is waived. [Maintainer evidence](https://nginx.org/en/security_advisories.html). |
 
-### Local Launch Observation: Stream Ordering Remains Open
+### Historical Local Launch Observation: Stream Ordering
 
 The local-site probe's multi-timestamp fan-in batch did not produce all expected
 new decisions within its deadline. The exact rejection cause was not established
@@ -196,7 +196,17 @@ pass with no failed/skipped cases and unchanged source during execution. They
 verify actual distinct Kafka partitions, no future-time edges in snapshots,
 immutable previous decisions/cache values, prefix reconstruction, duplicate
 idempotency, tenant isolation, transactional rollback and additive upgrade.
-This resolves the reproduced source defect locally. Hosted acceptance and
-upgrading the existing local installation remain separate; no global upstream
-completeness, production capacity or retroactive reconstruction of pre-upgrade
-decision knowledge is claimed.
+This resolves the reproduced source defect. Subsequent hosted
+[Verification](https://github.com/anmoliot/MuleNet/actions/runs/49993005215) and
+[Security](https://github.com/anmoliot/MuleNet/actions/runs/49993005148) pass for
+`0a8de7c`. The existing local installation was then upgraded through the
+privileged migration path. Its [before](../reports/runs/phase6-local-upgrade/before.json)
+and [after](../reports/runs/phase6-local-upgrade/after.json) receipts preserve
+ledger/decision checksums and the witnessed audit prefix, protected container
+identities and data/registry mounts. The running application image identities
+match the selected new builds; old rows retain their unsequenced baseline.
+The [live browser smoke](../reports/runs/phase6-local-upgrade/live-browser.json)
+uses existing identity data, healthy real scoring, late events and duplicate API
+submissions. It does not create users, change passwords or rewrite prior results.
+No global upstream completeness, production capacity, automatic DLQ replay or
+retroactive reconstruction of pre-upgrade decision knowledge is claimed.

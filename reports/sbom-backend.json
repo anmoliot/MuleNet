@@ -1,10 +1,9 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:d237e190-07df-392e-8c90-7a736dab8724",
+  "serialNumber" : "urn:uuid:b0ce5dac-3a5d-364a-af4f-cdcf24302859",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-08T08:47:10Z",
     "lifecycles" : [
       {
         "phase" : "build"
@@ -90,6 +89,10 @@
       {
         "name" : "maven.scopes",
         "value" : "compile,provided,runtime,system"
+      },
+      {
+        "name" : "cdx:reproducible",
+        "value" : "enabled"
       }
     ]
   },

@@ -3,9 +3,9 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a272cf-0194-7984-aecc-54ff4d472475",
-  "CreatedAt": "2026-12-14T04:28:18.708632646Z",
-  "ArtifactID": "sha256:ad1b0345a4963b058455f2840365e0d390ce35e93d4c5e1fbbdb1ce135aac7d7",
+  "ReportID": "01a282c8-e32d-7809-a8a7-00cb390b6c4e",
+  "CreatedAt": "2026-12-17T06:55:33.165531878Z",
+  "ArtifactID": "sha256:8529d0b67aa5ed5d195b64d676574f2caaffbdf716e7949a90cb2b38cae1a108",
   "ArtifactName": "/input/image.tar",
   "ArtifactType": "container_image",
   "Metadata": {
@@ -14,7 +14,7 @@
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:1e1474e09f91507d4bcb92c0e49b9fc47a31fb7336374054f66013a75db14a21",
+    "ImageID": "sha256:c4f026bfd730f0697fd6c3c1fba4bc325483e1d5242b1996e5c4c86c3f9e4a1c",
     "DiffIDs": [
       "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
       "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97",
@@ -25,9 +25,9 @@
       "sha256:e9e58b736279395d00047bd82467e0323edc99e5e7bea9be8f1aa65172d07b2b",
       "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2",
       "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170",
-      "sha256:7b5ad91e4a65fff75f89ff04ed30ca48f2aa37dc103663b4f1d09fd6fee6842e",
-      "sha256:9d165efef91fe72318b7200662d803f5063d9fb0948f7f27f9a4d39c30e7b83d",
-      "sha256:43108299af8760a8aac34328ac1fd167003d2c910c4366181d5d42125183afb1",
+      "sha256:530095ba5f27fd151313ad3d2b84cf9b777ad27ecabafac1de6a6e16503dcd1f",
+      "sha256:a99032dd46053326cdcc00e7f9c9ee2bfd06c86009b81f4a453d84e00dca1d7f",
+      "sha256:6ef857dede3f65975c0471f2c4435887f5726659917d83bcfe7dee26e109c62a",
       "sha256:0b5b4fb1290fbe6bc9199e4370c7bc2e5bfd59b02716b8b200575fa24fad5ede"
     ],
     "RepoTags": [
@@ -36,7 +36,7 @@
     "Reference": "mulenet/frontend:local",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-11T11:42:58.171333459Z",
+      "created": "2026-12-17T06:14:33.209807209Z",
       "history": [
         {
           "created": "2026-11-05T18:00:28.583714131Z",
@@ -162,39 +162,39 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-11T11:42:57.996934974Z",
+          "created": "2026-12-17T06:14:32.752870689Z",
           "created_by": "COPY /app/dist /usr/share/nginx/html # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-11T11:42:58.055048766Z",
+          "created": "2026-12-17T06:14:32.924144674Z",
           "created_by": "COPY nginx.conf /etc/nginx/site.template # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-11T11:42:58.114471152Z",
+          "created": "2026-12-17T06:14:33.074282877Z",
           "created_by": "COPY nginx-main.conf /etc/nginx/nginx.conf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-11T11:42:58.171333459Z",
+          "created": "2026-12-17T06:14:33.209807209Z",
           "created_by": "COPY --chmod=0555 start-nginx.sh /start-nginx.sh # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-11T11:42:58.171333459Z",
+          "created": "2026-12-17T06:14:33.209807209Z",
           "created_by": "USER 101:101",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-11T11:42:58.171333459Z",
+          "created": "2026-12-17T06:14:33.209807209Z",
           "created_by": "EXPOSE [8080/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-11T11:42:58.171333459Z",
+          "created": "2026-12-17T06:14:33.209807209Z",
           "created_by": "ENTRYPOINT [\"/start-nginx.sh\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -213,9 +213,9 @@
           "sha256:e9e58b736279395d00047bd82467e0323edc99e5e7bea9be8f1aa65172d07b2b",
           "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2",
           "sha256:d6a3bab134a4aab8a2d676a5466c029fa743aefc9780358f10723479c8339170",
-          "sha256:7b5ad91e4a65fff75f89ff04ed30ca48f2aa37dc103663b4f1d09fd6fee6842e",
-          "sha256:9d165efef91fe72318b7200662d803f5063d9fb0948f7f27f9a4d39c30e7b83d",
-          "sha256:43108299af8760a8aac34328ac1fd167003d2c910c4366181d5d42125183afb1",
+          "sha256:530095ba5f27fd151313ad3d2b84cf9b777ad27ecabafac1de6a6e16503dcd1f",
+          "sha256:a99032dd46053326cdcc00e7f9c9ee2bfd06c86009b81f4a453d84e00dca1d7f",
+          "sha256:6ef857dede3f65975c0471f2c4435887f5726659917d83bcfe7dee26e109c62a",
           "sha256:0b5b4fb1290fbe6bc9199e4370c7bc2e5bfd59b02716b8b200575fa24fad5ede"
         ]
       },
@@ -292,18 +292,18 @@
       },
       {
         "Size": 733696,
-        "Digest": "sha256:1f8e59fdde2fd324e86547f27cd0b1b3242f9d7f7248df25f1487ebe5fa07cd4",
-        "DiffID": "sha256:7b5ad91e4a65fff75f89ff04ed30ca48f2aa37dc103663b4f1d09fd6fee6842e"
+        "Digest": "sha256:be370a098836cfb463281fa2f11c27972195cebdfa6cff9cf39f4d736a6a3442",
+        "DiffID": "sha256:530095ba5f27fd151313ad3d2b84cf9b777ad27ecabafac1de6a6e16503dcd1f"
       },
       {
         "Size": 4096,
-        "Digest": "sha256:a6983bc2c50500d3933b3ac8cab2395b4e40178ca2c7e85778196fa4343f6258",
-        "DiffID": "sha256:9d165efef91fe72318b7200662d803f5063d9fb0948f7f27f9a4d39c30e7b83d"
+        "Digest": "sha256:92ef1ba3a64c1211f4d2f220fdf9dd9e39a7807698117ef14beac377f9b98c09",
+        "DiffID": "sha256:a99032dd46053326cdcc00e7f9c9ee2bfd06c86009b81f4a453d84e00dca1d7f"
       },
       {
         "Size": 3584,
-        "Digest": "sha256:92551bc075705bf2aca8cac965ca2cae944f9e769e21d79872dc01c962d29164",
-        "DiffID": "sha256:43108299af8760a8aac34328ac1fd167003d2c910c4366181d5d42125183afb1"
+        "Digest": "sha256:a44f38dc6d4f9b356bf512962fd1f228da7744486640c96e705a292dff5a0dfb",
+        "DiffID": "sha256:6ef857dede3f65975c0471f2c4435887f5726659917d83bcfe7dee26e109c62a"
       },
       {
         "Size": 3072,

@@ -2392,3 +2392,113 @@ Full local logs are retained in the ignored `.tools/platform-ordering-*.log`
 files. Hosted checks and an existing-installation upgrade are separate from
 these ephemeral-stack tests. No current-source security approval, full GNN
 benchmark, public backend deployment or whole-project completion is claimed.
+
+### Phase 6 Follow-up: Existing Installation Upgrade (2026-12-17)
+
+The previous turn made concrete progress: the verified ordering implementation
+and its regression evidence were committed and pushed as `0a8de7c`. The new
+hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/49993005215)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/49993005148) both
+completed successfully. The NVD secret-presence step and actual Java advisory
+scan passed; the previously missing key is not a current blocker at this
+checkpoint. Historical failures are retained, not relabelled as successful.
+
+Files changed in this follow-up: a credential-free existing-upgrade observer and
+negative tests, a separately opt-in existing-identity Playwright probe and CLI
+guard tests, normal frontend unit-test discovery, source-checksum triage with
+narrow manifest-field proof/tests, generated upgrade/browser/image/advisory/test
+evidence and status/runbook/model-card/audit/security/decision documentation.
+No model recipe, dependency pin, policy threshold or README metric was changed.
+The older model card's blanket unmeasured-AMLworld statement is corrected to
+distinguish measured USD temporal flow baselines from unestablished full-network
+GNN/topology and entity-generalization evidence.
+
+All commands ran from the checkout root. Linux commands below used the explicit
+WSL root execution boundary; this does not elevate the application containers.
+No credential value was printed, no identity was provisioned/reset, and no
+persistent service or volume was deleted. A hidden runtime keeper's initial
+Windows launcher PID exited, but the actual Linux sleep process was independently
+observed live over subsequent checks. No unattended uptime guarantee follows.
+
+```text
+git switch -c phase-6-local-upgrade
+PASS: isolated follow-up from the published ordering/Phase 6 history; main unchanged.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker build --build-arg OS_PATCH_EPOCH=2026-12-17 -f backend/Dockerfile -t mulenet/backend:local .
+PASS: current backend built with refreshed OS packages. Docker packaging skips tests by design; the separate hosted/local tests supply test evidence, not this build.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker build -f ml_service/Dockerfile -t mulenet/ml:local .
+PASS: current-source ML image built from unchanged pins; import probe passed. Existing TorchScript deprecation warning remains visible.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-runtime/bin/python scripts/verify_ml_image.py --image mulenet/ml:local --out reports/runs/phase6-local-upgrade/ml-image.json
+PASS: actual copied source/OS inventory, unprivileged identity, read-only filesystem, no-new-privileges, dropped capabilities and network-none import smoke. Bound to the image selected for this upgrade, not an arbitrary newer image.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-runtime/bin/python scripts/record_installation_upgrade.py --out reports/runs/phase6-local-upgrade/before.json
+Initial attempts FAILED: a generic Docker observation error, then the explicit still-starting service check. Nullable container-health formatting was corrected; starting services were allowed to become healthy without restarting them. Original failed receipts remain before-initial-failure.json and before-starting-services.json. Final before observation PASS: complete local stack, loopback-only bindings, explicit research tenant and immutable database fingerprints recorded.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker exec mulenet-postgres-1 sh -c 'exec pg_dump -Fc -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /tmp/mulenet-pre-v6-20261217.dump'
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker cp mulenet-postgres-1:/tmp/mulenet-pre-v6-20261217.dump .tools/mulenet-pre-v6-20261217.dump
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker exec mulenet-postgres-1 pg_restore --list /tmp/mulenet-pre-v6-20261217.dump
+PASS: private custom-format backup created/copied outside Git and archive directory readable. Not an independent restore or disaster-recovery test.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env OS_PATCH_EPOCH=2026-12-17 docker compose -f docker-compose.yml -f docker-compose.oidc.yml -f .tools/live-compose.yml stop backend
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env OS_PATCH_EPOCH=2026-12-17 docker compose -f docker-compose.yml -f docker-compose.oidc.yml -f .tools/live-compose.yml up --no-deps --no-build --pull never --force-recreate --exit-code-from migrate migrate
+PASS: backend stopped for maintenance; privileged Flyway validated prior migrations and applied the additive observation-order migration; migrate exited zero. Other persistent services were left intact.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env OS_PATCH_EPOCH=2026-12-17 docker compose -f docker-compose.yml -f docker-compose.oidc.yml -f .tools/live-compose.yml up -d --no-deps --no-build --pull never --force-recreate ml_service backend frontend
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-runtime/bin/python scripts/record_installation_upgrade.py --baseline reports/runs/phase6-local-upgrade/before.json --out reports/runs/phase6-local-upgrade/after.json
+PASS: selected actual application image IDs, successful installed schema, unchanged protected service identities/mounts, identical ledger/immutable decision data and witnessed audit prefix. Historical rows retained the explicit unsequenced baseline. Mutable review fields are deliberately excluded; no retrospective knowledge order is invented.
+.venv/Scripts/python.exe scripts/record_live_services.py --wsl --out reports/runs/phase6-local-upgrade/live-services.json
+PASS: actual frontend/API health, OIDC discovery, loopback-only deployment, successful migration and unauthenticated-alert rejection. Not an authenticated login or model-effectiveness claim.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-browser/node-v22.20.0-linux-x64/bin/node --test frontend/tests/local-installation.test.mjs
+PASS: explicit simulation/identity/run-specific path required; traversal/external-origin/unknown options rejected before reading credentials or mutating the installation.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env MULENET_BROWSER_FRONTEND_DIR=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/frontend .tools/linux-browser/node-v22.20.0-linux-x64/bin/node frontend/scripts/verify-local-installation.mjs --allow-synthetic --username admin --out reports/runs/phase6-local-upgrade/live-browser.json
+PASS: existing identity PKCE login, actual source manifest/CSP, healthy scoring, older-event causal evidence/reason, unchanged prior results, duplicate API submission, next sequence, authenticated SSE, rejected unauthenticated decisions/demo seed, desktop/mobile display and provider logout. Synthetic records deliberately remain. Screenshots visually inspected; no uncaught browser errors. This is not proof of distinct Kafka partition delivery or real fraud effectiveness.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-browser/node-v22.20.0-linux-x64/bin/node frontend/scripts/verify-local-installation.mjs --username admin --out reports/runs/phase6-local-upgrade/refused.json
+EXPECTED FAILURE: exit one before credential read/traffic because --allow-synthetic is absent; fixed refusal message, no secrets printed.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-browser/node-v22.20.0-linux-x64/bin/node .tools/linux-browser/frontend/node_modules/eslint/bin/eslint.js --config frontend/eslint.config.js frontend/scripts/verify-local-installation.mjs frontend/tests/local-installation.test.mjs
+PASS: probe and guard-test lint.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env PATH=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/linux-browser/node-v22.20.0-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin .tools/linux-runtime/bin/python scripts/record_frontend_tests.py --out reports/runs/phase6-local-upgrade/frontend-unit-tests.json
+PASS: seven actual Node cases, unchanged source; normal CI command now discovers both client and live-probe unit files.
+GitHub artifact 17087813313 download; Get-FileHash .tools/backend-advisory-0a8de7c.zip; structured advisory assertions and unchanged generated file copies
+PASS: archive SHA-256 be174844d4038bfca5e0622507adad9406f6d6522369ad7db72e52dcd5f8947d matches provider metadata. Nonempty dependency inventory with no reported vulnerabilities; raw advisory/SBOM/retry files retained under reports/runs/ci-security-49993005148/.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-runtime/bin/python scripts/scan_image_archive.py --service frontend
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-runtime/bin/python scripts/scan_image_archive.py --service backend
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-runtime/bin/python scripts/scan_image_archive.py --service ml
+PASS: all actual upgraded image identities, complete all-severity Trivy scans, SBOM/scan hashes, read-only archives, non-root scanner, no daemon socket and unchanged image during scan. No severity excluded. These receipts bind the measured images, not every future rebuild.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec .tools/linux-runtime/bin/python scripts/record_tests.py --phase security-python --out reports/security-python-tests.json
+FAILED: collection stopped with six module errors caused by the local environment's missing numpy.f2py. The unchanged failed generated receipt is retained as reports/runs/phase6-local-upgrade/python-incomplete-runtime.json. Same locked NumPy version imports correctly in the actual ML image, whose distribution contains that module. No test pass or model fallback inferred from this failed attempt.
+```
+
+The subsequent fresh frozen-runtime and publication checks are recorded below
+after execution. The local observer is not public deployment or signed publisher
+attestation. Full primary GNN/topology/entity effectiveness, deployment-scale
+load/monitoring and remaining documentation gates are not closed by this phase.
+
+### Frozen Runtime and Publication Follow-up
+
+```text
+docker build --target dependencies -f ml_service/Dockerfile -t mulenet/ml-dependencies:local .
+docker create --name mulenet-upgrade-uv-20261217 --entrypoint /bin/true mulenet/ml-dependencies:local
+docker cp mulenet-upgrade-uv-20261217:/usr/local/bin/uv .tools/uv-linux
+docker rm mulenet-upgrade-uv-20261217
+.tools/uv-linux --version
+PASS in WSL: recovered the already pinned installer from the cached dependency builder; only the owned stopped extraction container removed, no application container/volume removed. Reported installer matches the repository/CI pin.
+env UV_PROJECT_ENVIRONMENT=.tools/upgrade-runtime .tools/uv-linux sync --frozen --all-groups --python /root/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/bin/python3.13
+PASS in WSL: fresh environment from unchanged lockfile, no inherited system packages. Cross-filesystem hardlink warning explicitly used full file copies, not substitute dependency/model versions. The original incomplete environment was not presented as repaired or passing.
+.tools/upgrade-runtime/bin/python scripts/record_tests.py --phase security-python --out reports/security-python-tests.json
+FAILED in WSL: pytest reached execution but artifact Git-SHA calls were rejected by the Windows-mounted checkout's ownership check. Completed XML-derived receipt: 103 passed, 8 failed/error cases, zero skipped. Original final receipt retained as python-git-ownership.json only after terminal completion and count assertions; no earlier/still-running receipt was promoted.
+env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet .tools/upgrade-runtime/bin/python scripts/record_tests.py --phase security-python --out reports/security-python-tests.json
+PASS in WSL: 111 actual cases, zero failed/skipped, source unchanged, final recorder exit zero. Exact-workspace ownership trust applied only to this invocation, not a wildcard or global Git configuration change. Successful generated bytes retained as python-tests.json; both preceding failures remain separate. Existing upstream deprecation/export-trace warnings remain visible, not suppressed.
+.tools/upgrade-runtime/bin/python -m mypy
+PASS in WSL: configured strict core type gate.
+docker run --rm -v /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet:/repo:ro -v /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/gitleaks-local:/output zricethezav/gitleaks:v8.30.1 dir /repo/reports/runs/phase6-local-upgrade --config /repo/.gitleaks.toml --redact --report-format json --report-path /output/receipts.json
+FLAGGED in WSL: raw current-receipt scan found generic-key-shaped source digests, including the embedded console manifest. No clean-history result inferred. Added narrowly scoped Git-source proof for the exact live-browser manifest field; positive/negative rejection tests pass in the complete suite. This does not exclude a directory, trust hash shape alone, or classify other rules. Full committed-history acceptance remains separate.
+PowerShell SHA-256 assertions over the successful Python receipt's recorded source entries
+PASS: every recorded source digest still matches checkout bytes. Generated root/run copies retained unchanged. Hosted advisory/SBOM bytes also promoted unchanged; backend dependency declarations have not changed from the verified checkpoint.
+.tools/agent-lint/bin/ruff.exe check ml_service scripts
+.tools/agent-lint/bin/ruff.exe format --check ml_service scripts
+.venv/Scripts/python.exe scripts/render_readme_metrics.py --check
+.venv/Scripts/python.exe scripts/check_repo_hygiene.py
+git diff --check
+PASS: lint/format, generated metric tables, scoped repository hygiene and whitespace checks. Git emitted its existing line-ending normalization warnings; no unrelated files were edited or reverted.
+```
+
+Current app images and their upgrade-time source inventories are explicitly
+bound to their measured receipts. Later test-only/tooling changes require their
+own rebuilt CI images; the local receipt aggregation is not silently relabelled
+as current-source or production approval. README performance tables remain
+unchanged. The active project goal remains incomplete.

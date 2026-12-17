@@ -3,24 +3,24 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a272d2-455e-7ec0-bbb5-635c5fb67d57",
-  "CreatedAt": "2026-12-14T04:31:52.670969772Z",
-  "ArtifactID": "sha256:8f6ef7d323715cf88949f3c353c83d9d4bc01f694be02f6045d3e3f7e6016304",
+  "ReportID": "01a282cf-d46e-75a5-8597-63a83f89943d",
+  "CreatedAt": "2026-12-17T07:03:08.142372986Z",
+  "ArtifactID": "sha256:4d41f232663bf49611c5de67a5eeb1c2e2d4364951b8044d583dbc836b217e08",
   "ArtifactName": "/input/image.tar",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 1114584064,
+    "Size": 1114621440,
     "OS": {
       "Family": "wolfi",
       "Name": "20230201"
     },
-    "ImageID": "sha256:cbc1177cece6db74d9307b8b76f6cd96c1597bcf371449ea4654845bfb22a9b0",
+    "ImageID": "sha256:d66eb18b2cc2174494245025c1a3371bffb5093ccde21dc8c97cfdb862376ad2",
     "DiffIDs": [
       "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c",
       "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
-      "sha256:58deb9a83efa69d6a5938b5b5b8c47a0704ba4956ba2d988247f27e887f0b6a4",
-      "sha256:13b04459069b68697770c56a4edaab3c36d011d5ed8b332e7dad9c7dc2cd5531",
-      "sha256:bab8f27d21e3d4b42511ce2b5a843c9c86a7efc897b3e8e29a3bbeb70acc023c"
+      "sha256:81e87a6a40f1e17a0ac6da0897ec5bc874da4923b0bca46aeb1486814957943d",
+      "sha256:c0ed7b148d64d20393aecdff8b94172f6d9e8aa965bc95ab1eedc01046690931",
+      "sha256:95ebc4cedddd5a8af09d804913d7c2036f3e3a1d44a3c88004c0fe65d014c1f3"
     ],
     "RepoTags": [
       "mulenet/ml:local"
@@ -28,7 +28,7 @@
     "Reference": "mulenet/ml:local",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-14T04:29:43.204877711Z",
+      "created": "2026-12-17T06:43:56.67492354Z",
       "history": [
         {
           "created": "2026-12-09T16:43:09.011959805Z",
@@ -41,40 +41,40 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T04:29:18.753622467Z",
+          "created": "2026-12-17T06:43:10.862515746Z",
           "created_by": "COPY ml_service/ ./ # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T04:29:18.962916875Z",
+          "created": "2026-12-17T06:43:11.290055202Z",
           "created_by": "COPY pyproject.toml uv.lock ./ # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T04:29:43.204877711Z",
+          "created": "2026-12-17T06:43:56.67492354Z",
           "created_by": "USER 10001:10001",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T04:29:43.204877711Z",
+          "created": "2026-12-17T06:43:56.67492354Z",
           "created_by": "ENV HOME=/tmp PYTHONDONTWRITEBYTECODE=1 PATH=/app/.venv/bin:/usr/bin:/bin",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T04:29:43.204877711Z",
+          "created": "2026-12-17T06:43:56.67492354Z",
           "created_by": "RUN /app/.venv/bin/python -c import ssl,sqlite3,numpy,scipy,torch,torch_geometric,xgboost,skops,fastapi; print(ssl.OPENSSL_VERSION) # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T04:29:43.204877711Z",
+          "created": "2026-12-17T06:43:56.67492354Z",
           "created_by": "EXPOSE [8000/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T04:29:43.204877711Z",
+          "created": "2026-12-17T06:43:56.67492354Z",
           "created_by": "CMD [\"/app/.venv/bin/python\" \"-m\" \"uvicorn\" \"serving:create_app\" \"--factory\" \"--host\" \"0.0.0.0\" \"--port\" \"8000\" \"--no-access-log\" \"--limit-concurrency\" \"16\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -86,9 +86,9 @@
         "diff_ids": [
           "sha256:8afc33ebf7aac29d9e73e509b20724c21c477e223c16cce81425f5c5f628c82c",
           "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
-          "sha256:58deb9a83efa69d6a5938b5b5b8c47a0704ba4956ba2d988247f27e887f0b6a4",
-          "sha256:13b04459069b68697770c56a4edaab3c36d011d5ed8b332e7dad9c7dc2cd5531",
-          "sha256:bab8f27d21e3d4b42511ce2b5a843c9c86a7efc897b3e8e29a3bbeb70acc023c"
+          "sha256:81e87a6a40f1e17a0ac6da0897ec5bc874da4923b0bca46aeb1486814957943d",
+          "sha256:c0ed7b148d64d20393aecdff8b94172f6d9e8aa965bc95ab1eedc01046690931",
+          "sha256:95ebc4cedddd5a8af09d804913d7c2036f3e3a1d44a3c88004c0fe65d014c1f3"
         ]
       },
       "config": {
@@ -131,19 +131,19 @@
         "DiffID": "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
       },
       {
-        "Size": 301056,
-        "Digest": "sha256:cccb79c004c5ec694a33db5d2a6e72d154610e1b9053b1d49e945698cad9f212",
-        "DiffID": "sha256:58deb9a83efa69d6a5938b5b5b8c47a0704ba4956ba2d988247f27e887f0b6a4"
+        "Size": 338432,
+        "Digest": "sha256:07d20b2b3a724339e155380da1e39159ed2d3a437d87b8675680a5f4a5df3686",
+        "DiffID": "sha256:81e87a6a40f1e17a0ac6da0897ec5bc874da4923b0bca46aeb1486814957943d"
       },
       {
         "Size": 175104,
-        "Digest": "sha256:462a67ce6774814b21fd28bda732ef107c9b5d1dd0e1d13d24dff83be2d42b8c",
-        "DiffID": "sha256:13b04459069b68697770c56a4edaab3c36d011d5ed8b332e7dad9c7dc2cd5531"
+        "Digest": "sha256:821629fcccde7d39a44442eef7663defcb36e93f960f9da7e6a42956f2fbcea5",
+        "DiffID": "sha256:c0ed7b148d64d20393aecdff8b94172f6d9e8aa965bc95ab1eedc01046690931"
       },
       {
         "Size": 2048,
-        "Digest": "sha256:166b5512c194c8e8bf7b8be50505d5bd7340aae7e495756e72c536acf0aa4053",
-        "DiffID": "sha256:bab8f27d21e3d4b42511ce2b5a843c9c86a7efc897b3e8e29a3bbeb70acc023c"
+        "Digest": "sha256:8b8dc6633e8d6fcd5dae23f199889f4a6fc7ee1434aea5f4f65a1db93956ec7c",
+        "DiffID": "sha256:95ebc4cedddd5a8af09d804913d7c2036f3e3a1d44a3c88004c0fe65d014c1f3"
       }
     ]
   },

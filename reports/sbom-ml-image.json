@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:27ca9ef4-a447-4513-b15b-5389359389d4",
+  "serialNumber": "urn:uuid:461075a1-7730-45a2-9237-56bdcda38ca7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-14T04:31:54+00:00",
+    "timestamp": "2026-12-17T07:03:29+00:00",
     "tools": {
       "components": [
         {
@@ -20,21 +20,17 @@
       ]
     },
     "component": {
-      "bom-ref": "01b31a40-ddd7-4206-8c07-34e29d3f0b43",
+      "bom-ref": "d19824e3-0536-4efd-883f-076b2f479d43",
       "type": "container",
       "name": "/input/image.tar",
       "properties": [
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:13b04459069b68697770c56a4edaab3c36d011d5ed8b332e7dad9c7dc2cd5531"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:58deb9a83efa69d6a5938b5b5b8c47a0704ba4956ba2d988247f27e887f0b6a4"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
           "value": "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:81e87a6a40f1e17a0ac6da0897ec5bc874da4923b0bca46aeb1486814957943d"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -42,11 +38,15 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:bab8f27d21e3d4b42511ce2b5a843c9c86a7efc897b3e8e29a3bbeb70acc023c"
+          "value": "sha256:95ebc4cedddd5a8af09d804913d7c2036f3e3a1d44a3c88004c0fe65d014c1f3"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:c0ed7b148d64d20393aecdff8b94172f6d9e8aa965bc95ab1eedc01046690931"
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:cbc1177cece6db74d9307b8b76f6cd96c1597bcf371449ea4654845bfb22a9b0"
+          "value": "sha256:d66eb18b2cc2174494245025c1a3371bffb5093ccde21dc8c97cfdb862376ad2"
         },
         {
           "name": "aquasecurity:trivy:Reference",
@@ -62,14 +62,14 @@
         },
         {
           "name": "aquasecurity:trivy:Size",
-          "value": "1114584064"
+          "value": "1114621440"
         }
       ]
     }
   },
   "components": [
     {
-      "bom-ref": "23a4401f-5b63-4ea5-90e2-4ce151b93482",
+      "bom-ref": "ad1aca91-87d6-4dfb-9f19-9f4fb96f1f84",
       "type": "operating-system",
       "name": "wolfi",
       "version": "20230201",
@@ -3685,9 +3685,16 @@
   ],
   "dependencies": [
     {
-      "ref": "01b31a40-ddd7-4206-8c07-34e29d3f0b43",
+      "ref": "ad1aca91-87d6-4dfb-9f19-9f4fb96f1f84",
       "dependsOn": [
-        "23a4401f-5b63-4ea5-90e2-4ce151b93482",
+        "pkg:apk/wolfi/libgomp@16.2.0-r5?arch=x86_64&distro=20230201",
+        "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=20230201"
+      ]
+    },
+    {
+      "ref": "d19824e3-0536-4efd-883f-076b2f479d43",
+      "dependsOn": [
+        "ad1aca91-87d6-4dfb-9f19-9f4fb96f1f84",
         "pkg:pypi/aiohappyeyeballs@2.7.1",
         "pkg:pypi/aiohttp@3.14.5",
         "pkg:pypi/aiosignal@1.4.0",
@@ -3755,13 +3762,6 @@
         "pkg:pypi/xxhash@4.1.0",
         "pkg:pypi/yarl@1.25.1",
         "pkg:pypi/zipp@3.23.0"
-      ]
-    },
-    {
-      "ref": "23a4401f-5b63-4ea5-90e2-4ce151b93482",
-      "dependsOn": [
-        "pkg:apk/wolfi/libgomp@16.2.0-r5?arch=x86_64&distro=20230201",
-        "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=20230201"
       ]
     },
     {

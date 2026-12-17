@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "reason": "A required service is not healthy and running",
+  "scope": "Upgrade observation failed; prior results are not reused"
+}

@@ -4,6 +4,20 @@ This file is a triage ledger, not a clean-scan certificate. Current counts and
 tool outcomes come from reports/*.json. Unknown findings block the gate. Do not
 exclude whole source trees or silently ignore a scanner/network failure.
 
+## Verified Hosted Checkpoint
+
+[Security](https://github.com/anmoliot/MuleNet/actions/runs/49993005148) and
+[Verification](https://github.com/anmoliot/MuleNet/actions/runs/49993005215) both
+pass for `0a8de7c`, including full-history/source/dependency checks, runtime and
+frontend image scans, authenticated-boundary acceptance and the NVD-backed Java
+advisory scan. The earlier missing-key and repository-throttling failures below
+remain historical evidence, not current blockers at this checkpoint. The
+[unchanged hosted Java advisory evidence](../reports/runs/ci-security-49993005148/)
+is retained; the execution log records its verified archive checksum. This does
+not waive future findings, attest an artifact publisher or certify newer code,
+the current local images or production deployment. The local data-preserving
+upgrade and browser receipts prove different, explicitly scoped properties.
+
 ## Historical Credentials
 
 The full-history Gitleaks scan found a public default signing key in an older
@@ -32,6 +46,14 @@ directory is excluded from scanning. Traversal, arbitrary/deeper directories,
 non-checksum rules and unverifiable values remain blocking; a run folder or a
 hash-shaped value alone never earns a disposition. This triage grants no test
 credit and does not make an older receipt current.
+
+The existing-installation `live-browser.json` receipt additionally embeds the
+served console manifest under `console_source_sha256`, with frontend-relative
+paths. Only that exact receipt name/map shape receives the corresponding
+frontend prefix. Its generic-key findings still require a matching actual Git
+source blob at the recorded revision or path ancestry; wrong fields, different
+source bytes, traversal/absolute paths and other rules remain blocking. This is
+checksum verification, not acceptance of a login or test outcome from metadata.
 
 ## Runtime Dependency Remediation
 

@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "exit_code": 0,
+      "expected_attempts": 6,
+      "expected_success": true,
+      "name": "transient_429",
+      "passed": true,
+      "responses": [
+        429,
+        429,
+        429,
+        429,
+        429,
+        200
+      ]
+    },
+    {
+      "exit_code": 1,
+      "expected_attempts": 9,
+      "expected_success": false,
+      "name": "persistent_429",
+      "passed": true,
+      "responses": [
+        429,
+        429,
+        429,
+        429,
+        429,
+        429,
+        429,
+        429,
+        429
+      ]
+    },
+    {
+      "exit_code": 1,
+      "expected_attempts": 1,
+      "expected_success": false,
+      "name": "missing_artifact_404",
+      "passed": true,
+      "responses": [
+        404
+      ]
+    },
+    {
+      "exit_code": 1,
+      "expected_attempts": 1,
+      "expected_success": false,
+      "name": "unauthorized_401",
+      "passed": true,
+      "responses": [
+        401
+      ]
+    }
+  ],
+  "configuration_sha256": "862f25311fc91d2322a54411908a651494af07a4abc94a7aa2f791adf1ad3232",
+  "interval_max_override_for_test_ms": 10,
+  "interval_override_for_test_ms": 1,
+  "maven_runtime": "Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)\nMaven home: /usr/share/apache-maven-3.10.2\nJava version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64\nDefault locale: en, platform encoding: UTF-8, time zone: Etc/UTC\nOS name: \"linux\", version: \"7.0.0-1020-azure\", arch: \"amd64\", family: \"unix\"",
+  "passed": true,
+  "retry_count_overridden": false,
+  "scope": "Real Maven against injected local repository responses; not remote availability or advisory acceptance",
+  "source_sha256": {
+    "scripts/verify_maven_retries.py": "5cef28057d9af633cd0db8ccada6523e17acce3790a6531a3f244618cdf2a21f"
+  },
+  "source_unchanged": true
+}

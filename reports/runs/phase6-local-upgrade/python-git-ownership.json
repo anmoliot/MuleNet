@@ -1,0 +1,580 @@
+{
+  "cases": [
+    {
+      "name": "test_streamed_full_network_features_match_shared_asof_flow_semantics",
+      "status": "passed"
+    },
+    {
+      "name": "test_future_flagged_edge_changes_labels_but_not_asof_features",
+      "status": "passed"
+    },
+    {
+      "name": "test_unordered_rows_are_sorted_without_dropping_or_sampling_edges",
+      "status": "passed"
+    },
+    {
+      "name": "test_training_partition_materialization_never_reads_test_labels",
+      "status": "passed"
+    },
+    {
+      "name": "test_evaluation_manifest_binds_model_data_schema_and_metrics",
+      "status": "failed"
+    },
+    {
+      "name": "test_streamed_full_network_balance_matches_reference_split",
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_rejects_empty_missing_currency_and_invalid_horizon",
+      "status": "passed"
+    },
+    {
+      "name": "test_amlworld_stream_validates_rows_without_changing_loader_contract",
+      "status": "passed"
+    },
+    {
+      "name": "test_no_credentials_or_missing_cli_never_falls_back",
+      "status": "passed"
+    },
+    {
+      "name": "test_download_receipt_hashes_output_and_propagates_failures",
+      "status": "passed"
+    },
+    {
+      "name": "test_public_download_checks_supplier_license_and_pins_version",
+      "status": "passed"
+    },
+    {
+      "name": "test_generator_reproducibility_typologies_and_adversarial_knobs",
+      "status": "passed"
+    },
+    {
+      "name": "test_amlworld_duplicate_headers_banks_times_and_multiedges",
+      "status": "passed"
+    },
+    {
+      "name": "test_paysim_balance_fields_and_strict_labels",
+      "status": "passed"
+    },
+    {
+      "name": "test_transaction_features_reject_invalid_inputs",
+      "status": "passed"
+    },
+    {
+      "name": "test_metric_point_estimates_match_sklearn_with_ties_and_bootstrap_repeats",
+      "status": "passed"
+    },
+    {
+      "name": "test_unknown_metrics_are_null_and_anomaly_not_claimed_calibrated",
+      "status": "passed"
+    },
+    {
+      "name": "test_pretransfer_features_ignore_outcome_balances",
+      "status": "passed"
+    },
+    {
+      "name": "test_terminal_paths_cannot_travel_backwards_in_time",
+      "status": "passed"
+    },
+    {
+      "name": "test_calibration_bounds_only_roundoff_not_arbitrary_bad_values",
+      "status": "passed"
+    },
+    {
+      "name": "test_offline_online_parity_for_1000_random_asof_points",
+      "status": "passed"
+    },
+    {
+      "name": "test_feature_http_contract_is_authenticated_and_matches_offline",
+      "status": "passed"
+    },
+    {
+      "name": "test_hand_computed_ratios_entropy_dwell_and_repeated_edges",
+      "status": "passed"
+    },
+    {
+      "name": "test_future_edges_labels_and_typologies_cannot_change_features",
+      "status": "passed"
+    },
+    {
+      "name": "test_boundary_cold_start_sharing_cycles_and_balances",
+      "status": "passed"
+    },
+    {
+      "name": "test_strict_schema_duplicate_conflict_and_resource_budget",
+      "status": "passed"
+    },
+    {
+      "name": "test_additional_feature_oracles_and_metadata_absence",
+      "status": "passed"
+    },
+    {
+      "name": "test_feedback_requires_independent_cooled_consensus_and_never_infers_edge_labels",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_verifies_image_identity_and_layer_bytes[False-False]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_verifies_image_identity_and_layer_bytes[False-True]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_verifies_image_identity_and_layer_bytes[True-False]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_verifies_image_identity_and_layer_bytes[True-True]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_rejects_tampered_layer_and_config[False-False]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_rejects_tampered_layer_and_config[False-True]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_rejects_tampered_layer_and_config[True-False]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_rejects_tampered_layer_and_config[True-True]",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_rejects_links_and_ambiguous_members",
+      "status": "passed"
+    },
+    {
+      "name": "test_archive_rejects_outer_path_traversal",
+      "status": "passed"
+    },
+    {
+      "name": "test_scanner_cannot_access_daemon_or_workspace_and_does_not_filter_findings",
+      "status": "passed"
+    },
+    {
+      "name": "test_scan_validator_rejects_missing_coverage_wrong_image_and_findings",
+      "status": "passed"
+    },
+    {
+      "name": "test_gate_binds_archive_scan_and_sbom_to_current_source_and_smoke",
+      "status": "passed"
+    },
+    {
+      "name": "test_upgrade_comparison_requires_preserved_evidence_and_selected_running_image",
+      "status": "passed"
+    },
+    {
+      "name": "test_upgrade_refuses_missing_services_public_bindings_failed_migration_and_mutable_roots",
+      "status": "passed"
+    },
+    {
+      "name": "test_fingerprints_are_read_only_and_reject_untrusted_cutoffs",
+      "status": "passed"
+    },
+    {
+      "name": "test_insufficient_samples_are_not_reported_as_zero_drift_and_tenants_are_isolated",
+      "status": "passed"
+    },
+    {
+      "name": "test_window_capacity_expiry_and_reference_identity_are_explicit",
+      "status": "passed"
+    },
+    {
+      "name": "test_reference_requires_train_only_aligned_finite_data_and_running_schema",
+      "status": "passed"
+    },
+    {
+      "name": "test_bad_observations_fail_without_disabling_monitoring",
+      "status": "passed"
+    },
+    {
+      "name": "test_os_inventory_is_complete_deterministic_and_rejects_unsafe_pins",
+      "status": "passed"
+    },
+    {
+      "name": "test_ml_image_acceptance_binds_os_source_identity_and_runtime_restrictions",
+      "status": "passed"
+    },
+    {
+      "name": "test_real_gnn_uses_edges_and_exports_dynamic_shapes",
+      "status": "passed"
+    },
+    {
+      "name": "test_safe_bundle_calibration_explanation_and_schema",
+      "status": "failed"
+    },
+    {
+      "name": "test_integrity_rejected_before_loading_and_skops_never_trusts_all",
+      "status": "failed"
+    },
+    {
+      "name": "test_threshold_uses_only_supplied_validation_arrays",
+      "status": "passed"
+    },
+    {
+      "name": "test_missing_or_tampered_drift_reference_is_rejected_before_model_loading",
+      "status": "failed"
+    },
+    {
+      "name": "test_drift_is_measured_and_missing_samples_fail",
+      "status": "passed"
+    },
+    {
+      "name": "test_pipeline_quantiles_use_individual_timings_with_reproducible_intervals",
+      "status": "passed"
+    },
+    {
+      "name": "test_pipeline_rejects_degraded_missing_nonfinite_or_small_samples",
+      "status": "passed"
+    },
+    {
+      "name": "test_pipeline_requires_opt_in_and_does_not_reuse_old_measurements",
+      "status": "passed"
+    },
+    {
+      "name": "test_bootstrap_is_unique_exclusive_and_never_prints_passwords",
+      "status": "passed"
+    },
+    {
+      "name": "test_audit_detects_tamper_reordering_and_truncation",
+      "status": "passed"
+    },
+    {
+      "name": "test_purpose_key_upgrade_preserves_existing_installation",
+      "status": "passed"
+    },
+    {
+      "name": "test_maven_failure_diagnostics_are_filtered_and_redacted",
+      "status": "passed"
+    },
+    {
+      "name": "test_maven_command_uses_quoted_powershell_invocation_for_mvn_cmd",
+      "status": "passed"
+    },
+    {
+      "name": "test_wsl_maven_uses_native_linux_executable",
+      "status": "passed"
+    },
+    {
+      "name": "test_wsl_forwards_only_explicit_test_runtime_configuration",
+      "status": "passed"
+    },
+    {
+      "name": "test_related_java_receipts_filter_actual_cases_and_bind_parent",
+      "status": "passed"
+    },
+    {
+      "name": "test_maven_diagnostics_preserve_network_blocker_without_credentials",
+      "status": "passed"
+    },
+    {
+      "name": "test_maven_retry_configuration_matches_the_pinned_resolver_generation",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_probe_rejects_nonlocal_credentials_and_html_api_impostors",
+      "status": "passed"
+    },
+    {
+      "name": "test_golden_comparison_rejects_missing_nonfinite_type_and_metric_drift",
+      "status": "passed"
+    },
+    {
+      "name": "test_platform_bound_comparison_has_no_calibration_tolerance_escape",
+      "status": "passed"
+    },
+    {
+      "name": "test_platform_reference_requires_two_bit_identical_independent_runs",
+      "status": "passed"
+    },
+    {
+      "name": "test_reference_rejects_changed_environment_recipe_digest_status_and_escape",
+      "status": "passed"
+    },
+    {
+      "name": "test_recipe_hash_is_line_ending_independent_but_detects_changes",
+      "status": "passed"
+    },
+    {
+      "name": "test_smoke_requires_explicit_synthetic_opt_in",
+      "status": "passed"
+    },
+    {
+      "name": "test_clean_checkout_command_is_complete_and_cannot_substitute_demo_for_benchmark",
+      "status": "passed"
+    },
+    {
+      "name": "test_clean_checkout_refuses_dirty_source_before_execution",
+      "status": "passed"
+    },
+    {
+      "name": "test_clean_checkout_requires_fresh_image_model_and_no_inherited_overrides",
+      "status": "passed"
+    },
+    {
+      "name": "test_clean_checkout_requires_the_actual_make_built_image_smoke",
+      "status": "passed"
+    },
+    {
+      "name": "test_metric_renderer_uses_intervals_and_rejects_missing_evidence",
+      "status": "passed"
+    },
+    {
+      "name": "test_retired_paths_and_unsupported_readme_claims_fail_hygiene",
+      "status": "passed"
+    },
+    {
+      "name": "test_simulator_reproduction_requires_opt_in_preserves_input_and_is_deterministic",
+      "status": "passed"
+    },
+    {
+      "name": "test_reproduction_rejects_unsafe_run_ids_and_unknown_commands",
+      "status": "passed"
+    },
+    {
+      "name": "test_amlworld_reproduction_routes_both_full_network_variants",
+      "status": "passed"
+    },
+    {
+      "name": "test_benchmark_reproduction_verifies_data_and_supplier_metadata",
+      "status": "passed"
+    },
+    {
+      "name": "test_deployment_secret_rule_detects_literals_not_environment_references",
+      "status": "passed"
+    },
+    {
+      "name": "test_compose_build_refreshes_runtime_packages_with_current_utc_epoch",
+      "status": "passed"
+    },
+    {
+      "name": "test_deserialization_gate_resolves_aliases_and_requires_weights_only",
+      "status": "passed"
+    },
+    {
+      "name": "test_tenant_profile_is_admin_only_and_preserves_existing_attributes",
+      "status": "passed"
+    },
+    {
+      "name": "test_security_receipts_fail_closed_for_missing_and_vulnerable_scans",
+      "status": "passed"
+    },
+    {
+      "name": "test_ml_scan_requires_current_matching_hardened_image",
+      "status": "passed"
+    },
+    {
+      "name": "test_platform_gate_rejects_passing_unit_only_receipt",
+      "status": "passed"
+    },
+    {
+      "name": "test_gitleaks_gate_requires_operator_rotation_attestation",
+      "status": "passed"
+    },
+    {
+      "name": "test_local_origins_pkce_and_logout_callbacks_are_aligned",
+      "status": "passed"
+    },
+    {
+      "name": "test_frontend_image_gate_requires_clean_matching_smoke_image",
+      "status": "passed"
+    },
+    {
+      "name": "test_public_gpg_triage_is_limited_to_exact_image_metadata",
+      "status": "passed"
+    },
+    {
+      "name": "test_provider_rotation_triage_is_attestation_and_fingerprint_specific",
+      "status": "passed"
+    },
+    {
+      "name": "test_untriaged_summary_contains_only_nonsecret_finding_metadata",
+      "status": "passed"
+    },
+    {
+      "name": "test_browser_receipt_checksum_triage_requires_actual_git_source",
+      "status": "passed"
+    },
+    {
+      "name": "test_checksum_paths_and_ancestor_proof_remain_cryptographically_bound",
+      "status": "passed"
+    },
+    {
+      "name": "test_reviewed_unreproducible_metadata_is_exact_fingerprint_only",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_manifest_checksum_requires_the_expected_field_and_actual_frontend_blob",
+      "status": "passed"
+    },
+    {
+      "name": "test_internal_auth_scope_tenant_and_cache_hash",
+      "status": "failed"
+    },
+    {
+      "name": "test_gnn_failure_is_explicit_graph_fallback_not_fake_component",
+      "status": "failed"
+    },
+    {
+      "name": "test_gnn_hard_timeout_terminates_worker",
+      "status": "failed"
+    },
+    {
+      "name": "test_missing_configuration_never_starts_demo",
+      "status": "passed"
+    },
+    {
+      "name": "test_actual_evaluated_registry_shadow_canary_and_rollback",
+      "status": "failed"
+    },
+    {
+      "name": "test_temporal_split_purges_overlapping_windows",
+      "status": "passed"
+    },
+    {
+      "name": "test_entity_disjoint_components_and_ring_union",
+      "status": "passed"
+    },
+    {
+      "name": "test_leakage_checks_reject_injected_test_edges_and_entity_overlap",
+      "status": "passed"
+    }
+  ],
+  "command": [
+    "/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/.tools/upgrade-runtime/bin/python",
+    "-m",
+    "pytest",
+    "ml_service/tests",
+    "-q",
+    "-o",
+    "junit_family=legacy"
+  ],
+  "environment": {
+    "packages": {
+      "fastapi": "0.136.3",
+      "numpy": "2.4.4",
+      "scikit-learn": "1.6.1",
+      "torch": "2.14.0+cpu",
+      "torch-geometric": "2.8.1",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.13.18"
+  },
+  "exit_code": 1,
+  "failed": 8,
+  "passed": 103,
+  "phase": "security-python",
+  "skipped": 0,
+  "source_sha256": {
+    ".env.example": "19bd1746bae297016e3bf60dfd969d8e58662589798e4ddc5b632d957b94958a",
+    ".gitleaks.toml": "409fbdeca2da8eeb8a492d76bde96eaab0ddd3688f8adc75ee973d0c1b69475c",
+    ".python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+    "KeycloakRealm.json": "5c8cbad8345f1324c3f96b21f7f649284de3e9d2786a893db11d6442836bc699",
+    "backend/src/main/resources/application-platform.properties": "f7b9359ce4b49670f9cdf770358ad7621cc1aef40f7d8c00af95584ef49cd37a",
+    "docker-compose.oidc.yml": "6749432a98e1ade9d56fc5b81eaeeecd5902d51d6e084ed8b87158f991a99243",
+    "docker-compose.yml": "d39f8d20b609a488f29801935bfb9eb645f8a6cc956425689be29bbbcd187032",
+    "ml_service/adjacency_cache.py": "8961a9aab4fbdcf5c5c559941097592ea7a21478d4644f4a7b0f3002575ecdca",
+    "ml_service/drift.py": "b4598f1e2c955c45513ebb6fa4cf07e2c75d2ffa1dfc0328bb392d2d89dbc85b",
+    "ml_service/eval/__init__.py": "ff3d3e3d6035d74708264cb39d251abeaa9647ca0586d02c9d7981ec25258c7f",
+    "ml_service/eval/adversarial.py": "88f664c343b60e38987bc9fa9d37c1da37c3a7469435e365855784f8b76a3b56",
+    "ml_service/eval/amlworld.py": "8dd81d2985a5b79b446e91b47d6cc63b14a1754bc02782ad8d17c137c5becbac",
+    "ml_service/eval/amlworld_full.py": "b55ea3de1bbd9ecb3699c426f839f63ab519e41f9039dd70ce77f05e96816985",
+    "ml_service/eval/lead_time.py": "be807085a1db6d6d50ede7cf21a858c9c0eada4abc62ea488183881be1db7d6a",
+    "ml_service/eval/metrics.py": "9c5c97b58c74336faeaab93f1c4b1be393f8148da1f727222d6541170d2b37f5",
+    "ml_service/eval/paysim.py": "1320e455313fae55e2b9382a9ed19b4a3f14412854c413e241334244d143b63b",
+    "ml_service/eval/run_eval.py": "0afd6dbeccfe704c24e20f8b5180eb4098d47097e651cce16605c78d22c9ea91",
+    "ml_service/explain.py": "1e3b09150b4e4daa1b50574917631df9f5f3eeb5731b48caab8b279397265b80",
+    "ml_service/feature_service.py": "0e4fd0fa87a9484a13c3811bc22d0ecb7d9597ac823d9bbce4e79ce23e0c3f34",
+    "ml_service/gnn_deadline.py": "e6aadf01c037c7a9c272a0aee51b143700ea13d3b9a35d6db110f192ca2e135f",
+    "ml_service/internal_auth.py": "2fe6780b98da48f0b244ffe08caabc208b28f437a044064529f17c668b0806de",
+    "ml_service/live_drift.py": "20f7329bbb69a838b0a2f636ee5862b0d776a8e1df78e1b9aaf0d95f1c3b3140",
+    "ml_service/main.py": "c680be0d219cf987cb86bb20e1ad59480b881e3b3dde6bf25ac9e7e2d522391f",
+    "ml_service/model_registry.py": "355e9db0dbc98b2c6e7da0692029fc3ffe2905999bfe07e3568c7bdbb6fe9155",
+    "ml_service/mulenet_core/__init__.py": "b11fc5f3ffdbae6be26172d7acb0f3a67bffbf7c701fb5c92359bae6301ff5ec",
+    "ml_service/mulenet_core/artifacts.py": "bbc81a511245de574fc90ab99e170d02fd06413bde9379cbef623a8a7b7517d5",
+    "ml_service/mulenet_core/calibration.py": "33adf359e0d747e55d72c6da1bc164f3fa07faa35c9b7c285a07a9af951f8e1b",
+    "ml_service/mulenet_core/drift_reference.py": "ecef215ac9b90c62d36aab34601d2fc9f3b664facebd8fb9d728953d6124afee",
+    "ml_service/mulenet_core/environment.py": "edb2ef15cbf995175dc2853eec290fc15fea39253f9102d1af6fc78c94a3d575",
+    "ml_service/mulenet_core/features.py": "625c295b64f8f00558bf73412ac65204791c50347e74b0d960f72d0c61223138",
+    "ml_service/mulenet_core/graph.py": "dbb52e8e90c16e6785321af1725fca0de25d038d1caf446b0081ccffcd7f6a0f",
+    "ml_service/mulenet_core/io.py": "56b73e2a56b34632b3c8bdf9140ba8b7ccf373c6c824759b1d53547d30994817",
+    "ml_service/mulenet_core/labels.py": "00d9a079d62f0829fa9597497fc79f3b782e0f745c2177e546efac6ac4ee624d",
+    "ml_service/mulenet_core/models.py": "de14550ea1e464ffe958cc4387018f21f09a484be58152da6efcc43253cf605e",
+    "ml_service/mulenet_core/schema.py": "bdda9a6975da2527ed58d1395b9bf5378f1bdddfb62f83513303c005abb24b7f",
+    "ml_service/mulenet_core/splits.py": "8fe5c869a48544547ad27ead2fbf0f85ca908bb7a3280326e460a02cf40d0946",
+    "ml_service/mulenet_core/transaction_features.py": "1bd5a4648fd846680763a687d1b16cbe3f27340f3a9c69e345af175d91e8f4fc",
+    "ml_service/serving.py": "117205a8859c7528d795f094cf5dd0d2314142cee45284c8eb8d8da2e487eef1",
+    "ml_service/serving_contract.py": "a01ad9e1c637c43f8f9cfabdc4eb1baaf552cfc7174b8be9b46a2842ca54ab71",
+    "ml_service/simulation/__init__.py": "898d14b56937527971b6ce5628f232d08c0003a377b1a64f9173770a9f629aba",
+    "ml_service/simulation/generator.py": "5d1f2f4237222a93f0b3f8c41654b10cb50c7664ea77ddb39465649c24e78a76",
+    "ml_service/tests/test_amlworld_full_eval.py": "64653e80ee4639b2af98e869141bc153bdf7a3a5d9af6d19caa31374fa50e918",
+    "ml_service/tests/test_amlworld_network.py": "210d7e3f97014bbd697baddafbfbe4bab92a12c1c239ffd47a4b309ba977b7bd",
+    "ml_service/tests/test_data_download.py": "893aef97ea6611a1152dfd4c60e304cb806ac63aa6debcdc1ec6fab1b87b7be6",
+    "ml_service/tests/test_dataset_io.py": "ddcd6202b7fce872ddf6f4f57ae57e3eb9b837fb64b625a461c56360e59bc9fe",
+    "ml_service/tests/test_eval_metrics.py": "6c3058927794c10a2a8b784fa1b74748fcabca76bc28a9f798ad714ae7ba8c4b",
+    "ml_service/tests/test_features_parity.py": "42dadbd1b835ea1bbcec28f635a922235f0481270c28bc4c9b18e3382b9564d4",
+    "ml_service/tests/test_feedback.py": "f15cce8dc0e81fdda5bee87178355e28ca35462d357e3cc8ef0aed5701e48bbe",
+    "ml_service/tests/test_image_archive.py": "e4f7a3c71f0d08c38662260bbcc032e79ac4e01ba4a01b27ebe1a78b3d95251e",
+    "ml_service/tests/test_installation_upgrade.py": "39870132ecb647ab7d3d91e9212a7826c2d2b19552fe38e79219801c7eb80e0e",
+    "ml_service/tests/test_live_drift.py": "f824049ada312071ac350a43d88b4076ce693294654d7f8c4f9652b0eff4e1ba",
+    "ml_service/tests/test_ml_image.py": "ac9cd02a6d983a46c852574f4ddaa1683a8362cc4876fc9901f04559b117b990",
+    "ml_service/tests/test_models.py": "83d113316d44135992edfe181b37767464287c343f7aaeaeed173fe46cc626fa",
+    "ml_service/tests/test_pipeline_benchmark.py": "37fca019ffc6b85044dfc22d95d2a594e4e52ef1076d57b994eaf7aa47317898",
+    "ml_service/tests/test_platform_tools.py": "885d5e189a4edb51ead6d252cc405521287b448ae3c61c50c030e0a2157aa8b8",
+    "ml_service/tests/test_reproducibility.py": "3e8a32c41eb5411d3de30de0afd915ad489289479a2bddbaca93234fe84281fc",
+    "ml_service/tests/test_reproduction_commands.py": "02266cd56ff2ecfa38c7c4a9f28b8f2f5dc69f6c4a0feada6aedb7ade290fd7c",
+    "ml_service/tests/test_security_tools.py": "fc4724e00fe12d0bf7f8167ebecc79fcf50ba635affd15f4492189d133ad0b10",
+    "ml_service/tests/test_serving.py": "55b2fc13b0c2a6f6978139b2c8f140dc4cfdd90e0114237e6bf5a1113ee1a8b7",
+    "ml_service/tests/test_splits_no_leakage.py": "da22cb49ea155d89711fc267c2f1c979fed49454fcaab76455a205f8b2f830b2",
+    "ml_service/training/build_dataset.py": "0bb9173e4b37c9b99dc77169b39977ac804a2dfb55b329f607f0fda52da15050",
+    "ml_service/training/experiment.py": "b5fb510cfe5b2b4a6cd1da842d00837eb119f4e307f1164902af2f486e269d07",
+    "ml_service/training/retrain_from_feedback.py": "3c8317d74a34017b86adc5aa61816c82e92affeae270c02950914aa4451bff6a",
+    "ml_service/training/train_gnn.py": "dbc94a606b3bf4967bf3bb70c7f5751aaf529a54e736e4c4781baf01ab684691",
+    "ml_service/training/train_tabular.py": "8b3cb3583b5f561b62086656e1b2406c8a2c68fdedc14c49e4e8c17b5563e44d",
+    "ml_service/watchlist.py": "5defe74b104e5fa3c643ff3bdd136b1dbce97d1be01a0264ee1f10b86a2dc148",
+    "pyproject.toml": "20ee0bbc0e9ea1130188748fa443b90adae961f6eb99ab60e8651e6d03060ffc",
+    "scripts/accept_clean_checkout.py": "4410342829b24f60abe7d8c6da28a11023cf9ace2dfac07d03628dd4f593fa88",
+    "scripts/aggregate_reports.py": "d94b65eeabd36d07ec1daef03fd3e42c0a7220d5a4fc270359912d038a9e27a9",
+    "scripts/audit_amlworld_network.py": "b3a43efadb6e372c664c961b285d6e960845f222c09776211be3956ab994d41e",
+    "scripts/audit_frontend.py": "6dda6e07cf87b296af61fdca34cfa0e1d5d37d767189caefae5c75eca4a8d3ba",
+    "scripts/audit_python.py": "10b51b931f0f718a59c9685f7b1b51dacd86a302605a5171d9583dae2f6ba973",
+    "scripts/bench_latency.py": "3b711298e896a43012dd3d77d8333f4bf05f6eff9add264f64e0501a37fc7e7c",
+    "scripts/bench_pipeline.py": "b057713035ad53f939e36e727bed70db22e47c7f3237dae6a49bb813633441a8",
+    "scripts/bootstrap_secrets.py": "f27c62638f683429cc31a612f2da0f6033a9c0a85f083cac1a64c814c4f65ca6",
+    "scripts/build_amlworld_cohort.py": "e11a50234de5857ba957f542e96d2f07913f88bc8dce1fa8b2e5f72830e63ebb",
+    "scripts/check_repo_hygiene.py": "e9584cbbbc0ad0ff496d6f27d797c790878796866dd6b0d1948a9e90e554b031",
+    "scripts/check_unsafe_paths.py": "122e4cd9fe64647093730c2c0fdc76962cf4976d769083cc02454b433c12b871",
+    "scripts/configure_keycloak.py": "e000c987164ada20f42cea7e894659e0932150b07a433856c7b15b4513fd1962",
+    "scripts/download_data.py": "9161991046329ae9ca4698fe100368470d235f3019df1b7ac22f822f3a31f854",
+    "scripts/eval_smoke.py": "8d380526662f8bc575ba2ee7ee35d139c031b02e60d04db33c94d6e857394bd6",
+    "scripts/export_openapi.py": "bafdc71aecdcf3ea1e7aebe2dbf586c75dfd2d9535e2e092dfb728aaa336c68f",
+    "scripts/generate_smoke_candidates.py": "0c6730fefa19563884c123b891ddfb635ffa1e68154fa3308a08b03ba08900f7",
+    "scripts/profile_datasets.py": "6451f8a2057d999363d33cefa0bd87dfae5938a70d3562a91b8ebefe6526f4f9",
+    "scripts/record_frontend_tests.py": "04f2c7c9b35bdc91954cfb51976cd0f87d7f6712cafedae938d89845ace232f6",
+    "scripts/record_installation_upgrade.py": "5d355063277539bae67c9ff8c065ab7e207af214cf0198a7317886001688dc22",
+    "scripts/record_live_services.py": "5e2d16d72b40ba811396bde171ff576ee8d6574a359c7b6646f33ffedf109d11",
+    "scripts/record_maven_tests.py": "8d7aa1399c4449f2b260281692ec25b0e63e1ed497130a6dd33cdaa4553a4ced",
+    "scripts/record_sampler_wheels.py": "a6fd3b67a36ecb5b0562c36b92daeadb347799f5aa2fcc4d3e8515c0206db913",
+    "scripts/record_smoke_golden.py": "2c2127e976768edfa83b6d3e47ab8f5186cd336bc1325100ae594508a668d173",
+    "scripts/record_tests.py": "08ae77c3447b5366043ac675b9941d2b5712c766037b6e702fd9fa5f46328094",
+    "scripts/render_readme_metrics.py": "f290039ae0b1eb4ec1fee7e75826aac9bd28b929d2aeac513d6eb1886de5a870",
+    "scripts/reproduce.py": "f85afa0b045823b7287c6fda13427d2529b37d02cc016feb7554f0b94a49199e",
+    "scripts/scan_image_archive.py": "b4e882babcecac69b7d831264a392f5137cd5b09009b6a2bc9fb4f3e1af4948f",
+    "scripts/security_gate.py": "f2d059cad2e553938dc5c5d508f17ecc67318503ee32eefbdddbca4ba96f703d",
+    "scripts/triage_secrets.py": "a4589d0614b3e8e96550ef0aaafcad709faf7337ae7ea938c74cd3a5fc46be4c",
+    "scripts/verify_audit.py": "b015c8eb5ec2dca853bb39799fe5dc933b2ae95bed1fb37c7207600b6b7f203f",
+    "scripts/verify_data_foundation.py": "b0f3fba9649ad613d1b20de1cf656324de3fd52370798c658d0ba1d55b65bc23",
+    "scripts/verify_drift.py": "d1aa4f18d1a6503aa15e6c671175346900c656cc4342047a7b77175f42f22817",
+    "scripts/verify_evaluation.py": "abe4fd6d4b18cfc4200d5e3751872b4dca14a182f789568de9a99d35b8c33b5e",
+    "scripts/verify_frontend_image.py": "82b17838386eb0c6f96b2d1b208709dff7916c9e0a94b834dcb0f7e0c9b7169f",
+    "scripts/verify_maven_retries.py": "5cef28057d9af633cd0db8ccada6523e17acce3790a6531a3f244618cdf2a21f",
+    "scripts/verify_ml_image.py": "c39252c274a0cbdc529389e4e2db323b0122264334c969eeedd3b3fd62b1880f",
+    "uv.lock": "afe7c5432dfd94c304faded6d2dfd583bb7abb4f69a07b1ceec639a582759f12"
+  },
+  "source_unchanged_during_run": true
+}

@@ -27,7 +27,12 @@ Measured evidence is in [metrics](../reports/metrics.json),
 [ablation](../reports/ablation.json), [typology](../reports/typology.json),
 [adversarial](../reports/adversarial.json) and
 [calibration](../reports/calibration.json). The generated README summarizes it.
-Full-network AMLworld remains unmeasured. The recorded simulator operating point
+Full-network USD temporal AMLworld flow baselines are measured in the
+[HI-Small report](../reports/metrics-amlworld-HI-Small-temporal.json) and
+[LI-Small report](../reports/metrics-amlworld-LI-Small-temporal.json). They use
+first-order account flow features, not the multi-hop/GNN pipeline; their fixed
+entity-disjoint split is not estimable and establishes no entity generalization.
+Neither full-network GNN value nor topology ablations are established. The recorded simulator operating point
 misses positive cases in held-out evaluation. The GNN has not earned the default
 path in these runs. Cohort feasibility diagnostics are not model performance.
 

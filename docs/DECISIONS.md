@@ -281,3 +281,9 @@ Status: Reproduced before the fix; targeted and expanded complete local backend 
 Context: Account-keyed Kafka partitions cannot satisfy a tenant-global event-time watermark, so valid older events are currently dead-lettered.
 Decision: Allocate immutable tenant-local observation sequences in the ledger transaction; score the observed prefix with event_time <= as_of, retain the maximum event-time frontier and stamp late arrivals without rewriting prior decisions.
 Consequence: Historical migration rows retain an explicit unsequenced baseline, not invented arrival history; snapshots remain content-addressed, no future edge is admitted and global event-time completeness is not claimed.
+
+## ADR-047: Observe Existing-Installation Upgrades Separately From Fixtures
+Status: Local observation/refusal tests, data-preserving migration and existing-identity browser smoke pass; new tooling requires hosted acceptance.
+Context: Passing ephemeral-stack tests and changing local image tags do not prove a running installation migrated or preserved its prior records and identity data.
+Decision: Record immutable data fingerprints, audit prefix, protected container/mount identities and selected versus actual image IDs before/after a privileged additive upgrade; separately probe the actual console with explicit synthetic traffic and an existing local identity.
+Consequence: Keep credentials private, preserve legacy knowledge boundaries and prior failed observations, and distinguish loopback usability from public deployment, artifact attestation, scan acceptance and model effectiveness.

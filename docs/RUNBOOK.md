@@ -91,6 +91,52 @@ operation with an audited rationale after investigating the original failure.
 The dedicated local upgrade/ordering tests do not certify an existing installation
 has been migrated, a new backend image scanned or a public service deployed.
 
+### Observe an Existing Local Upgrade
+
+`scripts/record_installation_upgrade.py` observes the exact `mulenet` research
+project on native Linux/WSL. It does not read credentials, mutate records, apply
+migrations, rebuild images or restart services. It refuses non-loopback bindings,
+missing/unhealthy services and tenants other than the local research tenant.
+Use a quiet maintenance window, a private database backup and the same reviewed
+Compose files/volumes as the existing installation. Never use `down -v` or delete
+the identity volume to make a migration pass.
+
+```sh
+python scripts/record_installation_upgrade.py --out reports/runs/local-upgrade/before.json
+# Apply the reviewed migration with the privileged migrate service, then start
+# only the application services using the explicitly built image tags.
+python scripts/record_installation_upgrade.py --baseline reports/runs/local-upgrade/before.json --out reports/runs/local-upgrade/after.json
+```
+
+The after check requires preserved ledger and immutable decision data, the old
+audit prefix, persistent service identities/mounts and the expected installed
+schema. Review-only decision fields can legitimately change and are excluded.
+Historical rows remain the explicit unsequenced baseline. Running application
+image IDs must match selected built tags, with a changed backend image; tag
+equality alone is not signed build provenance or a vulnerability scan. The
+probe records failure rather than substituting older observations. Retain both
+receipts and the original command logs. A readable backup archive is not an
+independently restored backup or a disaster-recovery acceptance test.
+
+For the configured local website only, the separately opt-in browser probe uses
+the existing local research administrator and generated password from `.env`:
+
+```sh
+node frontend/scripts/verify-local-installation.mjs --allow-synthetic --username admin --out reports/runs/local-upgrade/live-browser.json
+```
+
+The username is an explicit selection of an already configured local identity,
+not a shipped login or permission to create a default user. The probe refuses
+missing credentials and does not provision/reset users or print secrets. Set
+`MULENET_BROWSER_FRONTEND_DIR` to the prepared Linux browser dependency directory
+when needed. It validates the actual served source manifest/CSP, normal PKCE
+login, healthy synthetic scoring, late-event causal evidence, unchanged earlier
+results, duplicate API submission, authenticated SSE, disabled demo seeding,
+desktop/mobile display and logout. It does not certify real cross-partition
+delivery, production identity controls or public-internet deployment. Synthetic
+probe transactions and their audit records deliberately remain in this research
+installation. Screenshots are kept only in the ignored local tools directory.
+
 ### Retraining References
 
 The smoke comparison selects the reviewed operating-system/architecture reference
