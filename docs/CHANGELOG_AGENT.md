@@ -2543,3 +2543,13 @@ runbook. It is not a cloud deployment or an indefinite operating guarantee. The
 older root security aggregation is now explicitly labelled historical because
 its recorded input hashes do not certify the refreshed root reports. New source
 still requires its own hosted checks. The project is not marked complete.
+
+After committing the keeper implementation as `6b70828`, the same full-history
+scanner was executed again with output `.tools/gitleaks-local/final-history.json`.
+The same classifier was rerun with that exact input and output
+`.tools/gitleaks-local/final-triage.json`: PASS, zero untriaged findings and a
+matching input digest. Both generated outputs were copied unchanged over the
+run-specific public scan/triage files. The earlier snapshot remains in the
+preceding Git commit; neither scan's finding values were manually edited.
+This recheck includes the committed keeper scripts and their receipts, not just
+the earlier implementation checkpoint.
