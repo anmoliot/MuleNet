@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "reason": "Expected every declared service running with no pending/unhealthy container",
+  "scope": "Local availability probe failed; prior receipts are not reused"
+}

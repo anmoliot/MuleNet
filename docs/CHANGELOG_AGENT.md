@@ -2502,3 +2502,44 @@ bound to their measured receipts. Later test-only/tooling changes require their
 own rebuilt CI images; the local receipt aggregation is not silently relabelled
 as current-source or production approval. README performance tables remain
 unchanged. The active project goal remains incomplete.
+
+### Publication Scan and Independent Preview Keeper
+
+The phase implementation and accepted source-bound evidence were committed as
+`837897d`. The following full-history scan then tested actual Git objects rather
+than trying to prove uncommitted source checksums. The later preview check
+explicitly failed while Kafka was starting after WSL restarted between command
+sessions. That failure is retained as `live-services-startup-failure.json`;
+neither the earlier HTTP success nor the exited launcher PID was reused as a
+continuous-availability claim.
+
+```text
+docker run --rm -v /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet:/repo:ro -v /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/reports:/reports zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --log-opts=--all --redact --report-format json --report-path /reports/runs/phase6-local-upgrade/gitleaks-history.json
+RAW FINDINGS in WSL: scanner exited one with findings, not an empty clean report. Output retained unchanged.
+env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet .tools/upgrade-runtime/bin/python scripts/triage_secrets.py --input reports/runs/phase6-local-upgrade/gitleaks-history.json --out reports/runs/phase6-local-upgrade/gitleaks-triage.json
+PASS in WSL: zero untriaged findings; exact Git-object source-checksum verification and the existing narrow historical dispositions, including operator-attested provider rotation. No history rewrite, directory exclusion, severity waiver or independent provider-rotation claim.
+./scripts/start_local_preview.ps1 -Out reports/runs/phase6-local-upgrade/preview-keeper-start.json
+PASS in PowerShell 7: current-user Limited, hidden, on-demand managed task with bounded execution and no logon trigger or stored credentials. No application services, volumes or port bindings changed.
+./scripts/start_local_preview.ps1 -Out reports/runs/phase6-local-upgrade/preview-keeper-duplicate.json
+EXPECTED FAILURE: existing task refused without replacement or duplicate keeper.
+./scripts/start_local_preview.ps1 -Stop -Out reports/runs/phase6-local-upgrade/preview-keeper-stop-test.json
+./scripts/start_local_preview.ps1 -Out reports/runs/phase6-local-upgrade/preview-keeper.json
+PASS: only the managed task stopped/unregistered, then deliberately recreated. Docker services/data were not stopped or removed by this helper.
+./scripts/verify_preview_idle.ps1 -KeeperReceipt reports/runs/phase6-local-upgrade/preview-keeper.json -Seconds 90 -Out reports/runs/phase6-local-upgrade/preview-idle.json
+PASS: actual unchanged WSL boot instance and running Limited/on-demand keeper across the generated observation interval. Verifier made no Linux calls during its sleep. No future uptime, absence-of-other-clients, host-sleep/logout or public-deployment claim. Keeper receipt/source digests are bound in the generated result.
+./scripts/start_local_preview.ps1 -Hours 13 -Out reports/runs/phase6-local-upgrade/invalid-keeper.json
+EXPECTED FAILURE: parameter bounds rejected excessive duration before task changes.
+./scripts/start_local_preview.ps1 -Out ../outside-preview.json
+EXPECTED FAILURE: report path outside workspace reports rejected before task changes or file writes.
+Get-ScheduledTask and Export-ScheduledTask structured checks of the managed task
+PASS: actual task remains Running/Limited; non-null object and XML trigger checks show no triggers. A naive array wrapper around a null trigger collection displayed a misleading count and was not accepted as a scheduled trigger.
+.venv/Scripts/python.exe scripts/record_live_services.py --wsl --out reports/runs/phase6-local-upgrade/live-services-final.json
+PASS after idle verification: complete running/healthy local stack, successful migration, actual console and JSON API/OIDC contracts, loopback boundaries and unauthenticated-alert rejection. Failed startup observation remains separate.
+```
+
+The keeper is intentionally left running for the local preview at
+`http://localhost:3000/`; its finite task settings and cleanup command are in the
+runbook. It is not a cloud deployment or an indefinite operating guarantee. The
+older root security aggregation is now explicitly labelled historical because
+its recorded input hashes do not certify the refreshed root reports. New source
+still requires its own hosted checks. The project is not marked complete.

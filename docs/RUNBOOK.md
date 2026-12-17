@@ -137,6 +137,32 @@ delivery, production identity controls or public-internet deployment. Synthetic
 probe transactions and their audit records deliberately remain in this research
 installation. Screenshots are kept only in the ignored local tools directory.
 
+### Bounded Windows Preview Keeper
+
+For an already configured local stack, PowerShell 7 can keep WSL awake outside
+the agent's short-lived command job. This is an on-demand Task Scheduler job
+under the current Windows user with Limited run level, a hidden window and no
+logon trigger. Its lifetime is bounded, not an automatic startup service or
+public deployment. No passwords are stored in the task. It does not provision
+Docker, start a missing stack, change port bindings or alter application data.
+
+```powershell
+./scripts/start_local_preview.ps1 -Out reports/runs/local-preview/preview-keeper.json
+./scripts/verify_preview_idle.ps1 -KeeperReceipt reports/runs/local-preview/preview-keeper.json -Out reports/runs/local-preview/preview-idle.json
+python scripts/record_live_services.py --wsl --out reports/runs/local-preview/availability.json
+```
+
+An existing task is never overwritten; a differently managed task at the selected
+name is refused. The idle verifier checks the registered task and unchanged WSL
+boot instance across its observation interval without Linux calls in between.
+The separate HTTP probe is still required. Neither proves availability through
+host sleep, logout, power loss or every future request. To remove only the managed
+keeper, without stopping the applications or removing their volumes:
+
+```powershell
+./scripts/start_local_preview.ps1 -Stop -Out reports/runs/local-preview/keeper-stopped.json
+```
+
 ### Retraining References
 
 The smoke comparison selects the reviewed operating-system/architecture reference

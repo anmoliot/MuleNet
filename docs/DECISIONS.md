@@ -287,3 +287,9 @@ Status: Local observation/refusal tests, data-preserving migration and existing-
 Context: Passing ephemeral-stack tests and changing local image tags do not prove a running installation migrated or preserved its prior records and identity data.
 Decision: Record immutable data fingerprints, audit prefix, protected container/mount identities and selected versus actual image IDs before/after a privileged additive upgrade; separately probe the actual console with explicit synthetic traffic and an existing local identity.
 Consequence: Keep credentials private, preserve legacy knowledge boundaries and prior failed observations, and distinguish loopback usability from public deployment, artifact attestation, scan acceptance and model effectiveness.
+
+## ADR-048: Bound the Independent Windows Preview Keeper
+Status: Managed on-demand task creation, duplicate refusal and stop/restart checks pass; idle continuity and final HTTP checks are separate recorded observations.
+Context: WSL restarted between agent command sessions, so a container restart policy and an exited background launcher PID did not establish a continuously reachable local preview.
+Decision: Use a current-user Limited, hidden, on-demand Task Scheduler keeper with a finite execution limit, no logon trigger, no stored credentials and an explicit managed-task cleanup command; verify real boot continuity separately from service health.
+Consequence: Preserve all data, unrelated tasks and loopback boundaries; make no guarantee through host sleep/logout or claim of public deployment, and never silently reuse a failed availability receipt.

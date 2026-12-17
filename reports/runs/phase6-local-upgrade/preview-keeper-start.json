@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "recorded_at": "2026-12-17T14:27:45.9957496Z",
+  "task_name": "MuleNetPreview-7ee17461c64a",
+  "state": "running",
+  "maximum_hours": 12,
+  "logon_trigger": false,
+  "windows_run_level": "Limited",
+  "credentials_read_or_changed": false,
+  "services_reconfigured": false,
+  "source_sha256": {
+    "scripts/start_local_preview.ps1": "39e5ddf3ab5c1cab29429ee24502cd81a516ef95ca61b7e6df34a716d6237b72"
+  },
+  "scope": "On-demand local WSL keeper, not service provisioning, HTTP health, public deployment or a guarantee through host sleep/logout."
+}

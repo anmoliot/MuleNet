@@ -34,9 +34,10 @@ testing remain unfinished. Local measured boundaries are
 detailed below. The
 [completion checklist](docs/DOD_CHECKLIST.md) is authoritative.
 
-The [local security receipt gate](reports/security-gate.json) passes for its
-recorded inputs, including the source-verified minimal ML image. This is not
-production approval or acceptance of untested later source. The public Spring upgrade passes local
+The [historical local security aggregation](reports/security-gate.json) retains
+its original input digests. Root reports have since been refreshed, so its old
+passed flag must not certify the current working tree or be confused with the
+hosted checkpoint above. Neither is production approval. The public Spring upgrade passes local
 stack/browser and backend image/advisory checks. Historical provider-credential rotation is operator-attested, not
 independently verified. See
 [security exceptions](docs/SECURITY_EXCEPTIONS.md).

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "requested_idle_seconds": 90,
+  "public_internet_deployment": false,
+  "scope": "Observed WSL boot continuity while this verifier makes no Linux calls during its idle interval; not future uptime, HTTP health or proof that no other client exists.",
+  "source_sha256": {
+    "scripts/verify_preview_idle.ps1": "e901c1e29cb38262b63fc07a087a5a0fe5fff119cfdb1c953dcdb3a7ab240d41"
+  },
+  "same_boot_instance": true,
+  "elapsed_seconds": 90.1357725,
+  "keeper_receipt_sha256": "e88aec2e113f453abd7bb96e2c4184e8bce87abefc9484d628c85b6a6d28c9bb",
+  "recorded_at": "2026-12-17T14:31:49.9927828Z"
+}
