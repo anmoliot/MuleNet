@@ -2681,3 +2681,27 @@ recovery claim or benchmark value was changed. The new browser/restart receipts
 do not close full-network GNN/topology evaluation, observability/tracing,
 production security or public full-backend deployment. Hosted acceptance and
 publication/history scan results remain separate and are recorded subsequently.
+
+### Source Commit and Publication Gate
+
+Implementation/evidence commit: `d34bec53f552b048ac3bdd76fc35b9585638cbaf`.
+Publication receipts are retained in a follow-up commit so their referenced Git
+source objects remain reproducible; neither history nor a prior failure was
+rewritten to manufacture a passing result.
+
+```text
+git commit -m "feat(reproducibility): provision an isolated verified research demo"
+PASS: dedicated phase branch only; staged-path check excludes .env, .tools, artifacts and raw/generated data. Main unchanged.
+docker run --rm -v <checkout>:/repo:ro -v <checkout>/reports:/reports zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --log-opts=--all --redact --report-format json --report-path /reports/runs/phase6-demo/gitleaks-history.json
+RAW FINDINGS, scanner exit one: full committed history scanned, not a worktree-only or empty clean report. Exact raw results retained unchanged.
+scripts/triage_secrets.py --input reports/runs/phase6-demo/gitleaks-history.json --out reports/runs/phase6-demo/gitleaks-triage.json
+PASS, actual final exit zero: no untriaged findings. Existing exact Git-source checksum proof, reviewed historical dispositions and explicitly operator-attested provider rotation only; no new exception, weakened rule, history rewrite or independent rotation claim. Input digest is bound in the generated triage report.
+docker volume inspect --format '{{.Name}} {{.CreatedAt}}' mulenet-demo-local-20261219-v4_postgres_data
+PASS: restarted installation still uses the database volume created for its first run, not a recreated empty volume.
+```
+
+The branch is published for fresh hosted Verification/Security, including the
+new real demo job. A local source gate does not assert those future jobs passed,
+certify the metadata follow-up as a new hosted checkpoint or approve production
+decisions. The public performance tables remain unchanged and the full project
+goal remains active.
