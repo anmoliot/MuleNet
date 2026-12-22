@@ -305,3 +305,9 @@ Status: Image remediation and isolated candidate scans; hosted acceptance is sep
 Context: Hosted Trivy rejected embedded Tomcat and three Wolfi glibc-family packages even though the Java advisory job passed.
 Decision: Pin the Tomcat patch family together via the Boot BOM and update all affected Wolfi pins together. Build distinct tags and require isolated scan output for any non-default tag.
 Consequence: No finding filters or exceptions. Candidate receipts cannot satisfy the default gate; upgrades to running services still require their own data-preservation and browser checks.
+
+## ADR-051: Reuse Maven Downloads Within One Workflow Run
+Status: Scoped workflow validation passed; fresh hosted acceptance is required.
+Context: The clean-checkout runner exhausted the existing bounded Central retry policy during parent resolution, although the Java integration runner resolved the same project.
+Decision: Key only the Maven dependency repository by run ID and Maven inputs, restore on a separate clean runner after integration, and retain cold resolution on cache miss or integration failure.
+Consequence: No project outputs, model, image, test results, Maven settings or broader cache keys are shared. A failed integration still fails verification and cannot skip clean acceptance.

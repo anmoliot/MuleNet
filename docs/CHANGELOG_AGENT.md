@@ -2733,3 +2733,31 @@ Signed package install and image imports passed. Test changes made during this b
 .tools/upgrade-runtime/bin/python scripts/scan_image_archive.py --service backend --tag phase5-20261222 --out-dir reports/runs/phase5-20261222 --cache-dir /tmp/mulenet-phase5-20261222-cache
 Started on a resource-constrained WSL host. Full patched-source gate requires fresh hosted scans and verification, not a local tag alone.
 ```
+
+## Phase 6 follow-up: clean-run dependency resolution and smoke review
+
+The patched [Security run](https://github.com/anmoliot/MuleNet/actions/runs/51076019987)
+passed both image jobs, including ML inventory/source checks and the unfiltered
+scans, and source/dependency checks. These are hosted builds, not the installed
+preview images. The earlier [Verification run](https://github.com/anmoliot/MuleNet/actions/runs/51070889535)
+passed integration, public site, console and isolated demo but failed the
+following gates. No thresholds, measured values or recipe hashes were edited.
+
+```text
+python3 scripts/accept_clean_checkout.py --dataset sim --run-id ci-clean-51070889535 --epochs 2 --allow-synthetic
+FAIL: clean start, Make exit 2 at bench, Maven Central HTTP 429 resolving the parent POM before any benchmark tests. Clean-checkout artifact 17552998383 matched GitHub's SHA-256; inspected .tools/clean-checkout.log.
+uv run --frozen --all-groups python scripts/eval_smoke.py --allow-synthetic --out .tools/ci/eval-smoke.json
+FAIL on both hosted platforms: golden recipe differs. Source review: only training/experiment.py changed (optional report path for isolated demo).
+.tools/runtime/Scripts/python.exe scripts/generate_smoke_candidates.py
+PASS as candidates only: independent Windows runs agreed exactly. validate_golden and differences against previous Windows reference: same environment, no differences outside existing tolerance, not byte-identical to hosted reference.
+.tools/upgrade-runtime/bin/python scripts/generate_smoke_candidates.py
+FAIL: first Linux subprocess could not allocate memory during a Torch import on the mounted checkout. No reference accepted.
+UV_PROJECT_ENVIRONMENT=/root/mulenet-phase6-20261222 .tools/uv-linux sync --offline --frozen --all-groups --no-install-project
+PASS: isolated native runtime installed. WSL later stopped responding during concurrent image generation/scan; no local rerun or preview uptime inferred.
+PyYAML safe_load(.github/workflows/verification.yml) with assertions on needs, !cancelled(), same-run key, exact ~/.m2/repository path, restore-only clean job and no fallback prefixes
+PASS. Hosted job execution, including the unchanged Make chain, remains the acceptance check.
+```
+
+Request hosted reference candidates on both platforms via the existing commit
+marker. Candidate generation is not acceptance and cannot replace a reviewed
+comparison. Do not count the interrupted local scan as green.

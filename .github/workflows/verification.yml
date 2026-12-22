@@ -94,6 +94,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Share only Maven downloads with this run's clean runner
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.m2/repository
+          key: maven-java17-${{ github.run_id }}-${{ hashFiles('backend/pom.xml', 'backend/.mvn/maven.config') }}
       - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
         with:
           version: '0.13.9'
@@ -185,6 +190,8 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
   clean-checkout-acceptance:
+    needs: java-integration
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -197,6 +204,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
+      - name: Restore same-run Maven downloads only (cold resolution on miss)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.m2/repository
+          key: maven-java17-${{ github.run_id }}-${{ hashFiles('backend/pom.xml', 'backend/.mvn/maven.config') }}
       - name: Run literal clean-checkout Make acceptance
         run: python3 scripts/accept_clean_checkout.py --dataset sim --run-id ci-clean-${{ github.run_id }} --epochs 2 --allow-synthetic
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
