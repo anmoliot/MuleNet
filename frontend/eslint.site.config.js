@@ -12,4 +12,5 @@ export default [
     rules: { ...js.configs.recommended.rules, ...reactHooks.configs.recommended.rules, 'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z]' }] },
   },
   { files: ['scripts/*.mjs', '*.site.config.js'], ...js.configs.recommended, languageOptions: { globals: globals.node } },
+  { files: ['scripts/verify-local-installation.mjs', 'scripts/probe-demo.mjs'], languageOptions: { globals: globals.browser } },
 ];

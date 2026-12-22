@@ -84,9 +84,27 @@ The smoke check trains fresh seeded models and compares generated results agains
 reviewed golden evidence. It is a regression check, not a banking-effectiveness
 claim. Fresh comparisons pass on reviewed Windows and Linux runtime references;
 cross-platform numerical equivalence is not claimed. Read [data licensing](data/README.md), [security setup](docs/SECURITY_SETUP.md)
-and [the runbook](docs/RUNBOOK.md) before starting services. A verified one-command
-full-stack demo remains pending; the local Compose smoke is not clean-machine
-or production-deployment acceptance.
+and [the runbook](docs/RUNBOOK.md) before starting services.
+
+### Local Simulated Demo
+
+With GNU Make, uv, Node/npm and Docker installed, use a private user-owned
+checkout:
+
+```sh
+make RUN_ID=research-demo demo
+make RUN_ID=research-demo demo-down
+```
+
+The dedicated target explicitly opts into simulation, trains and evaluates its
+own candidate, builds isolated images and requires healthy authenticated
+Kafka-to-ML-to-SSE decisions. The [recorded first-start receipt](reports/runs/demo-local-20261219-v4/demo-first-up.json)
+passes that local check. Use the printed loopback URL and the generated private
+credentials file; no default password is provided. Shutdown preserves the
+demo database volume and does not target an existing installation. Read the
+[demo prerequisites and browser verification](docs/RUNBOOK.md#isolated-simulated-demo),
+including Windows directory permissions. This is not pristine-machine,
+production-security, public-backend or bank-effectiveness acceptance.
 
 ## Evaluation
 

@@ -1,0 +1,8 @@
+{
+  "action": "up",
+  "data_provenance": "synthetic",
+  "error_type": "RuntimeError",
+  "passed": false,
+  "reason": "Demo failed; no substitute model, data or prior receipt was used",
+  "stage": "live-probe"
+}

@@ -1,0 +1,8 @@
+{
+  "action": "verify",
+  "data_provenance": "synthetic",
+  "error_type": "KeyboardInterrupt",
+  "passed": false,
+  "reason": "Demo failed; no substitute model, data or prior receipt was used",
+  "stage": "model-verification"
+}

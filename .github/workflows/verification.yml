@@ -213,6 +213,42 @@ jobs:
             .tools/clean-checkout.log
           include-hidden-files: true
           if-no-files-found: warn
+  isolated-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
+        with:
+          version: '0.13.9'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Provision and exercise the explicit simulated demo
+        run: make RUN_ID=ci-demo-${{ github.run_id }} demo
+      - run: cd frontend && npx playwright install --with-deps chromium
+      - name: Verify the actual demo website on desktop and mobile
+        run: make RUN_ID=ci-demo-${{ github.run_id }} DEMO_BROWSER=1 demo-verify
+      - name: Stop only the owned demo without deleting its database volume
+        if: always()
+        shell: bash
+        run: |
+          if [ -f .tools/demo/ci-demo-${{ github.run_id }}/state.json ]; then
+            make RUN_ID=ci-demo-${{ github.run_id }} demo-down
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-demo
+          path: |
+            reports/runs/demo-ci-demo-${{ github.run_id }}/
+            .tools/demo/ci-demo-${{ github.run_id }}/browser/
+          include-hidden-files: true
+          if-no-files-found: error
   smoke-reference-candidates:
     if: contains(github.event.head_commit.message || '', '[record-smoke-candidates]') || (github.event_name == 'workflow_dispatch' && inputs.record_smoke_candidates)
     strategy:

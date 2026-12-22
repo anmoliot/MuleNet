@@ -13,6 +13,57 @@ Restrict .env permissions; never paste its contents into logs or issues.
 
 ## Verify
 
+### Isolated Simulated Demo
+
+Use Linux or WSL with GNU Make, uv, Node/npm and a running Docker daemon. The
+first run needs access to the pinned dependency and image registries. Start a
+separate research installation, never an existing database with new secrets:
+Use a private, user-owned checkout; on Windows protect the demo directory before
+generating secrets, rather than relying on inherited shared-folder permissions.
+
+```sh
+make RUN_ID=research-demo demo
+make RUN_ID=research-demo DEMO_BROWSER=1 demo-verify
+make RUN_ID=research-demo demo-down
+```
+
+The dedicated `demo` target explicitly passes `--allow-synthetic`, trains and
+evaluates a fresh seeded candidate, verifies its manifest and builds separate
+application images. It does not download AMLworld or replace primary evaluation.
+The optional browser check requires the pinned Playwright Chromium installation
+(`cd frontend && npx playwright install --with-deps chromium`). Normal startup
+still requires real authenticated seed-to-Kafka-to-ML-to-SSE decisions; mocks or
+degraded scoring cannot satisfy it. A failed stage remains a failure.
+
+Use the loopback website URL printed by the command. Only its frontend port is
+published; the backend, ML service, Kafka, Redis and database stay internal.
+The demo uses the explicitly enabled demo authentication profile, not Keycloak.
+Its generated username is `admin`; read `MULENET_DEMO_ADMIN_PASSWORD` privately
+from `.tools/demo/research-demo/private.env`. No default password is supplied or
+printed. Never publish that file or use it with real customer data.
+POSIX files must have owner-only permissions. For WSL checkouts on a Windows
+drive, Windows PowerShell must be on `PATH`: startup automatically applies and
+verifies an owner-and-SYSTEM-only DACL with the narrowly scoped helper. It
+refuses missing permission tooling or reparse-point paths rather than trusting
+`chmod` on a Windows-backed file. Ownership and system audit ACLs are unchanged.
+
+Each bounded lowercase run identifier owns separate project-prefixed containers,
+networks, volume, registry and credentials. Reports go to
+`reports/runs/demo-research-demo/`. Repeating startup reuses the verified state
+without resetting keys or weights. Changed source/configuration/model bytes or
+partial provisioning require a new run identifier, not automatic repair or
+fallback. `DEMO_PORT` selects an unoccupied loopback port explicitly;
+`DEMO_EPOCHS` must match the original run. Shutdown only targets that owned
+project, preserves its database volume and never invokes `down -v`.
+
+This is a local synthetic usability workflow, not public deployment, bank
+effectiveness, real watchlist access or production authorization. The existing
+OIDC installation is a different project and must not be reconfigured to make
+this check pass. On Windows, independently check the selected browser URL: a
+free WSL port does not certify that an unrelated Windows application is absent.
+
+### Unit and Regression Checks
+
 ```sh
 uv sync --frozen --all-groups
 uv run --frozen --all-groups python scripts/record_tests.py --phase local

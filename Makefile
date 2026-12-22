@@ -10,11 +10,15 @@ JAVA_TEST_FLAGS ?=
 DOCKER ?= docker
 COMPOSE_FLAGS ?=
 BENCH_OUT ?= reports/runs/$(RUN_ID)/latency-pipeline.json
+DEMO_EPOCHS ?= 2
+DEMO_PORT ?=
+DEMO_BROWSER ?= 0
+DEMO_FLAGS = $(if $(DEMO_PORT),--port "$(DEMO_PORT)",) $(if $(filter 1,$(DEMO_BROWSER)),--browser,)
 MULENET_TEST_MODEL_DIR ?= $(abspath artifacts/$(RUN_ID)-sim-temporal)
 MULENET_ML_TEST_IMAGE ?= mulenet/ml:test-$(RUN_ID)
 
 .NOTPARALLEL:
-.PHONY: setup data train eval bench test test-java test-python ml-test-image lint lint-python lint-frontend up down eval-smoke report security
+.PHONY: setup data train eval bench test test-java test-python ml-test-image lint lint-python lint-frontend up down demo demo-verify demo-down eval-smoke report security
 
 bench test-java: export MULENET_TEST_MODEL_DIR := $(MULENET_TEST_MODEL_DIR)
 bench test-java: export MULENET_ML_TEST_IMAGE := $(MULENET_ML_TEST_IMAGE)
@@ -60,6 +64,16 @@ up:
 
 down:
 	$(DOCKER) compose $(COMPOSE_FLAGS) down
+
+# Invoking the dedicated demo target is an explicit synthetic-data operation.
+demo: setup
+	$(PYTHON) scripts/demo.py up --allow-synthetic --run-id "$(RUN_ID)" --epochs "$(DEMO_EPOCHS)" $(DEMO_FLAGS)
+
+demo-verify:
+	$(PYTHON) scripts/demo.py verify --allow-synthetic --run-id "$(RUN_ID)" --epochs "$(DEMO_EPOCHS)" $(DEMO_FLAGS)
+
+demo-down:
+	$(PYTHON) scripts/demo.py down --run-id "$(RUN_ID)"
 
 eval-smoke:
 	$(PYTHON) scripts/eval_smoke.py --allow-synthetic

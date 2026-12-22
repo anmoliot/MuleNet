@@ -26,6 +26,7 @@ def main():
         + tests
         + [
             ROOT / "frontend/scripts/verify-local-installation.mjs",
+            ROOT / "frontend/scripts/probe-demo.mjs",
             ROOT / "frontend/scripts/build-console-manifest.mjs",
         ]
     )

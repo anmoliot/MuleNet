@@ -223,6 +223,7 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--split", choices=["temporal", "entity"], required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--report", type=Path, help="Optional isolated training-summary destination")
     parser.add_argument("--currency", default="INR")
     parser.add_argument("--allow-synthetic", action="store_true")
     parser.add_argument("--epochs", type=int, default=30)
@@ -238,9 +239,11 @@ def main():
         epochs=args.epochs,
         horizon=args.horizon,
     )
-    reports = Path(__file__).resolve().parents[2] / "reports"
-    reports.mkdir(exist_ok=True)
-    (reports / f"training-{args.dataset}-{args.split}.json").write_bytes(canonical_json(report))
+    destination = args.report or (
+        Path(__file__).resolve().parents[2] / "reports" / f"training-{args.dataset}-{args.split}.json"
+    )
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(canonical_json(report))
     print(json.dumps(report, indent=2))
 
 

@@ -2553,3 +2553,131 @@ run-specific public scan/triage files. The earlier snapshot remains in the
 preceding Git commit; neither scan's finding values were manually edited.
 This recheck includes the committed keeper scripts and their receipts, not just
 the earlier implementation checkpoint.
+
+## Phase 6 Continuation: Isolated Demo Workflow (2026-12-19)
+
+Branch `phase-6-demo-workflow` starts from published `6d61a3b`; `main` was not
+silently replaced. Authoritative GitHub observations show that checkpoint's
+Security workflow passed, while Verification failed only in public-site lint:
+the browser helpers were missing browser globals in that separate lint config.
+The scoped config fix was reproduced with the actual failing command, not an
+ESLint exclusion. Whole-project completion remains explicitly open.
+
+The new Make targets use a separate project, private generated credentials,
+evaluated seeded candidates and source-verified images. Only its loopback
+frontend is published; the original OIDC installation and database are not
+reconfigured. An optional training-summary destination prevents this workflow
+from overwriting the root training report. Missing models/dependencies, changed
+source/configuration/artifacts and partial provisioning fail explicitly.
+
+Commands below ran from the checkout. Linux commands use WSL root, the frozen
+`.tools/upgrade-runtime/bin/python`, pinned Node under `.tools/linux-browser/`
+and process-scoped exact-workspace Git ownership trust where needed. The Make
+run also sets `UV_PROJECT_ENVIRONMENT=.tools/upgrade-runtime`,
+`UV=.tools/uv-linux` and the explicit Python path; no alternative model/runtime
+versions were substituted.
+
+```text
+git status --short --branch
+git log -5 --oneline --decorate
+git ls-remote --heads origin main phase-5-security phase-6-local-upgrade phase-6-demo-workflow
+OBSERVED in separate commands: local Phase 6 follow-up, published parent present; original main preserved. This is branch state, not phase-completion evidence.
+node --test frontend/tests/demo-probe.test.mjs
+PASS: fixture origin/credential/simulation guards. The later complete generated frontend receipts include the bounded-readiness test.
+node node_modules/eslint/bin/eslint.js --config eslint.site.config.js website scripts/*.mjs *.site.config.js tests/site.spec.js
+FAIL before the fix: browser globals undefined in the live-installation and demo helpers. PASS after the exact-file browser-global configuration; no rule disabled.
+.tools/upgrade-runtime/bin/python scripts/record_tests.py --phase demo-tools --out reports/runs/phase6-demo/tooling-tests.json ml_service/tests/test_demo_tools.py
+PASS: original scoped safeguards, no failures/skips and unchanged source, as recorded in that generated receipt.
+make UV=.tools/uv-linux PYTHON=.tools/upgrade-runtime/bin/python RUN_ID=local-20261219 DEMO_EPOCHS=2 demo
+INTERRUPTED: the first nonterminal WSL attempt stopped during dependency setup. The persistent-terminal retry installed locked packages, then was deliberately stopped during generation when the shared training CLI's root-report side effect was found. Partial private files were preserved; no passing receipt inferred.
+.tools/upgrade-runtime/bin/python scripts/record_installation_upgrade.py --out reports/runs/phase6-demo/existing-before.json
+FAIL: a required original service was still starting after WSL restarted. Original failed receipt retained.
+.tools/upgrade-runtime/bin/python scripts/record_installation_upgrade.py --out reports/runs/phase6-demo/existing-before-ready.json
+PASS: fresh actual-service/data observation after readiness, not reuse of the failed observation.
+make UV=.tools/uv-linux PYTHON=.tools/upgrade-runtime/bin/python RUN_ID=local-20261219-v2 DEMO_EPOCHS=2 demo
+FAIL at first live probe: fresh training/evaluation, registry verification, image builds and ML verification passed, but the public API was not yet ready. Generated failed up/probe receipts retained separately; no fallback, threshold adjustment or manual metric edit.
+make PYTHON=.tools/upgrade-runtime/bin/python RUN_ID=local-20261219-v2 DEMO_BROWSER=1 demo-verify
+PASS once the same service was ready: actual login, healthy synthetic decisions, authenticated SSE, persisted results, unauthorized/analyst/CORS rejection, desktop/mobile browser and logout. This does not make the earlier first-start command pass. Screenshots revealed the need to wait for graph fit and reset page scroll before capture; that stricter check is in the subsequent probe.
+make PYTHON=.tools/upgrade-runtime/bin/python RUN_ID=local-20261219-v2 demo-down
+PASS: only the owned demo stopped; its database volume and all prior artifacts/receipts retained. Original OIDC project not targeted.
+.tools/upgrade-runtime/bin/python scripts/record_tests.py --phase demo-python --coverage --out reports/runs/phase6-demo/python-tests.json
+PASS for the recorded pre-readiness-fix source: complete suite, per-core-file coverage gate, no failures/skips, source unchanged. The subsequent source requires its own final receipt.
+.tools/upgrade-runtime/bin/python -m mypy
+PASS: configured strict core type gate.
+.tools/upgrade-runtime/bin/python scripts/record_frontend_tests.py --out reports/runs/phase6-demo/frontend-final-tests.json
+PASS: all discovered Node cases, including bounded readiness and fail-closed unexpected-service behavior; unchanged recorded source.
+.tools/upgrade-runtime/bin/python scripts/record_tests.py --phase demo-tools --out reports/runs/phase6-demo/tooling-final-tests.json ml_service/tests/test_demo_tools.py
+PASS: final safeguard suite includes missing Windows permission-tool rejection and scoped helper invocation; zero failures/skips and source unchanged.
+./scripts/protect_demo_credentials.ps1 -Path <resolved owned demo private.env>
+Initial Set-Acl provider attempts FAILED because they requested an unavailable system-audit privilege. Replaced with DACL-only filesystem APIs, without changing owner or SACL. Final actual helper PASS under both PowerShell 7 and stock Windows PowerShell; owner/SYSTEM-only DACL verified without reading credentials.
+./scripts/protect_demo_credentials.ps1 -Path <resolved original .env>
+EXPECTED FAILURE before any ACL update: original installation is outside the helper's exact demo-file scope.
+Owner-only inheritable DACL application to the exact .tools/demo directory, followed by structured ACL assertions
+PASS: Windows host prerequisite established before subsequent secret generation; no file bodies read, no original .env/service credentials changed. POSIX chmod alone was not treated as a Windows ACL guarantee.
+node node_modules/eslint/bin/eslint.js .
+An additional Linux attempt FAILED while make setup's npm ci was replacing node_modules. This was an overlapping local verification mistake, not a passing lint or a reason to alter dependency pins; a post-setup rerun is required.
+.tools/agent-lint/bin/ruff.exe check ml_service scripts
+.tools/agent-lint/bin/ruff.exe format --check ml_service scripts
+.venv/Scripts/python.exe scripts/render_readme_metrics.py --check
+.venv/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: lint/format and unchanged generated README tables; scoped hygiene is not a credential scan or production approval.
+```
+
+Final first-start, browser, shutdown/restart, source-bound regression and
+publication results are appended after their actual acceptance commands finish.
+The original model-effectiveness limitations are unchanged by this usability
+workflow. New CI adds a real isolated-demo job with unconditional owned cleanup
+and public receipts/screenshots only, never the private environment file.
+
+### WSL Permission Boundary Follow-up
+
+```text
+make UV=.tools/uv-linux PYTHON=.tools/upgrade-runtime/bin/python RUN_ID=local-20261219-v3 DEMO_EPOCHS=2 demo
+FAIL at credential-permissions before generation/training: Windows PowerShell inherited a conflicting module search path and could not autoload its Security module. Failed generated receipt retained; no permission check waived and no existing private file overwritten.
+Windows PowerShell invoked directly from WSL with scripts/protect_demo_credentials.ps1 -Path <owned interrupted-run private.env>
+PASS after constraining module lookup to that runtime's own Modules directory. Actual owner/SYSTEM DACL verified; the change is process-local, not a global PowerShell/Windows policy change. No execution-policy bypass or extra audit privilege requested.
+make UV=.tools/uv-linux PYTHON=.tools/upgrade-runtime/bin/python RUN_ID=local-20261219-v4 DEMO_EPOCHS=2 demo
+Fresh isolated retry uses a new run identifier and preserves the preceding failure. Completion is recorded below only after the actual command exits.
+```
+
+### Accepted Local Demo and Resumption (2026-12-22)
+
+The final first-start report was written after the earlier tool session ended:
+`demo-first-up.json` and `demo-first-probe.json` are unchanged copies of the
+completed generated receipts, not rewritten metrics. The old command handle was
+missing on resumption; Docker independently showed that this demo's containers
+were now stopped. It was not assumed to remain running or silently regenerated.
+The expired managed keeper was deliberately retired/restarted without changing
+Docker data. An accidentally started verification against the stopped stack was
+interrupted; its failed receipt remains `demo-verify-interrupted.json`.
+
+```text
+scripts/record_tests.py --phase demo-python --coverage --out reports/runs/phase6-demo/python-final-tests.json
+PASS: final recorder exit zero, complete source-bound suite, no failed/skipped cases, no core file below the configured coverage gate. Exact counts/coverage are in the generated receipt; remaining upstream deprecation/export-trace warnings were not suppressed.
+PowerShell structured comparison of every final Python receipt source digest against current checkout bytes
+PASS: every recorded entry matches current source; this does not assert unlisted future files or production readiness.
+scripts/record_frontend_tests.py --out reports/runs/phase6-demo/frontend-final-tests.json
+PASS: actual Node cases, including bounded readiness; no skipped cases or changed source. Report binds the imported demo helper as well as the test files.
+node node_modules/eslint/bin/eslint.js .
+node node_modules/eslint/bin/eslint.js --config eslint.site.config.js website scripts/*.mjs *.site.config.js tests/site.spec.js
+PASS in WSL after npm setup completed: complete frontend and the exact previously failing public-site command.
+Structured YAML parse/assertions over .github/workflows/verification.yml
+PASS: the isolated-demo steps have one execution form each; upload paths contain public reports/browser screenshots, not the private environment file. This is local structure validation, not hosted workflow execution.
+scripts/demo.py up --allow-synthetic --run-id local-20261219-v4 --browser
+PASS, final command exit zero: existing verified model/credential bytes reused, actual images rebuilt/verified and stopped isolated services restarted; bounded API readiness, healthy synthetic decisions, authenticated SSE, persisted results, negative role/origin/auth checks, real desktop/mobile browser and logout all pass. All graph nodes fit before screenshots, page scroll reset, no horizontal overflow or uncaught page errors. Final screenshots visually inspected. The original manifest digest is unchanged. This is local research usability, not accuracy or deployment-scale load.
+make PYTHON=.tools/upgrade-runtime/bin/python RUN_ID=local-20261219-v4 DEMO_BROWSER=1 demo-verify
+PASS, actual final exit zero: standalone Make target independently repeats the live/browser checks without bootstrap, retraining or a substitute prior receipt. The interrupted verification is retained separately.
+scripts/record_installation_upgrade.py --out reports/runs/phase6-demo/existing-after-ready.json
+PASS: current read-only original-installation observation. Structured comparisons against existing-before-ready.json separately assert identical immutable ledger/decision fingerprints and unchanged original service identities. This is preservation during separate-demo work, not another migration or a claim that no new audit entry could ever be appended.
+PowerShell HTTP contract assertion against http://127.0.0.1:3001/api/v1/auth/config
+PASS with authorized host network access: Windows reaches the actual explicit-demo frontend API, not only Linux loopback. No credentials sent/read.
+scripts/record_live_services.py --wsl --out reports/runs/phase6-demo/original-live-services-final.json
+PASS: original OIDC console/API/discovery, successful migration, loopback-only services and unauthenticated-alert rejection remain available separately. Not a fresh authenticated OIDC login claim.
+```
+
+The README's pending one-command-demo sentence is replaced only with the scoped
+measured local result and real command. No performance table, operating point,
+recovery claim or benchmark value was changed. The new browser/restart receipts
+do not close full-network GNN/topology evaluation, observability/tracing,
+production security or public full-backend deployment. Hosted acceptance and
+publication/history scan results remain separate and are recorded subsequently.

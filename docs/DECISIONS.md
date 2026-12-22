@@ -293,3 +293,9 @@ Status: Managed on-demand task creation, duplicate refusal and stop/restart chec
 Context: WSL restarted between agent command sessions, so a container restart policy and an exited background launcher PID did not establish a continuously reachable local preview.
 Decision: Use a current-user Limited, hidden, on-demand Task Scheduler keeper with a finite execution limit, no logon trigger, no stored credentials and an explicit managed-task cleanup command; verify real boot continuity separately from service health.
 Consequence: Preserve all data, unrelated tasks and loopback boundaries; make no guarantee through host sleep/logout or claim of public deployment, and never silently reuse a failed availability receipt.
+
+## ADR-049: Isolate the Explicit Synthetic Demo From Existing Installations
+Status: Fresh local Make/API/SSE, preserved-state restart, desktop/mobile browser and source-bound regression pass; hosted acceptance remains separate.
+Context: The README's promised one-command demo was still missing, while the existing local installation contains identity data and preserved decisions.
+Decision: Generate a separate project, private credentials, evaluated synthetic model registry and loopback frontend; refuse source/model/configuration drift and require actual authenticated seed-to-Kafka-to-ML-to-SSE decisions before reporting success.
+Consequence: Shutdown preserves its database volume and cannot select an unrelated project; no real fraud effectiveness, OIDC, production security or public backend deployment is inferred from demo usability.
