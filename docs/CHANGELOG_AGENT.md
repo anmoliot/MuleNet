@@ -2705,3 +2705,31 @@ new real demo job. A local source gate does not assert those future jobs passed,
 certify the metadata follow-up as a new hosted checkpoint or approve production
 decisions. The public performance tables remain unchanged and the full project
 goal remains active.
+
+## Phase 5 follow-up: runtime patches and isolated candidate scans
+
+The security run [51070889514](https://github.com/anmoliot/MuleNet/actions/runs/51070889514)
+on `e1d2d5c` passed source/dependency and Java advisory checks but failed both
+runtime scans. Verified GitHub ZIP digests before reading Trivy JSON; no ignore
+rules or severity exceptions were added. The backend version follows the
+[Apache Tomcat patch list](https://tomcat.apache.org/security-11.html).
+
+```text
+Get-FileHash .tools/ci-17552431639.zip; Get-FileHash .tools/ci-17552401641.zip
+PASS: SHA-256 matched GitHub artifact metadata for backend and ML respectively.
+python3 scripts/scan_image_archive.py --service backend (hosted)
+FAIL: CVE-2026-118028 on tomcat-embed-core 11.0.27. Pin the whole Tomcat family to 11.0.30.
+python3 scripts/scan_image_archive.py --service ml (hosted)
+FAIL: CVE-2026-136270 and CVE-2026-146838 on glibc-2.44, glibc-2.44-locale-posix and ld-linux-2.44. Update the signed Wolfi package set from 2.44-r32 to 2.44-r34.
+.tools/runtime/Scripts/python.exe -m pytest -q ml_service/tests/test_image_archive.py
+PASS: 14 cases including non-default tag confinement, archive integrity, no scanner privileges, and candidate rejection by the default aggregate.
+.tools/agent-lint/bin/ruff.exe check scripts/scan_image_archive.py ml_service/tests/test_image_archive.py
+.tools/agent-lint/bin/ruff.exe format --check scripts/scan_image_archive.py ml_service/tests/test_image_archive.py
+PASS: checks and formatting.
+docker build --progress=plain --build-arg OS_PATCH_EPOCH=2026-12-22 -f backend/Dockerfile -t mulenet/backend:phase5-20261222 .
+PASS: isolated image built. Docker packaging skips tests; not integration evidence.
+docker build --progress=plain --build-arg OS_PATCH_EPOCH=2026-12-22 -f ml_service/Dockerfile -t mulenet/ml:phase5-20261222 .
+Signed package install and image imports passed. Test changes made during this build require a fresh source-bound image check; no credit for the older context.
+.tools/upgrade-runtime/bin/python scripts/scan_image_archive.py --service backend --tag phase5-20261222 --out-dir reports/runs/phase5-20261222 --cache-dir /tmp/mulenet-phase5-20261222-cache
+Started on a resource-constrained WSL host. Full patched-source gate requires fresh hosted scans and verification, not a local tag alone.
+```

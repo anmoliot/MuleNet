@@ -299,3 +299,9 @@ Status: Fresh local Make/API/SSE, preserved-state restart, desktop/mobile browse
 Context: The README's promised one-command demo was still missing, while the existing local installation contains identity data and preserved decisions.
 Decision: Generate a separate project, private credentials, evaluated synthetic model registry and loopback frontend; refuse source/model/configuration drift and require actual authenticated seed-to-Kafka-to-ML-to-SSE decisions before reporting success.
 Consequence: Shutdown preserves its database volume and cannot select an unrelated project; no real fraud effectiveness, OIDC, production security or public backend deployment is inferred from demo usability.
+
+## ADR-050: Patch Scanned Runtimes Without Replacing a Live Preview
+Status: Image remediation and isolated candidate scans; hosted acceptance is separate.
+Context: Hosted Trivy rejected embedded Tomcat and three Wolfi glibc-family packages even though the Java advisory job passed.
+Decision: Pin the Tomcat patch family together via the Boot BOM and update all affected Wolfi pins together. Build distinct tags and require isolated scan output for any non-default tag.
+Consequence: No finding filters or exceptions. Candidate receipts cannot satisfy the default gate; upgrades to running services still require their own data-preservation and browser checks.

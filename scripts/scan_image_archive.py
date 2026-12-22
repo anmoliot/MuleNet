@@ -209,10 +209,18 @@ def validate_scan(scan, identity):
     return not any(result.get("Vulnerabilities") for result in results)
 
 
-def execute(service, directory, cache_directory=None):
+def scan_target(service, tag, directory):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_.-]{0,127}", tag):
+        raise ValueError("Expected a bounded local Docker tag")
+    if tag != "local" and (ROOT / "reports/runs").resolve() not in directory.resolve().parents:
+        raise ValueError("Candidate image receipts must use an isolated directory under reports/runs")
+    return f"mulenet/{service}:{tag}"
+
+
+def execute(service, directory, cache_directory=None, *, tag="local"):
     if os.name != "posix":
         raise ValueError("Run this scanner on Linux (including WSL) with a native Linux temporary directory")
-    image = f"mulenet/{service}:local"
+    image = scan_target(service, tag, directory)
     report = {"image": image, "scanner": SCANNER, "mode": "read_only_archive", "passed": False}
     directory.mkdir(parents=True, exist_ok=True)
     receipt = directory / f"image-scan-{service}.json"
@@ -281,10 +289,11 @@ def execute(service, directory, cache_directory=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--service", choices=["ml", "backend", "frontend"], required=True)
+    parser.add_argument("--tag", default="local", help="Alternate build tag for isolated candidate scans")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "reports")
     parser.add_argument("--cache-dir", type=Path, help="Dedicated native-Linux scanner cache; never a Docker socket")
     args = parser.parse_args()
-    report = execute(args.service, args.out_dir.resolve(), args.cache_dir)
+    report = execute(args.service, args.out_dir.resolve(), args.cache_dir, tag=args.tag)
     print(json.dumps(report, sort_keys=True))
     raise SystemExit(0 if report["passed"] else 1)
 

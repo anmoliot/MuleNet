@@ -1,8 +1,8 @@
 ca-certificates-bundle=20261118-r0
 gdbm=1.26-r10
-glibc-2.44=2.44-r32
-glibc-2.44-locale-posix=2.44-r32
-ld-linux-2.44=2.44-r32
+glibc-2.44=2.44-r34
+glibc-2.44-locale-posix=2.44-r34
+ld-linux-2.44=2.44-r34
 libbrotlicommon1=1.2.1-r4
 libbrotlidec1=1.2.1-r4
 libbrotlienc1=1.2.1-r4

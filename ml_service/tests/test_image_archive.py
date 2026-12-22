@@ -128,6 +128,21 @@ def test_scanner_cannot_access_daemon_or_workspace_and_does_not_filter_findings(
         scanner.scanner_command("a", "b", "c", 0, 0)
 
 
+def test_candidate_scans_require_isolated_output_and_cannot_change_repository(tmp_path, monkeypatch):
+    scanner = module("scan_image_archive")
+    monkeypatch.setattr(scanner, "ROOT", tmp_path)
+    reports = tmp_path / "reports"
+    candidate = reports / "runs/patch"
+    assert scanner.scan_target("backend", "local", reports) == "mulenet/backend:local"
+    assert scanner.scan_target("ml", "patched-1", candidate) == "mulenet/ml:patched-1"
+    for tag in ("", "-x", "registry/image", "x:y", "x" * 129):
+        with pytest.raises(ValueError, match="tag"):
+            scanner.scan_target("ml", tag, candidate)
+    for path in (reports, reports / "runs", candidate / "../.."):
+        with pytest.raises(ValueError, match="isolated"):
+            scanner.scan_target("ml", "patched-1", path)
+
+
 def test_scan_validator_rejects_missing_coverage_wrong_image_and_findings():
     scanner = module("scan_image_archive")
     report = {
@@ -187,6 +202,7 @@ def test_gate_binds_archive_scan_and_sbom_to_current_source_and_smoke(tmp_path, 
         ("scanner", "aquasec/trivy:latest"),
         ("image_id", "different"),
         ("config_id", "different"),
+        ("image", "mulenet/frontend:patched-1"),
         ("docker_socket_mounted", True),
         ("scanner_uid", 0),
         ("scanner_exit_codes", [1, 0]),
