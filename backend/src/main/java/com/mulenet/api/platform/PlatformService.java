@@ -296,10 +296,8 @@ public class PlatformService {
         // Only originally accepted, tenant-bound ledger inputs are eligible for replay.
         String eventId = PrivacyCodec.hash(tenant + ":ingest:" + transactionId);
         String original = db.queryForObject("SELECT payload FROM platform_outbox WHERE tenant=? AND event_id=? AND kind='ingestion'", String.class, tenant, eventId);
-        io.jsonwebtoken.Claims claims;
-        try { claims = tokens.verifyIngestion(original); }
-        catch (io.jsonwebtoken.ExpiredJwtException expired) { claims = expired.getClaims(); }
-        JsonNode body = decode(claims.get("body", String.class));
+        var claims = tokens.verifyIngestionForReplay(original);
+        JsonNode body = decode((String) claims.getClaim("body"));
         String replayId = UUID.randomUUID().toString();
         outbox(tenant, replayId, tenant + ":" + body.path("source").asText(), "ingestion", tokens.ingestion(tenant, replayId, encode(body)));
         audit(tenant, actor, "DLQ_REPLAY_REQUESTED", Map.of("transaction_id", transactionId, "rationale_ciphertext", privacy.encrypt(tenant, rationale)));

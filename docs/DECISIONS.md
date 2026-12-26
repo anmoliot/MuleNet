@@ -301,13 +301,19 @@ Decision: Generate a separate project, private credentials, evaluated synthetic 
 Consequence: Shutdown preserves its database volume and cannot select an unrelated project; no real fraud effectiveness, OIDC, production security or public backend deployment is inferred from demo usability.
 
 ## ADR-050: Patch Scanned Runtimes Without Replacing a Live Preview
-Status: Hosted all-severity backend and ML image scans passed on commit 3b9e435; Java advisory and source/dependency gates passed. Default-tag release gate remains separately bound to fresh reports.
+Status: Hosted image scans passed on 3b9e435; the later a095ee0 scan surfaced a JJWT HIGH and two Wolfi glibc MEDIUM advisories. Nimbus migration and the r38 update await fresh hosted verification.
 Context: Hosted Trivy rejected embedded Tomcat and three Wolfi glibc-family packages even though the Java advisory job passed.
 Decision: Pin the Tomcat patch family together via the Boot BOM and update all affected Wolfi pins together. Build distinct tags and require isolated scan output for any non-default tag.
 Consequence: No finding filters or exceptions. Candidate receipts cannot satisfy the default gate; upgrades to running services still require their own data-preservation and browser checks.
 
 ## ADR-051: Reuse Maven Downloads Within One Workflow Run
-Status: Same-run download cache validation and the literal clean-checkout Make chain passed on hosted commit aa12aff; repeat on the reference-update commit.
+Status: Same-run cache validation and literal clean-checkout Make chain passed on hosted commits aa12aff and a095ee0.
 Context: The clean-checkout runner exhausted the existing bounded Central retry policy during parent resolution, although the Java integration runner resolved the same project.
 Decision: Key only the Maven dependency repository by run ID and Maven inputs, restore on a separate clean runner after integration, and retain cold resolution on cache miss or integration failure.
 Consequence: No project outputs, model, image, test results, Maven settings or broader cache keys are shared. A failed integration still fails verification and cannot skip clean acceptance.
+
+## ADR-052: Use Nimbus for Compact HS256 Tokens
+Status: Full local Java/Testcontainers suite passed; hosted dependency/image scans pending.
+Context: The refreshed SBOM scan reported CVE-2026-142242 in JJWT 0.11.5, with the advisory affecting releases through 0.13.0 and no fixed JJWT version present in the reviewed release source.
+Decision: Remove JJWT and use the existing Spring Security Nimbus JOSE stack for signed compact HS256 tokens only. Retain exact issuer, audience, subject, tenant, clock and maximum-lifetime checks; expired ingestion replay verifies the original MAC and claims while normal ingestion rejects expired tokens.
+Consequence: No JWE/compression parsing path is used. The runtime dependency finding is resolved only when a fresh unfiltered image scan and the NVD-backed dependency gate pass.

@@ -1,7 +1,7 @@
 package com.mulenet.api.platform;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.jsonwebtoken.Claims;
+import com.nimbusds.jwt.JWTClaimsSet;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
@@ -112,13 +112,13 @@ public class PlatformKafka {
             boolean success = false;
             String previousCorrelation = org.slf4j.MDC.get("correlation_id");
             try {
-            Claims claims = tokens.verifyIngestion(record.value());
-            String tenant = claims.get("tenant", String.class);
+            JWTClaimsSet claims = tokens.verifyIngestion(record.value());
+            String tenant = claims.getStringClaim("tenant");
             if (tenant == null || !tenant.matches("[a-zA-Z0-9_-]{1,64}")) throw new IllegalArgumentException("Invalid ingestion tenant");
-            var event = mapper.readTree(claims.get("body", String.class));
+            var event = mapper.readTree(claims.getStringClaim("body"));
             if (!String.valueOf(record.key()).equals(tenant + ":" + event.path("source").asText()))
                 throw new IllegalArgumentException("Partition key must be tenant and source account ID");
-            String correlation = UUID.nameUUIDFromBytes(claims.getId().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+            String correlation = UUID.nameUUIDFromBytes(claims.getJWTID().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
             org.slf4j.MDC.put("correlation_id", correlation);
             platform.process(tenant, event, correlation);
             success = true;

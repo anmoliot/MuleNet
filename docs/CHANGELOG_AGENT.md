@@ -2790,3 +2790,34 @@ The regenerated goldens and retained evidence require one fresh hosted
 Verification run on this commit. The complete AMLworld GNN/topology ablation,
 public backend deployment, and remaining platform/observability requirements
 are still open; this section does not mark the project complete.
+
+## Phase 5 follow-up: refreshed image findings and JWT migration
+
+The newest pre-migration Security run 51925519375 passed Java advisories and
+source/dependency checks but not runtime images. Artifact ZIPs
+17903880299 and 17902848159 were hash-verified against GitHub before inspection.
+The refreshed backend image contained CVE-2026-142242 in JJWT 0.11.5. The ML
+image contained CVE-2026-145112 and CVE-2026-146837 on the three pinned glibc
+packages; their Trivy records specify fixed Wolfi revisions r37 and r38.
+
+```text
+Get-FileHash .tools/ci-17903880299.zip; Get-FileHash .tools/ci-17902848159.zip
+PASS: both hashes matched GitHub artifact metadata.
+.tools/runtime/Scripts/python.exe -S -c "read the two verified Trivy JSON files and list vulnerability id, package, installed/fixed version and severity"
+FAIL evidence: backend JJWT 0.11.5 HIGH; ML glibc-2.44, glibc-2.44-locale-posix, ld-linux-2.44 at r34 have two MEDIUM findings, fixed through r38.
+rg -n 'io\.jsonwebtoken|jjwt-' backend/pom.xml backend/src
+PASS: no remaining source or POM references (rg exit 1 means zero matches).
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests SecurityBoundaryTest --out reports/runs/phase5-jjwt/security-boundary.json
+FAIL before test phase: compiler found a checked Nimbus ParseException in replay claim access. No test result credited.
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests SecurityBoundaryTest --out reports/runs/phase5-jjwt/security-boundary-fixed.json
+FAIL before test phase: test method did not declare Nimbus/Jackson checked exceptions. No test result credited.
+.tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --tests SecurityBoundaryTest --out reports/runs/phase5-jjwt/security-boundary-final.json
+4 tests passed, zero failed/skipped; build then failed the project coverage gate because only the focused class was selected. Not full Java acceptance.
+$env:MULENET_TEST_MODEL_DIR='/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/artifacts/repro-phase6-drift-sim-temporal'; $env:MULENET_ML_TEST_IMAGE='mulenet/ml:local'; .tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --out reports/runs/phase5-jjwt/platform-tests.json
+PASS: full Surefire suite, 15 tests, zero failed/skipped, BUILD SUCCESS, coverage gate passed, unchanged source; Testcontainers backend/ML/Kafka/Postgres/Redis integration exercised.
+```
+
+Updated `ml_service/runtime-packages.lock` to the signed package revisions
+r38 after the verified scan. Nimbus is pinned to 10.9.1, the version observed
+in the current backend SBOM. This branch still requires fresh Verification and
+Security runs; no image/security pass is claimed for the pending migration.

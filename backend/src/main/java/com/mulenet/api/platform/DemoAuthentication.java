@@ -1,8 +1,6 @@
 package com.mulenet.api.platform;
 
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.security.Keys;
+import com.nimbusds.jwt.JWTClaimsSet;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.nio.charset.StandardCharsets;
@@ -37,10 +35,11 @@ public class DemoAuthentication {
         if (!MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), request.password().getBytes(StandardCharsets.UTF_8)) || !passwords.containsKey(request.username()))
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         Instant now = Instant.now();
-        String token = Jwts.builder().setIssuer("mulenet-demo").setAudience("mulenet-api").setSubject("demo-" + request.username())
-            .setId(UUID.randomUUID().toString()).setIssuedAt(Date.from(now)).setExpiration(Date.from(now.plusSeconds(300)))
-            .claim("roles", List.of(request.username())).claim("tenant", "demo")
-            .signWith(Keys.hmacShaKeyFor(signingKey), SignatureAlgorithm.HS256).compact();
+        JWTClaimsSet claims = new JWTClaimsSet.Builder().issuer("mulenet-demo").audience("mulenet-api")
+            .subject("demo-" + request.username()).jwtID(UUID.randomUUID().toString()).issueTime(Date.from(now))
+            .expirationTime(Date.from(now.plusSeconds(300))).claim("roles", List.of(request.username()))
+            .claim("tenant", "demo").build();
+        String token = SignedJwtTokens.sign(claims, signingKey);
         return Map.of("access_token", token, "expires_in", 300, "role", request.username(), "tenant", "demo", "simulated", true);
     }
 }

@@ -2,6 +2,7 @@ package com.mulenet.api.platform;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.nimbusds.jwt.JWTClaimsSet;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
@@ -59,11 +60,10 @@ class PlatformIntegrationTest extends PlatformTestStack {
             "config", ReviewPolicy.initial(), "rationale", "Preserve initial research policy with an audited first version"));
         http.perform(put("/api/v1/policy").header("Authorization", login("analyst"))
             .contentType("application/json").content(policy)).andExpect(status().isForbidden());
-        admin = "Bearer " + io.jsonwebtoken.Jwts.builder()
-            .setIssuer("mulenet-demo").setAudience("mulenet-api").setSubject("initial-policy-admin")
-            .setIssuedAt(new Date()).setExpiration(Date.from(Instant.now().plusSeconds(60)))
-            .claim("tenant", "initial-policy-test").claim("roles", List.of("ADMIN"))
-            .signWith(io.jsonwebtoken.security.Keys.hmacShaKeyFor(Base64.getDecoder().decode(KEY)), io.jsonwebtoken.SignatureAlgorithm.HS256).compact();
+        JWTClaimsSet initialAdminClaims = new JWTClaimsSet.Builder().issuer("mulenet-demo").audience("mulenet-api")
+            .subject("initial-policy-admin").issueTime(new Date()).expirationTime(Date.from(Instant.now().plusSeconds(60)))
+            .claim("tenant", "initial-policy-test").claim("roles", List.of("ADMIN")).build();
+        admin = "Bearer " + SignedJwtTokens.sign(initialAdminClaims, Base64.getDecoder().decode(KEY));
         http.perform(get("/api/v1/policy").header("Authorization", admin))
             .andExpect(status().isOk()).andExpect(jsonPath("$.version").value(0));
         http.perform(put("/api/v1/policy").header("Authorization", admin)
@@ -97,11 +97,13 @@ class PlatformIntegrationTest extends PlatformTestStack {
         var metricsUri = java.net.URI.create("http://" + ml.getHost() + ":" + ml.getMappedPort(8000) + "/metrics");
         assertEquals(401, metricsClient.send(java.net.http.HttpRequest.newBuilder(metricsUri).GET().build(), java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode());
         assertEquals(403, metricsClient.send(java.net.http.HttpRequest.newBuilder(metricsUri).header("Authorization", "Bearer " + tokens.ml("demo")).GET().build(), java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode());
-        java.util.function.Function<String, String> metricsCredential = tenant -> io.jsonwebtoken.Jwts.builder()
-            .setIssuer("mulenet-backend").setAudience("mulenet-ml").setSubject("backend")
-            .setId(UUID.randomUUID().toString()).setIssuedAt(new Date()).setExpiration(Date.from(Instant.now().plusSeconds(30)))
-            .claim("tenant", tenant).claim("scope", "metrics")
-            .signWith(io.jsonwebtoken.security.Keys.hmacShaKeyFor(SERVICE_SECRET.getBytes(java.nio.charset.StandardCharsets.UTF_8)), io.jsonwebtoken.SignatureAlgorithm.HS256).compact();
+        java.util.function.Function<String, String> metricsCredential = tenant -> {
+            Instant issued = Instant.now();
+            JWTClaimsSet claims = new JWTClaimsSet.Builder().issuer("mulenet-backend").audience("mulenet-ml")
+                .subject("backend").jwtID(UUID.randomUUID().toString()).issueTime(Date.from(issued))
+                .expirationTime(Date.from(issued.plusSeconds(30))).claim("tenant", tenant).claim("scope", "metrics").build();
+            return SignedJwtTokens.sign(claims, SERVICE_SECRET.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        };
         var driftMetrics = metricsClient.send(java.net.http.HttpRequest.newBuilder(metricsUri).header("Authorization", "Bearer " + metricsCredential.apply("demo")).GET().build(), java.net.http.HttpResponse.BodyHandlers.ofString());
         assertEquals(200, driftMetrics.statusCode());
         assertTrue(driftMetrics.body().contains("mulenet_ml_drift_samples{"));

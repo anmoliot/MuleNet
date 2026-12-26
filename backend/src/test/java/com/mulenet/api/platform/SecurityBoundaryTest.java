@@ -59,7 +59,7 @@ class SecurityBoundaryTest {
         return token.serialize();
     }
 
-    @Test void purposeSeparatedSignaturesRejectLateralForgery() {
+    @Test void purposeSeparatedSignaturesRejectLateralForgery() throws Exception {
         String ml = UUID.randomUUID().toString() + UUID.randomUUID();
         String stream = UUID.randomUUID().toString() + UUID.randomUUID();
         String ingestion = UUID.randomUUID().toString() + UUID.randomUUID();
@@ -68,9 +68,25 @@ class SecurityBoundaryTest {
         String validStream = tokens.stream("tenant-a", "actor", List.of("ANALYST"), Instant.now().plusSeconds(30));
         assertEquals("tenant-a", decoder.decode(validStream).getClaimAsString("tenant"));
         assertThrows(JwtException.class, () -> decoder.decode(tokens.ml("tenant-a")));
-        assertThrows(io.jsonwebtoken.JwtException.class, () -> tokens.verifyIngestion(validStream));
+        assertThrows(IllegalArgumentException.class, () -> tokens.verifyIngestion(validStream));
         assertThrows(JwtException.class, () -> decoder.decode(tokens.stream("tenant-a", "actor", List.of("ADMIN"), Instant.now().plusSeconds(120))));
         assertThrows(IllegalArgumentException.class, () -> new ServiceTokens(ml, ml, ml));
+        String validIngestion = tokens.ingestion("tenant-a", "event-1", "{\"source\":\"acct-1\"}");
+        assertEquals("event-1", tokens.verifyIngestion(validIngestion).getJWTID());
+        assertEquals("acct-1", new ObjectMapper().readTree(tokens.verifyIngestion(validIngestion).getStringClaim("body"))
+            .path("source").asText());
+        Instant expiredAt = Instant.now().minusSeconds(120);
+        String expired = SignedJwtTokens.sign(new JWTClaimsSet.Builder().issuer("mulenet-backend")
+            .audience("mulenet-ingestion").subject("ingestion").jwtID("expired-event")
+            .issueTime(Date.from(expiredAt.minusSeconds(30))).expirationTime(Date.from(expiredAt))
+            .claim("tenant", "tenant-a").claim("body", "{\"source\":\"acct-1\"}").build(), ingestion.getBytes(StandardCharsets.UTF_8));
+        assertThrows(IllegalArgumentException.class, () -> tokens.verifyIngestion(expired));
+        assertEquals("expired-event", tokens.verifyIngestionForReplay(expired).getJWTID());
+        String forged = SignedJwtTokens.sign(new JWTClaimsSet.Builder().issuer("mulenet-backend")
+            .audience("mulenet-ingestion").subject("ingestion").jwtID("forged")
+            .issueTime(Date.from(Instant.now())).expirationTime(Date.from(Instant.now().plusSeconds(60)))
+            .claim("tenant", "tenant-a").claim("body", "{\"source\":\"acct-1\"}").build(), ml.getBytes(StandardCharsets.UTF_8));
+        assertThrows(IllegalArgumentException.class, () -> tokens.verifyIngestionForReplay(forged));
     }
 
     @Test void boundsQueriesAndLoginRateAreEnforcedBeforeParsing() throws Exception {
