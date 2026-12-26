@@ -18,6 +18,16 @@ not waive future findings, attest an artifact publisher or certify newer code,
 the current local images or production deployment. The local data-preserving
 upgrade and browser receipts prove different, explicitly scoped properties.
 
+The newer phase-5 commit `1132d088567126e42e672d2007f2a56d9d6f3944` also has
+fresh green [Verification](https://github.com/anmoliot/MuleNet/actions/runs/51927762426)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/51927762435)
+runs. Both actual runtime images were rebuilt from that source and scanned at
+all severities; source/dependency/history and authenticated NVD-backed Java
+advisory jobs passed. Verification includes the clean-checkout Make acceptance,
+Java/Testcontainers, browser acceptance, and cross-platform Python checks. The
+commands and outcomes are recorded in [CHANGELOG_AGENT.md](CHANGELOG_AGENT.md).
+This is current hosted evidence, not production approval or a publisher signature.
+
 ## Historical Credentials
 
 The full-history Gitleaks scan found a public default signing key in an older
@@ -138,8 +148,12 @@ The current local receipts satisfy that gate. The image smoke was repeated and
 the actual ML image rescanned after a fresh advisory-database download; no
 severity filter or ignore file was applied. See the generated
 [aggregate result](../reports/security-gate.json), not the isolated candidate
-scan. Hosted CI and publication-history verification are separate requirements;
-this closes the measured local runtime finding, not the entire release gate.
+scan. Fresh hosted Security run 51927762435 rebuilt the current-source backend
+and ML images after updating the flagged JJWT dependency and three pinned Wolfi
+glibc packages. Both unfiltered Trivy jobs passed, as did Java advisories and
+source/dependency/history jobs. This is the hosted result for
+`1132d088567126e42e672d2007f2a56d9d6f3944`; a future source or image change
+requires another matching scan.
 
 ### Investigator Frontend Image
 

@@ -2819,5 +2819,36 @@ PASS: full Surefire suite, 15 tests, zero failed/skipped, BUILD SUCCESS, coverag
 
 Updated `ml_service/runtime-packages.lock` to the signed package revisions
 r38 after the verified scan. Nimbus is pinned to 10.9.1, the version observed
-in the current backend SBOM. This branch still requires fresh Verification and
-Security runs; no image/security pass is claimed for the pending migration.
+in the current backend SBOM. At the time of the original note, fresh hosted
+Verification and Security runs were pending; final outcomes follow.
+
+## Phase 5 follow-up: current-source hosted acceptance
+
+Commit `1132d088567126e42e672d2007f2a56d9d6f3944` was pushed to
+`phase-5-jjwt-migration`. Fresh hosted workflows completed successfully:
+[Security run 51927762435](https://github.com/anmoliot/MuleNet/actions/runs/51927762435)
+passed backend and ML runtime-image builds/scans, source/dependency/history
+checks, and authenticated NVD-backed Java advisories. [Verification run
+51927762426](https://github.com/anmoliot/MuleNet/actions/runs/51927762426)
+passed clean-checkout acceptance, Java/Testcontainers integration, investigator
+browser acceptance, isolated demo, public-site build, and Ubuntu and Windows
+Python checks. `smoke-reference-candidates` was skipped because this push did
+not request reference candidate generation; this does not affect the passing
+clean-checkout smoke.
+
+```text
+git status --short --branch
+PASS: phase-5-jjwt-migration at 1132d088; only three pre-existing untracked Windows smoke receipts remain.
+git show --stat --oneline HEAD
+PASS: fix(security): replace vulnerable JJWT and refresh Wolfi glibc; source, lock and test changes are committed.
+Hosted Security 51927762435
+PASS: runtime-images (backend), runtime-images (ml), java-advisories, source-and-dependencies; all conclusions success.
+Hosted Verification 51927762426
+PASS: investigator-console, python (ubuntu-24.04), python (windows-2025), isolated-demo, java-integration, public-site, clean-checkout-acceptance; all conclusions success. smoke-reference-candidates skipped by workflow condition.
+$env:MULENET_TEST_MODEL_DIR='/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet/artifacts/repro-phase6-drift-sim-temporal'; $env:MULENET_ML_TEST_IMAGE='mulenet/ml:local'; .tools/runtime/Scripts/python.exe scripts/record_maven_tests.py --wsl --out reports/runs/phase5-jjwt/platform-tests.json
+PASS: 15 tests, zero failures/skips, BUILD SUCCESS, coverage gate passed; Testcontainers backend/ML/Kafka/Postgres/Redis integration exercised.
+```
+
+The full-network AMLworld GNN/topology ablation, entity-disjoint generalization,
+production-scale latency/capacity evidence, and operational backend deployment
+remain incomplete. Green hosted checks establish only the checks named above.
