@@ -2761,3 +2761,32 @@ PASS. Hosted job execution, including the unchanged Make chain, remains the acce
 Request hosted reference candidates on both platforms via the existing commit
 marker. Candidate generation is not acceptance and cannot replace a reviewed
 comparison. Do not count the interrupted local scan as green.
+
+## Phase 6 follow-up: accepted platform references and clean checkout
+
+Downloaded artifacts 17555061839 and 17556080760 through the GitHub artifact
+connector and checked each ZIP SHA-256 against GitHub's artifact metadata before
+inspection. Each platform candidate reports two distinct successful executions;
+the repo's `record()` validation confirmed equal measurements and current recipe
+hash. The current commit was reviewed; each metric is within the original
+reviewed golden's existing absolute/relative tolerance. No tolerance or metric
+was changed by hand.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/record_smoke_golden.py reports/runs/phase6-smoke-reference/eval-smoke-linux-a27385dddf9d44be9226737c03e1248b-1.json reports/runs/phase6-smoke-reference/eval-smoke-linux-a27385dddf9d44be9226737c03e1248b-2.json --replace-reviewed-reference
+PASS: generated reports/golden/eval-smoke-linux-x86_64.json from two validated CI executions.
+.tools/runtime/Scripts/python.exe scripts/record_smoke_golden.py reports/runs/phase6-smoke-reference/eval-smoke-windows-9076a9ece0ef49de92574ce6f42fd727-1.json reports/runs/phase6-smoke-reference/eval-smoke-windows-9076a9ece0ef49de92574ce6f42fd727-2.json --replace-reviewed-reference
+PASS: generated reports/golden/eval-smoke-windows-x86_64.json from two validated CI executions.
+.tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --out reports/runs/phase6-smoke-reference/windows-post-reference-check.json
+PASS: compared, differences [], source unchanged.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured report JSON; no README metric was modified.
+make DATASET=sim RUN_ID=ci-clean-51077386057 EPOCHS=2 ALLOW_SYNTHETIC=1 setup data train eval bench test lint
+PASS on fresh hosted checkout (Python 3.12.3): exit 0; clean start; independent synthetic model/image provisioning verified; source unchanged. This is the simulator smoke path, not AMLworld or production approval.
+Hosted verification job 157721123940: success. Hosted security run 51077386060: source/dependencies, NVD-backed Java advisory, backend image, ML image all success.
+```
+
+The regenerated goldens and retained evidence require one fresh hosted
+Verification run on this commit. The complete AMLworld GNN/topology ablation,
+public backend deployment, and remaining platform/observability requirements
+are still open; this section does not mark the project complete.

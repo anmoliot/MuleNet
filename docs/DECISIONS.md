@@ -301,13 +301,13 @@ Decision: Generate a separate project, private credentials, evaluated synthetic 
 Consequence: Shutdown preserves its database volume and cannot select an unrelated project; no real fraud effectiveness, OIDC, production security or public backend deployment is inferred from demo usability.
 
 ## ADR-050: Patch Scanned Runtimes Without Replacing a Live Preview
-Status: Image remediation and isolated candidate scans; hosted acceptance is separate.
+Status: Hosted all-severity backend and ML image scans passed on commit 3b9e435; Java advisory and source/dependency gates passed. Default-tag release gate remains separately bound to fresh reports.
 Context: Hosted Trivy rejected embedded Tomcat and three Wolfi glibc-family packages even though the Java advisory job passed.
 Decision: Pin the Tomcat patch family together via the Boot BOM and update all affected Wolfi pins together. Build distinct tags and require isolated scan output for any non-default tag.
 Consequence: No finding filters or exceptions. Candidate receipts cannot satisfy the default gate; upgrades to running services still require their own data-preservation and browser checks.
 
 ## ADR-051: Reuse Maven Downloads Within One Workflow Run
-Status: Scoped workflow validation passed; fresh hosted acceptance is required.
+Status: Same-run download cache validation and the literal clean-checkout Make chain passed on hosted commit aa12aff; repeat on the reference-update commit.
 Context: The clean-checkout runner exhausted the existing bounded Central retry policy during parent resolution, although the Java integration runner resolved the same project.
 Decision: Key only the Maven dependency repository by run ID and Maven inputs, restore on a separate clean runner after integration, and retain cold resolution on cache miss or integration failure.
 Consequence: No project outputs, model, image, test results, Maven settings or broader cache keys are shared. A failed integration still fails verification and cannot skip clean acceptance.
