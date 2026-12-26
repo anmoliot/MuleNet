@@ -119,6 +119,38 @@ def build(reports):
                 "ece": estimate(model, "ece"),
             }
         )
+    amlworld_gnn_names = [f"metrics-amlworld-{variant}-gnn-temporal.json" for variant in ("HI-Small", "LI-Small")]
+    amlworld_gnn_present = [(reports / name).exists() for name in amlworld_gnn_names]
+    if any(amlworld_gnn_present) and not all(amlworld_gnn_present):
+        raise ValueError("README requires both full-network AMLworld GNN reports or neither")
+    for name, variant in zip(amlworld_gnn_names, ("HI-Small", "LI-Small"), strict=True):
+        if not (reports / name).exists():
+            continue
+        report = read(name)
+        baseline = read(f"metrics-amlworld-{variant}-temporal.json")
+        model = report["models"]["gnn"]
+        if (
+            report["metadata"]["source_sha256"] != baseline["metadata"]["source_sha256"]
+            or model["n"] != baseline["models"]["xgb_flow"]["n"]
+            or model["positives"] != baseline["models"]["xgb_flow"]["positives"]
+        ):
+            raise ValueError(f"AMLworld {variant} GNN report differs from the baseline evaluation population")
+        rows.append(
+            {
+                "dataset": f"AMLworld {variant} (USD)",
+                "split": "fixed temporal",
+                "model": "Edge-aware GATv2 GNN",
+                "threshold": report["metadata"]["threshold"],
+                "test_rows": model["n"],
+                "operating_point": report["metadata"]["threshold_selection"],
+                "roc_auc": estimate(model, "roc_auc"),
+                "pr_auc": estimate(model, "pr_auc"),
+                "recall_at_fpr_0_001": estimate(model, "recall_at_fpr_0_001"),
+                "precision_top_k": estimate(model, "precision_top_k"),
+                "alerts_per_day": estimate(model, "alerts_per_day"),
+                "ece": estimate(model, "ece"),
+            }
+        )
     latency = read("latency.json")
     if latency["mode"] != "model":
         raise ValueError("README latency block currently supports explicitly model-only measurements")

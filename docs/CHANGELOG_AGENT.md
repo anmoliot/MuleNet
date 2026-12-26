@@ -2852,3 +2852,31 @@ PASS: 15 tests, zero failures/skips, BUILD SUCCESS, coverage gate passed; Testco
 The full-network AMLworld GNN/topology ablation, entity-disjoint generalization,
 production-scale latency/capacity evidence, and operational backend deployment
 remain incomplete. Green hosted checks establish only the checks named above.
+
+## Phase 2 follow-up: full-network AMLworld GNN foundation
+
+Added an AMLworld temporal graph path using every account and every USD edge in
+each as-of window. The graph is time-causal, keeps payment-format edge data,
+uses the existing edge-aware GATv2 model, fits the calibrator and threshold on
+validation only, and binds the model, schema, data and generated evaluation
+report through a safe artifact manifest. Neighbor and negative-seed sampling
+are recorded as training/inference mechanics; they do not delete raw edges from
+the graph. The report is compared with the aligned full-network XGBoost flow
+baseline and retains the XGBoost fallback unless the preregistered low-FPR gate
+passes on validation and untouched test data. This is not a claim that GNN
+beats the baseline or that its serving latency is measured.
+
+```text
+.tools/runtime/Scripts/python.exe -m pytest -q ml_service/tests/test_amlworld_full_eval.py ml_service/tests/test_amlworld_gnn.py ml_service/tests/test_reproduction_commands.py
+PASS: focused AMLworld graph, artifact, leakage, inference and reproduction tests.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: strict mulenet_core check; no issues found.
+.tools/agent-lint/bin/ruff.exe check ml_service/eval/amlworld_full.py ml_service/eval/amlworld_gnn.py ml_service/tests/test_amlworld_gnn.py ml_service/tests/test_reproduction_commands.py scripts/reproduce.py scripts/aggregate_reports.py scripts/render_readme_metrics.py
+PASS: all checks passed.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables still match generated reports; no GNN metric has been added before benchmark evaluation.
+```
+
+The full HI-Small and LI-Small temporal model training/evaluation is in
+progress. Until its generated reports and clean-source acceptance complete, no
+AMLworld GNN score, ablation win, or latency claim is made.

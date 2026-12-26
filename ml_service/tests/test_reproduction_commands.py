@@ -31,7 +31,7 @@ def test_reproduction_rejects_unsafe_run_ids_and_unknown_commands(tmp_path, monk
 
 def test_amlworld_reproduction_routes_both_full_network_variants(tmp_path, monkeypatch):
     reproduce = module("reproduce")
-    from eval import amlworld_full
+    from eval import amlworld_full, amlworld_gnn
 
     monkeypatch.setattr(reproduce, "ROOT", tmp_path)
     monkeypatch.setattr(
@@ -39,7 +39,7 @@ def test_amlworld_reproduction_routes_both_full_network_variants(tmp_path, monke
         "benchmark_input",
         lambda dataset, variant: (tmp_path / f"{variant}.csv", {"sha256": variant}),
     )
-    calls = []
+    calls, gnn_calls = [], []
 
     def run_variant(action, path, variant, receipt, model_directory, output):
         calls.append((action, path.name, variant, receipt["sha256"], model_directory.name, output.name))
@@ -48,13 +48,27 @@ def test_amlworld_reproduction_routes_both_full_network_variants(tmp_path, monke
         return {"action": action, "variant": variant, "passed": True}
 
     monkeypatch.setattr(amlworld_full, "run_variant", run_variant)
+
+    def run_gnn(action, path, variant, receipt, model_directory, output, baseline_report, *, epochs):
+        gnn_calls.append((action, path.name, variant, model_directory.name, output.name, baseline_report.name, epochs))
+        model_directory.mkdir(parents=True)
+        (model_directory / "manifest.json").write_text("{}")
+        return {"action": action, "variant": variant, "passed": True}
+
+    monkeypatch.setattr(amlworld_gnn, "run_variant", run_gnn)
     result = reproduce.execute("train", "amlworld", run_id="baseline")
     assert result["passed"] is True
     assert [call[2] for call in calls] == ["HI-Small", "LI-Small"]
     assert all(call[0] == "train" for call in calls)
+    assert [call[2] for call in gnn_calls] == ["HI-Small", "LI-Small"]
+    assert all(call[0] == "train" and call[-1] == 30 for call in gnn_calls)
     assert (tmp_path / "reports/runs/baseline/train-amlworld.json").is_file()
     assert all(
         (tmp_path / "reports/runs/baseline" / f"manifest-amlworld-{variant}.json").is_file()
+        for variant in ("HI-Small", "LI-Small")
+    )
+    assert all(
+        (tmp_path / "reports/runs/baseline" / f"manifest-amlworld-{variant}-gnn.json").is_file()
         for variant in ("HI-Small", "LI-Small")
     )
 

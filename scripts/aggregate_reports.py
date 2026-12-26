@@ -38,6 +38,14 @@ def main():
             name: json.loads((reports / f"{section}-{name}.json").read_bytes())
             for name in ("sim-temporal", "sim-entity")
         }
+        if section == "ablation":
+            amlworld_names = [f"ablation-amlworld-{variant}-temporal.json" for variant in ("HI-Small", "LI-Small")]
+            present = [(reports / name).exists() for name in amlworld_names]
+            if any(present) and not all(present):
+                raise ValueError("AMLworld GNN ablation requires both full-network variant reports or neither")
+            for variant, name in zip(("HI-Small", "LI-Small"), amlworld_names, strict=True):
+                if (reports / name).exists():
+                    results[f"amlworld-{variant}-temporal"] = json.loads((reports / name).read_bytes())
         (reports / f"{section}.json").write_text(json.dumps(results, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print("PASS: assembled measured report sections; production_approved=false; primary non-estimability retained")
 

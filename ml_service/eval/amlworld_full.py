@@ -42,6 +42,8 @@ class EdgeArrays:
     target: np.ndarray
     timestamps: np.ndarray
     amounts: np.ndarray
+    kinds: np.ndarray
+    kind_names: tuple[str, ...]
     fraud: np.ndarray
     account_ids: tuple[str, ...]
     first_seen: np.ndarray
@@ -79,7 +81,8 @@ def encode_events(events, currency="USD"):
     account_ids = []
     first_seen = []
     sources, targets = array("I"), array("I")
-    timestamps, amounts, fraud = array("q"), array("d"), array("b")
+    timestamps, amounts, kinds, fraud = array("q"), array("d"), array("B"), array("b")
+    kind_lookup, kind_names = {}, []
     source_rows, start, end, previous, ordered = 0, None, None, None, True
 
     def index_for(account_id):
@@ -111,6 +114,12 @@ def encode_events(events, currency="USD"):
         targets.append(target)
         timestamps.append(event.ts)
         amounts.append(event.amount)
+        if event.kind not in kind_lookup:
+            if len(kind_names) >= 255:
+                raise ValueError("AMLworld has too many payment formats for the edge-attribute schema")
+            kind_lookup[event.kind] = len(kind_names)
+            kind_names.append(event.kind)
+        kinds.append(kind_lookup[event.kind])
         fraud.append(int(event.fraud))
     if not source_rows or not timestamps or start is None or end is None:
         raise ValueError("Full-network evaluation requires nonempty source rows and selected-currency edges")
@@ -119,15 +128,20 @@ def encode_events(events, currency="USD"):
     source = np.frombuffer(sources, dtype=np.uint32)
     target = np.frombuffer(targets, dtype=np.uint32)
     amount = np.frombuffer(amounts, dtype=np.float64)
+    kind = np.frombuffer(kinds, dtype=np.uint8)
     labels = np.frombuffer(fraud, dtype=np.int8)
     if not ordered:
         order = np.argsort(ts, kind="stable")
-        ts, source, target, amount, labels = (values[order] for values in (ts, source, target, amount, labels))
+        ts, source, target, amount, kind, labels = (
+            values[order] for values in (ts, source, target, amount, kind, labels)
+        )
     return EdgeArrays(
         source=source,
         target=target,
         timestamps=ts,
         amounts=amount,
+        kinds=kind,
+        kind_names=tuple(kind_names),
         fraud=labels.astype(bool, copy=False),
         account_ids=tuple(account_ids),
         first_seen=np.asarray(first_seen, dtype=np.int64),

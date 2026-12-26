@@ -80,25 +80,33 @@ def execute(action, dataset, *, allow_synthetic=False, run_id="repro-v1", epochs
             "inputs": [receipt for _, receipt in checked] if dataset != "sim" else [provenance],
         }
     elif dataset == "amlworld":
-        from eval.amlworld_full import run_variant
+        from eval.amlworld_full import run_variant as run_flow_variant
+        from eval.amlworld_gnn import run_variant as run_gnn_variant
 
         candidates = {
             variant: ROOT / "artifacts" / f"{run_id}-amlworld-{variant}-temporal"
             for variant in ("HI-Small", "LI-Small")
         }
-        if action == "train" and any(candidate.exists() for candidate in candidates.values()):
+        gnn_candidates = {
+            variant: ROOT / "artifacts" / f"{run_id}-amlworld-{variant}-gnn-temporal"
+            for variant in ("HI-Small", "LI-Small")
+        }
+        if action == "train" and any(
+            candidate.exists() for candidate in (*candidates.values(), *gnn_candidates.values())
+        ):
             raise FileExistsError(
                 "AMLworld candidates already exist; use a new RUN_ID. Training never overwrites weights."
             )
         result = {
             "dataset": dataset,
             "data_provenance": "synthetic",
-            "scope": "full-network USD first-order flow baseline",
+            "scope": "full-network USD flow baseline and edge-aware temporal GNN",
             "splits": {},
+            "gnn_splits": {},
         }
         for variant, (path, receipt) in zip(("HI-Small", "LI-Small"), checked, strict=True):
             metrics_path = ROOT / "reports" / f"metrics-amlworld-{variant}-temporal.json"
-            result["splits"][variant] = run_variant(
+            result["splits"][variant] = run_flow_variant(
                 action,
                 path,
                 variant,
@@ -106,12 +114,28 @@ def execute(action, dataset, *, allow_synthetic=False, run_id="repro-v1", epochs
                 candidates[variant],
                 metrics_path,
             )
+            gnn_metrics_path = ROOT / "reports" / f"metrics-amlworld-{variant}-gnn-temporal.json"
+            result["gnn_splits"][variant] = run_gnn_variant(
+                action,
+                path,
+                variant,
+                receipt,
+                gnn_candidates[variant],
+                gnn_metrics_path,
+                metrics_path,
+                epochs=epochs,
+            )
             manifest_path = candidates[variant] / "manifest.json"
             if not manifest_path.is_file():
                 raise FileNotFoundError("AMLworld model manifest missing after train/eval")
             (destination / f"manifest-amlworld-{variant}.json").write_bytes(manifest_path.read_bytes())
+            gnn_manifest = gnn_candidates[variant] / "manifest.json"
+            if not gnn_manifest.is_file():
+                raise FileNotFoundError("AMLworld GNN model manifest missing after train/eval")
+            (destination / f"manifest-amlworld-{variant}-gnn.json").write_bytes(gnn_manifest.read_bytes())
             if action == "eval":
                 (destination / metrics_path.name).write_bytes(metrics_path.read_bytes())
+                (destination / gnn_metrics_path.name).write_bytes(gnn_metrics_path.read_bytes())
     elif dataset == "paysim":
         from eval.paysim import run
 
