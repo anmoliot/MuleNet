@@ -2936,16 +2936,19 @@ PASS: both current-source Windows candidate measurements were identical; generat
 .tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --out reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-windows-verified.json
 PASS: compared against the regenerated Windows reference; differences=[]; passed=true.
 wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env .tools/linux-runtime/bin/python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-linux-1.json
-FAIL: local Linux runtime is missing numpy.f2py during scipy/sklearn import; no Linux candidate was recorded.
+FAIL: local Linux runtime is missing numpy.f2py during scipy/sklearn import; no local Linux candidate was recorded.
+.tools/runtime/Scripts/python.exe scripts/record_smoke_golden.py reports/runs/eval-smoke-linux-f0b89747705e4756ac642bcee38558fc-1.json reports/runs/eval-smoke-linux-f0b89747705e4756ac642bcee38558fc-2.json --replace-reviewed-reference
+PASS: imported two exact current-source candidates from hosted Linux job 161156528038; measurements agreed; generated reports/golden/eval-smoke-linux-x86_64.json. Candidate generation itself grants no acceptance credit.
 ```
 
 Hosted Security run 52116414040 passed unfiltered runtime-image, source,
 dependency/history and NVD-backed advisory jobs on the Phase 2 source. Hosted
-Verification run 52116413976 passed Java integration, isolated demo, public-site
-and investigator-console jobs. Its two Python jobs failed only at the stale
-smoke-reference recipe check after their test and coverage steps passed; the
-clean-checkout Make acceptance is still running. The smoke-reference-candidate
-job was skipped because the commit did not request candidate generation. A
-follow-up push requests that job for the Linux pair. Current-source CI is not
-declared green until the Linux golden is reviewed and ordinary Verification
-passes.
+Verification run 52116413976 passed Java integration, isolated demo, public-site,
+investigator-console and clean-checkout jobs. Its two Python jobs failed only at
+the stale smoke-reference recipe check after their tests and coverage steps
+passed; its candidate job was skipped because that commit did not request it.
+Follow-up Verification run 52118158553 passed both candidate jobs and Windows
+Python; its Linux Python job used the pre-refresh Linux golden and failed at the
+same fail-closed recipe check. Security run 52118158400 is still checking the
+authenticated NVD advisory database. The next ordinary Verification run must
+confirm both refreshed references before this phase is green.
