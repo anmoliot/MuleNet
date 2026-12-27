@@ -163,8 +163,8 @@ flowchart LR
 | Graph | `graph_builder.py`, `graph_analytics.py`, `recovery_engine.py` | Global DiGraph and transaction list, optional Neo4j, no bounded adjacency retrieval |
 | Python stream worker | `ml_service/kafka_consumer.py` | Separate process; subscribes to upi.transactions, unlike Java consumer |
 | Retraining worker | `celery -A celery_app.celery worker` | Redis broker/result store; user-token forwarding; active model mutation |
-| Training | `training/train_and_test.py`, `train.py`, notebook | Divergent synthetic/data and feature paths; random heldout split |
-| Evaluation | `training/generate_metrics.py`, `external_benchmark.py`, `metrics_evaluator.py` | Different data/protocols; no single manifest-backed evaluation command |
+| Training | `training/train_and_test.py`, `train.py`, notebook | Legacy paths remain separate from the current reproducible AMLworld research evaluator |
+| Evaluation | `ml_service/eval/amlworld_full.py`, `ml_service/eval/amlworld_gnn.py`, `scripts/reproduce.py` | Generated full-network USD temporal flow and GNN reports; entity-disjoint split remains not estimable |
 | Frontend | `frontend/src/main.jsx`, `App.jsx` | Local token storage; Common.jsx configures backend/ML origins separately |
 | Orchestration | `docker-compose.yml`, `run_all.bat`, `render.yaml` | Postgres, Redis, Zookeeper/Kafka, Neo4j, Keycloak, backend, ML, Celery, frontend |
 | Existing CI | `.github/workflows/python-package-conda.yml` | Conda dependency ranges, flake8 and broad pytest only |
@@ -216,9 +216,13 @@ would not share Python state or the in-memory AUDIT_RUNS map.
 
 ## Latency Budget and Measurement Status
 
-No timings have been measured under the required protocol. A dash is deliberately
-not zero. Budgets/SLOs will be decided after baseline measurements; legacy batch
-duration divided by rows is not a request-latency measurement.
+The preceding generated table is the current measured evidence for the active
+graph-tabular service and actual network path. This table records the historical
+audit's missing stage-by-stage measurements; its dashes are deliberately not
+zero and are not current replacements for the generated table above. Online GNN
+inference and deployment-scale capacity remain unmeasured. Budgets/SLOs have not
+been set; legacy batch duration divided by rows is not a request-latency
+measurement.
 
 | Stage | Target Budget | Single-Row p50 | p95 | p99 | Steady/Burst Evidence |
 |---|---|---|---|---|---|

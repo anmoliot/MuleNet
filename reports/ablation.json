@@ -1,4 +1,1165 @@
 {
+  "amlworld-HI-Small-temporal": {
+    "baseline": {
+      "xgb_flow": {
+        "bootstrap": {
+          "limitation": "row bootstrap does not model account/ring dependence",
+          "method": "stratified row bootstrap via exact score-bin multinomials",
+          "resamples": 1000,
+          "seed": 42
+        },
+        "cost_assumptions": {
+          "false_freeze_inr": 1000,
+          "measured_economic_benefit": false,
+          "missed_case_inr": 50000
+        },
+        "exact_binomial_ci95": {
+          "fpr": [
+            1.5688588357717035e-06,
+            2.2232275615016253e-05
+          ],
+          "precision": [
+            0.2448632163665516,
+            0.9147665858627465
+          ],
+          "recall": [
+            0.09694921252555938,
+            0.534801965583056
+          ]
+        },
+        "exact_interval_note": "Additional i.i.d. Clopper-Pearson bounds expose uncertainty when empirical bootstrap degenerates at zero events; account dependence remains a limitation",
+        "exposure_days": 2.0,
+        "metrics": {
+          "alerts_per_day": {
+            "ci95": [
+              1.5,
+              6.5
+            ],
+            "value": 4.0
+          },
+          "assumed_false_freeze_cost_inr": {
+            "ci95": [
+              0.0,
+              7000.0
+            ],
+            "value": 3000.0
+          },
+          "assumed_missed_case_cost_inr": {
+            "ci95": [
+              450000.0,
+              800000.0
+            ],
+            "value": 650000.0
+          },
+          "brier": {
+            "ci95": [
+              2.888526596213809e-05,
+              4.639005758007191e-05
+            ],
+            "value": 3.771550769947442e-05
+          },
+          "ece": {
+            "ci95": [
+              0.00011780611654334251,
+              0.00013754883603100398
+            ],
+            "value": 0.00012436315031974456
+          },
+          "fn": {
+            "ci95": [
+              9.0,
+              16.0
+            ],
+            "value": 13.0
+          },
+          "fp": {
+            "ci95": [
+              0.0,
+              7.0
+            ],
+            "value": 3.0
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              1.775090910013034e-05
+            ],
+            "value": 7.607532471484433e-06
+          },
+          "pr_auc": {
+            "ci95": [
+              0.037529542168118525,
+              0.4010968296324367
+            ],
+            "value": 0.1764418336916385
+          },
+          "precision": {
+            "ci95": [
+              0.2857142857142857,
+              1.0
+            ],
+            "value": 0.625
+          },
+          "precision_top_k": {
+            "ci95": [
+              0.043490088463449116,
+              0.18317541211536256
+            ],
+            "value": 0.10537313432835821
+          },
+          "recall": {
+            "ci95": [
+              0.1111111111111111,
+              0.5
+            ],
+            "value": 0.2777777777777778
+          },
+          "recall_at_fpr_0_001": {
+            "ci95": [
+              0.1111111111111111,
+              0.5
+            ],
+            "value": 0.2777777777777778
+          },
+          "recall_at_fpr_0_01": {
+            "ci95": [
+              0.2222222222222222,
+              0.6666666666666666
+            ],
+            "value": 0.4444444444444444
+          },
+          "roc_auc": {
+            "ci95": [
+              0.5961224213282525,
+              0.8566921596488587
+            ],
+            "value": 0.7263541689559705
+          },
+          "tn": {
+            "ci95": [
+              394339.0,
+              394346.0
+            ],
+            "value": 394343.0
+          },
+          "tp": {
+            "ci95": [
+              2.0,
+              9.0
+            ],
+            "value": 5.0
+          }
+        },
+        "n": 394364,
+        "positives": 18,
+        "threshold": 0.4285714626312256,
+        "top_k": 50,
+        "top_k_ties": "fractional tie-average",
+        "undefined_precision": "null when no alerts; never manufactured zero or one"
+      }
+    },
+    "comparison": {
+      "decision_rule": "Promote GNN only if its fixed-threshold, low-FPR recall point estimate exceeds the flow baseline on both VAL and untouched TEST; otherwise retain XGBoost flow as the fallback.",
+      "default_deep_path": "xgb_flow",
+      "metric": "recall_at_fpr_0_001",
+      "test_gnn_beats_xgb_flow": false,
+      "validation_gnn_beats_xgb_flow": true
+    },
+    "cost_curve": [],
+    "metadata": {
+      "account_count": 197182,
+      "as_of_points": [
+        1662084000,
+        1662170400,
+        1662256800,
+        1662343200,
+        1662429600,
+        1662516000,
+        1662602400,
+        1662688800,
+        1662775200,
+        1662861600,
+        1662948000,
+        1663034400,
+        1663120800,
+        1663207200,
+        1663293600,
+        1663380000
+      ],
+      "baseline_alignment": "same source hash, fixed temporal split, account/as-of test rows and label horizon as XGBoost flow baseline",
+      "currency": "USD",
+      "data_provenance": "synthetic",
+      "dataset": "AMLworld",
+      "feature_schema_hash": "ccc48b6388df057d7c8bd84c79102bd6a5dcefa70089590ebfba64d8407ec3fa",
+      "features": [
+        "account_age_seconds",
+        "account_age_known",
+        "in_degree_3600s",
+        "out_degree_3600s",
+        "log_recv_3600s",
+        "log_sent_3600s",
+        "unique_in_3600s",
+        "unique_out_3600s",
+        "counterparty_entropy_3600s",
+        "pass_through_ratio_3600s",
+        "in_degree_86400s",
+        "out_degree_86400s",
+        "log_recv_86400s",
+        "log_sent_86400s",
+        "unique_in_86400s",
+        "unique_out_86400s",
+        "counterparty_entropy_86400s",
+        "pass_through_ratio_86400s",
+        "in_degree_604800s",
+        "out_degree_604800s",
+        "log_recv_604800s",
+        "log_sent_604800s",
+        "unique_in_604800s",
+        "unique_out_604800s",
+        "counterparty_entropy_604800s",
+        "pass_through_ratio_604800s"
+      ],
+      "label_horizon_seconds": 86400,
+      "limitations": [
+        "All USD nodes and every edge in each 7-day as-of window are materialized; NeighborLoader samples at most 12 neighbors per layer for message passing",
+        "Negative training seed accounts are bounded; all validation and test accounts are scored",
+        "AMLworld is simulated transaction data, not bank production ground truth",
+        "Only 16 daily as-of snapshots are available in these source files",
+        "No independently defined cash-out ledger or per-typology labels are available",
+        "Message-passing neighbors are sampled up to the stated per-layer fanout",
+        "Row-bootstrap intervals do not model account/ring dependence",
+        "No independent cash-out ledger; time-to-detect is not estimable",
+        "Entity-disjoint generalization remains not estimable"
+      ],
+      "message_passing": "NeighborLoader fanout [12,12]; training negatives sampled at a disclosed ratio; every validation/test account scored",
+      "model": "edge-aware GATv2 with Jumping Knowledge",
+      "model_version": "72aa82cffa92529d",
+      "network_scope": "all accounts and every USD edge in each 7-day as-of graph; no raw-edge or node-graph sampling",
+      "payment_format_vocabulary": [
+        "Reinvestment",
+        "Cheque",
+        "Credit Card",
+        "ACH",
+        "Cash",
+        "Wire",
+        "Bitcoin"
+      ],
+      "source_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+      "split": "fixed purged temporal split; label windows are strictly future",
+      "test_class_balance": {
+        "n": 394364,
+        "positives": 18
+      },
+      "threshold": 0.05263157894736842,
+      "threshold_selection": "VAL only; maximize recall at empirical FPR <= 0.1%",
+      "train_end_exclusive": 1662906888,
+      "transaction_count": 1895172,
+      "validation_end_exclusive": 1663212384,
+      "variant": "HI-Small"
+    },
+    "models": {
+      "gnn": {
+        "bootstrap": {
+          "limitation": "row bootstrap does not model account/ring dependence",
+          "method": "stratified row bootstrap via exact score-bin multinomials",
+          "resamples": 1000,
+          "seed": 42
+        },
+        "cost_assumptions": {
+          "false_freeze_inr": 1000,
+          "measured_economic_benefit": false,
+          "missed_case_inr": 50000
+        },
+        "exact_binomial_ci95": {
+          "fpr": [
+            0.000249993814013425,
+            0.00036109664219683395
+          ],
+          "precision": [
+            0.00510007738700158,
+            0.07018168984286567
+          ],
+          "recall": [
+            0.03578508312157467,
+            0.41417749139477406
+          ]
+        },
+        "exact_interval_note": "Additional i.i.d. Clopper-Pearson bounds expose uncertainty when empirical bootstrap degenerates at zero events; account dependence remains a limitation",
+        "exposure_days": 2.0,
+        "metrics": {
+          "alerts_per_day": {
+            "ci95": [
+              50.5,
+              71.5
+            ],
+            "value": 61.0
+          },
+          "assumed_false_freeze_cost_inr": {
+            "ci95": [
+              98975.0,
+              141000.0
+            ],
+            "value": 119000.0
+          },
+          "assumed_missed_case_cost_inr": {
+            "ci95": [
+              600000.0,
+              900000.0
+            ],
+            "value": 750000.0
+          },
+          "brier": {
+            "ci95": [
+              4.4875463358876075e-05,
+              4.731840019123635e-05
+            ],
+            "value": 4.622446599399777e-05
+          },
+          "ece": {
+            "ci95": [
+              0.0001726164035501949,
+              0.00018056985733125633
+            ],
+            "value": 0.00017666899209199346
+          },
+          "fn": {
+            "ci95": [
+              12.0,
+              18.0
+            ],
+            "value": 15.0
+          },
+          "fp": {
+            "ci95": [
+              98.975,
+              141.0
+            ],
+            "value": 119.0
+          },
+          "fpr": {
+            "ci95": [
+              0.00025098517545505723,
+              0.0003575540261597683
+            ],
+            "value": 0.00030176545470221583
+          },
+          "pr_auc": {
+            "ci95": [
+              4.606760228705643e-05,
+              0.03390914560774964
+            ],
+            "value": 0.006604042316865716
+          },
+          "precision": {
+            "ci95": [
+              0.0,
+              0.051488171355498706
+            ],
+            "value": 0.02459016393442623
+          },
+          "precision_top_k": {
+            "ci95": [
+              0.0,
+              0.1
+            ],
+            "value": 0.04
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.3333333333333333
+            ],
+            "value": 0.16666666666666666
+          },
+          "recall_at_fpr_0_001": {
+            "ci95": [
+              0.0,
+              0.3333333333333333
+            ],
+            "value": 0.16666666666666666
+          },
+          "recall_at_fpr_0_01": {
+            "ci95": [
+              0.0,
+              0.3333333333333333
+            ],
+            "value": 0.16666666666666666
+          },
+          "roc_auc": {
+            "ci95": [
+              0.5044464442393228,
+              0.6696272611981469
+            ],
+            "value": 0.5869850193597614
+          },
+          "tn": {
+            "ci95": [
+              394205.0,
+              394247.025
+            ],
+            "value": 394227.0
+          },
+          "tp": {
+            "ci95": [
+              0.0,
+              6.0
+            ],
+            "value": 3.0
+          }
+        },
+        "n": 394364,
+        "positives": 18,
+        "threshold": 0.05263157894736842,
+        "top_k": 50,
+        "top_k_ties": "fractional tie-average",
+        "undefined_precision": "null when no alerts; never manufactured zero or one"
+      }
+    },
+    "time_to_detect": {
+      "ci95": null,
+      "reason": "No independent cash-out ledger",
+      "value": null
+    },
+    "typology": {
+      "reason": "Source labels do not provide per-typology annotations",
+      "status": "not_available"
+    },
+    "validation": {
+      "gnn": {
+        "bootstrap": {
+          "limitation": "row bootstrap does not model account/ring dependence",
+          "method": "stratified row bootstrap via exact score-bin multinomials",
+          "resamples": 1000,
+          "seed": 42
+        },
+        "cost_assumptions": {
+          "false_freeze_inr": 1000,
+          "measured_economic_benefit": false,
+          "missed_case_inr": 50000
+        },
+        "exact_binomial_ci95": {
+          "fpr": [
+            0.0005155011935415952,
+            0.0006394503654370054
+          ],
+          "precision": [
+            0.053263263160162944,
+            0.11092022142452672
+          ],
+          "recall": [
+            0.1402222317184809,
+            0.2780897247372444
+          ]
+        },
+        "exact_interval_note": "Additional i.i.d. Clopper-Pearson bounds expose uncertainty when empirical bootstrap degenerates at zero events; account dependence remains a limitation",
+        "exposure_days": 3.0,
+        "metrics": {
+          "alerts_per_day": {
+            "ci95": [
+              111.0,
+              135.0
+            ],
+            "value": 123.0
+          },
+          "assumed_false_freeze_cost_inr": {
+            "ci95": [
+              306000.0,
+              375000.0
+            ],
+            "value": 340000.0
+          },
+          "assumed_missed_case_cost_inr": {
+            "ci95": [
+              5248750.0,
+              6150000.0
+            ],
+            "value": 5700000.0
+          },
+          "brier": {
+            "ci95": [
+              0.00023526372664330305,
+              0.00024017334165360883
+            ],
+            "value": 0.0002378025980431574
+          },
+          "ece": {
+            "ci95": [
+              1.0528578044784775e-07,
+              5.394435047584808e-06
+            ],
+            "value": 0.0
+          },
+          "fn": {
+            "ci95": [
+              104.975,
+              123.0
+            ],
+            "value": 114.0
+          },
+          "fp": {
+            "ci95": [
+              306.0,
+              375.0
+            ],
+            "value": 340.0
+          },
+          "fpr": {
+            "ci95": [
+              0.0005174880521140909,
+              0.0006341765344535428
+            ],
+            "value": 0.0005749867245712122
+          },
+          "pr_auc": {
+            "ci95": [
+              0.008762461272389204,
+              0.03257487304672883
+            ],
+            "value": 0.017628488909943424
+          },
+          "precision": {
+            "ci95": [
+              0.05478180039138943,
+              0.1048164351640318
+            ],
+            "value": 0.07859078590785908
+          },
+          "precision_top_k": {
+            "ci95": [
+              0.0392312030075188,
+              0.1564526602429828
+            ],
+            "value": 0.08993630573248407
+          },
+          "recall": {
+            "ci95": [
+              0.13986013986013987,
+              0.26590909090909076
+            ],
+            "value": 0.20279720279720279
+          },
+          "recall_at_fpr_0_001": {
+            "ci95": [
+              0.13986013986013987,
+              0.26590909090909076
+            ],
+            "value": 0.20279720279720279
+          },
+          "recall_at_fpr_0_01": {
+            "ci95": [
+              0.13986013986013987,
+              0.26590909090909076
+            ],
+            "value": 0.20279720279720279
+          },
+          "roc_auc": {
+            "ci95": [
+              0.5822908329980032,
+              0.6520388827322026
+            ],
+            "value": 0.6165753121325248
+          },
+          "tn": {
+            "ci95": [
+              590943.0,
+              591012.0
+            ],
+            "value": 590978.0
+          },
+          "tp": {
+            "ci95": [
+              20.0,
+              38.02499999999998
+            ],
+            "value": 29.0
+          }
+        },
+        "n": 591461,
+        "positives": 143,
+        "threshold": 0.05263157894736842,
+        "top_k": 50,
+        "top_k_ties": "fractional tie-average",
+        "undefined_precision": "null when no alerts; never manufactured zero or one"
+      }
+    }
+  },
+  "amlworld-LI-Small-temporal": {
+    "baseline": {
+      "xgb_flow": {
+        "bootstrap": {
+          "limitation": "row bootstrap does not model account/ring dependence",
+          "method": "stratified row bootstrap via exact score-bin multinomials",
+          "resamples": 1000,
+          "seed": 42
+        },
+        "cost_assumptions": {
+          "false_freeze_inr": 1000,
+          "measured_economic_benefit": false,
+          "missed_case_inr": 50000
+        },
+        "exact_binomial_ci95": {
+          "fpr": [
+            0.0,
+            6.89943689378299e-06
+          ],
+          "precision": null,
+          "recall": [
+            0.0,
+            0.23163576165011646
+          ]
+        },
+        "exact_interval_note": "Additional i.i.d. Clopper-Pearson bounds expose uncertainty when empirical bootstrap degenerates at zero events; account dependence remains a limitation",
+        "exposure_days": 2.0,
+        "metrics": {
+          "alerts_per_day": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          },
+          "assumed_false_freeze_cost_inr": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          },
+          "assumed_missed_case_cost_inr": {
+            "ci95": [
+              700000.0,
+              700000.0
+            ],
+            "value": 700000.0
+          },
+          "brier": {
+            "ci95": [
+              2.617059121700223e-05,
+              2.6201871029348856e-05
+            ],
+            "value": 2.6188710869825655e-05
+          },
+          "ece": {
+            "ci95": [
+              5.482988518177261e-05,
+              5.5604551508324996e-05
+            ],
+            "value": 5.5196448922955475e-05
+          },
+          "fn": {
+            "ci95": [
+              14.0,
+              14.0
+            ],
+            "value": 14.0
+          },
+          "fp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          },
+          "pr_auc": {
+            "ci95": [
+              0.00010305910855170646,
+              0.0019195742353221468
+            ],
+            "value": 0.00040304545193615786
+          },
+          "precision": {
+            "ci95": null,
+            "value": null
+          },
+          "precision_top_k": {
+            "ci95": [
+              0.0,
+              0.004081632653061225
+            ],
+            "value": 0.0013297872340425532
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          },
+          "recall_at_fpr_0_001": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          },
+          "recall_at_fpr_0_01": {
+            "ci95": [
+              0.0,
+              0.35714285714285715
+            ],
+            "value": 0.14285714285714285
+          },
+          "roc_auc": {
+            "ci95": [
+              0.6457484521596287,
+              0.9237036252409399
+            ],
+            "value": 0.8126420456822655
+          },
+          "tn": {
+            "ci95": [
+              534662.0,
+              534662.0
+            ],
+            "value": 534662.0
+          },
+          "tp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          }
+        },
+        "n": 534676,
+        "positives": 14,
+        "threshold": 0.02222222276031971,
+        "top_k": 50,
+        "top_k_ties": "fractional tie-average",
+        "undefined_precision": "null when no alerts; never manufactured zero or one"
+      }
+    },
+    "comparison": {
+      "decision_rule": "Promote GNN only if its fixed-threshold, low-FPR recall point estimate exceeds the flow baseline on both VAL and untouched TEST; otherwise retain XGBoost flow as the fallback.",
+      "default_deep_path": "gnn",
+      "metric": "recall_at_fpr_0_001",
+      "test_gnn_beats_xgb_flow": true,
+      "validation_gnn_beats_xgb_flow": true
+    },
+    "cost_curve": [],
+    "metadata": {
+      "account_count": 267338,
+      "as_of_points": [
+        1662084000,
+        1662170400,
+        1662256800,
+        1662343200,
+        1662429600,
+        1662516000,
+        1662602400,
+        1662688800,
+        1662775200,
+        1662861600,
+        1662948000,
+        1663034400,
+        1663120800,
+        1663207200,
+        1663293600
+      ],
+      "baseline_alignment": "same source hash, fixed temporal split, account/as-of test rows and label horizon as XGBoost flow baseline",
+      "currency": "USD",
+      "data_provenance": "synthetic",
+      "dataset": "AMLworld",
+      "feature_schema_hash": "151ee419a41a3c832f075dd160cdfafa403c87a4d7ca997f95f8dc5d82d1e856",
+      "features": [
+        "account_age_seconds",
+        "account_age_known",
+        "in_degree_3600s",
+        "out_degree_3600s",
+        "log_recv_3600s",
+        "log_sent_3600s",
+        "unique_in_3600s",
+        "unique_out_3600s",
+        "counterparty_entropy_3600s",
+        "pass_through_ratio_3600s",
+        "in_degree_86400s",
+        "out_degree_86400s",
+        "log_recv_86400s",
+        "log_sent_86400s",
+        "unique_in_86400s",
+        "unique_out_86400s",
+        "counterparty_entropy_86400s",
+        "pass_through_ratio_86400s",
+        "in_degree_604800s",
+        "out_degree_604800s",
+        "log_recv_604800s",
+        "log_sent_604800s",
+        "unique_in_604800s",
+        "unique_out_604800s",
+        "counterparty_entropy_604800s",
+        "pass_through_ratio_604800s"
+      ],
+      "label_horizon_seconds": 86400,
+      "limitations": [
+        "All USD nodes and every edge in each 7-day as-of window are materialized; NeighborLoader samples at most 12 neighbors per layer for message passing",
+        "Negative training seed accounts are bounded; all validation and test accounts are scored",
+        "AMLworld is simulated transaction data, not bank production ground truth",
+        "Only 16 daily as-of snapshots are available in these source files",
+        "No independently defined cash-out ledger or per-typology labels are available",
+        "Message-passing neighbors are sampled up to the stated per-layer fanout",
+        "Row-bootstrap intervals do not model account/ring dependence",
+        "No independent cash-out ledger; time-to-detect is not estimable",
+        "Entity-disjoint generalization remains not estimable"
+      ],
+      "message_passing": "NeighborLoader fanout [12,12]; training negatives sampled at a disclosed ratio; every validation/test account scored",
+      "model": "edge-aware GATv2 with Jumping Knowledge",
+      "model_version": "fd592825b5cab4a2",
+      "network_scope": "all accounts and every USD edge in each 7-day as-of graph; no raw-edge or node-graph sampling",
+      "payment_format_vocabulary": [
+        "Reinvestment",
+        "Cheque",
+        "ACH",
+        "Credit Card",
+        "Wire",
+        "Cash",
+        "Bitcoin"
+      ],
+      "source_sha256": "f7a9940339c78b5d1476071505b5867c0f5319640b9c4279d13f531bf965319d",
+      "split": "fixed purged temporal split; label windows are strictly future",
+      "test_class_balance": {
+        "n": 534676,
+        "positives": 14
+      },
+      "threshold": 0.004273504273504274,
+      "threshold_selection": "VAL only; maximize recall at empirical FPR <= 0.1%",
+      "train_end_exclusive": 1662853248,
+      "transaction_count": 2553887,
+      "validation_end_exclusive": 1663140864,
+      "variant": "LI-Small"
+    },
+    "models": {
+      "gnn": {
+        "bootstrap": {
+          "limitation": "row bootstrap does not model account/ring dependence",
+          "method": "stratified row bootstrap via exact score-bin multinomials",
+          "resamples": 1000,
+          "seed": 42
+        },
+        "cost_assumptions": {
+          "false_freeze_inr": 1000,
+          "measured_economic_benefit": false,
+          "missed_case_inr": 50000
+        },
+        "exact_binomial_ci95": {
+          "fpr": [
+            2.7269804490595813e-05,
+            6.454717443728348e-05
+          ],
+          "precision": [
+            0.0010543524454697474,
+            0.21120168345697307
+          ],
+          "recall": [
+            0.0018067806591253865,
+            0.3386844899318212
+          ]
+        },
+        "exact_interval_note": "Additional i.i.d. Clopper-Pearson bounds expose uncertainty when empirical bootstrap degenerates at zero events; account dependence remains a limitation",
+        "exposure_days": 2.0,
+        "metrics": {
+          "alerts_per_day": {
+            "ci95": [
+              7.0,
+              16.5
+            ],
+            "value": 12.0
+          },
+          "assumed_false_freeze_cost_inr": {
+            "ci95": [
+              13975.000000000002,
+              32000.0
+            ],
+            "value": 23000.0
+          },
+          "assumed_missed_case_cost_inr": {
+            "ci95": [
+              550000.0,
+              700000.0
+            ],
+            "value": 650000.0
+          },
+          "brier": {
+            "ci95": [
+              2.613237692603919e-05,
+              2.619464362567344e-05
+            ],
+            "value": 2.616816822816391e-05
+          },
+          "ece": {
+            "ci95": [
+              8.631661599866833e-05,
+              8.677798702357087e-05
+            ],
+            "value": 8.65411276065523e-05
+          },
+          "fn": {
+            "ci95": [
+              11.0,
+              14.0
+            ],
+            "value": 13.0
+          },
+          "fp": {
+            "ci95": [
+              13.975000000000001,
+              32.0
+            ],
+            "value": 23.0
+          },
+          "fpr": {
+            "ci95": [
+              2.6138008685861352e-05,
+              5.985089645420845e-05
+            ],
+            "value": 4.301783182646232e-05
+          },
+          "pr_auc": {
+            "ci95": [
+              6.0362457075895025e-05,
+              0.06433467113723179
+            ],
+            "value": 0.009690887535134621
+          },
+          "precision": {
+            "ci95": [
+              0.0,
+              0.13043478260869565
+            ],
+            "value": 0.041666666666666664
+          },
+          "precision_top_k": {
+            "ci95": [
+              1.9025497395202566e-05,
+              0.1
+            ],
+            "value": 0.04002380591685242
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.21428571428571427
+            ],
+            "value": 0.07142857142857142
+          },
+          "recall_at_fpr_0_001": {
+            "ci95": [
+              0.0,
+              0.35714285714285715
+            ],
+            "value": 0.14285714285714285
+          },
+          "recall_at_fpr_0_01": {
+            "ci95": [
+              0.0,
+              0.35714285714285715
+            ],
+            "value": 0.14285714285714285
+          },
+          "roc_auc": {
+            "ci95": [
+              0.6222275575169786,
+              0.8883839680155741
+            ],
+            "value": 0.7655342467363893
+          },
+          "tn": {
+            "ci95": [
+              534630.0,
+              534648.025
+            ],
+            "value": 534639.0
+          },
+          "tp": {
+            "ci95": [
+              0.0,
+              3.0
+            ],
+            "value": 1.0
+          }
+        },
+        "n": 534676,
+        "positives": 14,
+        "threshold": 0.004273504273504274,
+        "top_k": 50,
+        "top_k_ties": "fractional tie-average",
+        "undefined_precision": "null when no alerts; never manufactured zero or one"
+      }
+    },
+    "time_to_detect": {
+      "ci95": null,
+      "reason": "No independent cash-out ledger",
+      "value": null
+    },
+    "typology": {
+      "reason": "Source labels do not provide per-typology annotations",
+      "status": "not_available"
+    },
+    "validation": {
+      "gnn": {
+        "bootstrap": {
+          "limitation": "row bootstrap does not model account/ring dependence",
+          "method": "stratified row bootstrap via exact score-bin multinomials",
+          "resamples": 1000,
+          "seed": 42
+        },
+        "cost_assumptions": {
+          "false_freeze_inr": 1000,
+          "measured_economic_benefit": false,
+          "missed_case_inr": 50000
+        },
+        "exact_binomial_ci95": {
+          "fpr": [
+            0.0005033926766816902,
+            0.0006076526415671698
+          ],
+          "precision": [
+            0.0005435322404547605,
+            0.01610424725566398
+          ],
+          "recall": [
+            0.0030807807854199734,
+            0.08847699279560359
+          ]
+        },
+        "exact_interval_note": "Additional i.i.d. Clopper-Pearson bounds expose uncertainty when empirical bootstrap degenerates at zero events; account dependence remains a limitation",
+        "exposure_days": 3.0,
+        "metrics": {
+          "alerts_per_day": {
+            "ci95": [
+              134.66666666666666,
+              164.0
+            ],
+            "value": 148.66666666666666
+          },
+          "assumed_false_freeze_cost_inr": {
+            "ci95": [
+              402000.0,
+              489000.0
+            ],
+            "value": 444000.0
+          },
+          "assumed_missed_case_cost_inr": {
+            "ci95": [
+              3700000.0,
+              3950000.0
+            ],
+            "value": 3850000.0
+          },
+          "brier": {
+            "ci95": [
+              9.84426618239598e-05,
+              9.850221996670758e-05
+            ],
+            "value": 9.84751993887502e-05
+          },
+          "ece": {
+            "ci95": [
+              5.467277129432734e-09,
+              3.7532241291591686e-07
+            ],
+            "value": 0.0
+          },
+          "fn": {
+            "ci95": [
+              74.0,
+              79.0
+            ],
+            "value": 77.0
+          },
+          "fp": {
+            "ci95": [
+              402.0,
+              489.0
+            ],
+            "value": 444.0
+          },
+          "fpr": {
+            "ci95": [
+              0.0005013150166294422,
+              0.0006098085650044707
+            ],
+            "value": 0.0005536912123966973
+          },
+          "pr_auc": {
+            "ci95": [
+              0.00022440542084043415,
+              0.0011790861395185805
+            ],
+            "value": 0.00039665841114626074
+          },
+          "precision": {
+            "ci95": [
+              0.0,
+              0.011211392149947094
+            ],
+            "value": 0.004484304932735426
+          },
+          "precision_top_k": {
+            "ci95": [
+              0.0,
+              0.015003787878787875
+            ],
+            "value": 0.0047169811320754715
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.06329113924050633
+            ],
+            "value": 0.02531645569620253
+          },
+          "recall_at_fpr_0_001": {
+            "ci95": [
+              0.0,
+              0.06329113924050633
+            ],
+            "value": 0.02531645569620253
+          },
+          "recall_at_fpr_0_01": {
+            "ci95": [
+              0.0,
+              0.07626582278480984
+            ],
+            "value": 0.0379746835443038
+          },
+          "roc_auc": {
+            "ci95": [
+              0.7135719219407153,
+              0.8062739508032194
+            ],
+            "value": 0.7615297520864803
+          },
+          "tn": {
+            "ci95": [
+              801402.0,
+              801489.0
+            ],
+            "value": 801447.0
+          },
+          "tp": {
+            "ci95": [
+              0.0,
+              5.0
+            ],
+            "value": 2.0
+          }
+        },
+        "n": 801970,
+        "positives": 79,
+        "threshold": 0.004273504273504274,
+        "top_k": 50,
+        "top_k_ties": "fractional tie-average",
+        "undefined_precision": "null when no alerts; never manufactured zero or one"
+      }
+    }
+  },
   "sim-entity": {
     "metadata": {
       "data_hash": "d5ae0b230d45b713e98e228c1fc05acc36159781e16d73e74a112e04d7bf12bb",

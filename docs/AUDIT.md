@@ -16,8 +16,9 @@ and default Gitleaks rules. This is a real coverage gap, not a clean-history cla
 The retired `render.yaml:34` at baseline history commit
 `cc68c1159c1e37a6d579634d8a76dba6cfad98b8` contains `- key: NEO4J_PASSWORD`,
 followed by a literal value. The value is intentionally not quoted. The expanded
-redacted history scan now detects it. Source removal is complete; provider
-revocation and historical exposure response remain OPEN. See
+redacted history scan now detects it. Source removal is complete. The repository
+owner has operator-attested rotation in the Render dashboard; independent
+provider API evidence and a full access-log review are unavailable here. See
 [security exceptions](SECURITY_EXCEPTIONS.md).
 
 The operator also identified the stale root-file inventory. `pytest.ini:1`
@@ -49,7 +50,7 @@ specified line. Fix phase is planned work, not a completed remediation.
 | A014 | P1 | Trainer imports generator/feature names from serving, not shared as-of feature computation. | `ml_service/training/train_and_test.py:26` | `_generate_training_data,` | 1 |
 | A015 | P1 | Offline PaySim trainer log-transforms money but serving scales raw amounts; canonical preprocess is not invoked here. | `ml_service/ml_models.py:182` | `X_scaled = self.scaler.transform(X)` | 1, 2 |
 | A016 | P1 | Offline tanh/ridge+bias artifacts served with bias truncation, ReLU, default random attention and neighbor aggregation. | `ml_service/ml_models.py:284` | `W2 = W2[:self.hidden_dim]` | 2 |
-| A017 | P1 | NumPy serving path DOES perform neighbor aggregation. No PyG/NeighborLoader/exported temporal GNN was found. Corrected suspicion: not all GNN code lacks messages. | `ml_service/ml_models.py:485` | `X_agg[i] = 0.5 * X[i] + 0.5 * agg` | 2 |
+| A017 | P1 | At the audited baseline, the NumPy serving path performed neighbor aggregation but no PyG/NeighborLoader temporal GNN existed. Phase 2 later added a separate full-network AMLworld research evaluator; the legacy implementation remains distinct. | `ml_service/ml_models.py:485` | `X_agg[i] = 0.5 * X[i] + 0.5 * agg` | 2 |
 | A018 | P1 | GNN serving uses batch-dependent money normalization; time decay also uses wall clock, not event as-of. | `ml_service/ml_models.py:541` | `col_max = X[:, col_idx].max()` | 1, 2 |
 | A019 | P1 | Synthetic target-conditional feature sampling creates trivial separability, not history-derived topology validation. | `ml_service/ml_models.py:89` | `pass_through = min(0.6 + abs(rng.normal(0.2, 0.1)), 1.0)` | 1, 3 |
 | A020 | P1 | README combines separate PaySim and synthetic cohorts, attributing synthetic FastPath scores to GNN+centrality. | `ml_service/training/metrics.json:94` | `"model_type": "GradientBoosting"` | 3, 8 |
@@ -121,26 +122,38 @@ the documented batch or prove funds were intercepted or returned.
 
 ## GNN Location
 
-The offline ridge trainer is at `training/train_and_test.py::train_gnn_weights`.
-A different NumPy neighbor-aggregation implementation exists in
-`ml_models.py::GraphNeuralScorer`, with synthetic initialization/training when
-artifacts are absent. Its `_message_pass` reads actual neighbors. Offline and
-serving forward passes/transforms disagree; the artifact bias is discarded and
-default attention is random. No PyG GAT/GINE/NeighborLoader implementation,
-time-isolated inductive benchmark, export, or GNN ablation was found. Neither
-absence of all message passing nor a validated temporal GNN is a justified claim.
+The legacy offline ridge trainer remains at
+`training/train_and_test.py::train_gnn_weights`; the legacy NumPy
+`ml_models.py::GraphNeuralScorer` is a separate implementation and is not the
+model evaluated below. Phase 2 added `ml_service/eval/amlworld_gnn.py`, which
+builds full temporal-window graphs, uses PyG `NeighborLoader` and the edge-aware
+GATv2 model, exports safe state/TorchScript artifacts, and evaluates all test
+accounts against aligned XGBoost flow baselines. Generated evidence is in the
+[HI-Small report](../reports/metrics-amlworld-HI-Small-gnn-temporal.json) and
+[LI-Small report](../reports/metrics-amlworld-LI-Small-gnn-temporal.json).
+Results are mixed: HI-Small favors the baseline on the selected test operating
+point; LI-Small has a higher GNN point estimate with substantial uncertainty.
+This is offline research evaluation, not a replacement for the online serving
+model; GNN serving latency, entity-disjoint generalization, typology slices and
+cash-out lead time remain unestablished.
 
 ## Baseline Verification Limits and Acceptance
 
 No legacy model loading/training, database mutation, demo seeding or freeze was
-invoked. Security observations require negative integration tests. Full-history
-gitleaks, dependency/image scans, license review, dataset evaluation and latency
-remain unverified. No dataset is included. Docker CLI/make/uv/gitleaks were not
-found on PATH and default Java is older than the project target.
+invoked during the historical audit. Later execution evidence is recorded in
+`CHANGELOG_AGENT.md`: hosted phase-5 security and verification workflows passed,
+and full-network HI/LI AMLworld temporal GNN reports were generated. The current
+GNN reports do not close entity-disjoint generalization, per-typology or
+cash-out evaluation, online GNN latency, deployment-scale capacity, or
+production readiness. Audit findings above retain their original code evidence;
+their current remediation state must be checked against the later phase evidence
+and source rather than inferred from this historical snapshot.
 
-Acceptance: every table row resolves to an actual file:line quotation; docs-only
-diff; architecture includes competing event paths and unmeasured latency remains
-blank. Execution evidence belongs in CHANGELOG_AGENT.md, not a performance claim.
+Original baseline-audit acceptance: every table row resolves to an actual
+file:line quotation and the initial audit diff was docs-only. The architecture
+diagram records competing event paths; current measured latency is rendered from
+reports, while unsupported stages remain unmeasured. Later execution evidence
+belongs in CHANGELOG_AGENT.md, not an ungenerated performance claim.
 
 ## Investigator Workflow Follow-up
 

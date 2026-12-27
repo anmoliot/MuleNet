@@ -313,7 +313,13 @@ Decision: Key only the Maven dependency repository by run ID and Maven inputs, r
 Consequence: No project outputs, model, image, test results, Maven settings or broader cache keys are shared. A failed integration still fails verification and cannot skip clean acceptance.
 
 ## ADR-052: Use Nimbus for Compact HS256 Tokens
-Status: Full local Java/Testcontainers suite passed; hosted dependency/image scans pending.
+Status: Full local Java/Testcontainers suite and hosted unfiltered dependency/image/advisory scans passed on the phase-5 source.
 Context: The refreshed SBOM scan reported CVE-2026-142242 in JJWT 0.11.5, with the advisory affecting releases through 0.13.0 and no fixed JJWT version present in the reviewed release source.
 Decision: Remove JJWT and use the existing Spring Security Nimbus JOSE stack for signed compact HS256 tokens only. Retain exact issuer, audience, subject, tenant, clock and maximum-lifetime checks; expired ingestion replay verifies the original MAC and claims while normal ingestion rejects expired tokens.
-Consequence: No JWE/compression parsing path is used. The runtime dependency finding is resolved only when a fresh unfiltered image scan and the NVD-backed dependency gate pass.
+Consequence: No JWE/compression parsing path is used. Hosted phase-5 Security and Verification workflows passed; later source/image changes require matching fresh scans.
+
+## ADR-053: Evaluate the Full-Network AMLworld GNN Without Promoting It by Default
+Status: HI-Small and LI-Small temporal GNN reports are generated and repeatable; online deployment and entity-generalization gates remain open.
+Context: The legacy pseudo-GNN and component-only cohorts could not establish whether edge-aware message passing helps on complete AMLworld networks.
+Decision: Evaluate a PyG edge-aware GATv2 on full temporal-window graphs, align test accounts and label horizons with the XGBoost flow baseline, select calibration/threshold on validation only, and report bootstrap uncertainty and limitations from generated artifacts.
+Consequence: Keep the online serving model unchanged; the HI-Small comparison favors the flow baseline at the selected test operating point, while the LI-Small point estimate is uncertain and does not establish production superiority.

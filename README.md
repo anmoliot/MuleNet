@@ -121,6 +121,8 @@ All datasets below are simulated. Values include 95% confidence intervals.
 | PaySim (pre-transfer) | temporal | XGBoost | 130116 | 0.5000 | 0.9978 [0.9974, 0.9981] | 0.8952 [0.8837, 0.9061] | 0.7392 [0.6004, 0.7596] | 1.0000 [1.0000, 1.0000] | 221.3154 [214.8685, 228.0846] | 0.0013 [0.0011, 0.0015] |
 | AMLworld HI-Small (USD) | fixed temporal | XGBoost flow baseline | 394364 | 0.4286 | 0.7264 [0.5961, 0.8567] | 0.1764 [0.0375, 0.4011] | 0.2778 [0.1111, 0.5000] | 0.1054 [0.0435, 0.1832] | 4.0000 [1.5000, 6.5000] | 0.0001 [0.0001, 0.0001] |
 | AMLworld LI-Small (USD) | fixed temporal | XGBoost flow baseline | 534676 | 0.0222 | 0.8126 [0.6457, 0.9237] | 0.0004 [0.0001, 0.0019] | 0.0000 [0.0000, 0.0000] | 0.0013 [0.0000, 0.0041] | 0.0000 [0.0000, 0.0000] | 0.0001 [0.0001, 0.0001] |
+| AMLworld HI-Small (USD) | fixed temporal | Edge-aware GATv2 GNN | 394364 | 0.0526 | 0.5870 [0.5044, 0.6696] | 0.0066 [0.0000, 0.0339] | 0.1667 [0.0000, 0.3333] | 0.0400 [0.0000, 0.1000] | 61.0000 [50.5000, 71.5000] | 0.0002 [0.0002, 0.0002] |
+| AMLworld LI-Small (USD) | fixed temporal | Edge-aware GATv2 GNN | 534676 | 0.0043 | 0.7655 [0.6222, 0.8884] | 0.0097 [0.0001, 0.0643] | 0.1429 [0.0000, 0.3571] | 0.0400 [0.0000, 0.1000] | 12.0000 [7.0000, 16.5000] | 0.0001 [0.0001, 0.0001] |
 
 Simulator operating point: VAL only; maximize recall at empirical FPR <= 0.001.
 The displayed threshold is rounded; serving uses the full-precision artifact value.
@@ -129,20 +131,25 @@ The displayed threshold is rounded; serving uses the full-precision artifact val
 PaySim is simulated transaction classification, not topology validation. Its
 post-transfer diagnostic is not deployable pre-transfer evidence. The account
 simulator forecasts a different outcome and cannot be directly ranked against
-PaySim. AMLworld rows are a first-order XGBoost flow baseline over every USD edge
-and account in each source file, evaluated only on the fixed temporal split. The
-entity-disjoint split remains not estimable; the small-component diagnostic
-reports are separate and are not substitutes for this evaluation. AMLworld is
+PaySim. AMLworld rows include a first-order XGBoost flow baseline and a
+two-layer edge-aware GATv2 evaluation on every account in the fixed temporal
+split. Each graph contains every USD edge in its as-of window; NeighborLoader
+limits message-passing neighborhoods, and sampled training seeds are disclosed
+in the generated reports. HI-Small does not show a low-FPR GNN test improvement
+over the flow baseline. LI-Small's GNN point estimate is higher, but the sparse
+test positives leave broad uncertainty. The generated comparison retains the
+flow fallback unless both validation and untouched test improve. AMLworld is
 simulated data with sparse daily snapshots, no independent cash-out ledger, and
-no per-typology labels. These results do not measure time-to-detect, GNN value,
-multi-hop topology performance, or production effectiveness.
+no per-typology labels. These runs do not measure time-to-detect, serving-path
+GNN latency, or production effectiveness. The entity-disjoint split remains
+not estimable; small-component diagnostics are not substitutes for this result.
 
 Intervals use a row bootstrap, ignoring account/ring dependence; additional
 exact binomial bounds expose degenerate operating-point uncertainty. The GNN
-did not earn the default path on the recorded validation runs. XGBoost with
-graph features remains the default for the simulator benchmark. The AMLworld
-flow baseline is evaluation-only and is not the serving model. No real financial
-benefit has been measured.
+did not earn the default path on the recorded simulator validation runs.
+XGBoost with graph features remains the default for the simulator benchmark.
+The AMLworld flow and GNN evaluations are research-only and neither changes the
+serving model. No real financial benefit has been measured.
 
 ## Latency
 

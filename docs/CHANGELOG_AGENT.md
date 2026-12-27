@@ -2873,10 +2873,47 @@ PASS: focused AMLworld graph, artifact, leakage, inference and reproduction test
 PASS: strict mulenet_core check; no issues found.
 .tools/agent-lint/bin/ruff.exe check ml_service/eval/amlworld_full.py ml_service/eval/amlworld_gnn.py ml_service/tests/test_amlworld_gnn.py ml_service/tests/test_reproduction_commands.py scripts/reproduce.py scripts/aggregate_reports.py scripts/render_readme_metrics.py
 PASS: all checks passed.
+.tools/agent-lint/bin/ruff.exe format --check ml_service/eval/amlworld_full.py ml_service/eval/amlworld_gnn.py ml_service/tests/test_amlworld_gnn.py ml_service/tests/test_reproduction_commands.py scripts/reproduce.py scripts/aggregate_reports.py scripts/render_readme_metrics.py
+PASS: 7 files already formatted.
+.tools/runtime/Scripts/python.exe -m mypy
+PASS: no issues found in 13 source files.
 .tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
 PASS: README tables still match generated reports; no GNN metric has been added before benchmark evaluation.
 ```
 
-The full HI-Small and LI-Small temporal model training/evaluation is in
-progress. Until its generated reports and clean-source acceptance complete, no
-AMLworld GNN score, ablation win, or latency claim is made.
+The full HI-Small and LI-Small temporal model training/evaluation has completed.
+Generated report values are reproduced below; they are not manually edited.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/reproduce.py train --dataset amlworld --run-id phase2-fullnet-gnn-20261226 --epochs 30
+PASS: exit 0; trained HI-Small and LI-Small full-network GNN and aligned XGBoost flow bundles with safe manifests.
+.tools/runtime/Scripts/python.exe scripts/reproduce.py eval --dataset amlworld --run-id phase2-fullnet-gnn-20261226 --epochs 30
+PASS: exit 0; generated full-network temporal GNN and flow comparison reports for both source variants.
+.tools/runtime/Scripts/python.exe scripts/reproduce.py eval --dataset amlworld --run-id phase2-fullnet-gnn-20261226 --epochs 30
+PASS: exit 0; repeated evaluation accepted the same generated report bytes and verified artifact/report hashes.
+.tools/runtime/Scripts/python.exe scripts/aggregate_reports.py
+PASS: assembled measured report sections; production_approved=false; entity-split non-estimability retained.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py
+PASS: rendered README tables and reports/readme-metrics.json from generated reports.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match generated JSON reports.
+.tools/runtime/Scripts/python.exe scripts/record_tests.py --phase phase2-gnn --out reports/runs/phase2-fullnet-gnn-20261226/tests.json ml_service/tests
+PASS: 128 passed, 0 failed, 0 skipped; source unchanged during the run.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: no findings; retired-root-path and README claim/link checks.
+.tools/runtime/Scripts/python.exe scripts/check_unsafe_paths.py
+PASS: 99 Python files checked; no unsafe deserialization paths found.
+```
+
+Evidence: [HI-Small GNN evaluation](../reports/metrics-amlworld-HI-Small-gnn-temporal.json),
+[LI-Small GNN evaluation](../reports/metrics-amlworld-LI-Small-gnn-temporal.json),
+and generated [HI-Small](../reports/ablation-amlworld-HI-Small-temporal.json) /
+[LI-Small](../reports/ablation-amlworld-LI-Small-temporal.json) ablations.
+HI-Small does not improve the selected low-FPR test recall over the aligned flow
+baseline. LI-Small has a higher GNN point estimate at that operating point but
+wide uncertainty and sparse positives. The reports select an evaluation-side
+GNN path for LI-Small only; the online serving model is unchanged. No online
+GNN latency, entity-disjoint generalization, typology result, cash-out lead time,
+or production effectiveness is claimed. The same-seed repeated evaluation was
+bit-identical on this Windows runtime; cross-platform model retraining remains a
+separate known reproducibility limitation.

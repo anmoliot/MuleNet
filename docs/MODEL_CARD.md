@@ -32,9 +32,17 @@ Full-network USD temporal AMLworld flow baselines are measured in the
 [LI-Small report](../reports/metrics-amlworld-LI-Small-temporal.json). They use
 first-order account flow features, not the multi-hop/GNN pipeline; their fixed
 entity-disjoint split is not estimable and establishes no entity generalization.
-Neither full-network GNN value nor topology ablations are established. The recorded simulator operating point
-misses positive cases in held-out evaluation. The GNN has not earned the default
-path in these runs. Cohort feasibility diagnostics are not model performance.
+The full-network edge-aware GATv2 evaluation and aligned comparisons are in the
+[HI-Small GNN report](../reports/metrics-amlworld-HI-Small-gnn-temporal.json)
+and [LI-Small GNN report](../reports/metrics-amlworld-LI-Small-gnn-temporal.json).
+The HI-Small test comparison favors the flow baseline at the selected low-FPR
+operating point. LI-Small has a higher GNN point estimate there, but sparse
+positives and broad uncertainty make that result fragile. The report's
+evaluation-side gate selects the GNN only for LI-Small; it does not change the
+serving model. Both sources are simulated, and neither supports entity
+generalization, per-typology performance, cash-out lead time, or production
+effectiveness. The recorded simulator operating point misses positive cases in
+held-out evaluation. Cohort feasibility diagnostics are not model performance.
 
 ## Failure Modes and Harm
 
@@ -62,5 +70,7 @@ behavior, not bank performance. Monitoring never changes scores, thresholds,
 labels, holds or registry promotion automatically. Old bundles without baseline
 evidence are incompatible with the new serving contract and must be retrained.
 
-Security scans retain unresolved findings. Production approval, external
-validation, publisher attestation and operating-organization sign-off are absent.
+The latest phase-5 hosted security workflow passed its configured checks, but
+production approval, external validation, publisher attestation and
+operating-organization sign-off are absent. Online GNN serving latency and
+deployment-scale capacity have not been measured.

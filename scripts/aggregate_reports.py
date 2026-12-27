@@ -16,6 +16,7 @@ def main():
             for name, filename in (
                 (f"amlworld-{variant}-small-component-diagnostic", f"metrics-amlworld-{variant}.json"),
                 (f"amlworld-{variant}-temporal", f"metrics-amlworld-{variant}-temporal.json"),
+                (f"amlworld-{variant}-gnn-temporal", f"metrics-amlworld-{variant}-gnn-temporal.json"),
             )
         }
     )
@@ -25,7 +26,7 @@ def main():
             {
                 "experiments": experiments,
                 "production_approved": False,
-                "scope": "Simulated datasets; full-network AMLworld temporal flow results; entity split non-estimable",
+                "scope": "Simulated datasets; full-network AMLworld temporal flow and GNN evaluations; entity split non-estimable",
             },
             sort_keys=True,
             indent=2,
