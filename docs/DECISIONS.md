@@ -319,7 +319,7 @@ Decision: Remove JJWT and use the existing Spring Security Nimbus JOSE stack for
 Consequence: No JWE/compression parsing path is used. Hosted phase-5 Security and Verification workflows passed; later source/image changes require matching fresh scans.
 
 ## ADR-053: Evaluate the Full-Network AMLworld GNN Without Promoting It by Default
-Status: HI-Small and LI-Small temporal GNN reports are generated and repeatable; online deployment and entity-generalization gates remain open.
+Status: HI-Small and LI-Small temporal GNN reports are generated and repeatable; hosted Phase 2 Verification and Security pass; online deployment and entity-generalization gates remain open.
 Context: The legacy pseudo-GNN and component-only cohorts could not establish whether edge-aware message passing helps on complete AMLworld networks.
 Decision: Evaluate a PyG edge-aware GATv2 on full temporal-window graphs, align test accounts and label horizons with the XGBoost flow baseline, select calibration/threshold on validation only, and report bootstrap uncertainty and limitations from generated artifacts.
 Consequence: Keep the online serving model unchanged; the HI-Small comparison favors the flow baseline at the selected test operating point, while the LI-Small point estimate is uncertain and does not establish production superiority.

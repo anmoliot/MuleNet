@@ -70,7 +70,7 @@ behavior, not bank performance. Monitoring never changes scores, thresholds,
 labels, holds or registry promotion automatically. Old bundles without baseline
 evidence are incompatible with the new serving contract and must be retrained.
 
-The latest phase-5 hosted security workflow passed its configured checks, but
+The current Phase 2 hosted Security workflow passed its configured checks, but
 production approval, external validation, publisher attestation and
 operating-organization sign-off are absent. Online GNN serving latency and
 deployment-scale capacity have not been measured.

@@ -2951,4 +2951,23 @@ Follow-up Verification run 52118158553 passed both candidate jobs and Windows
 Python; its Linux Python job used the pre-refresh Linux golden and failed at the
 same fail-closed recipe check. Security run 52118158400 is still checking the
 authenticated NVD advisory database. The next ordinary Verification run must
-confirm both refreshed references before this phase is green.
+confirm both refreshed references before this phase is green. Final outcome:
+see the current-source acceptance below.
+
+### Phase 2 Current-Source Hosted Acceptance
+
+Commit `964109b81881e9cd13781b682632949c9d448007` is pushed to
+`phase-2-full-network-gnn`. Both current-source workflows completed successfully.
+
+```text
+GitHub Actions Verification run 52118700481
+PASS: Python on Ubuntu and Windows, synthetic eval smoke against both reviewed platform references, isolated demo, public site, investigator console, Java/Testcontainers and actual-network latency benchmark, and literal clean-checkout Make acceptance all passed. smoke-reference-candidates was skipped by condition.
+GitHub Actions Security run 52118700483
+PASS: backend and ML runtime-image scans, source/dependency/history checks, and authenticated NVD-backed Java advisory scan all passed without severity exclusions.
+```
+
+This closes the Phase 2 full-network temporal AMLworld GNN implementation,
+report generation, current-source Python/security checks, and clean-checkout
+workflow acceptance. It does not establish entity-disjoint generalization,
+per-typology or cash-out performance, online GNN serving latency, deployment
+capacity, or production fraud effectiveness.
