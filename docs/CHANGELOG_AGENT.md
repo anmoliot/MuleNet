@@ -2917,3 +2917,35 @@ GNN latency, entity-disjoint generalization, typology result, cash-out lead time
 or production effectiveness is claimed. The same-seed repeated evaluation was
 bit-identical on this Windows runtime; cross-platform model retraining remains a
 separate known reproducibility limitation.
+
+### Phase 2 Hosted Smoke Reference Refresh
+
+The first hosted run on `e434f5843eaf210c4fb6b569a6ca4cfba9405d58` passed
+Security and the Python suite on both platforms (128 passed, no skips, the
+configured coverage gate passed), but `eval_smoke.py` correctly failed closed:
+the source recipe no longer matched the old platform goldens after the AMLworld
+evaluation modules changed. No golden tolerance was widened.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-windows-1.json
+PASS: recorded a non-accepting current-source Windows candidate.
+.tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-windows-2.json
+PASS: recorded an independent non-accepting Windows candidate.
+.tools/runtime/Scripts/python.exe scripts/record_smoke_golden.py reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-windows-1.json reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-windows-2.json --replace-reviewed-reference
+PASS: both current-source Windows candidate measurements were identical; generated reports/golden/eval-smoke-windows-x86_64.json; candidate generation itself grants no acceptance credit.
+.tools/runtime/Scripts/python.exe scripts/eval_smoke.py --allow-synthetic --out reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-windows-verified.json
+PASS: compared against the regenerated Windows reference; differences=[]; passed=true.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env .tools/linux-runtime/bin/python scripts/eval_smoke.py --allow-synthetic --record-only --out reports/runs/phase2-fullnet-gnn-20261226/eval-smoke-linux-1.json
+FAIL: local Linux runtime is missing numpy.f2py during scipy/sklearn import; no Linux candidate was recorded.
+```
+
+Hosted Security run 52116414040 passed unfiltered runtime-image, source,
+dependency/history and NVD-backed advisory jobs on the Phase 2 source. Hosted
+Verification run 52116413976 passed Java integration, isolated demo, public-site
+and investigator-console jobs. Its two Python jobs failed only at the stale
+smoke-reference recipe check after their test and coverage steps passed; the
+clean-checkout Make acceptance is still running. The smoke-reference-candidate
+job was skipped because the commit did not request candidate generation. A
+follow-up push requests that job for the Linux pair. Current-source CI is not
+declared green until the Linux golden is reviewed and ordinary Verification
+passes.
