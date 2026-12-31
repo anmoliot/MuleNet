@@ -3040,3 +3040,33 @@ PASS: verification workflow YAML parsed
 .tools/runtime/Scripts/python.exe scripts/bench_gnn_model.py --models artifacts/repro-phase6-drift-sim-temporal --data data/generated/training-demo.json --allow-synthetic --requests 100 --out reports/runs/phase3-gnn-serving-latency-20261227/latency-gnn-smoke.json
 PASS: measured; steady 100 successful / 0 rejected; burst 100 successful / 0 rejected. Full generated measurements and hashes are in reports/runs/phase3-gnn-serving-latency-20261227/latency-gnn-smoke.json.
 ```
+
+### Phase 5: Frontend Advisory Refresh
+
+GitHub Desktop's bundled Git resolved the Windows manifest fixture and push
+blockers above. No WSL credential changes were needed. The [worker branch
+security check](https://github.com/anmoliot/MuleNet/actions/runs/52919010282)
+failed at npm audit. Only transitive development packages changed: minimatch,
+@isaacs/nonrecursive-glob-match and their brace-expansion dependency.
+
+```text
+git -c credential.helper=manager push -u origin phase-3-gnn-serving-latency
+PASS: published 5ef1970. Verification 52919010202 and Security 52919010282 started.
+.tools/runtime/Scripts/python.exe -m pytest -q --disable-warnings ml_service/tests/test_serving.py ml_service/tests/test_pipeline_benchmark.py ml_service/tests/test_gnn_deadline.py ml_service/tests/test_bench_gnn_model.py
+PASS: 12 tests including real worker termination and explicit fallback (Windows Git on PATH).
+npm.cmd --prefix frontend audit --json
+FAIL: two moderate findings in transitive glob dependencies.
+npm.cmd --prefix frontend audit fix --package-lock-only --ignore-scripts --no-fund
+PASS: compatible lockfile updates, no force or severity filters.
+npm.cmd --prefix frontend ci --ignore-scripts --no-fund
+PASS: clean install; no advisories.
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run build:site
+PASS: ESLint and both production builds, including generated site evidence.
+.tools/runtime/Scripts/python.exe scripts/audit_frontend.py
+PASS: exit_code=0, total=0; reports/npm-audit.json.
+```
+
+These are local checks. Hosted security acceptance requires a fresh workflow
+on the patched commit.
