@@ -329,3 +329,9 @@ Status: Local worker tests and a synthetic, bundle-verified latency report pass;
 Context: Immediate lock rejection made burst worker measurements mostly overload failures, while queueing without a deadline could leave callers waiting beyond the service budget.
 Decision: Serialize inference through one isolated worker and apply each request's deadline to lock acquisition, worker readiness, queueing and inference; report rejected attempts separately from successful latency.
 Consequence: The measurement covers local 3-hop worker inference and IPC only; it does not establish GNN HTTP/Kafka-to-SSE latency, open-loop capacity, production SLOs or model effectiveness.
+
+## ADR-055: Measure Neural Delivery Without Promoting the Model
+Status: Isolated synthetic experiment; production selection unchanged.
+Context: The default simulator model is graph-tabular. The first isolated neural HTTP warmup hit the hard inference deadline and correctly returned a degraded fallback.
+Decision: Warm the worker before signaling readiness. Mount a test-only factory that selects the verified GNN in memory and require matching, non-degraded model components on HTTP and both committed SSE decisions.
+Consequence: The timed requests retain the ordinary deadline. Startup, real-world traffic, public deployment, comparative effectiveness and capacity are outside this closed-loop experiment.

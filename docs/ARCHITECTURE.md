@@ -111,11 +111,12 @@ signals, not a deployed collector or automatic retraining/promotion pipeline.
 | Boundary | Steady p50 / p95 / p99 (ms) | Burst p50 / p95 / p99 (ms) | Target budget |
 |---|---|---|---|
 | Graph-tabular model-only | 0.8599 / 1.2082 / 1.3811 | 6.0206 / 10.1323 / 17.3515 | Not set |
-| ML HTTP | 24.1856 [23.5904, 25.4889] / 148.8531 [79.5607, 262.7864] / 451.1373 [148.3648, 923.4576] | 211.3241 [189.5522, 246.0480] / 1731.5161 [1686.6238, 1759.2752] / 1764.4703 [1731.2349, 1774.7644] | Not set |
-| Kafka producer-to-SSE | 317.1403 [255.5471, 504.4320] / 1093.6864 [767.5475, 1259.4128] / 1390.3079 [1093.6661, 3112.2117] | 1803.0315 [1798.0925, 2056.2276] / 3122.4876 [2858.3437, 3371.9340] / 3378.6943 [3124.6824, 3380.3191] | Not set |
+| Graph-tabular ML HTTP | 24.1856 [23.5904, 25.4889] / 148.8531 [79.5607, 262.7864] / 451.1373 [148.3648, 923.4576] | 211.3241 [189.5522, 246.0480] / 1731.5161 [1686.6238, 1759.2752] / 1764.4703 [1731.2349, 1774.7644] | Not set |
+| Graph-tabular Kafka producer-to-SSE | 317.1403 [255.5471, 504.4320] / 1093.6864 [767.5475, 1259.4128] / 1390.3079 [1093.6661, 3112.2117] | 1803.0315 [1798.0925, 2056.2276] / 3122.4876 [2858.3437, 3371.9340] / 3378.6943 [3124.6824, 3380.3191] | Not set |
+| GNN probe ML HTTP | 49.2351 [47.0259, 50.7798] / 60.9143 [59.1347, 63.7611] / 65.0856 [60.9234, 67.2485] | 462.1099 [449.1558, 478.9783] / 855.8302 [544.3347, 881.2827] / 923.0505 [856.4557, 926.0234] | Not set |
+| GNN probe Kafka producer-to-SSE | 252.6676 [252.2335, 252.9242] / 256.7769 [254.8310, 273.3466] / 504.6816 [256.9020, 514.6331] | 1276.4124 [1274.3241, 1278.1014] / 1536.2107 [1531.2888, 1789.7666] / 1793.6535 [1537.7966, 1796.0234] | Not set |
 | Kafka queue alone | Not measured | Not measured | Not set |
 | Feature fetch alone | Not measured | Not measured | Not set |
-| GNN path | Not measured | Not measured | Not set |
 | Policy/persistence alone | Not measured | Not measured | Not set |
 | SSE delivery alone | Not measured | Not measured | Not set |
 | GNN worker request (3-hop ego inference only) | 1.3450 / 1.6514 / 1.8903 | 10.2211 / 12.8337 / 13.5027 | Not set |
@@ -220,11 +221,13 @@ would not share Python state or the in-memory AUDIT_RUNS map.
 
 ## Latency Budget and Measurement Status
 
-The preceding generated table is the current measured evidence for the active
-graph-tabular service and actual network path. This table records the historical
+The preceding generated table separates the selected graph-tabular service from
+the isolated [GNN network probe](../reports/latency-pipeline-gnn.json). The
+probe uses the same service implementation with a verified simulator bundle,
+not the AMLworld research models. This table records the historical
 audit's missing stage-by-stage measurements; its dashes are deliberately not
-zero and are not current replacements for the generated table above. Online GNN
-inference and deployment-scale capacity remain unmeasured. Budgets/SLOs have not
+zero and are not current replacements for the generated table above.
+Deployment-scale capacity remains unmeasured. Budgets/SLOs have not
 been set; legacy batch duration divided by rows is not a request-latency
 measurement.
 

@@ -27,6 +27,18 @@ import static org.junit.jupiter.api.Assertions.*;
 @Testcontainers
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class PlatformLatencyTest extends PlatformTestStack {
+    private static final String MODEL = BENCH_MODEL;
+
+    private static boolean healthy(JsonNode result) {
+        JsonNode component = result.path("score_components").path(MODEL);
+        return result.path("degraded").isBoolean() && !result.path("degraded").asBoolean()
+            && result.path("model").asText().equals(MODEL)
+            && component.isNumber() && component.asDouble() >= 0 && component.asDouble() <= 1
+            && result.path("probability").isNumber() && component.asDouble() == result.path("probability").asDouble()
+            && !result.path("model_version").asText("").isBlank()
+            && result.path("feature_schema_hash").asText().matches("[0-9a-f]{64}");
+    }
+
     @LocalServerPort int port;
     @Autowired ObjectMapper json;
     @Autowired ServiceTokens tokens;
@@ -96,8 +108,8 @@ class PlatformLatencyTest extends PlatformTestStack {
         void received(JsonNode decision) {
             Pending sample = pending.get(decision.path("transaction_id").asText());
             if (sample == null) return;
-            if (decision.path("degraded").asBoolean() || !decision.path("model").asText().equals("tabular_graph")) {
-                sample.milliseconds.completeExceptionally(new IllegalStateException("Healthy graph-tabular path required"));
+            if (!healthy(decision)) {
+                sample.milliseconds.completeExceptionally(new IllegalStateException("Healthy " + MODEL + " path required"));
                 return;
             }
             if (!decision.path("model_version").asText().equals(modelVersion) || !decision.path("feature_schema_hash").asText().equals(schemaHash)) {
@@ -173,8 +185,9 @@ class PlatformLatencyTest extends PlatformTestStack {
         Callable<Double> sample = () -> {
             long started = System.nanoTime();
             var result = postMl("/v1/score", body, tenant);
-            assertFalse(result.path("degraded").asBoolean());
-            assertEquals("tabular_graph", result.path("model").asText());
+            assertTrue(healthy(result), () -> "Healthy " + MODEL + " path required; got "
+                + result.path("model").asText() + ", degraded=" + result.path("degraded").asText()
+                + ", reason=" + result.path("degradation_reason").asText());
             if (modelVersion == null) {
                 modelVersion = result.path("model_version").asText();
                 schemaHash = result.path("feature_schema_hash").asText();
@@ -200,8 +213,9 @@ class PlatformLatencyTest extends PlatformTestStack {
     @Test void measureRealHttpAndKafkaToSseUnderSteadyAndBurstLoad() throws Exception {
         Map<String, Object> report = new LinkedHashMap<>();
         report.put("data_provenance", "synthetic");
-        report.put("model", "tabular_graph");
-        report.put("scope", "Local single-broker hot-account workload; not a production SLO or GNN-path measurement");
+        report.put("model", MODEL);
+        report.put("selection", MODEL.equals("gnn") ? "isolated_test_override" : "bundle_default");
+        report.put("scope", "Local single-broker hot-account workload; not a production SLO or promotion");
         report.put("http_boundary", "Client call including JWT mint, HTTP, cache, features, model and response parsing; snapshot preparation excluded");
         report.put("kafka_boundary", "Immediately before producer.send to real HTTP SSE receipt of both committed account decisions; producer ack, Kafka, feature fetch, scoring, policy, persistence and SSE included; ingestion REST/outbox and network outside host excluded");
         report.put("http", Map.of("steady", httpLoad(100, 1), "burst", httpLoad(100, 8)));
@@ -212,7 +226,7 @@ class PlatformLatencyTest extends PlatformTestStack {
         report.put("environment", Map.of("java", System.getProperty("java.runtime.version"),
             "os", System.getProperty("os.name"), "os_version", System.getProperty("os.version"),
             "processors", Runtime.getRuntime().availableProcessors()));
-        Path output = Path.of("../.tools/pipeline-latency-raw.json");
+        Path output = Path.of(MODEL.equals("gnn") ? "../.tools/pipeline-gnn-latency-raw.json" : "../.tools/pipeline-latency-raw.json");
         Files.createDirectories(output.getParent());
         Files.writeString(output, json.writerWithDefaultPrettyPrinter().writeValueAsString(report));
     }

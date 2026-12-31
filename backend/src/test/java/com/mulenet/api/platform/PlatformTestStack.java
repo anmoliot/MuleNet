@@ -38,6 +38,19 @@ abstract class PlatformTestStack {
         .withEnv("MULENET_SERVICE_SECRET", SERVICE_SECRET).withEnv("MULENET_REDIS_URL", "redis://redis:6379/0")
         .waitingFor(org.testcontainers.containers.wait.strategy.Wait.forHttp("/health").forPort(8000)).withStartupTimeout(Duration.ofMinutes(2));
 
+    // Configure before Testcontainers inspects and starts the inherited static fields.
+    static final String BENCH_MODEL = System.getenv().getOrDefault("MULENET_BENCH_MODEL", "tabular_graph");
+    static {
+        if (BENCH_MODEL.equals("gnn")) {
+            ml.withFileSystemBind(Path.of("../bench/gnn_service.py").toAbsolutePath().normalize().toString(),
+                "/app/gnn_service.py", BindMode.READ_ONLY)
+                .withCommand("/app/.venv/bin/python", "-m", "uvicorn", "gnn_service:create_benchmark_app",
+                    "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--limit-concurrency", "16");
+        } else if (!BENCH_MODEL.equals("tabular_graph")) {
+            throw new IllegalArgumentException("Unsupported benchmark path");
+        }
+    }
+
     @DynamicPropertySource static void properties(DynamicPropertyRegistry registry) {
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
         registry.add("spring.datasource.username", () -> "mulenet_runtime");

@@ -61,7 +61,7 @@ def create_app(*, bundle=None, cache=None, secret=None, gnn=None):
         raise RuntimeError("Unsupported validation-selected model")
     runner = gnn
     if selected in {"gnn", "fusion"} and runner is None:
-        runner = GnnDeadline(bundle.directory / "gnn.ts")
+        runner = GnnDeadline(bundle.directory / "gnn.ts", feature_count=len(bundle.names))
     registry = CollectorRegistry()
     latency = Histogram("mulenet_ml_stage_seconds", "Observed synchronous stage time", ["stage"], registry=registry)
     degraded = Counter("mulenet_ml_degraded_total", "Explicit graph-tabular fallbacks", registry=registry)

@@ -51,6 +51,7 @@ def wsl_environment(environment):
     names = (
         "MULENET_TEST_MODEL_DIR",
         "MULENET_ML_TEST_IMAGE",
+        "MULENET_BENCH_MODEL",
         "MULENET_BROWSER_NODE",
         "MULENET_BROWSER_FRONTEND_DIR",
         "PLAYWRIGHT_BROWSERS_PATH",
@@ -95,6 +96,7 @@ def main():
     paths = sorted(
         [p for p in (ROOT / "backend/src").rglob("*") if p.is_file()]
         + [ROOT / "backend/pom.xml", ROOT / "backend/.mvn/maven.config", ROOT / "contracts/ml-openapi.json"]
+        + ([ROOT / "bench/gnn_service.py"] if os.environ.get("MULENET_BENCH_MODEL") == "gnn" else [])
         + [
             ROOT / name
             for name in ("KeycloakRealm.json", "docker-compose.yml", "docker-compose.oidc.yml", ".env.example")
@@ -185,7 +187,7 @@ def main():
     ):
         report["exit_code"] = 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
     related_receipts(report, args.out)
     print("\n".join(line for line in result.stdout.splitlines() if "BUILD " in line or "Tests run:" in line)[-2000:])
     print(

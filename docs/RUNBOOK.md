@@ -486,8 +486,27 @@ closed-loop; generator-queue time, ingress REST/outbox and external networks are
 not included in Kafka-to-SSE timing. Both committed account decisions must arrive
 over HTTP SSE, without degraded scoring. ML HTTP includes cache/feature/model
 execution and client parsing; snapshot preparation is outside that boundary.
-Token creation is included in the HTTP measurement. The default graph-tabular
-path is measured, not the unselected GNN. This is not a bank deployment SLO.
+Token creation is included in the HTTP measurement. This is not a bank deployment SLO.
+
+For a separate neural-path probe, use the same trained simulator bundle and
+image as the default benchmark. From the repository root, after provisioning
+with the same RUN_ID:
+
+```sh
+MULENET_TEST_MODEL_DIR="$PWD/artifacts/${RUN_ID}-sim-temporal" \
+MULENET_ML_TEST_IMAGE="mulenet/ml:test-${RUN_ID}" \
+uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic \
+  --model gnn --out "reports/runs/${RUN_ID}/latency-pipeline-gnn.json"
+```
+
+Only the test container mounts the benchmark factory. It verifies the simulator
+bundle and selects GNN in memory without writing weights, thresholds, training
+metadata or registry state. Startup includes worker initialization and a
+finite-output self-test, outside the measured request interval. Fallback,
+model changes or a component that differs from the returned probability fail
+the run. Run the two paths sequentially because Maven uses one build directory.
+Preserve the raw ledger in `.tools/pipeline-gnn-latency-raw.json` and the
+Surefire receipt in `reports/pipeline-gnn-bench-tests.json` with the report.
 
 The benchmark refreshes short-lived SSE credentials and resumes by cursor. It
 rejects missing, failed or degraded runs; it does not reuse earlier measurements.

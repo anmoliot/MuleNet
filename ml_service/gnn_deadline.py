@@ -7,11 +7,21 @@ import time
 from pathlib import Path
 
 
-def _worker(model_path, incoming, outgoing, ready):
+def _worker(model_path, incoming, outgoing, ready, feature_count):
     import torch
 
     torch.set_num_threads(1)
     model = torch.jit.load(model_path, map_location="cpu").eval()
+    if feature_count is not None:
+        # TorchScript specializes on early forwards. Do this before admitting requests.
+        with torch.no_grad():
+            x = torch.zeros(2, feature_count)
+            edges = torch.tensor([[0], [1]], dtype=torch.long)
+            attributes = torch.zeros(1, 3)
+            for _ in range(3):
+                logits = model(x, edges, attributes)
+                if logits.numel() != len(x) or not torch.isfinite(logits).all():
+                    raise RuntimeError("GNN startup self-test failed")
     ready.set()
     while True:
         values = incoming.get()
@@ -26,11 +36,12 @@ def _worker(model_path, incoming, outgoing, ready):
 
 
 class GnnDeadline:
-    def __init__(self, model_path: Path, timeout_seconds=0.2, cooldown_seconds=30):
+    def __init__(self, model_path: Path, timeout_seconds=0.2, cooldown_seconds=30, *, feature_count=None):
         self.context = mp.get_context("spawn")
         self.path = str(model_path)
         self.timeout = timeout_seconds
         self.cooldown = cooldown_seconds
+        self.feature_count = feature_count
         self.lock = threading.Lock()
         self.failures = 0
         self.open_until = 0.0
@@ -42,7 +53,7 @@ class GnnDeadline:
         self.outgoing = self.context.Queue(maxsize=1)
         self.ready = self.context.Event()
         self.process = self.context.Process(
-            target=_worker, args=(self.path, self.incoming, self.outgoing, self.ready), daemon=True
+            target=_worker, args=(self.path, self.incoming, self.outgoing, self.ready, self.feature_count), daemon=True
         )
         self.process.start()
 
@@ -53,6 +64,8 @@ class GnnDeadline:
         if not self.lock.acquire(timeout=max(0.0, deadline - time.monotonic())):
             raise TimeoutError("GNN queue deadline exceeded")
         try:
+            if time.monotonic() < self.open_until:
+                raise TimeoutError("GNN circuit open")
             if self.process is None or not self.process.is_alive():
                 self._start()
             if not self.ready.is_set():

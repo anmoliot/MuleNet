@@ -26,10 +26,10 @@ The recorded [synthetic clean-checkout Make chain](reports/clean-checkout.json)
 passes with fresh candidates and an automatically built, source-verified ML
 image; inherited test-model/image overrides are rejected. Host toolchains and
 vendor caches are prerequisites, not a pristine-machine certification.
-Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/49993005215)
-and [Security](https://github.com/anmoliot/MuleNet/actions/runs/49993005148)
-passed for checkpoint `0a8de7c`; later source changes require their own checks.
-AMLworld GNN/topology ablations, entity generalization and deployment-scale load
+Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/52920262818)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/52920262816)
+passed for checkpoint `2579635`; later source changes require their own checks.
+AMLworld entity generalization, broader topology ablations and deployment-scale load
 testing remain unfinished. Local measured boundaries are
 detailed below. The
 [completion checklist](docs/DOD_CHECKLIST.md) is authoritative.
@@ -174,14 +174,19 @@ Actual-network local stack; individual request timings with 95% bootstrap interv
 
 | Boundary | Load | Requests | Concurrency | p50 | p95 | p99 |
 |---|---|---:|---:|---|---|---|
-| ML HTTP | steady | 100 | 1 | 24.1856 [23.5904, 25.4889] | 148.8531 [79.5607, 262.7864] | 451.1373 [148.3648, 923.4576] |
-| ML HTTP | burst | 100 | 8 | 211.3241 [189.5522, 246.0480] | 1731.5161 [1686.6238, 1759.2752] | 1764.4703 [1731.2349, 1774.7644] |
-| Kafka producer-to-SSE | steady | 100 | 1 | 317.1403 [255.5471, 504.4320] | 1093.6864 [767.5475, 1259.4128] | 1390.3079 [1093.6661, 3112.2117] |
-| Kafka producer-to-SSE | burst | 100 | 8 | 1803.0315 [1798.0925, 2056.2276] | 3122.4876 [2858.3437, 3371.9340] | 3378.6943 [3124.6824, 3380.3191] |
+| Graph-tabular ML HTTP | steady | 100 | 1 | 24.1856 [23.5904, 25.4889] | 148.8531 [79.5607, 262.7864] | 451.1373 [148.3648, 923.4576] |
+| Graph-tabular ML HTTP | burst | 100 | 8 | 211.3241 [189.5522, 246.0480] | 1731.5161 [1686.6238, 1759.2752] | 1764.4703 [1731.2349, 1774.7644] |
+| Graph-tabular Kafka producer-to-SSE | steady | 100 | 1 | 317.1403 [255.5471, 504.4320] | 1093.6864 [767.5475, 1259.4128] | 1390.3079 [1093.6661, 3112.2117] |
+| Graph-tabular Kafka producer-to-SSE | burst | 100 | 8 | 1803.0315 [1798.0925, 2056.2276] | 3122.4876 [2858.3437, 3371.9340] | 3378.6943 [3124.6824, 3380.3191] |
+| GNN probe ML HTTP | steady | 100 | 1 | 49.2351 [47.0259, 50.7798] | 60.9143 [59.1347, 63.7611] | 65.0856 [60.9234, 67.2485] |
+| GNN probe ML HTTP | burst | 100 | 8 | 462.1099 [449.1558, 478.9783] | 855.8302 [544.3347, 881.2827] | 923.0505 [856.4557, 926.0234] |
+| GNN probe Kafka producer-to-SSE | steady | 100 | 1 | 252.6676 [252.2335, 252.9242] | 256.7769 [254.8310, 273.3466] | 504.6816 [256.9020, 514.6331] |
+| GNN probe Kafka producer-to-SSE | burst | 100 | 8 | 1276.4124 [1274.3241, 1278.1014] | 1536.2107 [1531.2888, 1789.7666] | 1793.6535 [1537.7966, 1796.0234] |
 
-Synthetic hot-account traffic on one local stack, not a production SLO. Kafka-to-SSE uses the graph-tabular selected path; the separate GNN worker probe above does not measure its full HTTP/Kafka path.
+Synthetic hot-account traffic on a local stack, not a production SLO. Graph-tabular is the selected simulator path.
 Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.
 See [raw network benchmark](reports/latency-pipeline.json) for identities, sample timings, precise boundaries and limitations.
+The [GNN network probe](reports/latency-pipeline-gnn.json) explicitly selects the neural path in an isolated test container. Separate runs are not a controlled latency comparison or a model promotion.
 <!-- LATENCY:END -->
 
 Model-only timings exclude feature extraction, Redis, HTTP, Kafka, policy and

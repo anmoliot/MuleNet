@@ -3068,5 +3068,54 @@ PASS: ESLint and both production builds, including generated site evidence.
 PASS: exit_code=0, total=0; reports/npm-audit.json.
 ```
 
-These are local checks. Hosted security acceptance requires a fresh workflow
-on the patched commit.
+Hosted follow-up for `25796353629e459caae2277127d515faccbcf4e2`:
+[Verification](https://github.com/anmoliot/MuleNet/actions/runs/52920262818)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/52920262816)
+both completed successfully. This covers the worker and glob fixes, not the
+subsequent network benchmark edits.
+
+```text
+GET /repos/anmoliot/MuleNet/actions/runs?branch=phase-5-glob-patches&per_page=3
+PASS: Verification 52920262818 and Security 52920262816, both completed/success on 2579635.
+```
+
+### Phase 3: GNN HTTP and Kafka-to-SSE Probe
+
+The [network report](../reports/latency-pipeline-gnn.json) uses the simulator,
+an isolated Testcontainers stack and a test-only in-memory selection, not an
+AMLworld model or a change to production selection. The [archived ledger and
+receipts](../reports/runs/phase3-gnn-network/) include the cold-start failure.
+Its diagnostic reported a hard deadline and degraded graph-tabular response;
+the source changed during teardown and no measurements were accepted. An
+interrupted warm run also provided no evidence. The final invocation below
+passed with unchanged test sources and no skipped or degraded results.
+
+```text
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker build -f ml_service/Dockerfile -t mulenet/ml:phase3-gnn-5ef1970 .
+PASS: built isolated cold image. Docker did not capture Git revision metadata.
+MULENET_TEST_MODEL_DIR=../artifacts/repro-phase6-drift-sim-temporal MULENET_ML_TEST_IMAGE=mulenet/ml:phase3-gnn-5ef1970 python scripts/bench_pipeline.py --wsl --allow-synthetic --model gnn --out reports/runs/phase3-gnn-network/latency-pipeline-gnn.json
+FAIL: HTTP warmup; see cold-start-failure.json. No fallback counted as GNN.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker build -f ml_service/Dockerfile -t mulenet/ml:phase3-gnn-warm .
+PASS: built isolated image with worker startup self-test; Git metadata warning as above.
+$env:MULENET_TEST_MODEL_DIR = "../artifacts/repro-phase6-drift-sim-temporal"
+$env:MULENET_ML_TEST_IMAGE = "mulenet/ml:phase3-gnn-warm"
+.tools/runtime/Scripts/python.exe scripts/bench_pipeline.py --wsl --allow-synthetic --model gnn --out reports/latency-pipeline-gnn.json
+PASS: BUILD SUCCESS, 3 passed, none skipped, source_unchanged_during_run=true. Signed HTTP and both committed account decisions over SSE checked on every request. See generated report for samples and intervals.
+.tools/runtime/Scripts/python.exe -m pytest -q --disable-warnings ml_service/tests/test_serving.py ml_service/tests/test_pipeline_benchmark.py ml_service/tests/test_gnn_deadline.py ml_service/tests/test_bench_gnn_model.py ml_service/tests/test_platform_tools.py
+PASS: 30 passed, 55 warnings. Includes raw and receipt SHA-256 checks and independent replay of the bootstrap summaries from the archived request samples.
+.tools/agent-lint/bin/ruff.exe check ml_service scripts bench/gnn_service.py
+.tools/agent-lint/bin/ruff.exe format --check ml_service scripts bench/gnn_service.py
+PASS: lint and formatting.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: rendered from JSON, tables match and no hygiene findings.
+.tools/runtime/Scripts/python.exe scripts/record_live_services.py --wsl --base-url http://localhost:3000 --out reports/runs/phase3-gnn-network/live-services.json
+PASS: earlier local availability check, OIDC configured, anonymous alerts rejected. Not a login, uptime guarantee or deployment of the neural probe.
+curl.exe -sS -I https://mulenet-public-7wuww3iyg-anmoliots-projects.vercel.app/
+Observed redirect to Vercel SSO; no public backend exposure or access policy change.
+```
+
+These closed-loop timings exclude initialization and REST ingestion. Separate
+graph-tabular and GNN runs are not a controlled performance comparison. Hosted
+checks of the network branch are separate from the preceding security checkpoint.

@@ -208,13 +208,47 @@ def build(reports):
             ]
         )
     pipeline = read("latency-pipeline.json") if (reports / "latency-pipeline.json").exists() else None
+    neural = read("latency-pipeline-gnn.json") if (reports / "latency-pipeline-gnn.json").exists() else None
+    if neural is not None and (
+        neural.get("status") != "measured"
+        or neural.get("model") != "gnn"
+        or neural.get("selection") != "isolated_test_override"
+        or neural.get("data_provenance") != "synthetic"
+    ):
+        raise ValueError("Expected an isolated, measured simulator GNN pipeline")
     architecture = [
         "| Boundary | Steady p50 / p95 / p99 (ms) | Burst p50 / p95 / p99 (ms) | Target budget |",
         "|---|---|---|---|",
     ]
     model_cells = [" / ".join(number(latency[load][f"p{p}_ms"]) for p in (50, 95, 99)) for load in ("steady", "burst")]
     architecture.append(f"| Graph-tabular model-only | {model_cells[0]} | {model_cells[1]} | Not set |")
+
+    def network_rows(report, prefix):
+        for surface, boundary in (("http", "ML HTTP"), ("kafka_to_sse", "Kafka producer-to-SSE")):
+            label = prefix + boundary
+            cells = []
+            for load, concurrency in (("steady", 1), ("burst", 8)):
+                record = report[surface][load]
+                if (
+                    record["degraded_decisions"] != 0
+                    or record["requests"] < 100
+                    or len(record["durations_ms"]) != record["requests"]
+                    or record["concurrency"] != concurrency
+                    or (surface == "kafka_to_sse" and record["decisions_per_transaction"] != 2)
+                ):
+                    raise ValueError("Incomplete network measurements")
+                values = [
+                    cell(dict(record["quantiles"][f"p{p}_ms"], interval_method="bootstrap")) for p in (50, 95, 99)
+                ]
+                speed.append(
+                    f"| {label} | {load} | {record['requests']} | {record['concurrency']} | {' | '.join(values)} |"
+                )
+                cells.append(" / ".join(values))
+            architecture.append(f"| {label} | {cells[0]} | {cells[1]} | Not set |")
+
     if pipeline and pipeline.get("status") == "measured":
+        if pipeline.get("model") != "tabular_graph":
+            raise ValueError("Expected the default graph-tabular network report")
         speed.extend(
             [
                 "",
@@ -224,26 +258,21 @@ def build(reports):
                 "|---|---|---:|---:|---|---|---|",
             ]
         )
-        for surface, label in (("http", "ML HTTP"), ("kafka_to_sse", "Kafka producer-to-SSE")):
-            cells = []
-            for load in ("steady", "burst"):
-                record = pipeline[surface][load]
-                values = [
-                    cell(dict(record["quantiles"][f"p{p}_ms"], interval_method="bootstrap")) for p in (50, 95, 99)
-                ]
-                speed.append(
-                    f"| {label} | {load} | {record['requests']} | {record['concurrency']} | {' | '.join(values)} |"
-                )
-                cells.append(" / ".join(values))
-            architecture.append(f"| {label} | {cells[0]} | {cells[1]} | Not set |")
+        network_rows(pipeline, "Graph-tabular ")
+        if neural:
+            network_rows(neural, "GNN probe ")
         speed.extend(
             [
                 "",
-                "Synthetic hot-account traffic on one local stack, not a production SLO. Kafka-to-SSE uses the graph-tabular selected path; the separate GNN worker probe above does not measure its full HTTP/Kafka path.",
+                "Synthetic hot-account traffic on a local stack, not a production SLO. Graph-tabular is the selected simulator path.",
                 "Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.",
                 "See [raw network benchmark](reports/latency-pipeline.json) for identities, sample timings, precise boundaries and limitations.",
             ]
         )
+        if neural:
+            speed.append(
+                "The [GNN network probe](reports/latency-pipeline-gnn.json) explicitly selects the neural path in an isolated test container. Separate runs are not a controlled latency comparison or a model promotion."
+            )
     else:
         speed.extend(
             ["", "End-to-end: **not measured successfully**. See [model-only evidence](reports/latency.json)."]
@@ -251,7 +280,7 @@ def build(reports):
     for stage in (
         "Kafka queue alone",
         "Feature fetch alone",
-        "GNN path",
+        *(("GNN path",) if not neural else ()),
         "Policy/persistence alone",
         "SSE delivery alone",
     ):
@@ -271,6 +300,7 @@ def build(reports):
         "rows": rows,
         "latency": latency,
         "pipeline": pipeline,
+        "gnn_pipeline": neural,
         "source_canonical_json_sha256": inputs,
     }, {
         "METRICS": "\n".join(table),

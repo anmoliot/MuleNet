@@ -138,6 +138,12 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --out .tools/ci/latency-pipeline.json
+      - name: Exercise GNN over signed HTTP and Kafka to SSE
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --model gnn --out .tools/ci/latency-pipeline-gnn.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -146,6 +152,8 @@ jobs:
             .tools/ci/*.json
             .tools/platform-test.log
             .tools/pipeline-latency-raw.json
+            .tools/pipeline-gnn-latency-raw.json
+            reports/pipeline-gnn-bench-tests.json
             reports/pipeline-bench-tests.json
             reports/frontend-platform.json
             reports/frontend-browser-tests.json
