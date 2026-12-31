@@ -1,0 +1,2072 @@
+{
+  "benchmark_script_sha256": "dfacda2d6179844cdc5e0db35028c8084c1697ad4908e45566b649628f4083bb",
+  "burst": {
+    "attempts": [
+      {
+        "duration_ms": 1.7175,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 4.3597,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6749,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 6.0891,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 7.3173,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 8.5237,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.5041,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.5948,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.5458,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.2592,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 13.2311,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 13.5936,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 13.6431,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 13.5018,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 13.3419,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.998,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.785,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.4491,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.3694,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.1943,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.9145,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.7605,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.8279,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.6897,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.4905,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.0332,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.0187,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.716,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.8306,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.8927,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.7151,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 13.1176,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 13.1517,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.6588,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.9101,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.2109,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.0637,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.3694,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.4389,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.37,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.5172,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 12.2718,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.4905,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.6516,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 11.2834,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.7971,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.5834,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1777,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0024,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2324,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3912,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8612,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.7435,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.5988,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.5834,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6875,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.5364,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6285,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.7133,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0826,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3328,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3216,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2815,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0995,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2592,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0975,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3519,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2377,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2522,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2583,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.245,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3299,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2045,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2837,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1582,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2059,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1588,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2747,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2182,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.102,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1701,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0087,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8896,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.5597,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6309,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.4443,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.42,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6343,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8804,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0437,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1269,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2153,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1347,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.5103,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.8868,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.6332,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3395,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1939,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0608,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9955,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1571,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1751,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9172,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0307,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0755,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2531,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2865,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2634,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9792,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6149,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6407,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8994,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.7481,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6813,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6595,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.7308,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8023,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.821,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0039,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.838,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9837,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9709,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9495,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9649,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8821,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9607,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.825,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9792,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1721,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0716,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.246,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.192,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4515,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4851,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4698,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4146,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3234,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4032,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2827,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3009,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2272,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3587,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.6125,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.352,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2587,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9952,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.7434,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0413,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.805,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.4552,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.1876,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.4689,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.5031,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.664,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.7769,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0099,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1775,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2681,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2404,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1535,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2724,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2654,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.5468,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2927,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.379,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2583,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2941,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4496,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4643,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.668,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4403,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2141,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0195,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1669,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1706,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8478,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8123,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.8127,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9854,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.083,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1921,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.2241,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.36,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.6085,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.5763,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.5801,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4495,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4667,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.6264,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.7012,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.4829,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.5335,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.3763,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0538,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.0228,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 10.1063,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.9272,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.6367,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.7294,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 9.4503,
+        "error": null,
+        "status": "success"
+      }
+    ],
+    "attempts_per_second": 740.129722539835,
+    "concurrency": 8,
+    "elapsed_seconds": 0.270222899998771,
+    "rejected_latency_ms": null,
+    "rejected_requests": 0,
+    "rejection_rate": 0.0,
+    "rejection_reasons": {},
+    "requests": 200,
+    "successful_latency_ms": {
+      "p50_ms": 10.22115,
+      "p95_ms": 12.833705,
+      "p99_ms": 13.502717999999998
+    },
+    "successful_per_second": 740.129722539835,
+    "successful_requests": 200
+  },
+  "data_provenance": "synthetic",
+  "data_sha256": "d5ae0b230d45b713e98e228c1fc05acc36159781e16d73e74a112e04d7bf12bb",
+  "deadline_seconds": 0.2,
+  "feature_schema_hash": "bea413d3e310fef42d833cd4e43ee335a5aae972ad36d8508d046f9e2a282414",
+  "graph": {
+    "directed_edges": 56,
+    "nodes": 9,
+    "target_index": 0
+  },
+  "identity": {
+    "boundary": "3-hop ego-graph worker request including process IPC and hard deadline; feature materialization, Redis, HTTP, Kafka, policy and SSE excluded",
+    "model": "edge-aware GATv2 TorchScript through GnnDeadline worker",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "runtime": "3.13.18"
+  },
+  "limitations": [
+    "Explicit local synthetic fixture; not AMLworld effectiveness or production traffic",
+    "Closed-loop concurrency 1 and 8 on one host; no open-loop capacity or SLO claim",
+    "The worker admits one inference at a time; burst rejections are reported and not dropped",
+    "Successful latency percentiles use successful requests only; rejected attempts have a separate distribution",
+    "The model bundle and data source hashes bind this result; local host timing is not portable across runtimes"
+  ],
+  "model_artifact_sha256": "f1bf76175a3fec8e48ab36c4b0eadcdb684b20659ac9dbef7f0d6e08f0fa8b45",
+  "model_manifest_sha256": "4bd1678e784bb73f9c0d932516b51379b3cad8bdbd81d3dfe32538b29c694f06",
+  "model_version": "ef1a63163a91d92e",
+  "query": {
+    "account_id": "a0822e8f36c031199",
+    "as_of": 1737221073
+  },
+  "status": "measured",
+  "steady": {
+    "attempts": [
+      {
+        "duration_ms": 2.7349,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4812,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4134,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0125,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.9986,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.615,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2869,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5497,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4265,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3145,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3278,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4611,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3438,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6014,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5491,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5326,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4068,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4586,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3125,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4822,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2728,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4747,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6568,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2649,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4524,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2049,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2409,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5904,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3409,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4787,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2761,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4732,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4088,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3815,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2999,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2741,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3898,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5685,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3497,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1036,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1016,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0722,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2269,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.444,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5042,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3148,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4579,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5743,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6355,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 2.2605,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5939,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.8063,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.8866,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3375,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3222,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3278,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3693,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6723,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4854,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4892,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.233,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.003,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3597,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2824,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1194,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3114,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4395,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2923,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.9171,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1327,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0913,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0244,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.164,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1919,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2484,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2556,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1558,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3063,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1302,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4139,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1439,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0557,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1212,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3171,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4165,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3204,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1228,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2902,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4534,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4049,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4609,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3779,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.396,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1963,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5779,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2392,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1981,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2884,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4273,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2367,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5564,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3267,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.25,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4442,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.254,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4014,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4299,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3779,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2719,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3997,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.305,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2547,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3454,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2813,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5129,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5988,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5094,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4112,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3742,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3517,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3828,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4721,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3496,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3446,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.7637,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2766,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1674,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2445,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3121,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4527,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4204,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2354,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3785,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2627,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.371,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5084,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5725,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.7497,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6442,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2696,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5549,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2891,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4586,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4161,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4412,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3075,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.7457,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.268,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5853,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4117,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.7256,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4331,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2665,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4392,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3871,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2384,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3381,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2273,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.318,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3434,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5507,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1812,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1768,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3414,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0455,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1169,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3159,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6511,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3867,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3615,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2809,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2524,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2803,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4248,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4904,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5231,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1913,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3552,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3406,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2251,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.494,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3272,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3775,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3799,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1257,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1772,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3032,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3226,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1501,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.512,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2572,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3706,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4321,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3701,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2922,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2834,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.203,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2801,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.445,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3225,
+        "error": null,
+        "status": "success"
+      }
+    ],
+    "attempts_per_second": 711.0939183830441,
+    "concurrency": 1,
+    "elapsed_seconds": 0.2812568000226747,
+    "rejected_latency_ms": null,
+    "rejected_requests": 0,
+    "rejection_rate": 0.0,
+    "rejection_reasons": {},
+    "requests": 200,
+    "successful_latency_ms": {
+      "p50_ms": 1.345,
+      "p95_ms": 1.6513849999999999,
+      "p99_ms": 1.8903389999999967
+    },
+    "successful_per_second": 711.0939183830441,
+    "successful_requests": 200
+  },
+  "warmup_requests": 10
+}

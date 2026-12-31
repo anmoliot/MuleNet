@@ -2971,3 +2971,72 @@ report generation, current-source Python/security checks, and clean-checkout
 workflow acceptance. It does not establish entity-disjoint generalization,
 per-typology or cash-out performance, online GNN serving latency, deployment
 capacity, or production fraud effectiveness.
+
+### Phase 3 GNN Worker Latency Follow-up
+
+This follow-up is based on Phase 2 commit
+`b94dfcf8e1969fb4b5ee5a4ed30277077c2b38bb`; hosted [Verification run
+52121229248](https://github.com/anmoliot/MuleNet/actions/runs/52121229248) and
+[Security run 52121229135](https://github.com/anmoliot/MuleNet/actions/runs/52121229135)
+passed on that base. The new worker changes still require their own hosted checks.
+
+The online GNN worker queues concurrent requests behind the isolated model
+process within each request's hard deadline. Queue timeouts remain explicit
+rejections; input/inference deadline failures terminate the worker and open the
+circuit. The local measurement covers the worker request and 3-hop ego inference,
+not ML HTTP or Kafka-to-SSE.
+
+The preserved pre-change and post-queue raw receipts are in
+[`reports/runs/phase3-gnn-serving-latency-20261227/`](../reports/runs/phase3-gnn-serving-latency-20261227/):
+the first burst run rejected 197 of 200 calls under the immediate-lock behavior;
+after bounded queueing the corresponding burst run rejected none. The final
+canonical run below was then regenerated from the current benchmark source.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/bench_gnn_model.py --models artifacts/repro-phase6-drift-sim-temporal --data data/generated/training-demo.json --allow-synthetic --requests 200 --out reports/latency-gnn.json
+PASS: measured; data_provenance=synthetic; steady 200 successful / 0 rejected, p50/p95/p99=1.3450/1.6514/1.8903 ms; burst concurrency=8, 200 successful / 0 rejected, p50/p95/p99=10.2212/12.8337/13.5027 ms. See reports/latency-gnn.json for unrounded values, per-request outcomes, hashes and limitations.
+
+.tools/runtime/Scripts/python.exe -m pytest -q ml_service/tests/test_gnn_deadline.py ml_service/tests/test_bench_gnn_model.py
+4 passed, 4 warnings in 16.50s
+
+.tools/runtime/Scripts/python.exe -m pytest -q ml_service/tests/test_serving.py
+1 passed, 4 errors in setup: the Windows Python subprocess could not start `git rev-parse HEAD` (WinError 2); no serving assertion failed. Local full serving regression remains blocked by the missing Windows Git executable.
+
+.tools/agent-lint/bin/ruff.exe check scripts/bench_gnn_model.py scripts/render_readme_metrics.py ml_service/gnn_deadline.py ml_service/tests/test_gnn_deadline.py ml_service/tests/test_bench_gnn_model.py
+All checks passed!
+.tools/agent-lint/bin/ruff.exe format --check scripts/bench_gnn_model.py scripts/render_readme_metrics.py ml_service/gnn_deadline.py ml_service/tests/test_gnn_deadline.py ml_service/tests/test_bench_gnn_model.py
+5 files already formatted
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured JSON reports
+```
+
+The benchmark emits PyTorch TorchScript deprecation warnings in this runtime;
+they do not change the result and remain visible. Local full serving integration
+acceptance could not be rerun because Windows Git is not installed/on PATH for
+the Python fixture's `git rev-parse` call. Hosted verification for the previous
+Phase 2 source passed; this follow-up still requires hosted checks. The generated
+[worker report](../reports/latency-gnn.json) is synthetic, local and closed-loop;
+the end-to-end GNN path and deployment-scale capacity remain open.
+
+```text
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec env GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false timeout 30s git -c safe.directory=/mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet push --set-upstream origin phase-3-gnn-serving-latency
+error: unable to read askpass response from '/bin/false'
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+```
+
+The commit is local only until the operator configures GitHub HTTPS credentials
+in WSL. No token or password was requested or recorded.
+
+The clean-checkout Verification job now runs a 100-request explicit-synthetic
+GNN worker smoke against the model it just provisioned and writes
+`reports/runs/ci-clean-${{ github.run_id }}/latency-gnn.json`, covered by the
+existing run-directory artifact upload. This workflow change was syntax-checked
+locally; hosted execution remains pending because the branch push is unauthenticated.
+
+```text
+.tools/runtime/Scripts/python.exe -c "import yaml; yaml.safe_load(open('.github/workflows/verification.yml', encoding='utf-8')); print('PASS: verification workflow YAML parsed')"
+PASS: verification workflow YAML parsed
+
+.tools/runtime/Scripts/python.exe scripts/bench_gnn_model.py --models artifacts/repro-phase6-drift-sim-temporal --data data/generated/training-demo.json --allow-synthetic --requests 100 --out reports/runs/phase3-gnn-serving-latency-20261227/latency-gnn-smoke.json
+PASS: measured; steady 100 successful / 0 rejected; burst 100 successful / 0 rejected. Full generated measurements and hashes are in reports/runs/phase3-gnn-serving-latency-20261227/latency-gnn-smoke.json.
+```

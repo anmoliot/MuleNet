@@ -154,6 +154,9 @@ def build(reports):
     latency = read("latency.json")
     if latency["mode"] != "model":
         raise ValueError("README latency block currently supports explicitly model-only measurements")
+    gnn_latency = read("latency-gnn.json") if (reports / "latency-gnn.json").exists() else None
+    if gnn_latency and gnn_latency.get("status") != "measured":
+        raise ValueError("GNN latency report is present but not measured")
     table = [
         "All datasets below are simulated. Values include 95% confidence intervals.",
         "",
@@ -181,6 +184,28 @@ def build(reports):
         record = latency[load]
         speed.append(
             f"| {load} | {record['requests']} | {record['concurrency']} | {number(record['p50_ms'])} | {number(record['p95_ms'])} | {number(record['p99_ms'])} |"
+        )
+    if gnn_latency:
+        speed.extend(
+            [
+                "",
+                "GNN online worker; one request scores the target in its 3-hop ego graph. Successful request timings include process IPC and deadline checks; rejected attempts are reported separately.",
+                "",
+                "| Load | Requests | Concurrency | Successful | Rejected | Reject rate | Successful p50 | p95 | p99 |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for load in ("steady", "burst"):
+            record = gnn_latency[load]
+            values = record["successful_latency_ms"]
+            speed.append(
+                f"| GNN worker {load} | {record['requests']} | {record['concurrency']} | {record['successful_requests']} | {record['rejected_requests']} | {number(record['rejection_rate'] * 100)}% | {number(values['p50_ms']) if values else 'not estimable'} | {number(values['p95_ms']) if values else 'not estimable'} | {number(values['p99_ms']) if values else 'not estimable'} |"
+            )
+        speed.extend(
+            [
+                "Synthetic local fixture only; a single-host worker-capacity probe, not a production SLO or capacity guarantee.",
+                "See [GNN worker benchmark](reports/latency-gnn.json) for model/data hashes, individual outcomes and exclusions. This is not the Kafka-to-SSE GNN path.",
+            ]
         )
     pipeline = read("latency-pipeline.json") if (reports / "latency-pipeline.json").exists() else None
     architecture = [
@@ -214,7 +239,7 @@ def build(reports):
         speed.extend(
             [
                 "",
-                "Synthetic hot-account traffic on one local stack, not a production SLO. The neural path was not selected or measured.",
+                "Synthetic hot-account traffic on one local stack, not a production SLO. Kafka-to-SSE uses the graph-tabular selected path; the separate GNN worker probe above does not measure its full HTTP/Kafka path.",
                 "Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.",
                 "See [raw network benchmark](reports/latency-pipeline.json) for identities, sample timings, precise boundaries and limitations.",
             ]
@@ -231,6 +256,16 @@ def build(reports):
         "SSE delivery alone",
     ):
         architecture.append(f"| {stage} | Not measured | Not measured | Not set |")
+    if gnn_latency:
+        gnn_cells = [
+            " / ".join(number(gnn_latency[load]["successful_latency_ms"][f"p{p}_ms"]) for p in (50, 95, 99))
+            if gnn_latency[load]["successful_latency_ms"]
+            else "not estimable"
+            for load in ("steady", "burst")
+        ]
+        architecture.append(
+            f"| GNN worker request (3-hop ego inference only) | {gnn_cells[0]} | {gnn_cells[1]} | Not set |"
+        )
     return {
         "data_provenance": "synthetic",
         "rows": rows,

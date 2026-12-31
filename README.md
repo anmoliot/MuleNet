@@ -140,8 +140,8 @@ over the flow baseline. LI-Small's GNN point estimate is higher, but the sparse
 test positives leave broad uncertainty. The generated comparison retains the
 flow fallback unless both validation and untouched test improve. AMLworld is
 simulated data with sparse daily snapshots, no independent cash-out ledger, and
-no per-typology labels. These runs do not measure time-to-detect, serving-path
-GNN latency, or production effectiveness. The entity-disjoint split remains
+no per-typology labels. These runs do not measure time-to-detect, end-to-end
+GNN serving latency, or production effectiveness. The entity-disjoint split remains
 not estimable; small-component diagnostics are not substitutes for this result.
 
 Intervals use a row bootstrap, ignoring account/ring dependence; additional
@@ -161,6 +161,15 @@ Model-only, single-request wall-clock timings in milliseconds.
 | steady | 200 | 1 | 0.8599 | 1.2082 | 1.3811 |
 | burst | 200 | 8 | 6.0206 | 10.1323 | 17.3515 |
 
+GNN online worker; one request scores the target in its 3-hop ego graph. Successful request timings include process IPC and deadline checks; rejected attempts are reported separately.
+
+| Load | Requests | Concurrency | Successful | Rejected | Reject rate | Successful p50 | p95 | p99 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GNN worker steady | 200 | 1 | 200 | 0 | 0.0000% | 1.3450 | 1.6514 | 1.8903 |
+| GNN worker burst | 200 | 8 | 200 | 0 | 0.0000% | 10.2211 | 12.8337 | 13.5027 |
+Synthetic local fixture only; a single-host worker-capacity probe, not a production SLO or capacity guarantee.
+See [GNN worker benchmark](reports/latency-gnn.json) for model/data hashes, individual outcomes and exclusions. This is not the Kafka-to-SSE GNN path.
+
 Actual-network local stack; individual request timings with 95% bootstrap intervals (ms).
 
 | Boundary | Load | Requests | Concurrency | p50 | p95 | p99 |
@@ -170,7 +179,7 @@ Actual-network local stack; individual request timings with 95% bootstrap interv
 | Kafka producer-to-SSE | steady | 100 | 1 | 317.1403 [255.5471, 504.4320] | 1093.6864 [767.5475, 1259.4128] | 1390.3079 [1093.6661, 3112.2117] |
 | Kafka producer-to-SSE | burst | 100 | 8 | 1803.0315 [1798.0925, 2056.2276] | 3122.4876 [2858.3437, 3371.9340] | 3378.6943 [3124.6824, 3380.3191] |
 
-Synthetic hot-account traffic on one local stack, not a production SLO. The neural path was not selected or measured.
+Synthetic hot-account traffic on one local stack, not a production SLO. Kafka-to-SSE uses the graph-tabular selected path; the separate GNN worker probe above does not measure its full HTTP/Kafka path.
 Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.
 See [raw network benchmark](reports/latency-pipeline.json) for identities, sample timings, precise boundaries and limitations.
 <!-- LATENCY:END -->

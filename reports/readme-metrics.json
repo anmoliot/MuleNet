@@ -1025,6 +1025,7 @@
     }
   ],
   "source_canonical_json_sha256": {
+    "latency-gnn.json": "1620ce2c8622d7bdcb10923ae62602c13af9cd7db6bbfa58b55dbc45e8127c63",
     "latency-pipeline.json": "007aa892f56aedcdd6232a356b5e8fb83ad0153669e7a6f43aa17727e1ce7789",
     "latency.json": "7c4f8e3e2e28ff686f175bd5b13e31aa4ed5d44ceb3f4284aab6e9cefb975aa9",
     "metrics-amlworld-HI-Small-gnn-temporal.json": "9ac692c5642b59a86be94854004309dc16d79deb8edc1c3a07236195d4cf0172",

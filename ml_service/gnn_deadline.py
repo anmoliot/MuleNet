@@ -47,18 +47,31 @@ class GnnDeadline:
         self.process.start()
 
     def predict(self, graph):
+        deadline = time.monotonic() + self.timeout
         if time.monotonic() < self.open_until:
             raise TimeoutError("GNN circuit open")
-        if not self.lock.acquire(blocking=False):
-            raise TimeoutError("GNN capacity occupied")
+        if not self.lock.acquire(timeout=max(0.0, deadline - time.monotonic())):
+            raise TimeoutError("GNN queue deadline exceeded")
         try:
             if self.process is None or not self.process.is_alive():
                 self._start()
             if not self.ready.is_set():
-                raise TimeoutError("GNN warming")
-            self.incoming.put_nowait((graph.x.numpy(), graph.edge_index.numpy(), graph.edge_attr.numpy()))
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not self.ready.wait(timeout=remaining):
+                    raise TimeoutError("GNN warming")
+            remaining = deadline - time.monotonic()
             try:
-                ok, values = self.outgoing.get(timeout=self.timeout)
+                self.incoming.put(
+                    (graph.x.numpy(), graph.edge_index.numpy(), graph.edge_attr.numpy()),
+                    timeout=max(0.0, remaining),
+                )
+            except queue.Full:
+                self.close()
+                self.failures += 1
+                self.open_until = time.monotonic() + self.cooldown
+                raise TimeoutError("GNN input queue deadline exceeded") from None
+            try:
+                ok, values = self.outgoing.get(timeout=max(0.0, deadline - time.monotonic()))
             except queue.Empty:
                 self.close()
                 self.failures += 1

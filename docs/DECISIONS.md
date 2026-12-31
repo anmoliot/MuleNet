@@ -323,3 +323,9 @@ Status: HI-Small and LI-Small temporal GNN reports are generated and repeatable;
 Context: The legacy pseudo-GNN and component-only cohorts could not establish whether edge-aware message passing helps on complete AMLworld networks.
 Decision: Evaluate a PyG edge-aware GATv2 on full temporal-window graphs, align test accounts and label horizons with the XGBoost flow baseline, select calibration/threshold on validation only, and report bootstrap uncertainty and limitations from generated artifacts.
 Consequence: Keep the online serving model unchanged; the HI-Small comparison favors the flow baseline at the selected test operating point, while the LI-Small point estimate is uncertain and does not establish production superiority.
+
+## ADR-054: Queue GNN Worker Requests Within a Hard Deadline
+Status: Local worker tests and a synthetic, bundle-verified latency report pass; hosted and full-network GNN serving acceptance remain open.
+Context: Immediate lock rejection made burst worker measurements mostly overload failures, while queueing without a deadline could leave callers waiting beyond the service budget.
+Decision: Serialize inference through one isolated worker and apply each request's deadline to lock acquisition, worker readiness, queueing and inference; report rejected attempts separately from successful latency.
+Consequence: The measurement covers local 3-hop worker inference and IPC only; it does not establish GNN HTTP/Kafka-to-SSE latency, open-loop capacity, production SLOs or model effectiveness.

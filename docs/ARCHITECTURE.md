@@ -79,14 +79,17 @@ remain unfinished. See PLATFORM_CONTRACT.md for precise limitations.
 
 ### Current Measurement Boundary
 
-Single-row model-only steady/burst percentiles are generated in
-[reports/latency.json](../reports/latency.json) and rendered into the README.
-Those model-only timings exclude feature/context access, HTTP, Kafka, policy and
-SSE. The current measured network boundaries are rendered below when a successful
-benchmark report exists. Unmeasured component stages remain explicitly empty;
-total-path percentiles cannot be decomposed into per-stage percentiles. Neither
-integration-test duration nor batch duration is a substitute. No target budget or
-production SLO is asserted. The baseline table later in this document is historical.
+Single-row graph-tabular model-only percentiles are generated in
+[reports/latency.json](../reports/latency.json). A separate local GNN worker
+measurement, including 3-hop ego inference and IPC, is generated in
+[reports/latency-gnn.json](../reports/latency-gnn.json). Both are rendered into
+the README. These measurements exclude feature/context access, HTTP, Kafka,
+policy and SSE. The current measured network boundaries are rendered below when
+a successful benchmark report exists. Unmeasured component stages remain
+explicitly empty; total-path percentiles cannot be decomposed into per-stage
+percentiles. Neither integration-test duration nor batch duration is a
+substitute. No target budget or production SLO is asserted. The baseline table
+later in this document is historical.
 
 Backend timers cover snapshot HTTP, score HTTP and Kafka processing with bounded
 stage/outcome labels. Framework histogram bucket boundaries add their fixed le
@@ -115,6 +118,7 @@ signals, not a deployed collector or automatic retraining/promotion pipeline.
 | GNN path | Not measured | Not measured | Not set |
 | Policy/persistence alone | Not measured | Not measured | Not set |
 | SSE delivery alone | Not measured | Not measured | Not set |
+| GNN worker request (3-hop ego inference only) | 1.3450 / 1.6514 / 1.8903 | 10.2211 / 12.8337 / 13.5027 | Not set |
 <!-- ARCH_LATENCY:END -->
 
 ## Observed Baseline: Historical Audit

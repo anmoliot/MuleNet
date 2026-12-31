@@ -1,0 +1,2077 @@
+{
+  "burst": {
+    "attempts": [
+      {
+        "duration_ms": 1.5879,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.0147,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0088,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0026,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0022,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0097,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0028,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 1.5702,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.0066,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0021,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0057,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0015,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0072,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0014,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0083,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0022,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0021,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0016,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0079,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0013,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0057,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0062,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0014,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 2.1827,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.0081,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0015,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0081,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0012,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0022,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0016,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0014,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0059,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.006,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0076,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0015,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0023,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.003,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0101,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0015,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0011,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0013,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0011,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0011,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0011,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0011,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.001,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0011,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      },
+      {
+        "duration_ms": 0.0009,
+        "error": "TimeoutError: GNN capacity occupied",
+        "status": "rejected"
+      }
+    ],
+    "attempts_per_second": 23415.09104772955,
+    "concurrency": 8,
+    "elapsed_seconds": 0.00854149999213405,
+    "rejected_latency_ms": {
+      "p50_ms": 0.001,
+      "p95_ms": 0.006719999999999993,
+      "p99_ms": 0.009715999999999997
+    },
+    "rejected_requests": 197,
+    "rejection_rate": 0.985,
+    "rejection_reasons": {
+      "TimeoutError: GNN capacity occupied": 197
+    },
+    "requests": 200,
+    "successful_latency_ms": {
+      "p50_ms": 1.5879,
+      "p95_ms": 2.12322,
+      "p99_ms": 2.170804
+    },
+    "successful_per_second": 351.22636571594325,
+    "successful_requests": 3
+  },
+  "data_provenance": "synthetic",
+  "data_sha256": "d5ae0b230d45b713e98e228c1fc05acc36159781e16d73e74a112e04d7bf12bb",
+  "deadline_seconds": 0.2,
+  "feature_schema_hash": "bea413d3e310fef42d833cd4e43ee335a5aae972ad36d8508d046f9e2a282414",
+  "graph": {
+    "directed_edges": 56,
+    "nodes": 9,
+    "target_index": 0
+  },
+  "identity": {
+    "boundary": "3-hop ego-graph worker request including process IPC and hard deadline; feature materialization, Redis, HTTP, Kafka, policy and SSE excluded",
+    "model": "edge-aware GATv2 TorchScript through GnnDeadline worker",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "runtime": "3.13.18"
+  },
+  "limitations": [
+    "Explicit local synthetic fixture; not AMLworld effectiveness or production traffic",
+    "Closed-loop concurrency 1 and 8 on one host; no open-loop capacity or SLO claim",
+    "The worker admits one inference at a time; burst rejections are reported and not dropped",
+    "Successful latency percentiles use successful requests only; rejected attempts have a separate distribution",
+    "The model bundle and data source hashes bind this result; local host timing is not portable across runtimes"
+  ],
+  "model_artifact_sha256": "f1bf76175a3fec8e48ab36c4b0eadcdb684b20659ac9dbef7f0d6e08f0fa8b45",
+  "model_manifest_sha256": "4bd1678e784bb73f9c0d932516b51379b3cad8bdbd81d3dfe32538b29c694f06",
+  "model_version": "ef1a63163a91d92e",
+  "query": {
+    "account_id": "a0822e8f36c031199",
+    "as_of": 1737221073
+  },
+  "status": "measured",
+  "steady": {
+    "attempts": [
+      {
+        "duration_ms": 1.4893,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1551,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3522,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2493,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1341,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1455,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2637,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2028,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1749,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5146,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3104,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2204,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2264,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0834,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4886,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2066,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1143,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2257,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2813,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2917,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1926,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2494,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2187,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0651,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2266,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3558,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.226,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.279,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2006,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3829,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3975,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2045,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5075,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2538,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2738,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1704,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2963,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3172,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1242,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3429,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2808,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.136,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3939,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3097,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3957,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5637,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4964,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4151,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2886,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.8278,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.7539,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.742,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3103,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4765,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.291,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2706,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5982,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5354,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1497,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1411,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0829,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.9989,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0382,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4216,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0385,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2158,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2288,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.285,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0852,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2842,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1039,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5247,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2509,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4882,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5346,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5789,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3056,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0448,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1404,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2871,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0761,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5653,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0679,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0811,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3887,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.325,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.975,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.9564,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2169,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1262,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1792,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3872,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1939,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0856,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2085,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2081,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0559,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.285,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.204,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2111,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1462,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3058,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.275,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.149,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0565,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.087,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0315,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0422,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0786,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4281,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1909,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.095,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4094,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0408,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.9574,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1725,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2506,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1119,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1868,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0979,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0413,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4703,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0699,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0295,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1693,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1581,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2057,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4831,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.296,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1476,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1613,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2606,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3333,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1434,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2151,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2607,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2978,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1411,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3174,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.054,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 0.9436,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4375,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0789,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0733,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4812,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0355,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0962,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.6134,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1239,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2482,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3156,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2528,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1818,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0897,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2281,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1596,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1866,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.111,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2112,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1174,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1085,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2982,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.097,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0998,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1023,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1321,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.305,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5704,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4994,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.161,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2261,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2882,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1508,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2318,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.213,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1997,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.5092,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2734,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2488,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2898,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.18,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1579,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.141,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.4162,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2774,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1026,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1431,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1063,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0235,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1451,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.2978,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1512,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.0402,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1825,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1444,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1067,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.3249,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1194,
+        "error": null,
+        "status": "success"
+      },
+      {
+        "duration_ms": 1.1246,
+        "error": null,
+        "status": "success"
+      }
+    ],
+    "attempts_per_second": 791.7051468088771,
+    "concurrency": 1,
+    "elapsed_seconds": 0.2526193000085186,
+    "rejected_latency_ms": null,
+    "rejected_requests": 0,
+    "rejection_rate": 0.0,
+    "rejection_reasons": {},
+    "requests": 200,
+    "successful_latency_ms": {
+      "p50_ms": 1.21115,
+      "p95_ms": 1.53464,
+      "p99_ms": 1.742119
+    },
+    "successful_per_second": 791.7051468088771,
+    "successful_requests": 200
+  },
+  "warmup_requests": 10
+}

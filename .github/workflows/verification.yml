@@ -211,6 +211,8 @@ jobs:
           key: maven-java17-${{ github.run_id }}-${{ hashFiles('backend/pom.xml', 'backend/.mvn/maven.config') }}
       - name: Run literal clean-checkout Make acceptance
         run: python3 scripts/accept_clean_checkout.py --dataset sim --run-id ci-clean-${{ github.run_id }} --epochs 2 --allow-synthetic
+      - name: Measure the provisioned GNN worker
+        run: uv run --frozen --all-groups python scripts/bench_gnn_model.py --models artifacts/ci-clean-${{ github.run_id }}-sim-temporal --data data/generated/training-demo.json --allow-synthetic --requests 100 --out reports/runs/ci-clean-${{ github.run_id }}/latency-gnn.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
