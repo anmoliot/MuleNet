@@ -1618,12 +1618,16 @@
     }
   ],
   "source_canonical_json_sha256": {
+    "amlworld-full-network-HI-Small.json": "680b740374008b3cdbf8fc0026ed2dc36fbd8aa196f96746ff4b6e7ca6fe472a",
+    "amlworld-full-network-LI-Small.json": "ae6cb7b0c81c68988ac02bfdc1707a672ed2e249a0478a0e44a7ac62e37ad1d2",
     "latency-gnn.json": "1620ce2c8622d7bdcb10923ae62602c13af9cd7db6bbfa58b55dbc45e8127c63",
     "latency-pipeline-gnn.json": "cf2d14305b1a0a209e12a46bc40ba9d0d0104407fb03dc462f149ed3235b5aef",
     "latency-pipeline.json": "007aa892f56aedcdd6232a356b5e8fb83ad0153669e7a6f43aa17727e1ce7789",
     "latency.json": "7c4f8e3e2e28ff686f175bd5b13e31aa4ed5d44ceb3f4284aab6e9cefb975aa9",
+    "metrics-amlworld-HI-Small-entity.json": "d26b51061c3e4ee3eb5024da238c1f3f3200102476a983541708f17f2451bcf4",
     "metrics-amlworld-HI-Small-gnn-temporal.json": "9ac692c5642b59a86be94854004309dc16d79deb8edc1c3a07236195d4cf0172",
     "metrics-amlworld-HI-Small-temporal.json": "2c5e4cc84072ed22098878bb0d1ae692066343afa4c1c07ffacdf4c89b606d31",
+    "metrics-amlworld-LI-Small-entity.json": "11d01aa47b949c446b5ac3449f61a9efab0772c68c4a0a25ef199fbbe4f208d6",
     "metrics-amlworld-LI-Small-gnn-temporal.json": "072e9682bec6eecaa292658aecb171930994233c642002354c9de281572b4b54",
     "metrics-amlworld-LI-Small-temporal.json": "e8461e4059f90b5638fdcaab33c054ca3bbb6a50ef13d88e4f487d997a1ea56a",
     "metrics-paysim-temporal.json": "25174a1f65620d66e2c99177a48bcb439d8f3a87ead9ebfaf47ccd4307b255fc",

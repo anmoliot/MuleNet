@@ -48,6 +48,52 @@ def cell(measurement):
     return f"{number(measurement['value'])} [{number(low)}, {number(high)}]{suffix}"
 
 
+def entity_row(report, frozen, variant):
+    split = frozen["splits"]["entity"]
+    if (
+        report["variant"] != variant
+        or frozen["variant"] != variant
+        or report["split"] != "entity"
+        or report["status"] != "not_estimable"
+        or report["performance"] is not None
+        or report["class_feasible"]
+        or any(report[k] != v for k, v in split.items())
+        or any(
+            report[k] != frozen[k]
+            for k in (
+                "source_sha256",
+                "seed",
+                "currency",
+                "label_horizon_seconds",
+                "as_of_points",
+                "transactions",
+                "entity_assignment",
+                "all_currency_weak_components",
+                "data_provenance",
+            )
+        )
+    ):
+        raise ValueError("Entity report differs from frozen AMLworld cohort or asserts unsupported performance")
+    counts = report["components_by_positive_row_count"]
+    balance = report["class_balance"]
+    positives = [balance[name]["positives"] for name in ("train", "val", "test")]
+    supported = sum(n for hits, n in counts.items() if int(hits) >= 2) + counts.get("1", 0) // 2
+    if (
+        sum(counts.values()) != frozen["all_currency_weak_components"]
+        or sum(int(hits) * n for hits, n in counts.items()) != sum(positives)
+        or report["positive_components"] != sum(counts.values()) - counts.get("0", 0)
+        or report["minimum_positive_rows_per_partition"] != 2
+        or report["required_partitions"] != 3
+        or report["positive_support_upper_bound"] != supported
+        or report["all_whole_component_splits_ruled_out"] != (supported < 3)
+    ):
+        raise ValueError("Inconsistent AMLworld component support")
+    return (
+        f"| [{variant}](reports/metrics-amlworld-{variant}-entity.json) | {positives[0]} | {positives[1]} | "
+        f"{positives[2]} | {balance['test']['n']} | {report['positive_components']} | {supported} | Not estimable |"
+    )
+
+
 def build(reports):
     inputs = {}
 
@@ -174,6 +220,27 @@ def build(reports):
             "The displayed threshold is rounded; serving uses the full-precision artifact value.",
         ]
     )
+    if all(amlworld_present):
+        table.extend(
+            [
+                "",
+                "AMLworld entity split: positive account/as-of rows on the fixed whole-component assignment (USD labels).",
+                "",
+                "| Network | Train positives | VAL positives | Test positives | Test rows | Positive components | Supported partitions (upper bound) | Performance |",
+                "|---|---:|---:|---:|---:|---:|---:|---|",
+            ]
+        )
+        for variant in ("HI-Small", "LI-Small"):
+            entity = read(f"metrics-amlworld-{variant}-entity.json")
+            frozen = read(f"amlworld-full-network-{variant}.json")
+            table.append(entity_row(entity, frozen, variant))
+        table.extend(
+            [
+                "",
+                "The bound counts components with multiple positive rows plus pairs of single-positive components. "
+                "It ignores negative-class and partition-size requirements. No seed or threshold was retuned.",
+            ]
+        )
     speed = [
         "Model-only, single-request wall-clock timings in milliseconds.",
         "",

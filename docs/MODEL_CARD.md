@@ -32,6 +32,15 @@ Full-network USD temporal AMLworld flow baselines are measured in the
 [LI-Small report](../reports/metrics-amlworld-LI-Small-temporal.json). They use
 first-order account flow features, not the multi-hop/GNN pipeline; their fixed
 entity-disjoint split is not estimable and establishes no entity generalization.
+The [HI-Small](../reports/metrics-amlworld-HI-Small-entity.json) and
+[LI-Small](../reports/metrics-amlworld-LI-Small-entity.json) support reports
+count positive account/time rows, not independent laundering events. All
+currencies connect accounts for isolation; only eligible future USD labels
+contribute positives. A component cannot supply more than one partition.
+For HI-Small, even combining the singleton-positive components cannot support
+all required partitions. For LI-Small the bound alone is inconclusive, and
+the fixed test partition contains no positives. Neither report fits a model.
+
 The full-network edge-aware GATv2 evaluation and aligned comparisons are in the
 [HI-Small GNN report](../reports/metrics-amlworld-HI-Small-gnn-temporal.json)
 and [LI-Small GNN report](../reports/metrics-amlworld-LI-Small-gnn-temporal.json).

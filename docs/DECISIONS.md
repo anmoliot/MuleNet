@@ -335,3 +335,9 @@ Status: Isolated synthetic experiment; production selection unchanged.
 Context: The default simulator model is graph-tabular. The first isolated neural HTTP warmup hit the hard inference deadline and correctly returned a degraded fallback.
 Decision: Warm the worker before signaling readiness. Mount a test-only factory that selects the verified GNN in memory and require matching, non-degraded model components on HTTP and both committed SSE decisions.
 Consequence: The timed requests retain the ordinary deadline. Startup, real-world traffic, public deployment, comparative effectiveness and capacity are outside this closed-loop experiment.
+
+## ADR-056: Preserve the Frozen AMLworld Entity Assignment
+Status: Full-file integrity and class-balance replay with independent component support diagnostics.
+Context: Empty positive test cohorts cannot establish recall, and changing the assignment after reading labels would bias evaluation.
+Decision: Count positive account/time rows per whole component, bound the number of supportable partitions, and require exact replay of the original audit before publishing null performance.
+Consequence: The bound can rule out a protocol but cannot validate an alternative split. A future study needs independent inputs or a prospectively specified protocol.

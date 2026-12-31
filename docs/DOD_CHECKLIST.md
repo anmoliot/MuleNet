@@ -26,6 +26,19 @@ establish whole-project completion or production-scale deployment readiness.
 - [x] Authentication/secrets/supply-chain gates for the current Phase 2 source: hosted [Security run 52121229135](https://github.com/anmoliot/MuleNet/actions/runs/52121229135) passes backend and ML runtime-image scans with no severity exclusions, source/dependency/history checks, and authenticated NVD-backed Java advisory scan. Hosted [Verification run 52121229248](https://github.com/anmoliot/MuleNet/actions/runs/52121229248) passes both Python platforms, Java/Testcontainers, browser/demo/site, and clean-checkout acceptance. Negative authenticated-boundary tests and local full Java integration pass. Historical credential rotation is operator-attested, not independently verified. This is not production approval, a publisher signature, or deployment-scale certification.
 - [ ] Required threat/model/runbook/privacy documentation: research-scope documents exist; current architecture measurements and audit closure remain incomplete.
 
+The [HI-Small](../reports/metrics-amlworld-HI-Small-entity.json) and
+[LI-Small](../reports/metrics-amlworld-LI-Small-entity.json) entity reports
+replay the original whole-component assignment and report class support, not
+performance. The HI-Small support bound rules out any qualifying assignment
+under this protocol. The LI-Small bound is inconclusive; its fixed test
+partition has no positives. The benchmark generalization item stays open.
+
+The GNN network checkpoint `752ee48` passed hosted
+[Verification](https://github.com/anmoliot/MuleNet/actions/runs/52988119524)
+including the literal clean-checkout Make chain and both network probes, and
+[Security](https://github.com/anmoliot/MuleNet/actions/runs/52988119797).
+These checks do not cover subsequent source changes.
+
 Available evidence: [audit](AUDIT.md), [architecture](ARCHITECTURE.md),
 [execution log](CHANGELOG_AGENT.md), [decisions](DECISIONS.md),
 [generated foundation receipt](../reports/phase1-foundation.json).

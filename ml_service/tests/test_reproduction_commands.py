@@ -43,7 +43,9 @@ def test_amlworld_reproduction_routes_both_full_network_variants(tmp_path, monke
 
     def run_variant(action, path, variant, receipt, model_directory, output):
         calls.append((action, path.name, variant, receipt["sha256"], model_directory.name, output.name))
-        model_directory.mkdir(parents=True)
+        model_directory.mkdir(parents=True, exist_ok=True)
+        if action == "eval":
+            output.write_text("{}")
         (model_directory / "manifest.json").write_text("{}")
         return {"action": action, "variant": variant, "passed": True}
 
@@ -51,7 +53,9 @@ def test_amlworld_reproduction_routes_both_full_network_variants(tmp_path, monke
 
     def run_gnn(action, path, variant, receipt, model_directory, output, baseline_report, *, epochs):
         gnn_calls.append((action, path.name, variant, model_directory.name, output.name, baseline_report.name, epochs))
-        model_directory.mkdir(parents=True)
+        model_directory.mkdir(parents=True, exist_ok=True)
+        if action == "eval":
+            output.write_text("{}")
         (model_directory / "manifest.json").write_text("{}")
         return {"action": action, "variant": variant, "passed": True}
 
@@ -71,6 +75,42 @@ def test_amlworld_reproduction_routes_both_full_network_variants(tmp_path, monke
         (tmp_path / "reports/runs/baseline" / f"manifest-amlworld-{variant}-gnn.json").is_file()
         for variant in ("HI-Small", "LI-Small")
     )
+
+    audit = module("audit_amlworld_network")
+    for variant in ("HI-Small", "LI-Small"):
+        path = tmp_path / f"{variant}.csv"
+        path.write_text(
+            "Timestamp,From Bank,Account,To Bank,Account,Amount Received,Receiving Currency,Amount Paid,Payment Currency,Payment Format,Is Laundering\n"
+            "2022/09/01 00:00,1,a,2,b,10,US Dollar,10,US Dollar,ACH,0\n"
+            "2022/09/02 04:00,1,a,2,b,20,US Dollar,20,US Dollar,ACH,1\n"
+            "2022/09/04 05:00,1,c,2,d,30,US Dollar,30,US Dollar,ACH,0\n"
+        )
+        audit.audit_variant(
+            path, variant, {"sha256": reproduce.sha256(path)}, tmp_path / "reports", verify_entity=False
+        )
+
+    def source(dataset, variant):
+        path = tmp_path / f"{variant}.csv"
+        return path, {"sha256": reproduce.sha256(path)}
+
+    monkeypatch.setattr(reproduce, "benchmark_input", source)
+    assert reproduce.execute("eval", "amlworld", run_id="baseline")["passed"]
+    run = tmp_path / "reports/runs/baseline"
+    summary = json.loads((run / "eval-amlworld.json").read_bytes())
+    for variant in ("HI-Small", "LI-Small"):
+        name = f"metrics-amlworld-{variant}-entity.json"
+        assert (run / name).read_bytes() == (tmp_path / "reports" / name).read_bytes()
+        report = json.loads((run / name).read_bytes())
+        assert summary["entity_splits"][variant] == report
+        assert report["status"] == "not_estimable" and report["performance"] is None
+        assert report["components_by_positive_row_count"] == {"0": 1, "2": 1}
+        render = module("render_readme_metrics")
+        frozen = json.loads((tmp_path / "reports" / f"amlworld-full-network-{variant}.json").read_bytes())
+        assert "Not estimable" in render.entity_row(report, frozen, variant)
+        with pytest.raises(ValueError, match="frozen AMLworld"):
+            render.entity_row(dict(report, performance=0), frozen, variant)
+        with pytest.raises(ValueError, match="component support"):
+            render.entity_row(dict(report, positive_support_upper_bound=3), frozen, variant)
 
 
 def test_benchmark_reproduction_verifies_data_and_supplier_metadata(tmp_path, monkeypatch):

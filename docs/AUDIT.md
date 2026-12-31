@@ -122,7 +122,7 @@ the documented batch or prove funds were intercepted or returned.
 
 ## GNN Location
 
-The legacy offline ridge trainer remains at
+The historical baseline contained the offline ridge trainer at
 `training/train_and_test.py::train_gnn_weights`; the legacy NumPy
 `ml_models.py::GraphNeuralScorer` is a separate implementation and is not the
 model evaluated below. Phase 2 added `ml_service/eval/amlworld_gnn.py`, which
@@ -134,8 +134,12 @@ accounts against aligned XGBoost flow baselines. Generated evidence is in the
 Results are mixed: HI-Small favors the baseline on the selected test operating
 point; LI-Small has a higher GNN point estimate with substantial uncertainty.
 This is offline research evaluation, not a replacement for the online serving
-model; GNN serving latency, entity-disjoint generalization, typology slices and
-cash-out lead time remain unestablished.
+model. The later [network measurement](../reports/latency-pipeline-gnn.json)
+uses a simulator bundle in isolated containers, not an AMLworld deployment.
+The [HI-Small](../reports/metrics-amlworld-HI-Small-entity.json) and
+[LI-Small](../reports/metrics-amlworld-LI-Small-entity.json) component audits
+retain null performance. Entity-disjoint generalization, typology slices and
+cash-out lead time remain unestablished for these inputs.
 
 ## Baseline Verification Limits and Acceptance
 
@@ -144,7 +148,7 @@ invoked during the historical audit. Later execution evidence is recorded in
 `CHANGELOG_AGENT.md`: hosted phase-5 security and verification workflows passed,
 and full-network HI/LI AMLworld temporal GNN reports were generated. The current
 GNN reports do not close entity-disjoint generalization, per-typology or
-cash-out evaluation, online GNN latency, deployment-scale capacity, or
+cash-out evaluation, deployment-scale capacity, or
 production readiness. Audit findings above retain their original code evidence;
 their current remediation state must be checked against the later phase evidence
 and source rather than inferred from this historical snapshot.

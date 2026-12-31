@@ -5,7 +5,7 @@ import json
 import random
 import sys
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import networkx as nx
@@ -16,7 +16,25 @@ sys.path.insert(0, str(ROOT / "ml_service"))
 from mulenet_core.io import canonical_json, iter_amlworld
 
 from scripts.download_data import file_hash
-from scripts.reproduce import benchmark_input
+
+
+def component_support(counts):
+    """Bound the number of partitions with >=2 positives, ignoring negative and size constraints."""
+    histogram = Counter(counts)
+    singles = histogram[1]
+    multiple = sum(n for hits, n in histogram.items() if hits >= 2)
+    # Each multi-positive component can support only one partition. Every other
+    # supported partition consumes at least two distinct single-positive components.
+    bound = multiple + singles // 2
+    return {
+        "components_by_positive_row_count": {str(k): histogram[k] for k in sorted(histogram)},
+        "positive_components": singles + multiple,
+        "minimum_positive_rows_per_partition": 2,
+        "required_partitions": 3,
+        "positive_support_upper_bound": bound,
+        "all_whole_component_splits_ruled_out": bound < 3,
+        "interpretation": "Necessary condition only; meeting the bound does not prove a feasible split",
+    }
 
 
 def inspect_network(events, *, currency="USD", horizon=86400, seed=42):
@@ -69,6 +87,7 @@ def inspect_network(events, *, currency="USD", horizon=86400, seed=42):
     }
     train_end, val_end = int(start + (end - start) * 0.6), int(start + (end - start) * 0.8)
     snapshots = []
+    component_hits = Counter()
     for as_of in range(start + 86400 + 7200, end - horizon, 86400):
         label_end = as_of + horizon
         part = (
@@ -85,6 +104,7 @@ def inspect_network(events, *, currency="USD", horizon=86400, seed=42):
         for node, timestamps in positives.items():
             if first_seen[node] <= as_of and bisect_right(timestamps, label_end) > bisect_right(timestamps, as_of):
                 hits[assignment[node]] += 1
+                component_hits[union[node]] += 1
         for name in first_by_part:
             balance["entity"][name]["n"] += counts[name]
             balance["entity"][name]["positives"] += hits[name]
@@ -119,6 +139,7 @@ def inspect_network(events, *, currency="USD", horizon=86400, seed=42):
         "all_currency_accounts": len(union.parents),
         "currency_accounts": len(first_seen),
         "all_currency_weak_components": component_count,
+        "entity_support": component_support(component_hits[union[c[0]]] for c in components),
         "largest_component_accounts": largest,
         "largest_component_account_fraction": largest / len(union.parents),
         "entity_assignment": "Same sorted whole-component seeded shuffle as mulenet_core.splits; all currencies preserve entity isolation",
@@ -135,17 +156,66 @@ def inspect_network(events, *, currency="USD", horizon=86400, seed=42):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=["HI-Small", "LI-Small"], required=True)
-    args = parser.parse_args()
-    path, receipt = benchmark_input("amlworld", args.variant)
+def entity_report(audit, frozen):
+    current = audit.copy()
+    support = current.pop("entity_support")
+    if current != frozen:
+        raise ValueError("Full network replay disagrees with the frozen audit; refusing to change the cohort")
+    entity = current["splits"]["entity"]
+    histogram = support["components_by_positive_row_count"]
+    if sum(histogram.values()) != current["all_currency_weak_components"] or sum(
+        int(k) * count for k, count in histogram.items()
+    ) != sum(part["positives"] for part in entity["class_balance"].values()):
+        raise ValueError("Component counts disagree with the fixed split")
+    return {
+        **{
+            key: current[key]
+            for key in (
+                "variant",
+                "source_sha256",
+                "data_provenance",
+                "currency",
+                "seed",
+                "as_of_points",
+                "label_horizon_seconds",
+                "transactions",
+                "entity_assignment",
+                "all_currency_weak_components",
+            )
+        },
+        "split": "entity",
+        "scope": "Full-file component support for future-positive account/as-of rows, not model performance",
+        **entity,
+        **support,
+    }
+
+
+def audit_variant(path, variant, receipt, reports, *, verify_entity):
     report = inspect_network(iter_amlworld(path))
     if file_hash(path) != receipt["sha256"]:
         raise ValueError("Source changed during streaming audit")
-    report.update(variant=args.variant, source_sha256=receipt["sha256"])
-    target = ROOT / "reports" / f"amlworld-full-network-{args.variant}.json"
+    report.update(variant=variant, source_sha256=receipt["sha256"])
+    target = reports / f"amlworld-full-network-{variant}.json"
+    if verify_entity:
+        report = entity_report(report, json.loads(target.read_bytes()))
+        target = reports / f"metrics-amlworld-{variant}-entity.json"
+    else:
+        report.pop("entity_support")
     target.write_bytes(canonical_json(report))
+    return report
+
+
+def main():
+    from scripts.reproduce import benchmark_input
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--variant", choices=["HI-Small", "LI-Small"], required=True)
+    parser.add_argument(
+        "--verify-entity", action="store_true", help="Replay the frozen cohort and report component support"
+    )
+    args = parser.parse_args()
+    path, receipt = benchmark_input("amlworld", args.variant)
+    report = audit_variant(path, args.variant, receipt, ROOT / "reports", verify_entity=args.verify_entity)
     print(json.dumps(report, sort_keys=True), flush=True)
 
 

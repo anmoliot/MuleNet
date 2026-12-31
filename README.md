@@ -26,9 +26,9 @@ The recorded [synthetic clean-checkout Make chain](reports/clean-checkout.json)
 passes with fresh candidates and an automatically built, source-verified ML
 image; inherited test-model/image overrides are rejected. Host toolchains and
 vendor caches are prerequisites, not a pristine-machine certification.
-Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/52920262818)
-and [Security](https://github.com/anmoliot/MuleNet/actions/runs/52920262816)
-passed for checkpoint `2579635`; later source changes require their own checks.
+Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/52988119524)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/52988119797)
+passed for checkpoint `752ee48`; later source changes require their own checks.
 AMLworld entity generalization, broader topology ablations and deployment-scale load
 testing remain unfinished. Local measured boundaries are
 detailed below. The
@@ -126,6 +126,15 @@ All datasets below are simulated. Values include 95% confidence intervals.
 
 Simulator operating point: VAL only; maximize recall at empirical FPR <= 0.001.
 The displayed threshold is rounded; serving uses the full-precision artifact value.
+
+AMLworld entity split: positive account/as-of rows on the fixed whole-component assignment (USD labels).
+
+| Network | Train positives | VAL positives | Test positives | Test rows | Positive components | Supported partitions (upper bound) | Performance |
+|---|---:|---:|---:|---:|---:|---:|---|
+| [HI-Small](reports/metrics-amlworld-HI-Small-entity.json) | 2367 | 1 | 0 | 171588 | 3 | 2 | Not estimable |
+| [LI-Small](reports/metrics-amlworld-LI-Small-entity.json) | 2004 | 1 | 0 | 227590 | 5 | 3 | Not estimable |
+
+The bound counts components with multiple positive rows plus pairs of single-positive components. It ignores negative-class and partition-size requirements. No seed or threshold was retuned.
 <!-- METRICS:END -->
 
 PaySim is simulated transaction classification, not topology validation. Its
@@ -142,7 +151,10 @@ flow fallback unless both validation and untouched test improve. AMLworld is
 simulated data with sparse daily snapshots, no independent cash-out ledger, and
 no per-typology labels. These runs do not measure time-to-detect, end-to-end
 GNN serving latency, or production effectiveness. The entity-disjoint split remains
-not estimable; small-component diagnostics are not substitutes for this result.
+not estimable. HI-Small cannot meet the positive-row minimum under any
+whole-component assignment for these snapshots. LI-Small is not ruled out by
+that bound, but its fixed test partition still has no positives. No alternative
+assignment was selected after inspecting labels.
 
 Intervals use a row bootstrap, ignoring account/ring dependence; additional
 exact binomial bounds expose degenerate operating-point uncertainty. The GNN

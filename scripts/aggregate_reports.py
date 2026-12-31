@@ -16,6 +16,7 @@ def main():
             for name, filename in (
                 (f"amlworld-{variant}-small-component-diagnostic", f"metrics-amlworld-{variant}.json"),
                 (f"amlworld-{variant}-temporal", f"metrics-amlworld-{variant}-temporal.json"),
+                (f"amlworld-{variant}-entity", f"metrics-amlworld-{variant}-entity.json"),
                 (f"amlworld-{variant}-gnn-temporal", f"metrics-amlworld-{variant}-gnn-temporal.json"),
             )
         }

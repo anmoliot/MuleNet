@@ -83,6 +83,8 @@ def execute(action, dataset, *, allow_synthetic=False, run_id="repro-v1", epochs
         from eval.amlworld_full import run_variant as run_flow_variant
         from eval.amlworld_gnn import run_variant as run_gnn_variant
 
+        from scripts.audit_amlworld_network import audit_variant
+
         candidates = {
             variant: ROOT / "artifacts" / f"{run_id}-amlworld-{variant}-temporal"
             for variant in ("HI-Small", "LI-Small")
@@ -103,8 +105,13 @@ def execute(action, dataset, *, allow_synthetic=False, run_id="repro-v1", epochs
             "scope": "full-network USD flow baseline and edge-aware temporal GNN",
             "splits": {},
             "gnn_splits": {},
+            "entity_splits": {},
         }
         for variant, (path, receipt) in zip(("HI-Small", "LI-Small"), checked, strict=True):
+            if action == "eval":
+                entity = audit_variant(path, variant, receipt, ROOT / "reports", verify_entity=True)
+                result["entity_splits"][variant] = entity
+                (destination / f"metrics-amlworld-{variant}-entity.json").write_bytes(canonical_json(entity))
             metrics_path = ROOT / "reports" / f"metrics-amlworld-{variant}-temporal.json"
             result["splits"][variant] = run_flow_variant(
                 action,

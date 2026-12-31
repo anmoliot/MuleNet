@@ -3119,3 +3119,45 @@ Observed redirect to Vercel SSO; no public backend exposure or access policy cha
 These closed-loop timings exclude initialization and REST ingestion. Separate
 graph-tabular and GNN runs are not a controlled performance comparison. Hosted
 checks of the network branch are separate from the preceding security checkpoint.
+
+### Phase 3: Frozen Entity Support
+
+The previous [Verification](https://github.com/anmoliot/MuleNet/actions/runs/52988119524)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/52988119797)
+workflows passed for `752ee4834b6df5a270e930ca06fc3ed45be0f276`, including the
+clean-checkout chain, provisioned worker and actual network neural probe.
+The following is new local evidence, not a claim about that hosted checkout.
+
+```text
+GET /repos/anmoliot/MuleNet/actions/runs?branch=phase-3-gnn-network&per_page=3
+PASS: both completed/success on 752ee48; job steps checked via the runs' jobs endpoints.
+.tools/runtime/Scripts/python.exe scripts/audit_amlworld_network.py --variant HI-Small --verify-entity
+.tools/runtime/Scripts/python.exe scripts/audit_amlworld_network.py --variant LI-Small --verify-entity
+PASS: both complete input hashes and original audits matched. Final-source repeat checked byte equality:
+foreach ($variant in 'HI-Small','LI-Small') {
+  $path = "reports/metrics-amlworld-$variant-entity.json"
+  $before = (Get-FileHash $path).Hash
+  .tools/runtime/Scripts/python.exe scripts/audit_amlworld_network.py --variant $variant --verify-entity
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  if ((Get-FileHash $path).Hash -ne $before) { throw 'Entity report changed' }
+  Write-Output "Identical $variant $before"
+}
+Identical HI-Small D0F152F83E2C78731DDEA5F0E411821377B12760C05BA0BFE0545A7EEB5E19D6
+Identical LI-Small 999C7A60D2C656534F1B9A57C406C28293C77867DA7C7B7A6E241786B9936143
+.tools/runtime/Scripts/python.exe -m pytest -q --disable-warnings ml_service/tests/test_amlworld_network.py ml_service/tests/test_splits_no_leakage.py ml_service/tests/test_features_parity.py ml_service/tests/test_reproduction_commands.py ml_service/tests/test_reproducibility.py
+PASS: 31 passed, 2 warnings. The command-routing fixture substitutes model fits, not the full-file count replay above.
+.tools/agent-lint/bin/ruff.exe check scripts/audit_amlworld_network.py scripts/reproduce.py scripts/render_readme_metrics.py scripts/aggregate_reports.py ml_service/tests/test_reproduction_commands.py ml_service/tests/test_amlworld_network.py
+.tools/agent-lint/bin/ruff.exe format --check scripts/audit_amlworld_network.py scripts/reproduce.py scripts/render_readme_metrics.py scripts/aggregate_reports.py ml_service/tests/test_reproduction_commands.py ml_service/tests/test_amlworld_network.py
+PASS: corrected import ordering, all checks passed and all files formatted.
+.tools/runtime/Scripts/python.exe scripts/aggregate_reports.py
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: assembled reports, rendered tables match measured JSON, no hygiene findings.
+```
+
+The [HI-Small](../reports/metrics-amlworld-HI-Small-entity.json) bound rules
+out a supported whole-component split on these snapshots. The
+[LI-Small](../reports/metrics-amlworld-LI-Small-entity.json) bound is inconclusive.
+Both fixed test cohorts have no positive labels. No model was refitted or scored
+on these cohorts, and entity performance remains null, not a zero score.

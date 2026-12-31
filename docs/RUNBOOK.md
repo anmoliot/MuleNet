@@ -444,8 +444,28 @@ complete clean-checkout acceptance command or a working frontend demo.
 and supplier metadata against their receipts. They do not silently download or
 accept licenses. Missing inputs require the documented download_data.py workflow
 and explicit supplier-license acknowledgment. PaySim train/eval uses its separate
-transaction protocol. AMLworld train/eval refuses to substitute bounded cohorts
-for the currently unimplemented full-network evaluation.
+transaction protocol. AMLworld train/eval runs both full-network USD temporal
+models. The evaluation step also replays the fixed entity cohorts, stores the
+support reports in the run directory and refreshes their published JSON files.
+Unlike the simulator run above, AMLworld evaluation writes published temporal
+reports too. Review the diff before publishing.
+
+To replay just the whole-component support check without fitting any weights:
+
+```sh
+python scripts/audit_amlworld_network.py --variant HI-Small --verify-entity
+python scripts/audit_amlworld_network.py --variant LI-Small --verify-entity
+python scripts/aggregate_reports.py
+python scripts/render_readme_metrics.py
+python scripts/render_readme_metrics.py --check
+```
+
+The replay requires the authorized raw files and matching supplier receipts.
+It compares the full input digest, original schedule, currency, seed and both
+split balances with the frozen audits. A mismatch must be investigated, not
+resolved by regenerating the reference. A non-estimable split has null
+performance; do not interpret the support bound as recall or as permission
+to reshuffle components until a favorable test assignment appears.
 
 `make test` executes Python and Java acceptance checks. On the Windows/WSL setup,
 pass `JAVA_TEST_FLAGS=--wsl` when invoking the Windows Python runtime. Java policy
