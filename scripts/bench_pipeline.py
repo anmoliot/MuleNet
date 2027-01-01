@@ -11,6 +11,31 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+RATES = {"http": {"steady": 5, "burst": 20}, "kafka_to_sse": {"steady": 2, "burst": 8}}
+
+
+def scheduled_load(load, rate):
+    """Reconstruct scheduled-to-completion latency, including every late dispatch."""
+    samples = load["samples"]
+    if load["requests"] != 100 or len(samples) != 100 or load["offered_per_second"] != rate:
+        raise ValueError("Incomplete arrival schedule or unexpected offered rate")
+    durations, delays = [], []
+    for i, sample in enumerate(samples):
+        due, dispatched, end = (sample[k] for k in ("scheduledNs", "dispatchedNs", "completedNs"))
+        if (
+            not all(type(t) is int for t in (due, dispatched, end))
+            or due != i * 1_000_000_000 // rate
+            or not due <= dispatched < end
+        ):
+            raise ValueError("Invalid monotonic arrival ledger")
+        durations.append((end - due) / 1e6)
+        delays.append((dispatched - due) / 1e6)
+    return dict(
+        load,
+        durations_ms=durations,
+        dispatch_delay_ms=delays,
+        elapsed_seconds=max(s["completedNs"] for s in samples) / 1e9,
+    )
 
 
 def summarize_load(load, *, resamples=1000, seed=42):
@@ -19,7 +44,11 @@ def summarize_load(load, *, resamples=1000, seed=42):
         raise ValueError("Require at least 100 individual, aligned request measurements")
     if not np.isfinite(values).all() or np.any(values <= 0) or load["degraded_decisions"] != 0:
         raise ValueError("Reject nonfinite timings, failed requests or degraded-path benchmarks")
-    if resamples < 1000 or load["concurrency"] < 1 or load["elapsed_seconds"] <= 0:
+    if (
+        resamples < 1000
+        or load.get("concurrency", load.get("offered_per_second", 0)) < 1
+        or load["elapsed_seconds"] <= 0
+    ):
         raise ValueError("Invalid load exposure or bootstrap configuration")
     rng = np.random.default_rng(seed)
     draws = rng.choice(values, size=(resamples, len(values)), replace=True)
@@ -43,12 +72,12 @@ def summarize_load(load, *, resamples=1000, seed=42):
     )
 
 
-def run_pipeline(*, allow_synthetic, wsl, output, model="tabular_graph"):
+def run_pipeline(*, allow_synthetic, wsl, output, model="tabular_graph", open_loop=False):
     if not allow_synthetic:
         raise ValueError("Pipeline benchmark requires explicit --allow-synthetic")
     if model not in {"tabular_graph", "gnn"}:
         raise ValueError("Unsupported benchmark model")
-    suffix = "-gnn" if model == "gnn" else ""
+    suffix = ("-gnn" if model == "gnn" else "") + ("-open" if open_loop else "")
     raw = ROOT / f".tools/pipeline{suffix}-latency-raw.json"
     receipt = ROOT / f"reports/pipeline{suffix}-bench-tests.json"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -76,13 +105,16 @@ def run_pipeline(*, allow_synthetic, wsl, output, model="tabular_graph"):
     ]
     if wsl:
         command.append("--wsl")
-    execution = subprocess.run(command, cwd=ROOT, check=False, env=dict(os.environ, MULENET_BENCH_MODEL=model))
+    arrivals = "open" if open_loop else "closed"
+    env = dict(os.environ, MULENET_BENCH_MODEL=model, MULENET_BENCH_ARRIVALS=arrivals)
+    execution = subprocess.run(command, cwd=ROOT, check=False, env=env)
     if execution.returncode or not raw.exists():
         raise RuntimeError(f"Pipeline benchmark failed; inspect {receipt.name} and .tools/platform-test.log")
     measurement = json.loads(raw.read_bytes())
     selection = "isolated_test_override" if model == "gnn" else "bundle_default"
     if (
         measurement["data_provenance"] != "synthetic"
+        or measurement.get("arrivals", "closed") != arrivals
         or measurement["model"] != model
         or measurement["selection"] != selection
     ):
@@ -90,9 +122,11 @@ def run_pipeline(*, allow_synthetic, wsl, output, model="tabular_graph"):
     for surface in ("http", "kafka_to_sse"):
         for load, concurrency in (("steady", 1), ("burst", 8)):
             record = measurement[surface][load]
-            if record["concurrency"] != concurrency or (
-                surface == "kafka_to_sse" and record["decisions_per_transaction"] != 2
-            ):
+            if surface == "kafka_to_sse" and record["decisions_per_transaction"] != 2:
+                raise ValueError("Incomplete benchmark workload")
+            if open_loop:
+                measurement[surface][load] = scheduled_load(record, RATES[surface][load])
+            elif record["concurrency"] != concurrency:
                 raise ValueError("Incomplete benchmark workload")
         measurement[surface] = {load: summarize_load(measurement[surface][load]) for load in ("steady", "burst")}
     report = dict(
@@ -106,10 +140,14 @@ def run_pipeline(*, allow_synthetic, wsl, output, model="tabular_graph"):
         if model == "gnn"
         else "not measured: not the selected candidate path",
         limitations=[
-            "Closed-loop fixed concurrency; worker queue wait is outside request timing; no open-loop capacity claim",
+            "Fixed scheduled arrivals include client dispatch delay; short waves do not establish sustainable throughput"
+            if open_loop
+            else "Closed-loop fixed concurrency; worker queue wait is outside request timing; no open-loop capacity claim",
             "Synthetic hot-account workload; a single-node local stack, not production capacity",
             "Warmups omitted from quantiles; initial service startup excluded",
-            "Kafka starts before producer send, not after broker acknowledgment",
+            "Kafka starts at scheduled arrival, including client preparation and broker acknowledgment"
+            if open_loop
+            else "Kafka starts before producer send, not after broker acknowledgment",
             "SSE includes network serialization and receipt of both account decisions",
             "Failed/degraded runs fail the benchmark rather than being dropped from percentiles",
         ],
@@ -131,16 +169,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-synthetic", action="store_true")
     parser.add_argument("--wsl", action="store_true")
+    parser.add_argument("--open-loop", action="store_true", help="Schedule arrivals independently of completions")
     parser.add_argument("--model", choices=("tabular_graph", "gnn"), default="tabular_graph")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     try:
-        filename = "latency-pipeline-gnn.json" if args.model == "gnn" else "latency-pipeline.json"
+        suffix = ("-gnn" if args.model == "gnn" else "") + ("-open" if args.open_loop else "")
+        filename = f"latency-pipeline{suffix}.json"
         run_pipeline(
             allow_synthetic=args.allow_synthetic,
             wsl=args.wsl,
             output=args.out or ROOT / "reports" / filename,
             model=args.model,
+            open_loop=args.open_loop,
         )
     except (ValueError, RuntimeError, OSError) as exc:
         parser.exit(1, f"Benchmark refused: {exc}\n")

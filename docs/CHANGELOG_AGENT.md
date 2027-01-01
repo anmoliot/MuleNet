@@ -3189,3 +3189,56 @@ PASS: README tables match measured JSON reports.
 No performance claims changed. The [audit](AUDIT.md#current-dispositions)
 retains partial controls for historical credentials, privacy and broker
 transport. This is not a blanket security sign-off.
+
+## Phase 3: Scheduled arrivals and GNN single-pass scoring
+
+The bounded preview and isolated benchmark are separate. No live image,
+credential or data was changed by these Testcontainers runs.
+
+```text
+.tools/runtime/Scripts/python.exe scripts/record_live_services.py --wsl --base-url http://localhost:3000 --out .tools/ci/live-61244f0.json
+PASS: local website and OIDC issuer available, health alive, anonymous alerts HTTP 401. Not a login test.
+Get-ScheduledTask -TaskName 'MuleNetPreview-7ee17461c64a'
+Start-ScheduledTask -TaskName 'MuleNetPreview-7ee17461c64a'
+Get-ScheduledTask -TaskName 'MuleNetPreview-7ee17461c64a' | Select-Object TaskName,State
+PASS: verified the existing single limited action and workspace description; Ready -> Running. Bounded WSL lifetime, not a public deployment.
+$env:MULENET_TEST_MODEL_DIR = "../artifacts/repro-phase6-drift-sim-temporal"
+$env:MULENET_ML_TEST_IMAGE = "mulenet/ml:phase3-gnn-warm"
+.tools/runtime/Scripts/python.exe scripts/bench_pipeline.py --wsl --allow-synthetic --open-loop --model tabular_graph
+PASS: Maven build, latency and policy tests, no skips. Scheduled samples include dispatch delay.
+.tools/runtime/Scripts/python.exe scripts/bench_pipeline.py --wsl --allow-synthetic --open-loop --model gnn
+FAIL: HTTP 503. Repeated with sanitized status diagnostics at unchanged rates: concurrency limit reported during HTTP burst. No percentiles accepted for either failed run.
+.tools/runtime/Scripts/python.exe -m pytest -q --tb=short ml_service/tests/test_serving.py -k gnn_selected
+INCONCLUSIVE: raising from the test double interrupted the test-client portal. Replaced with a call counter.
+.tools/runtime/Scripts/python.exe -m pytest -q --disable-warnings --tb=short ml_service/tests/test_serving.py -k gnn_selected
+RED: two anomaly calls for a single GNN decision. The selected GNN now returns its already calibrated component. Fusion remains a separate selection.
+wsl --user root --cd /mnt/c/Users/Anmol/OneDrive/Desktop/MuleNet --exec docker build -f ml_service/Dockerfile -t mulenet/ml:phase3-single-pass .
+PASS: built the isolated ML image including the runtime import check.
+.tools/runtime/Scripts/python.exe -m pytest -q --disable-warnings --tb=short ml_service/tests/test_serving.py ml_service/tests/test_models.py ml_service/tests/test_gnn_deadline.py
+GREEN: 14 passed, 166 warnings. The single-call test compares the served probability with the original ensemble prediction.
+```
+
+Archived [first failure](../reports/runs/phase3-open-loop/gnn-http-503.json)
+and [instrumented repeat](../reports/runs/phase3-open-loop/gnn-concurrency-rejection.json).
+The rejected runs remain evidence of overload on that image, not latency samples.
+
+```text
+$env:MULENET_ML_TEST_IMAGE = "mulenet/ml:phase3-single-pass"
+.tools/runtime/Scripts/python.exe scripts/bench_pipeline.py --wsl --allow-synthetic --open-loop --model gnn
+PASS: 3 Java tests, no failures or skips; unchanged test source. Same arrival rates and concurrency limit, no degraded decisions.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: updated and verified the README, architecture and report receipt from JSON.
+.tools/runtime/Scripts/python.exe -m pytest -q --disable-warnings --tb=short ml_service/tests/test_pipeline_benchmark.py ml_service/tests/test_platform_tools.py ml_service/tests/test_reproducibility.py
+PASS: 38 tests, 1 warning. Verified receipt and raw-ledger digests, recreated per-request timings and bootstrap intervals, and checked rejection of malformed schedules.
+.tools/agent-lint/bin/ruff.exe check scripts/bench_pipeline.py scripts/record_maven_tests.py scripts/render_readme_metrics.py ml_service/tests/test_pipeline_benchmark.py ml_service/tests/test_serving.py ml_service/serving.py
+.tools/agent-lint/bin/ruff.exe format --check scripts/bench_pipeline.py scripts/record_maven_tests.py scripts/render_readme_metrics.py ml_service/tests/test_pipeline_benchmark.py ml_service/tests/test_serving.py ml_service/serving.py
+PASS: lint and formatting after wrapping one long condition.
+GET /repos/anmoliot/MuleNet/actions/runs?branch=phase-8-audit-disposition&per_page=3
+PASS: Verification 53108064110 and Security 53108064112 on 61244f0, not this subsequent benchmark change.
+```
+
+The [graph-tabular](../reports/latency-pipeline-open.json) and
+[neural](../reports/latency-pipeline-gnn-open.json) measurements have
+different image identities. Neither is evidence of deployment-scale capacity
+or a controlled speed comparison.

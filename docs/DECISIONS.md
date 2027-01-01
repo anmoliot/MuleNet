@@ -347,3 +347,9 @@ Status: Research checklist and repository hygiene gate.
 Context: Historical quotations are necessary for reproducibility but describe retired code as well as still-relevant risks.
 Decision: Preserve the original table and require one current disposition with rationale and local evidence per baseline ID. Distinguish retirement from a tested replacement.
 Consequence: A green traceability check cannot close a partial control or promote a model. Operational claims still require independent evidence.
+
+## ADR-058: Time Every Scheduled Arrival
+Status: Local synthetic load experiment; closed-loop baselines retained separately.
+Context: A fixed worker pool can hide waiting time when slow requests prevent the load generator from issuing new work.
+Decision: Pre-schedule a finite wave with a worker slot per arrival. Keep due, dispatch and completion offsets, count dispatch delay, and reject missing, degraded or inconsistent samples.
+Consequence: The burst is a short higher-rate wave, not a simultaneous send or a sustained-capacity test. Client scheduling and transaction preparation are inside the measured boundary.

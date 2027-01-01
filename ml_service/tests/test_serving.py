@@ -1,6 +1,7 @@
 import hashlib
 import time
 import uuid
+from unittest.mock import Mock
 
 import jwt
 import pytest
@@ -128,6 +129,48 @@ def test_internal_auth_scope_tenant_and_cache_hash(bundle):
     assert (
         contract["paths"]["/metrics"]["get"]["responses"]["200"]["content"]["text/plain"]["schema"]["type"] == "string"
     )
+
+
+def test_gnn_selected_uses_calibrated_component_without_second_ensemble_pass(bundle, monkeypatch):
+    class FixedGnn:
+        def predict(self, graph):
+            return [0.42] * len(graph.x)
+
+        def close(self):
+            pass
+
+    snapshot = context()
+    monkeypatch.setitem(bundle.training, "selected_model", "gnn")
+    expected = []
+    original = bundle.matrix
+
+    def capture(features):
+        if not expected:
+            expected.extend(features)
+        return original(features)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(bundle, "matrix", capture)
+        anomaly = Mock(wraps=bundle.anomaly.score_samples)
+        patch.setattr(bundle.anomaly, "score_samples", anomaly)
+        app = create_app(bundle=bundle, cache=SnapshotCache(MemoryRedis()), secret=SECRET, gnn=FixedGnn())
+        with TestClient(app) as client:
+            client.post("/v1/snapshots", json=snapshot, headers=token()).raise_for_status()
+            response = client.post(
+                "/v1/score",
+                json={
+                    "account_id": identifier("b"),
+                    "as_of": 200,
+                    "snapshot_id": snapshot["snapshot_id"],
+                    "correlation_id": "gnn-single-pass",
+                },
+                headers=token(),
+            )
+            response.raise_for_status()
+            result = response.json()
+    assert anomaly.call_count == 1
+    assert not result["degraded"] and result["model"] == "gnn"
+    assert result["probability"] == result["score_components"]["gnn"] == bundle.predict(expected, [0.42])["gnn"][0]
 
 
 def test_gnn_failure_is_explicit_graph_fallback_not_fake_component(bundle):

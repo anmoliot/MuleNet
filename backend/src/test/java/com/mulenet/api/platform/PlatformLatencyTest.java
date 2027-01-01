@@ -28,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class PlatformLatencyTest extends PlatformTestStack {
     private static final String MODEL = BENCH_MODEL;
+    private static final boolean OPEN_LOOP = "open".equals(System.getenv("MULENET_BENCH_ARRIVALS"));
 
     private static boolean healthy(JsonNode result) {
         JsonNode component = result.path("score_components").path(MODEL);
@@ -144,11 +145,51 @@ class PlatformLatencyTest extends PlatformTestStack {
         } finally { stream.pending.remove(id); }
     }
 
+    private record Arrival(long scheduledNs, long dispatchedNs, long completedNs) {}
+
+    // One slot per arrival: even an entirely stalled wave cannot pace subsequent arrivals.
+    private Map<String, Object> openLoop(int requests, int rate, Callable<Double> operation) throws Exception {
+        var executor = new ScheduledThreadPoolExecutor(requests);
+        try {
+            executor.prestartAllCoreThreads();
+            List<Future<Arrival>> futures = new ArrayList<>();
+            long start = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(250);
+            for (int i = 0; i < requests; i++) {
+                long offset = i * 1_000_000_000L / rate;
+                futures.add(executor.schedule(() -> {
+                    long dispatched = System.nanoTime() - start;
+                    operation.call();
+                    return new Arrival(offset, dispatched, System.nanoTime() - start);
+                }, start + offset - System.nanoTime(), TimeUnit.NANOSECONDS));
+            }
+            List<Arrival> samples = new ArrayList<>();
+            for (var future : futures) {
+                try {
+                    samples.add(future.get(120, TimeUnit.SECONDS));
+                } catch (ExecutionException failed) {
+                    throw new IllegalStateException("Scheduled rate=" + rate + "/s, arrival index=" + samples.size(),
+                        failed.getCause());
+                }
+            }
+            return new LinkedHashMap<>(Map.of("requests", requests, "offered_per_second", rate,
+                "warmup_requests", 5, "samples", samples, "degraded_decisions", 0));
+        } finally {
+            executor.shutdownNow();
+            assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
+        }
+    }
+
     private Map<String, Object> kafkaLoad(int requests, int concurrency) throws Exception {
         String tenant = "bench_" + UUID.randomUUID().toString().replace("-", "");
         long timestamp = Instant.now().getEpochSecond();
         try (var stream = new StreamReader(tenant)) {
             for (int i = 0; i < 5; i++) transaction(stream, timestamp);
+            if (OPEN_LOOP) {
+                var result = openLoop(requests, concurrency == 1 ? 2 : 8, () -> transaction(stream, timestamp));
+                assertNull(stream.failure);
+                result.put("decisions_per_transaction", 2);
+                return result;
+            }
             ExecutorService pool = Executors.newFixedThreadPool(concurrency);
             List<Future<Double>> futures = new ArrayList<>();
             long started = System.nanoTime();
@@ -169,6 +210,16 @@ class PlatformLatencyTest extends PlatformTestStack {
             .timeout(Duration.ofSeconds(20)).header("Authorization", "Bearer " + tokens.ml(tenant))
             .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))).build();
         var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() == 503) {
+            // Report only a known reason, never arbitrary response text or credentials.
+            String reason = switch (response.body().strip()) {
+                case "Service Unavailable" -> "server unavailable";
+                case "{\"detail\":\"Adjacency cache unavailable\"}" -> "cache unavailable";
+                default -> "unclassified";
+            };
+            if (ml.getLogs().contains("Exceeded concurrency limit")) reason += "; concurrency limit observed";
+            fail("ML HTTP 503: " + reason);
+        }
         assertEquals(200, response.statusCode(), "ML endpoint failed");
         return json.readTree(response.body());
     }
@@ -197,6 +248,7 @@ class PlatformLatencyTest extends PlatformTestStack {
             return (System.nanoTime() - started) / 1e6;
         };
         for (int i = 0; i < 5; i++) sample.call();
+        if (OPEN_LOOP) return openLoop(requests, concurrency == 1 ? 5 : 20, sample);
         ExecutorService pool = Executors.newFixedThreadPool(concurrency);
         long started = System.nanoTime();
         try {
@@ -218,6 +270,11 @@ class PlatformLatencyTest extends PlatformTestStack {
         report.put("scope", "Local single-broker hot-account workload; not a production SLO or promotion");
         report.put("http_boundary", "Client call including JWT mint, HTTP, cache, features, model and response parsing; snapshot preparation excluded");
         report.put("kafka_boundary", "Immediately before producer.send to real HTTP SSE receipt of both committed account decisions; producer ack, Kafka, feature fetch, scoring, policy, persistence and SSE included; ingestion REST/outbox and network outside host excluded");
+        if (OPEN_LOOP) {
+            report.put("arrivals", "open");
+            report.put("http_boundary", "Scheduled arrival through signed score HTTP call and response checks; snapshot setup excluded");
+            report.put("kafka_boundary", "Scheduled arrival through transaction preparation, signed producer send, acknowledgment and SSE receipt of both committed decisions; ingestion REST/outbox excluded");
+        }
         report.put("http", Map.of("steady", httpLoad(100, 1), "burst", httpLoad(100, 8)));
         report.put("kafka_to_sse", Map.of("steady", kafkaLoad(100, 1), "burst", kafkaLoad(100, 8)));
         report.put("model_version", modelVersion);
@@ -226,7 +283,8 @@ class PlatformLatencyTest extends PlatformTestStack {
         report.put("environment", Map.of("java", System.getProperty("java.runtime.version"),
             "os", System.getProperty("os.name"), "os_version", System.getProperty("os.version"),
             "processors", Runtime.getRuntime().availableProcessors()));
-        Path output = Path.of(MODEL.equals("gnn") ? "../.tools/pipeline-gnn-latency-raw.json" : "../.tools/pipeline-latency-raw.json");
+        String suffix = (MODEL.equals("gnn") ? "-gnn" : "") + (OPEN_LOOP ? "-open" : "");
+        Path output = Path.of("../.tools/pipeline" + suffix + "-latency-raw.json");
         Files.createDirectories(output.getParent());
         Files.writeString(output, json.writerWithDefaultPrettyPrinter().writeValueAsString(report));
     }

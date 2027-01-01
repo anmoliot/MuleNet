@@ -188,7 +188,7 @@ def create_app(*, bundle=None, cache=None, secret=None, gnn=None):
                     values = runner.predict(graph)
                 raw_gnn = float(values[int(mapping[0])])
                 gnn_score = float(calibrated_probabilities(bundle.calibration["gnn"], [raw_gnn])[0])
-                score = float(bundle.predict([features], [raw_gnn])[selected][0])
+                score = gnn_score if selected == "gnn" else float(bundle.predict([features], [raw_gnn])["fusion"][0])
                 model = selected
             except (TimeoutError, RuntimeError) as exc:
                 reason = str(exc)

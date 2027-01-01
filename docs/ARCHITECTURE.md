@@ -99,6 +99,14 @@ are not yet complete cross-service OpenTelemetry traces. Live collector/dashboar
 deployment remains pending. Histogram availability does not establish measured
 component percentiles in the table.
 
+Closed-loop network rows start at the client operation. Open-loop rows start
+at the planned arrival, before dispatch and transaction preparation. Each
+scheduled request has its own execution slot. Both modes require the signed
+scoring path and both committed account decisions over SSE for transaction
+timings. The fixed-rate waves share a hot account on one host. The request
+bootstrap does not account for that dependence, and a short higher-rate wave
+does not establish the sustainable rate of a deployment.
+
 The ML service now holds bounded, expiring per-tenant/model/reference observation
 windows. A required manifest-verified TRAIN-only reference anchors feature and
 score PSI/KS signals. Metrics scope is signed and tenant-filtered; global process
@@ -115,6 +123,10 @@ signals, not a deployed collector or automatic retraining/promotion pipeline.
 | Graph-tabular Kafka producer-to-SSE | 317.1403 [255.5471, 504.4320] / 1093.6864 [767.5475, 1259.4128] / 1390.3079 [1093.6661, 3112.2117] | 1803.0315 [1798.0925, 2056.2276] / 3122.4876 [2858.3437, 3371.9340] / 3378.6943 [3124.6824, 3380.3191] | Not set |
 | GNN probe ML HTTP | 49.2351 [47.0259, 50.7798] / 60.9143 [59.1347, 63.7611] / 65.0856 [60.9234, 67.2485] | 462.1099 [449.1558, 478.9783] / 855.8302 [544.3347, 881.2827] / 923.0505 [856.4557, 926.0234] | Not set |
 | GNN probe Kafka producer-to-SSE | 252.6676 [252.2335, 252.9242] / 256.7769 [254.8310, 273.3466] / 504.6816 [256.9020, 514.6331] | 1276.4124 [1274.3241, 1278.1014] / 1536.2107 [1531.2888, 1789.7666] / 1793.6535 [1537.7966, 1796.0234] | Not set |
+| Open-loop Graph-tabular ML HTTP | 5/s: 24.3638 [23.9460, 24.8164] / 29.3125 [28.0148, 31.4306] / 31.7146 [29.3098, 36.6051] | 20/s: 25.1776 [24.5084, 25.7342] / 141.6243 [33.6883, 280.1288] / 297.1169 [141.1359, 327.6917] | Not set |
+| Open-loop Graph-tabular Scheduled transaction to SSE | 2/s: 246.7673 [225.0377, 271.3212] / 356.7319 [343.3174, 364.1877] / 369.3405 [356.6714, 384.9030] | 8/s: 243.3149 [224.3378, 261.0860] / 367.0305 [345.7877, 394.8842] / 400.4206 [366.4215, 403.4958] | Not set |
+| Open-loop GNN probe ML HTTP | 5/s: 23.8960 [23.0663, 25.2640] / 32.6551 [31.0274, 34.3158] / 36.6307 [32.6564, 49.7803] | 20/s: 25.1076 [24.2317, 26.2196] / 236.4433 [45.5337, 327.8940] / 337.7854 [234.6956, 416.4432] | Not set |
+| Open-loop GNN probe Scheduled transaction to SSE | 2/s: 264.0472 [240.7202, 287.4180] / 366.3076 [352.8488, 382.2403] / 392.5616 [366.1280, 460.4910] | 8/s: 248.6077 [216.8651, 268.1085] / 362.6406 [342.0090, 371.0681] / 371.9725 [362.4764, 376.1032] | Not set |
 | Kafka queue alone | Not measured | Not measured | Not set |
 | Feature fetch alone | Not measured | Not measured | Not set |
 | Policy/persistence alone | Not measured | Not measured | Not set |

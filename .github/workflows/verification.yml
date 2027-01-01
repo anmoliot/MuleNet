@@ -144,6 +144,13 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --model gnn --out .tools/ci/latency-pipeline-gnn.json
+      - name: Fixed-arrival HTTP and Kafka-to-SSE probes
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --open-loop --out .tools/ci/latency-pipeline-open.json
+          uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --open-loop --model gnn --out .tools/ci/latency-pipeline-gnn-open.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -153,6 +160,8 @@ jobs:
             .tools/platform-test.log
             .tools/pipeline-latency-raw.json
             .tools/pipeline-gnn-latency-raw.json
+            .tools/pipeline*-open-latency-raw.json
+            reports/pipeline*-open-bench-tests.json
             reports/pipeline-gnn-bench-tests.json
             reports/pipeline-bench-tests.json
             reports/frontend-platform.json

@@ -1,0 +1,1652 @@
+{
+  "data_provenance" : "synthetic",
+  "model" : "tabular_graph",
+  "selection" : "bundle_default",
+  "scope" : "Local single-broker hot-account workload; not a production SLO or promotion",
+  "http_boundary" : "Scheduled arrival through signed score HTTP call and response checks; snapshot setup excluded",
+  "kafka_boundary" : "Scheduled arrival through transaction preparation, signed producer send, acknowledgment and SSE receipt of both committed decisions; ingestion REST/outbox excluded",
+  "arrivals" : "open",
+  "http" : {
+    "steady" : {
+      "degraded_decisions" : 0,
+      "warmup_requests" : 5,
+      "requests" : 100,
+      "offered_per_second" : 5,
+      "samples" : [ {
+        "scheduledNs" : 0,
+        "dispatchedNs" : 454299,
+        "completedNs" : 24648722
+      }, {
+        "scheduledNs" : 200000000,
+        "dispatchedNs" : 200251038,
+        "completedNs" : 227232123
+      }, {
+        "scheduledNs" : 400000000,
+        "dispatchedNs" : 400360902,
+        "completedNs" : 422718715
+      }, {
+        "scheduledNs" : 600000000,
+        "dispatchedNs" : 600358800,
+        "completedNs" : 621645205
+      }, {
+        "scheduledNs" : 800000000,
+        "dispatchedNs" : 800314946,
+        "completedNs" : 825588618
+      }, {
+        "scheduledNs" : 1000000000,
+        "dispatchedNs" : 1000248203,
+        "completedNs" : 1023838589
+      }, {
+        "scheduledNs" : 1200000000,
+        "dispatchedNs" : 1200272348,
+        "completedNs" : 1223521059
+      }, {
+        "scheduledNs" : 1400000000,
+        "dispatchedNs" : 1400221562,
+        "completedNs" : 1423363710
+      }, {
+        "scheduledNs" : 1600000000,
+        "dispatchedNs" : 1600326407,
+        "completedNs" : 1624030635
+      }, {
+        "scheduledNs" : 1800000000,
+        "dispatchedNs" : 1800442023,
+        "completedNs" : 1825371284
+      }, {
+        "scheduledNs" : 2000000000,
+        "dispatchedNs" : 2000246226,
+        "completedNs" : 2025549295
+      }, {
+        "scheduledNs" : 2200000000,
+        "dispatchedNs" : 2200297623,
+        "completedNs" : 2224688332
+      }, {
+        "scheduledNs" : 2400000000,
+        "dispatchedNs" : 2400214198,
+        "completedNs" : 2423997946
+      }, {
+        "scheduledNs" : 2600000000,
+        "dispatchedNs" : 2600460505,
+        "completedNs" : 2624328813
+      }, {
+        "scheduledNs" : 2800000000,
+        "dispatchedNs" : 2800304365,
+        "completedNs" : 2827761369
+      }, {
+        "scheduledNs" : 3000000000,
+        "dispatchedNs" : 3000234324,
+        "completedNs" : 3024163893
+      }, {
+        "scheduledNs" : 3200000000,
+        "dispatchedNs" : 3200236578,
+        "completedNs" : 3223016858
+      }, {
+        "scheduledNs" : 3400000000,
+        "dispatchedNs" : 3400246677,
+        "completedNs" : 3422827815
+      }, {
+        "scheduledNs" : 3600000000,
+        "dispatchedNs" : 3600502949,
+        "completedNs" : 3625350313
+      }, {
+        "scheduledNs" : 3800000000,
+        "dispatchedNs" : 3800249470,
+        "completedNs" : 3826266270
+      }, {
+        "scheduledNs" : 4000000000,
+        "dispatchedNs" : 4000267916,
+        "completedNs" : 4031418306
+      }, {
+        "scheduledNs" : 4200000000,
+        "dispatchedNs" : 4200252488,
+        "completedNs" : 4228205266
+      }, {
+        "scheduledNs" : 4400000000,
+        "dispatchedNs" : 4400282803,
+        "completedNs" : 4428839782
+      }, {
+        "scheduledNs" : 4600000000,
+        "dispatchedNs" : 4600370228,
+        "completedNs" : 4629375345
+      }, {
+        "scheduledNs" : 4800000000,
+        "dispatchedNs" : 4800325653,
+        "completedNs" : 4831105712
+      }, {
+        "scheduledNs" : 5000000000,
+        "dispatchedNs" : 5000266724,
+        "completedNs" : 5029309156
+      }, {
+        "scheduledNs" : 5200000000,
+        "dispatchedNs" : 5200315384,
+        "completedNs" : 5231665165
+      }, {
+        "scheduledNs" : 5400000000,
+        "dispatchedNs" : 5400249722,
+        "completedNs" : 5425340066
+      }, {
+        "scheduledNs" : 5600000000,
+        "dispatchedNs" : 5600380465,
+        "completedNs" : 5627135449
+      }, {
+        "scheduledNs" : 5800000000,
+        "dispatchedNs" : 5800262766,
+        "completedNs" : 5828014790
+      }, {
+        "scheduledNs" : 6000000000,
+        "dispatchedNs" : 6000231898,
+        "completedNs" : 6026618705
+      }, {
+        "scheduledNs" : 6200000000,
+        "dispatchedNs" : 6200236798,
+        "completedNs" : 6225017142
+      }, {
+        "scheduledNs" : 6400000000,
+        "dispatchedNs" : 6400348921,
+        "completedNs" : 6423633925
+      }, {
+        "scheduledNs" : 6600000000,
+        "dispatchedNs" : 6600298717,
+        "completedNs" : 6623945991
+      }, {
+        "scheduledNs" : 6800000000,
+        "dispatchedNs" : 6800248639,
+        "completedNs" : 6824984090
+      }, {
+        "scheduledNs" : 7000000000,
+        "dispatchedNs" : 7000247348,
+        "completedNs" : 7024312755
+      }, {
+        "scheduledNs" : 7200000000,
+        "dispatchedNs" : 7200193537,
+        "completedNs" : 7226543344
+      }, {
+        "scheduledNs" : 7400000000,
+        "dispatchedNs" : 7400223592,
+        "completedNs" : 7423723081
+      }, {
+        "scheduledNs" : 7600000000,
+        "dispatchedNs" : 7600286932,
+        "completedNs" : 7624534394
+      }, {
+        "scheduledNs" : 7800000000,
+        "dispatchedNs" : 7800273545,
+        "completedNs" : 7824715412
+      }, {
+        "scheduledNs" : 8000000000,
+        "dispatchedNs" : 8000280948,
+        "completedNs" : 8026727632
+      }, {
+        "scheduledNs" : 8200000000,
+        "dispatchedNs" : 8200208113,
+        "completedNs" : 8225555415
+      }, {
+        "scheduledNs" : 8400000000,
+        "dispatchedNs" : 8400241337,
+        "completedNs" : 8423871875
+      }, {
+        "scheduledNs" : 8600000000,
+        "dispatchedNs" : 8600228115,
+        "completedNs" : 8626054749
+      }, {
+        "scheduledNs" : 8800000000,
+        "dispatchedNs" : 8800261620,
+        "completedNs" : 8824487852
+      }, {
+        "scheduledNs" : 9000000000,
+        "dispatchedNs" : 9000261296,
+        "completedNs" : 9024663691
+      }, {
+        "scheduledNs" : 9200000000,
+        "dispatchedNs" : 9200363855,
+        "completedNs" : 9229166501
+      }, {
+        "scheduledNs" : 9400000000,
+        "dispatchedNs" : 9400314915,
+        "completedNs" : 9422444421
+      }, {
+        "scheduledNs" : 9600000000,
+        "dispatchedNs" : 9600323354,
+        "completedNs" : 9621240223
+      }, {
+        "scheduledNs" : 9800000000,
+        "dispatchedNs" : 9800275030,
+        "completedNs" : 9821774780
+      }, {
+        "scheduledNs" : 10000000000,
+        "dispatchedNs" : 10000250022,
+        "completedNs" : 10021677452
+      }, {
+        "scheduledNs" : 10200000000,
+        "dispatchedNs" : 10200418292,
+        "completedNs" : 10221797549
+      }, {
+        "scheduledNs" : 10400000000,
+        "dispatchedNs" : 10400274401,
+        "completedNs" : 10425114618
+      }, {
+        "scheduledNs" : 10600000000,
+        "dispatchedNs" : 10600246402,
+        "completedNs" : 10621242072
+      }, {
+        "scheduledNs" : 10800000000,
+        "dispatchedNs" : 10800234382,
+        "completedNs" : 10822327512
+      }, {
+        "scheduledNs" : 11000000000,
+        "dispatchedNs" : 11000325725,
+        "completedNs" : 11021921271
+      }, {
+        "scheduledNs" : 11200000000,
+        "dispatchedNs" : 11200292474,
+        "completedNs" : 11221336762
+      }, {
+        "scheduledNs" : 11400000000,
+        "dispatchedNs" : 11400253104,
+        "completedNs" : 11422003246
+      }, {
+        "scheduledNs" : 11600000000,
+        "dispatchedNs" : 11600352220,
+        "completedNs" : 11623308057
+      }, {
+        "scheduledNs" : 11800000000,
+        "dispatchedNs" : 11800261793,
+        "completedNs" : 11823094639
+      }, {
+        "scheduledNs" : 12000000000,
+        "dispatchedNs" : 12000297166,
+        "completedNs" : 12024892111
+      }, {
+        "scheduledNs" : 12200000000,
+        "dispatchedNs" : 12200437114,
+        "completedNs" : 12224381441
+      }, {
+        "scheduledNs" : 12400000000,
+        "dispatchedNs" : 12400421617,
+        "completedNs" : 12423902887
+      }, {
+        "scheduledNs" : 12600000000,
+        "dispatchedNs" : 12600519612,
+        "completedNs" : 12623092190
+      }, {
+        "scheduledNs" : 12800000000,
+        "dispatchedNs" : 12800286600,
+        "completedNs" : 12822644285
+      }, {
+        "scheduledNs" : 13000000000,
+        "dispatchedNs" : 13000253651,
+        "completedNs" : 13022553236
+      }, {
+        "scheduledNs" : 13200000000,
+        "dispatchedNs" : 13200502371,
+        "completedNs" : 13223488008
+      }, {
+        "scheduledNs" : 13400000000,
+        "dispatchedNs" : 13400450071,
+        "completedNs" : 13421614101
+      }, {
+        "scheduledNs" : 13600000000,
+        "dispatchedNs" : 13600228322,
+        "completedNs" : 13623200427
+      }, {
+        "scheduledNs" : 13800000000,
+        "dispatchedNs" : 13800296350,
+        "completedNs" : 13824235287
+      }, {
+        "scheduledNs" : 14000000000,
+        "dispatchedNs" : 14000254073,
+        "completedNs" : 14023867123
+      }, {
+        "scheduledNs" : 14200000000,
+        "dispatchedNs" : 14200220231,
+        "completedNs" : 14224816384
+      }, {
+        "scheduledNs" : 14400000000,
+        "dispatchedNs" : 14400332974,
+        "completedNs" : 14424909768
+      }, {
+        "scheduledNs" : 14600000000,
+        "dispatchedNs" : 14600251870,
+        "completedNs" : 14624440212
+      }, {
+        "scheduledNs" : 14800000000,
+        "dispatchedNs" : 14800243874,
+        "completedNs" : 14825730006
+      }, {
+        "scheduledNs" : 15000000000,
+        "dispatchedNs" : 15000242873,
+        "completedNs" : 15023996190
+      }, {
+        "scheduledNs" : 15200000000,
+        "dispatchedNs" : 15200244598,
+        "completedNs" : 15223643029
+      }, {
+        "scheduledNs" : 15400000000,
+        "dispatchedNs" : 15400262002,
+        "completedNs" : 15425711624
+      }, {
+        "scheduledNs" : 15600000000,
+        "dispatchedNs" : 15600290778,
+        "completedNs" : 15625494624
+      }, {
+        "scheduledNs" : 15800000000,
+        "dispatchedNs" : 15800313707,
+        "completedNs" : 15824346209
+      }, {
+        "scheduledNs" : 16000000000,
+        "dispatchedNs" : 16000362506,
+        "completedNs" : 16027852499
+      }, {
+        "scheduledNs" : 16200000000,
+        "dispatchedNs" : 16200266193,
+        "completedNs" : 16222535250
+      }, {
+        "scheduledNs" : 16400000000,
+        "dispatchedNs" : 16400231308,
+        "completedNs" : 16423780801
+      }, {
+        "scheduledNs" : 16600000000,
+        "dispatchedNs" : 16600246593,
+        "completedNs" : 16623212296
+      }, {
+        "scheduledNs" : 16800000000,
+        "dispatchedNs" : 16800282755,
+        "completedNs" : 16824883369
+      }, {
+        "scheduledNs" : 17000000000,
+        "dispatchedNs" : 17000172404,
+        "completedNs" : 17025432193
+      }, {
+        "scheduledNs" : 17200000000,
+        "dispatchedNs" : 17200184071,
+        "completedNs" : 17225366237
+      }, {
+        "scheduledNs" : 17400000000,
+        "dispatchedNs" : 17400302518,
+        "completedNs" : 17423927660
+      }, {
+        "scheduledNs" : 17600000000,
+        "dispatchedNs" : 17600268129,
+        "completedNs" : 17621146977
+      }, {
+        "scheduledNs" : 17800000000,
+        "dispatchedNs" : 17800385043,
+        "completedNs" : 17829169534
+      }, {
+        "scheduledNs" : 18000000000,
+        "dispatchedNs" : 18000251338,
+        "completedNs" : 18022595808
+      }, {
+        "scheduledNs" : 18200000000,
+        "dispatchedNs" : 18200237748,
+        "completedNs" : 18221979741
+      }, {
+        "scheduledNs" : 18400000000,
+        "dispatchedNs" : 18400213392,
+        "completedNs" : 18423523810
+      }, {
+        "scheduledNs" : 18600000000,
+        "dispatchedNs" : 18600265407,
+        "completedNs" : 18623737648
+      }, {
+        "scheduledNs" : 18800000000,
+        "dispatchedNs" : 18800251128,
+        "completedNs" : 18824697670
+      }, {
+        "scheduledNs" : 19000000000,
+        "dispatchedNs" : 19000231677,
+        "completedNs" : 19024839456
+      }, {
+        "scheduledNs" : 19200000000,
+        "dispatchedNs" : 19200342619,
+        "completedNs" : 19225262174
+      }, {
+        "scheduledNs" : 19400000000,
+        "dispatchedNs" : 19400246119,
+        "completedNs" : 19424305462
+      }, {
+        "scheduledNs" : 19600000000,
+        "dispatchedNs" : 19600428419,
+        "completedNs" : 19636605111
+      }, {
+        "scheduledNs" : 19800000000,
+        "dispatchedNs" : 19800276556,
+        "completedNs" : 19826199395
+      } ]
+    },
+    "burst" : {
+      "degraded_decisions" : 0,
+      "warmup_requests" : 5,
+      "requests" : 100,
+      "offered_per_second" : 20,
+      "samples" : [ {
+        "scheduledNs" : 0,
+        "dispatchedNs" : 394729,
+        "completedNs" : 28521948
+      }, {
+        "scheduledNs" : 50000000,
+        "dispatchedNs" : 50266449,
+        "completedNs" : 76101318
+      }, {
+        "scheduledNs" : 100000000,
+        "dispatchedNs" : 100249176,
+        "completedNs" : 125887727
+      }, {
+        "scheduledNs" : 150000000,
+        "dispatchedNs" : 150170102,
+        "completedNs" : 176460635
+      }, {
+        "scheduledNs" : 200000000,
+        "dispatchedNs" : 200436747,
+        "completedNs" : 226253463
+      }, {
+        "scheduledNs" : 250000000,
+        "dispatchedNs" : 250246808,
+        "completedNs" : 275155387
+      }, {
+        "scheduledNs" : 300000000,
+        "dispatchedNs" : 300452460,
+        "completedNs" : 326133132
+      }, {
+        "scheduledNs" : 350000000,
+        "dispatchedNs" : 350214487,
+        "completedNs" : 373016450
+      }, {
+        "scheduledNs" : 400000000,
+        "dispatchedNs" : 400343135,
+        "completedNs" : 423471411
+      }, {
+        "scheduledNs" : 450000000,
+        "dispatchedNs" : 450231515,
+        "completedNs" : 474019473
+      }, {
+        "scheduledNs" : 500000000,
+        "dispatchedNs" : 500351557,
+        "completedNs" : 525093180
+      }, {
+        "scheduledNs" : 550000000,
+        "dispatchedNs" : 550179300,
+        "completedNs" : 573488468
+      }, {
+        "scheduledNs" : 600000000,
+        "dispatchedNs" : 600341977,
+        "completedNs" : 623208738
+      }, {
+        "scheduledNs" : 650000000,
+        "dispatchedNs" : 650337918,
+        "completedNs" : 675311053
+      }, {
+        "scheduledNs" : 700000000,
+        "dispatchedNs" : 700319722,
+        "completedNs" : 724239305
+      }, {
+        "scheduledNs" : 750000000,
+        "dispatchedNs" : 750191253,
+        "completedNs" : 774779269
+      }, {
+        "scheduledNs" : 800000000,
+        "dispatchedNs" : 800212235,
+        "completedNs" : 823916073
+      }, {
+        "scheduledNs" : 850000000,
+        "dispatchedNs" : 850187634,
+        "completedNs" : 873511625
+      }, {
+        "scheduledNs" : 900000000,
+        "dispatchedNs" : 900304252,
+        "completedNs" : 925715510
+      }, {
+        "scheduledNs" : 950000000,
+        "dispatchedNs" : 950209352,
+        "completedNs" : 973848051
+      }, {
+        "scheduledNs" : 1000000000,
+        "dispatchedNs" : 1000224079,
+        "completedNs" : 1022295648
+      }, {
+        "scheduledNs" : 1050000000,
+        "dispatchedNs" : 1050201875,
+        "completedNs" : 1080428373
+      }, {
+        "scheduledNs" : 1100000000,
+        "dispatchedNs" : 1100277234,
+        "completedNs" : 1122911032
+      }, {
+        "scheduledNs" : 1150000000,
+        "dispatchedNs" : 1150165355,
+        "completedNs" : 1174274595
+      }, {
+        "scheduledNs" : 1200000000,
+        "dispatchedNs" : 1200268707,
+        "completedNs" : 1223930132
+      }, {
+        "scheduledNs" : 1250000000,
+        "dispatchedNs" : 1250155213,
+        "completedNs" : 1273047603
+      }, {
+        "scheduledNs" : 1300000000,
+        "dispatchedNs" : 1300352700,
+        "completedNs" : 1325040223
+      }, {
+        "scheduledNs" : 1350000000,
+        "dispatchedNs" : 1350232905,
+        "completedNs" : 1373283629
+      }, {
+        "scheduledNs" : 1400000000,
+        "dispatchedNs" : 1400272929,
+        "completedNs" : 1423085960
+      }, {
+        "scheduledNs" : 1450000000,
+        "dispatchedNs" : 1450192549,
+        "completedNs" : 1473132841
+      }, {
+        "scheduledNs" : 1500000000,
+        "dispatchedNs" : 1500247229,
+        "completedNs" : 1522729599
+      }, {
+        "scheduledNs" : 1550000000,
+        "dispatchedNs" : 1550230497,
+        "completedNs" : 1572642890
+      }, {
+        "scheduledNs" : 1600000000,
+        "dispatchedNs" : 1600288906,
+        "completedNs" : 1622833485
+      }, {
+        "scheduledNs" : 1650000000,
+        "dispatchedNs" : 1650225525,
+        "completedNs" : 1671886029
+      }, {
+        "scheduledNs" : 1700000000,
+        "dispatchedNs" : 1700220455,
+        "completedNs" : 1720821660
+      }, {
+        "scheduledNs" : 1750000000,
+        "dispatchedNs" : 1750218702,
+        "completedNs" : 1772468462
+      }, {
+        "scheduledNs" : 1800000000,
+        "dispatchedNs" : 1800263352,
+        "completedNs" : 1822688341
+      }, {
+        "scheduledNs" : 1850000000,
+        "dispatchedNs" : 1850266637,
+        "completedNs" : 1882218098
+      }, {
+        "scheduledNs" : 1900000000,
+        "dispatchedNs" : 1900389806,
+        "completedNs" : 1935082463
+      }, {
+        "scheduledNs" : 1950000000,
+        "dispatchedNs" : 1950263469,
+        "completedNs" : 1979645114
+      }, {
+        "scheduledNs" : 2000000000,
+        "dispatchedNs" : 2000233079,
+        "completedNs" : 2024777105
+      }, {
+        "scheduledNs" : 2050000000,
+        "dispatchedNs" : 2050252697,
+        "completedNs" : 2075587492
+      }, {
+        "scheduledNs" : 2100000000,
+        "dispatchedNs" : 2100251106,
+        "completedNs" : 2127852251
+      }, {
+        "scheduledNs" : 2150000000,
+        "dispatchedNs" : 2150318016,
+        "completedNs" : 2182910271
+      }, {
+        "scheduledNs" : 2200000000,
+        "dispatchedNs" : 2200296414,
+        "completedNs" : 2224753156
+      }, {
+        "scheduledNs" : 2250000000,
+        "dispatchedNs" : 2250262930,
+        "completedNs" : 2275815740
+      }, {
+        "scheduledNs" : 2300000000,
+        "dispatchedNs" : 2300259823,
+        "completedNs" : 2327426193
+      }, {
+        "scheduledNs" : 2350000000,
+        "dispatchedNs" : 2350257288,
+        "completedNs" : 2378096485
+      }, {
+        "scheduledNs" : 2400000000,
+        "dispatchedNs" : 2400216642,
+        "completedNs" : 2422771666
+      }, {
+        "scheduledNs" : 2450000000,
+        "dispatchedNs" : 2450269479,
+        "completedNs" : 2479850904
+      }, {
+        "scheduledNs" : 2500000000,
+        "dispatchedNs" : 2500265569,
+        "completedNs" : 2524508384
+      }, {
+        "scheduledNs" : 2550000000,
+        "dispatchedNs" : 2550236021,
+        "completedNs" : 2829250991
+      }, {
+        "scheduledNs" : 2600000000,
+        "dispatchedNs" : 2600238858,
+        "completedNs" : 2927691663
+      }, {
+        "scheduledNs" : 2650000000,
+        "dispatchedNs" : 2650269381,
+        "completedNs" : 2946808047
+      }, {
+        "scheduledNs" : 2700000000,
+        "dispatchedNs" : 2700244546,
+        "completedNs" : 2953153941
+      }, {
+        "scheduledNs" : 2750000000,
+        "dispatchedNs" : 2750214209,
+        "completedNs" : 2927411241
+      }, {
+        "scheduledNs" : 2800000000,
+        "dispatchedNs" : 2800233473,
+        "completedNs" : 2919278315
+      }, {
+        "scheduledNs" : 2850000000,
+        "dispatchedNs" : 2850273524,
+        "completedNs" : 2989740815
+      }, {
+        "scheduledNs" : 2900000000,
+        "dispatchedNs" : 2900273835,
+        "completedNs" : 3014251978
+      }, {
+        "scheduledNs" : 2950000000,
+        "dispatchedNs" : 2950213683,
+        "completedNs" : 3021315615
+      }, {
+        "scheduledNs" : 3000000000,
+        "dispatchedNs" : 3000243728,
+        "completedNs" : 3046086422
+      }, {
+        "scheduledNs" : 3050000000,
+        "dispatchedNs" : 3050250769,
+        "completedNs" : 3081611281
+      }, {
+        "scheduledNs" : 3100000000,
+        "dispatchedNs" : 3100362170,
+        "completedNs" : 3126131918
+      }, {
+        "scheduledNs" : 3150000000,
+        "dispatchedNs" : 3150172820,
+        "completedNs" : 3175366935
+      }, {
+        "scheduledNs" : 3200000000,
+        "dispatchedNs" : 3200226270,
+        "completedNs" : 3226977927
+      }, {
+        "scheduledNs" : 3250000000,
+        "dispatchedNs" : 3250244323,
+        "completedNs" : 3278971009
+      }, {
+        "scheduledNs" : 3300000000,
+        "dispatchedNs" : 3300294485,
+        "completedNs" : 3326373529
+      }, {
+        "scheduledNs" : 3350000000,
+        "dispatchedNs" : 3350222720,
+        "completedNs" : 3375314193
+      }, {
+        "scheduledNs" : 3400000000,
+        "dispatchedNs" : 3400401552,
+        "completedNs" : 3429844363
+      }, {
+        "scheduledNs" : 3450000000,
+        "dispatchedNs" : 3450376234,
+        "completedNs" : 3483614912
+      }, {
+        "scheduledNs" : 3500000000,
+        "dispatchedNs" : 3500197279,
+        "completedNs" : 3523165250
+      }, {
+        "scheduledNs" : 3550000000,
+        "dispatchedNs" : 3550248758,
+        "completedNs" : 3580195376
+      }, {
+        "scheduledNs" : 3600000000,
+        "dispatchedNs" : 3600201379,
+        "completedNs" : 3625711627
+      }, {
+        "scheduledNs" : 3650000000,
+        "dispatchedNs" : 3650215740,
+        "completedNs" : 3675199789
+      }, {
+        "scheduledNs" : 3700000000,
+        "dispatchedNs" : 3700328760,
+        "completedNs" : 3725262099
+      }, {
+        "scheduledNs" : 3750000000,
+        "dispatchedNs" : 3750229493,
+        "completedNs" : 3774635516
+      }, {
+        "scheduledNs" : 3800000000,
+        "dispatchedNs" : 3800228931,
+        "completedNs" : 3824321504
+      }, {
+        "scheduledNs" : 3850000000,
+        "dispatchedNs" : 3850250430,
+        "completedNs" : 3877289692
+      }, {
+        "scheduledNs" : 3900000000,
+        "dispatchedNs" : 3900237755,
+        "completedNs" : 3925752939
+      }, {
+        "scheduledNs" : 3950000000,
+        "dispatchedNs" : 3950222595,
+        "completedNs" : 3975430618
+      }, {
+        "scheduledNs" : 4000000000,
+        "dispatchedNs" : 4000230158,
+        "completedNs" : 4026042421
+      }, {
+        "scheduledNs" : 4050000000,
+        "dispatchedNs" : 4050328632,
+        "completedNs" : 4077042921
+      }, {
+        "scheduledNs" : 4100000000,
+        "dispatchedNs" : 4100308406,
+        "completedNs" : 4125289616
+      }, {
+        "scheduledNs" : 4150000000,
+        "dispatchedNs" : 4150228227,
+        "completedNs" : 4177473619
+      }, {
+        "scheduledNs" : 4200000000,
+        "dispatchedNs" : 4200244018,
+        "completedNs" : 4222981319
+      }, {
+        "scheduledNs" : 4250000000,
+        "dispatchedNs" : 4250281158,
+        "completedNs" : 4273890131
+      }, {
+        "scheduledNs" : 4300000000,
+        "dispatchedNs" : 4300268276,
+        "completedNs" : 4327338475
+      }, {
+        "scheduledNs" : 4350000000,
+        "dispatchedNs" : 4350186925,
+        "completedNs" : 4374782477
+      }, {
+        "scheduledNs" : 4400000000,
+        "dispatchedNs" : 4400216481,
+        "completedNs" : 4424180968
+      }, {
+        "scheduledNs" : 4450000000,
+        "dispatchedNs" : 4450235878,
+        "completedNs" : 4472997715
+      }, {
+        "scheduledNs" : 4500000000,
+        "dispatchedNs" : 4500275002,
+        "completedNs" : 4520996297
+      }, {
+        "scheduledNs" : 4550000000,
+        "dispatchedNs" : 4550210262,
+        "completedNs" : 4573618653
+      }, {
+        "scheduledNs" : 4600000000,
+        "dispatchedNs" : 4600286536,
+        "completedNs" : 4623964277
+      }, {
+        "scheduledNs" : 4650000000,
+        "dispatchedNs" : 4650218630,
+        "completedNs" : 4672535318
+      }, {
+        "scheduledNs" : 4700000000,
+        "dispatchedNs" : 4700320380,
+        "completedNs" : 4725035998
+      }, {
+        "scheduledNs" : 4750000000,
+        "dispatchedNs" : 4750215205,
+        "completedNs" : 4773277392
+      }, {
+        "scheduledNs" : 4800000000,
+        "dispatchedNs" : 4800224855,
+        "completedNs" : 4822588940
+      }, {
+        "scheduledNs" : 4850000000,
+        "dispatchedNs" : 4850214366,
+        "completedNs" : 4874190023
+      }, {
+        "scheduledNs" : 4900000000,
+        "dispatchedNs" : 4900234615,
+        "completedNs" : 4923273748
+      }, {
+        "scheduledNs" : 4950000000,
+        "dispatchedNs" : 4950221883,
+        "completedNs" : 4974203581
+      } ]
+    }
+  },
+  "kafka_to_sse" : {
+    "steady" : {
+      "degraded_decisions" : 0,
+      "warmup_requests" : 5,
+      "requests" : 100,
+      "offered_per_second" : 2,
+      "samples" : [ {
+        "scheduledNs" : 0,
+        "dispatchedNs" : 287808,
+        "completedNs" : 226678886
+      }, {
+        "scheduledNs" : 500000000,
+        "dispatchedNs" : 500441234,
+        "completedNs" : 731492906
+      }, {
+        "scheduledNs" : 1000000000,
+        "dispatchedNs" : 1000263167,
+        "completedNs" : 1237618316
+      }, {
+        "scheduledNs" : 1500000000,
+        "dispatchedNs" : 1500173106,
+        "completedNs" : 1742474463
+      }, {
+        "scheduledNs" : 2000000000,
+        "dispatchedNs" : 2000235853,
+        "completedNs" : 2246254688
+      }, {
+        "scheduledNs" : 2500000000,
+        "dispatchedNs" : 2500228969,
+        "completedNs" : 2753232571
+      }, {
+        "scheduledNs" : 3000000000,
+        "dispatchedNs" : 3000213363,
+        "completedNs" : 3257669585
+      }, {
+        "scheduledNs" : 3500000000,
+        "dispatchedNs" : 3500244651,
+        "completedNs" : 3762139534
+      }, {
+        "scheduledNs" : 4000000000,
+        "dispatchedNs" : 4000208574,
+        "completedNs" : 4266828631
+      }, {
+        "scheduledNs" : 4500000000,
+        "dispatchedNs" : 4500215241,
+        "completedNs" : 4771364984
+      }, {
+        "scheduledNs" : 5000000000,
+        "dispatchedNs" : 5000292982,
+        "completedNs" : 5276775193
+      }, {
+        "scheduledNs" : 5500000000,
+        "dispatchedNs" : 5500295668,
+        "completedNs" : 5781756832
+      }, {
+        "scheduledNs" : 6000000000,
+        "dispatchedNs" : 6000198637,
+        "completedNs" : 6285294072
+      }, {
+        "scheduledNs" : 6500000000,
+        "dispatchedNs" : 6500472848,
+        "completedNs" : 6788862408
+      }, {
+        "scheduledNs" : 7000000000,
+        "dispatchedNs" : 7000208896,
+        "completedNs" : 7297712803
+      }, {
+        "scheduledNs" : 7500000000,
+        "dispatchedNs" : 7500181315,
+        "completedNs" : 7803191428
+      }, {
+        "scheduledNs" : 8000000000,
+        "dispatchedNs" : 8000319380,
+        "completedNs" : 8309378853
+      }, {
+        "scheduledNs" : 8500000000,
+        "dispatchedNs" : 8500359719,
+        "completedNs" : 8814267684
+      }, {
+        "scheduledNs" : 9000000000,
+        "dispatchedNs" : 9000240937,
+        "completedNs" : 9324839591
+      }, {
+        "scheduledNs" : 9500000000,
+        "dispatchedNs" : 9500239685,
+        "completedNs" : 9828594047
+      }, {
+        "scheduledNs" : 10000000000,
+        "dispatchedNs" : 10000213316,
+        "completedNs" : 10333647878
+      }, {
+        "scheduledNs" : 10500000000,
+        "dispatchedNs" : 10500249742,
+        "completedNs" : 10838591968
+      }, {
+        "scheduledNs" : 11000000000,
+        "dispatchedNs" : 11000227509,
+        "completedNs" : 11343223979
+      }, {
+        "scheduledNs" : 11500000000,
+        "dispatchedNs" : 11500246815,
+        "completedNs" : 11849113762
+      }, {
+        "scheduledNs" : 12000000000,
+        "dispatchedNs" : 12000238829,
+        "completedNs" : 12353837190
+      }, {
+        "scheduledNs" : 12500000000,
+        "dispatchedNs" : 12500232417,
+        "completedNs" : 12859273736
+      }, {
+        "scheduledNs" : 13000000000,
+        "dispatchedNs" : 13000301393,
+        "completedNs" : 13363924749
+      }, {
+        "scheduledNs" : 13500000000,
+        "dispatchedNs" : 13500243847,
+        "completedNs" : 13869183311
+      }, {
+        "scheduledNs" : 14000000000,
+        "dispatchedNs" : 14000291469,
+        "completedNs" : 14121902680
+      }, {
+        "scheduledNs" : 14500000000,
+        "dispatchedNs" : 14500233288,
+        "completedNs" : 14625516671
+      }, {
+        "scheduledNs" : 15000000000,
+        "dispatchedNs" : 15000219103,
+        "completedNs" : 15129383733
+      }, {
+        "scheduledNs" : 15500000000,
+        "dispatchedNs" : 15500230629,
+        "completedNs" : 15634910606
+      }, {
+        "scheduledNs" : 16000000000,
+        "dispatchedNs" : 16000203399,
+        "completedNs" : 16138237923
+      }, {
+        "scheduledNs" : 16500000000,
+        "dispatchedNs" : 16500252719,
+        "completedNs" : 16643031549
+      }, {
+        "scheduledNs" : 17000000000,
+        "dispatchedNs" : 17000329813,
+        "completedNs" : 17148186211
+      }, {
+        "scheduledNs" : 17500000000,
+        "dispatchedNs" : 17500195081,
+        "completedNs" : 17651974226
+      }, {
+        "scheduledNs" : 18000000000,
+        "dispatchedNs" : 18000204819,
+        "completedNs" : 18156321513
+      }, {
+        "scheduledNs" : 18500000000,
+        "dispatchedNs" : 18500211158,
+        "completedNs" : 18660440950
+      }, {
+        "scheduledNs" : 19000000000,
+        "dispatchedNs" : 19000372449,
+        "completedNs" : 19165729366
+      }, {
+        "scheduledNs" : 19500000000,
+        "dispatchedNs" : 19500342442,
+        "completedNs" : 19669943006
+      }, {
+        "scheduledNs" : 20000000000,
+        "dispatchedNs" : 20000278713,
+        "completedNs" : 20174991448
+      }, {
+        "scheduledNs" : 20500000000,
+        "dispatchedNs" : 20500349928,
+        "completedNs" : 20684603292
+      }, {
+        "scheduledNs" : 21000000000,
+        "dispatchedNs" : 21000271873,
+        "completedNs" : 21188563257
+      }, {
+        "scheduledNs" : 21500000000,
+        "dispatchedNs" : 21500257307,
+        "completedNs" : 21692622844
+      }, {
+        "scheduledNs" : 22000000000,
+        "dispatchedNs" : 22000336327,
+        "completedNs" : 22209839567
+      }, {
+        "scheduledNs" : 22500000000,
+        "dispatchedNs" : 22500317240,
+        "completedNs" : 22713217441
+      }, {
+        "scheduledNs" : 23000000000,
+        "dispatchedNs" : 23000318945,
+        "completedNs" : 23217641009
+      }, {
+        "scheduledNs" : 23500000000,
+        "dispatchedNs" : 23500228024,
+        "completedNs" : 23725111442
+      }, {
+        "scheduledNs" : 24000000000,
+        "dispatchedNs" : 24000330096,
+        "completedNs" : 24228827156
+      }, {
+        "scheduledNs" : 24500000000,
+        "dispatchedNs" : 24500294920,
+        "completedNs" : 24733274779
+      }, {
+        "scheduledNs" : 25000000000,
+        "dispatchedNs" : 25000264865,
+        "completedNs" : 25236905152
+      }, {
+        "scheduledNs" : 25500000000,
+        "dispatchedNs" : 25500286747,
+        "completedNs" : 25742394416
+      }, {
+        "scheduledNs" : 26000000000,
+        "dispatchedNs" : 26000297767,
+        "completedNs" : 26247279836
+      }, {
+        "scheduledNs" : 26500000000,
+        "dispatchedNs" : 26500289916,
+        "completedNs" : 26753687900
+      }, {
+        "scheduledNs" : 27000000000,
+        "dispatchedNs" : 27000358147,
+        "completedNs" : 27258104325
+      }, {
+        "scheduledNs" : 27500000000,
+        "dispatchedNs" : 27500370136,
+        "completedNs" : 27763523349
+      }, {
+        "scheduledNs" : 28000000000,
+        "dispatchedNs" : 28000309953,
+        "completedNs" : 28267317609
+      }, {
+        "scheduledNs" : 28500000000,
+        "dispatchedNs" : 28500251522,
+        "completedNs" : 28771277323
+      }, {
+        "scheduledNs" : 29000000000,
+        "dispatchedNs" : 29000283780,
+        "completedNs" : 29276523102
+      }, {
+        "scheduledNs" : 29500000000,
+        "dispatchedNs" : 29500247771,
+        "completedNs" : 29780501579
+      }, {
+        "scheduledNs" : 30000000000,
+        "dispatchedNs" : 30000291992,
+        "completedNs" : 30284583872
+      }, {
+        "scheduledNs" : 30500000000,
+        "dispatchedNs" : 30500224755,
+        "completedNs" : 30789334799
+      }, {
+        "scheduledNs" : 31000000000,
+        "dispatchedNs" : 31000327323,
+        "completedNs" : 31294420190
+      }, {
+        "scheduledNs" : 31500000000,
+        "dispatchedNs" : 31500328634,
+        "completedNs" : 31797798579
+      }, {
+        "scheduledNs" : 32000000000,
+        "dispatchedNs" : 32000218777,
+        "completedNs" : 32313181117
+      }, {
+        "scheduledNs" : 32500000000,
+        "dispatchedNs" : 32500283906,
+        "completedNs" : 32808532487
+      }, {
+        "scheduledNs" : 33000000000,
+        "dispatchedNs" : 33000228511,
+        "completedNs" : 33311769378
+      }, {
+        "scheduledNs" : 33500000000,
+        "dispatchedNs" : 33500200818,
+        "completedNs" : 33817564497
+      }, {
+        "scheduledNs" : 34000000000,
+        "dispatchedNs" : 34000266458,
+        "completedNs" : 34322172301
+      }, {
+        "scheduledNs" : 34500000000,
+        "dispatchedNs" : 34500238646,
+        "completedNs" : 34826542622
+      }, {
+        "scheduledNs" : 35000000000,
+        "dispatchedNs" : 35000309018,
+        "completedNs" : 35332321558
+      }, {
+        "scheduledNs" : 35500000000,
+        "dispatchedNs" : 35500248798,
+        "completedNs" : 35837708658
+      }, {
+        "scheduledNs" : 36000000000,
+        "dispatchedNs" : 36000203374,
+        "completedNs" : 36339744010
+      }, {
+        "scheduledNs" : 36500000000,
+        "dispatchedNs" : 36500279517,
+        "completedNs" : 36845140963
+      }, {
+        "scheduledNs" : 37000000000,
+        "dispatchedNs" : 37000246947,
+        "completedNs" : 37349250077
+      }, {
+        "scheduledNs" : 37500000000,
+        "dispatchedNs" : 37500213407,
+        "completedNs" : 37852694304
+      }, {
+        "scheduledNs" : 38000000000,
+        "dispatchedNs" : 38000202106,
+        "completedNs" : 38356598154
+      }, {
+        "scheduledNs" : 38500000000,
+        "dispatchedNs" : 38500215152,
+        "completedNs" : 38859670670
+      }, {
+        "scheduledNs" : 39000000000,
+        "dispatchedNs" : 39000211476,
+        "completedNs" : 39115637494
+      }, {
+        "scheduledNs" : 39500000000,
+        "dispatchedNs" : 39500223700,
+        "completedNs" : 39620844974
+      }, {
+        "scheduledNs" : 40000000000,
+        "dispatchedNs" : 40000265022,
+        "completedNs" : 40125476582
+      }, {
+        "scheduledNs" : 40500000000,
+        "dispatchedNs" : 40500422257,
+        "completedNs" : 40629212997
+      }, {
+        "scheduledNs" : 41000000000,
+        "dispatchedNs" : 41000263933,
+        "completedNs" : 41384902971
+      }, {
+        "scheduledNs" : 41500000000,
+        "dispatchedNs" : 41500267827,
+        "completedNs" : 41636861080
+      }, {
+        "scheduledNs" : 42000000000,
+        "dispatchedNs" : 42000189332,
+        "completedNs" : 42142220053
+      }, {
+        "scheduledNs" : 42500000000,
+        "dispatchedNs" : 42500251735,
+        "completedNs" : 42646304822
+      }, {
+        "scheduledNs" : 43000000000,
+        "dispatchedNs" : 43000186917,
+        "completedNs" : 43150781743
+      }, {
+        "scheduledNs" : 43500000000,
+        "dispatchedNs" : 43500168223,
+        "completedNs" : 43654862846
+      }, {
+        "scheduledNs" : 44000000000,
+        "dispatchedNs" : 44000215714,
+        "completedNs" : 44158770806
+      }, {
+        "scheduledNs" : 44500000000,
+        "dispatchedNs" : 44500213973,
+        "completedNs" : 44664057505
+      }, {
+        "scheduledNs" : 45000000000,
+        "dispatchedNs" : 45000312368,
+        "completedNs" : 45168730576
+      }, {
+        "scheduledNs" : 45500000000,
+        "dispatchedNs" : 45500239985,
+        "completedNs" : 45674731559
+      }, {
+        "scheduledNs" : 46000000000,
+        "dispatchedNs" : 46000208449,
+        "completedNs" : 46178940701
+      }, {
+        "scheduledNs" : 46500000000,
+        "dispatchedNs" : 46500224851,
+        "completedNs" : 46683384766
+      }, {
+        "scheduledNs" : 47000000000,
+        "dispatchedNs" : 47000218721,
+        "completedNs" : 47187438738
+      }, {
+        "scheduledNs" : 47500000000,
+        "dispatchedNs" : 47500229564,
+        "completedNs" : 47691656230
+      }, {
+        "scheduledNs" : 48000000000,
+        "dispatchedNs" : 48000189235,
+        "completedNs" : 48195855574
+      }, {
+        "scheduledNs" : 48500000000,
+        "dispatchedNs" : 48500337027,
+        "completedNs" : 48703673938
+      }, {
+        "scheduledNs" : 49000000000,
+        "dispatchedNs" : 49000425064,
+        "completedNs" : 49212743953
+      }, {
+        "scheduledNs" : 49500000000,
+        "dispatchedNs" : 49500198804,
+        "completedNs" : 49711945938
+      } ],
+      "decisions_per_transaction" : 2
+    },
+    "burst" : {
+      "degraded_decisions" : 0,
+      "warmup_requests" : 5,
+      "requests" : 100,
+      "offered_per_second" : 8,
+      "samples" : [ {
+        "scheduledNs" : 0,
+        "dispatchedNs" : 250579,
+        "completedNs" : 232831799
+      }, {
+        "scheduledNs" : 125000000,
+        "dispatchedNs" : 125208047,
+        "completedNs" : 233020427
+      }, {
+        "scheduledNs" : 250000000,
+        "dispatchedNs" : 250168079,
+        "completedNs" : 485646654
+      }, {
+        "scheduledNs" : 375000000,
+        "dispatchedNs" : 375287357,
+        "completedNs" : 741079891
+      }, {
+        "scheduledNs" : 500000000,
+        "dispatchedNs" : 500272576,
+        "completedNs" : 741370116
+      }, {
+        "scheduledNs" : 625000000,
+        "dispatchedNs" : 625331602,
+        "completedNs" : 741682413
+      }, {
+        "scheduledNs" : 750000000,
+        "dispatchedNs" : 750330778,
+        "completedNs" : 993507755
+      }, {
+        "scheduledNs" : 875000000,
+        "dispatchedNs" : 875595648,
+        "completedNs" : 993947124
+      }, {
+        "scheduledNs" : 1000000000,
+        "dispatchedNs" : 1000239682,
+        "completedNs" : 1245667512
+      }, {
+        "scheduledNs" : 1125000000,
+        "dispatchedNs" : 1125222274,
+        "completedNs" : 1245881136
+      }, {
+        "scheduledNs" : 1250000000,
+        "dispatchedNs" : 1250156479,
+        "completedNs" : 1498364505
+      }, {
+        "scheduledNs" : 1375000000,
+        "dispatchedNs" : 1375212810,
+        "completedNs" : 1499291096
+      }, {
+        "scheduledNs" : 1500000000,
+        "dispatchedNs" : 1500288178,
+        "completedNs" : 1751341423
+      }, {
+        "scheduledNs" : 1625000000,
+        "dispatchedNs" : 1625287364,
+        "completedNs" : 1751544222
+      }, {
+        "scheduledNs" : 1750000000,
+        "dispatchedNs" : 1750196420,
+        "completedNs" : 2007426890
+      }, {
+        "scheduledNs" : 1875000000,
+        "dispatchedNs" : 1875201687,
+        "completedNs" : 2008063175
+      }, {
+        "scheduledNs" : 2000000000,
+        "dispatchedNs" : 2000444455,
+        "completedNs" : 2261242054
+      }, {
+        "scheduledNs" : 2125000000,
+        "dispatchedNs" : 2125225033,
+        "completedNs" : 2261616794
+      }, {
+        "scheduledNs" : 2250000000,
+        "dispatchedNs" : 2250195996,
+        "completedNs" : 2513770653
+      }, {
+        "scheduledNs" : 2375000000,
+        "dispatchedNs" : 2375238261,
+        "completedNs" : 2514077219
+      }, {
+        "scheduledNs" : 2500000000,
+        "dispatchedNs" : 2500447747,
+        "completedNs" : 2768733173
+      }, {
+        "scheduledNs" : 2625000000,
+        "dispatchedNs" : 2625268170,
+        "completedNs" : 2769093561
+      }, {
+        "scheduledNs" : 2750000000,
+        "dispatchedNs" : 2750195491,
+        "completedNs" : 3021433073
+      }, {
+        "scheduledNs" : 2875000000,
+        "dispatchedNs" : 2875203201,
+        "completedNs" : 3021680363
+      }, {
+        "scheduledNs" : 3000000000,
+        "dispatchedNs" : 3000325847,
+        "completedNs" : 3274386405
+      }, {
+        "scheduledNs" : 3125000000,
+        "dispatchedNs" : 3125203155,
+        "completedNs" : 3275024208
+      }, {
+        "scheduledNs" : 3250000000,
+        "dispatchedNs" : 3250187592,
+        "completedNs" : 3527167097
+      }, {
+        "scheduledNs" : 3375000000,
+        "dispatchedNs" : 3375191822,
+        "completedNs" : 3527835059
+      }, {
+        "scheduledNs" : 3500000000,
+        "dispatchedNs" : 3500523804,
+        "completedNs" : 3780315844
+      }, {
+        "scheduledNs" : 3625000000,
+        "dispatchedNs" : 3625236754,
+        "completedNs" : 3780715990
+      }, {
+        "scheduledNs" : 3750000000,
+        "dispatchedNs" : 3750262246,
+        "completedNs" : 4033168979
+      }, {
+        "scheduledNs" : 3875000000,
+        "dispatchedNs" : 3875215678,
+        "completedNs" : 4033962348
+      }, {
+        "scheduledNs" : 4000000000,
+        "dispatchedNs" : 4000282040,
+        "completedNs" : 4286515935
+      }, {
+        "scheduledNs" : 4125000000,
+        "dispatchedNs" : 4125184854,
+        "completedNs" : 4287038169
+      }, {
+        "scheduledNs" : 4250000000,
+        "dispatchedNs" : 4250204619,
+        "completedNs" : 4541309597
+      }, {
+        "scheduledNs" : 4375000000,
+        "dispatchedNs" : 4375176413,
+        "completedNs" : 4542086944
+      }, {
+        "scheduledNs" : 4500000000,
+        "dispatchedNs" : 4500309967,
+        "completedNs" : 4794752000
+      }, {
+        "scheduledNs" : 4625000000,
+        "dispatchedNs" : 4625216770,
+        "completedNs" : 4795465789
+      }, {
+        "scheduledNs" : 4750000000,
+        "dispatchedNs" : 4750235343,
+        "completedNs" : 5047417943
+      }, {
+        "scheduledNs" : 4875000000,
+        "dispatchedNs" : 4875208317,
+        "completedNs" : 5048241341
+      }, {
+        "scheduledNs" : 5000000000,
+        "dispatchedNs" : 5000244190,
+        "completedNs" : 5300705455
+      }, {
+        "scheduledNs" : 5125000000,
+        "dispatchedNs" : 5125204563,
+        "completedNs" : 5301572022
+      }, {
+        "scheduledNs" : 5250000000,
+        "dispatchedNs" : 5250251432,
+        "completedNs" : 5553576954
+      }, {
+        "scheduledNs" : 5375000000,
+        "dispatchedNs" : 5375204435,
+        "completedNs" : 5554184295
+      }, {
+        "scheduledNs" : 5500000000,
+        "dispatchedNs" : 5500197758,
+        "completedNs" : 5809108119
+      }, {
+        "scheduledNs" : 5625000000,
+        "dispatchedNs" : 5625251527,
+        "completedNs" : 5810522400
+      }, {
+        "scheduledNs" : 5750000000,
+        "dispatchedNs" : 5750204786,
+        "completedNs" : 6061797107
+      }, {
+        "scheduledNs" : 5875000000,
+        "dispatchedNs" : 5875293598,
+        "completedNs" : 6062523643
+      }, {
+        "scheduledNs" : 6000000000,
+        "dispatchedNs" : 6000247539,
+        "completedNs" : 6316184080
+      }, {
+        "scheduledNs" : 6125000000,
+        "dispatchedNs" : 6125208473,
+        "completedNs" : 6321834953
+      }, {
+        "scheduledNs" : 6250000000,
+        "dispatchedNs" : 6250238095,
+        "completedNs" : 6568682842
+      }, {
+        "scheduledNs" : 6375000000,
+        "dispatchedNs" : 6375254297,
+        "completedNs" : 6569225362
+      }, {
+        "scheduledNs" : 6500000000,
+        "dispatchedNs" : 6500209505,
+        "completedNs" : 6821759950
+      }, {
+        "scheduledNs" : 6625000000,
+        "dispatchedNs" : 6625238285,
+        "completedNs" : 6822399241
+      }, {
+        "scheduledNs" : 6750000000,
+        "dispatchedNs" : 6750695734,
+        "completedNs" : 7076649187
+      }, {
+        "scheduledNs" : 6875000000,
+        "dispatchedNs" : 6875369120,
+        "completedNs" : 7077919914
+      }, {
+        "scheduledNs" : 7000000000,
+        "dispatchedNs" : 7000233564,
+        "completedNs" : 7329135651
+      }, {
+        "scheduledNs" : 7125000000,
+        "dispatchedNs" : 7125151884,
+        "completedNs" : 7329535087
+      }, {
+        "scheduledNs" : 7250000000,
+        "dispatchedNs" : 7250192490,
+        "completedNs" : 7582627055
+      }, {
+        "scheduledNs" : 7375000000,
+        "dispatchedNs" : 7375303428,
+        "completedNs" : 7583259960
+      }, {
+        "scheduledNs" : 7500000000,
+        "dispatchedNs" : 7500185560,
+        "completedNs" : 7836774058
+      }, {
+        "scheduledNs" : 7625000000,
+        "dispatchedNs" : 7625212882,
+        "completedNs" : 7837577003
+      }, {
+        "scheduledNs" : 7750000000,
+        "dispatchedNs" : 7750653214,
+        "completedNs" : 8089632820
+      }, {
+        "scheduledNs" : 7875000000,
+        "dispatchedNs" : 7875386439,
+        "completedNs" : 8090556651
+      }, {
+        "scheduledNs" : 8000000000,
+        "dispatchedNs" : 8000286201,
+        "completedNs" : 8344036024
+      }, {
+        "scheduledNs" : 8125000000,
+        "dispatchedNs" : 8125329546,
+        "completedNs" : 8344736849
+      }, {
+        "scheduledNs" : 8250000000,
+        "dispatchedNs" : 8250575564,
+        "completedNs" : 8595787699
+      }, {
+        "scheduledNs" : 8375000000,
+        "dispatchedNs" : 8375268494,
+        "completedNs" : 8596642231
+      }, {
+        "scheduledNs" : 8500000000,
+        "dispatchedNs" : 8500255071,
+        "completedNs" : 8850804951
+      }, {
+        "scheduledNs" : 8625000000,
+        "dispatchedNs" : 8625223220,
+        "completedNs" : 8852033444
+      }, {
+        "scheduledNs" : 8750000000,
+        "dispatchedNs" : 8750252369,
+        "completedNs" : 9102064044
+      }, {
+        "scheduledNs" : 8875000000,
+        "dispatchedNs" : 8875310018,
+        "completedNs" : 9102951327
+      }, {
+        "scheduledNs" : 9000000000,
+        "dispatchedNs" : 9000163195,
+        "completedNs" : 9354689759
+      }, {
+        "scheduledNs" : 9125000000,
+        "dispatchedNs" : 9125169418,
+        "completedNs" : 9355643323
+      }, {
+        "scheduledNs" : 9250000000,
+        "dispatchedNs" : 9250223289,
+        "completedNs" : 9609057766
+      }, {
+        "scheduledNs" : 9375000000,
+        "dispatchedNs" : 9375282761,
+        "completedNs" : 9609657092
+      }, {
+        "scheduledNs" : 9500000000,
+        "dispatchedNs" : 9500220166,
+        "completedNs" : 9610173854
+      }, {
+        "scheduledNs" : 9625000000,
+        "dispatchedNs" : 9625186074,
+        "completedNs" : 9861724306
+      }, {
+        "scheduledNs" : 9750000000,
+        "dispatchedNs" : 9750361625,
+        "completedNs" : 9862292934
+      }, {
+        "scheduledNs" : 9875000000,
+        "dispatchedNs" : 9875175688,
+        "completedNs" : 10114950756
+      }, {
+        "scheduledNs" : 10000000000,
+        "dispatchedNs" : 10000248264,
+        "completedNs" : 10115491173
+      }, {
+        "scheduledNs" : 10125000000,
+        "dispatchedNs" : 10125193393,
+        "completedNs" : 10368122136
+      }, {
+        "scheduledNs" : 10250000000,
+        "dispatchedNs" : 10250225515,
+        "completedNs" : 10368889885
+      }, {
+        "scheduledNs" : 10375000000,
+        "dispatchedNs" : 10375173880,
+        "completedNs" : 10621059891
+      }, {
+        "scheduledNs" : 10500000000,
+        "dispatchedNs" : 10500210148,
+        "completedNs" : 10621582253
+      }, {
+        "scheduledNs" : 10625000000,
+        "dispatchedNs" : 10625384155,
+        "completedNs" : 10873588002
+      }, {
+        "scheduledNs" : 10750000000,
+        "dispatchedNs" : 10750435149,
+        "completedNs" : 10878264652
+      }, {
+        "scheduledNs" : 10875000000,
+        "dispatchedNs" : 10877688879,
+        "completedNs" : 11128049214
+      }, {
+        "scheduledNs" : 11000000000,
+        "dispatchedNs" : 11000155663,
+        "completedNs" : 11129036422
+      }, {
+        "scheduledNs" : 11125000000,
+        "dispatchedNs" : 11125272211,
+        "completedNs" : 11380723506
+      }, {
+        "scheduledNs" : 11250000000,
+        "dispatchedNs" : 11250169343,
+        "completedNs" : 11635092767
+      }, {
+        "scheduledNs" : 11375000000,
+        "dispatchedNs" : 11375223062,
+        "completedNs" : 11636085976
+      }, {
+        "scheduledNs" : 11500000000,
+        "dispatchedNs" : 11500293004,
+        "completedNs" : 11890351444
+      }, {
+        "scheduledNs" : 11625000000,
+        "dispatchedNs" : 11625296022,
+        "completedNs" : 11891278733
+      }, {
+        "scheduledNs" : 11750000000,
+        "dispatchedNs" : 11750225150,
+        "completedNs" : 12144594409
+      }, {
+        "scheduledNs" : 11875000000,
+        "dispatchedNs" : 11875335197,
+        "completedNs" : 12146119780
+      }, {
+        "scheduledNs" : 12000000000,
+        "dispatchedNs" : 12000186491,
+        "completedNs" : 12400389535
+      }, {
+        "scheduledNs" : 12125000000,
+        "dispatchedNs" : 12125301100,
+        "completedNs" : 12401464662
+      }, {
+        "scheduledNs" : 12250000000,
+        "dispatchedNs" : 12250464000,
+        "completedNs" : 12653495828
+      }, {
+        "scheduledNs" : 12375000000,
+        "dispatchedNs" : 12375186685,
+        "completedNs" : 12654966793
+      } ],
+      "decisions_per_transaction" : 2
+    }
+  },
+  "model_version" : "ef1a63163a91d92e",
+  "feature_schema_hash" : "bea413d3e310fef42d833cd4e43ee335a5aae972ad36d8508d046f9e2a282414",
+  "ml_image_id" : "sha256:b2d2d09d04e9035d15907fe4a71e804c9ec164d2de57271f4630c6da5321570a",
+  "environment" : {
+    "os" : "Linux",
+    "os_version" : "6.18.33.2-microsoft-standard-WSL2",
+    "processors" : 16,
+    "java" : "17.0.21.1+2-1-26.04.1-Ubuntu"
+  }
+}

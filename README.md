@@ -199,6 +199,24 @@ Synthetic hot-account traffic on a local stack, not a production SLO. Graph-tabu
 Kafka timing starts before producer send and ends after receipt of both committed decisions over HTTP SSE; ingestion REST/outbox is excluded.
 See [raw network benchmark](reports/latency-pipeline.json) for identities, sample timings, precise boundaries and limitations.
 The [GNN network probe](reports/latency-pipeline-gnn.json) explicitly selects the neural path in an isolated test container. Separate runs are not a controlled latency comparison or a model promotion.
+
+**Open-loop local measurements** (ms, 95% request-bootstrap intervals).
+Each timer starts at its planned arrival, including late client dispatch. Kafka timing also includes transaction preparation.
+These short synthetic waves do not establish sustainable throughput or production capacity.
+
+| Boundary | Load | Requests | Offered/s | p50 | p95 | p99 |
+|---|---|---:|---:|---|---|---|
+| Open-loop Graph-tabular ML HTTP | steady | 100 | 5 | 24.3638 [23.9460, 24.8164] | 29.3125 [28.0148, 31.4306] | 31.7146 [29.3098, 36.6051] |
+| Open-loop Graph-tabular ML HTTP | burst | 100 | 20 | 25.1776 [24.5084, 25.7342] | 141.6243 [33.6883, 280.1288] | 297.1169 [141.1359, 327.6917] |
+| Open-loop Graph-tabular Scheduled transaction to SSE | steady | 100 | 2 | 246.7673 [225.0377, 271.3212] | 356.7319 [343.3174, 364.1877] | 369.3405 [356.6714, 384.9030] |
+| Open-loop Graph-tabular Scheduled transaction to SSE | burst | 100 | 8 | 243.3149 [224.3378, 261.0860] | 367.0305 [345.7877, 394.8842] | 400.4206 [366.4215, 403.4958] |
+| Open-loop GNN probe ML HTTP | steady | 100 | 5 | 23.8960 [23.0663, 25.2640] | 32.6551 [31.0274, 34.3158] | 36.6307 [32.6564, 49.7803] |
+| Open-loop GNN probe ML HTTP | burst | 100 | 20 | 25.1076 [24.2317, 26.2196] | 236.4433 [45.5337, 327.8940] | 337.7854 [234.6956, 416.4432] |
+| Open-loop GNN probe Scheduled transaction to SSE | steady | 100 | 2 | 264.0472 [240.7202, 287.4180] | 366.3076 [352.8488, 382.2403] | 392.5616 [366.1280, 460.4910] |
+| Open-loop GNN probe Scheduled transaction to SSE | burst | 100 | 8 | 248.6077 [216.8651, 268.1085] | 362.6406 [342.0090, 371.0681] | 371.9725 [362.4764, 376.1032] |
+
+Arrival ledgers: [Graph-tabular](reports/latency-pipeline-open.json), [GNN probe](reports/latency-pipeline-gnn-open.json).
+The earlier [GNN run](reports/runs/phase3-open-loop/gnn-concurrency-rejection.json) hit the server concurrency limit. The successful GNN probe uses a rebuilt image without duplicate ensemble scoring. The two model runs are not a controlled comparison.
 <!-- LATENCY:END -->
 
 Model-only timings exclude feature extraction, Redis, HTTP, Kafka, policy and

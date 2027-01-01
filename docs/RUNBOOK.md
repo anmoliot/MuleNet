@@ -508,6 +508,26 @@ over HTTP SSE, without degraded scoring. ML HTTP includes cache/feature/model
 execution and client parsing; snapshot preparation is outside that boundary.
 Token creation is included in the HTTP measurement. This is not a bank deployment SLO.
 
+For independent scheduled arrivals, export the same model directory and image
+as in the neural probe below. Run the following sequentially from the repository
+root. The Maven clean step, receipt paths and raw timing paths are shared across
+invocations. Use a fresh RUN_ID and retain each ledger and matching receipt
+before repeating the same model.
+
+```sh
+uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --open-loop --model tabular_graph --out "reports/runs/${RUN_ID}/latency-pipeline-open.json"
+uv run --frozen --all-groups python scripts/bench_pipeline.py --allow-synthetic --open-loop --model gnn --out "reports/runs/${RUN_ID}/latency-pipeline-gnn-open.json"
+```
+
+The raw files are `.tools/pipeline*-open-latency-raw.json`; Maven receipts
+are `reports/pipeline*-open-bench-tests.json`. Check their SHA-256 values
+against the corresponding report. The wave's offered rate, client dispatch
+delay, completion timestamps and scheduled-to-completion intervals are recorded
+per model and boundary. Burst means a short higher-rate wave. A late start does
+not move later deadlines. Any missing or degraded decision invalidates the run.
+Bootstrap intervals describe the measured requests, not independent hosts or
+the sustained capacity of the application.
+
 For a separate neural-path probe, use the same trained simulator bundle and
 image as the default benchmark. From the repository root, after provisioning
 with the same RUN_ID:

@@ -52,6 +52,7 @@ def wsl_environment(environment):
         "MULENET_TEST_MODEL_DIR",
         "MULENET_ML_TEST_IMAGE",
         "MULENET_BENCH_MODEL",
+        "MULENET_BENCH_ARRIVALS",
         "MULENET_BROWSER_NODE",
         "MULENET_BROWSER_FRONTEND_DIR",
         "PLAYWRIGHT_BROWSERS_PATH",

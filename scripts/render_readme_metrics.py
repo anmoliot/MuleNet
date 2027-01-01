@@ -290,27 +290,30 @@ def build(reports):
     model_cells = [" / ".join(number(latency[load][f"p{p}_ms"]) for p in (50, 95, 99)) for load in ("steady", "burst")]
     architecture.append(f"| Graph-tabular model-only | {model_cells[0]} | {model_cells[1]} | Not set |")
 
-    def network_rows(report, prefix):
+    def network_rows(report, prefix, *, scheduled=False):
         for surface, boundary in (("http", "ML HTTP"), ("kafka_to_sse", "Kafka producer-to-SSE")):
+            if scheduled and surface == "kafka_to_sse":
+                boundary = "Scheduled transaction to SSE"
             label = prefix + boundary
             cells = []
             for load, concurrency in (("steady", 1), ("burst", 8)):
                 record = report[surface][load]
+                offered = record.get("offered_per_second") if scheduled else record["concurrency"]
                 if (
                     record["degraded_decisions"] != 0
                     or record["requests"] < 100
                     or len(record["durations_ms"]) != record["requests"]
-                    or record["concurrency"] != concurrency
+                    or (not scheduled and offered != concurrency)
+                    or (scheduled and (not isinstance(offered, int) or offered <= 0))
+                    or (scheduled and len(record["samples"]) != record["requests"])
                     or (surface == "kafka_to_sse" and record["decisions_per_transaction"] != 2)
                 ):
                     raise ValueError("Incomplete network measurements")
                 values = [
                     cell(dict(record["quantiles"][f"p{p}_ms"], interval_method="bootstrap")) for p in (50, 95, 99)
                 ]
-                speed.append(
-                    f"| {label} | {load} | {record['requests']} | {record['concurrency']} | {' | '.join(values)} |"
-                )
-                cells.append(" / ".join(values))
+                speed.append(f"| {label} | {load} | {record['requests']} | {offered} | {' | '.join(values)} |")
+                cells.append((f"{offered}/s: " if scheduled else "") + " / ".join(values))
             architecture.append(f"| {label} | {cells[0]} | {cells[1]} | Not set |")
 
     if pipeline and pipeline.get("status") == "measured":
@@ -343,6 +346,43 @@ def build(reports):
     else:
         speed.extend(
             ["", "End-to-end: **not measured successfully**. See [model-only evidence](reports/latency.json)."]
+        )
+    scheduled_reports = []
+    for filename, model, selection, label in (
+        ("latency-pipeline-open.json", "tabular_graph", "bundle_default", "Graph-tabular"),
+        ("latency-pipeline-gnn-open.json", "gnn", "isolated_test_override", "GNN probe"),
+    ):
+        if not (reports / filename).exists():
+            continue
+        report = read(filename)
+        if (
+            report.get("status") != "measured"
+            or report.get("arrivals") != "open"
+            or report.get("model") != model
+            or report.get("selection") != selection
+            or report.get("data_provenance") != "synthetic"
+        ):
+            raise ValueError(f"Invalid scheduled network evidence: {filename}")
+        if not scheduled_reports:
+            speed.extend(
+                [
+                    "",
+                    "**Open-loop local measurements** (ms, 95% request-bootstrap intervals).",
+                    "Each timer starts at its planned arrival, including late client dispatch. Kafka timing also includes transaction preparation.",
+                    "These short synthetic waves do not establish sustainable throughput or production capacity.",
+                    "",
+                    "| Boundary | Load | Requests | Offered/s | p50 | p95 | p99 |",
+                    "|---|---|---:|---:|---|---|---|",
+                ]
+            )
+        network_rows(report, f"Open-loop {label} ", scheduled=True)
+        scheduled_reports.append(f"[{label}](reports/{filename})")
+    if scheduled_reports:
+        speed.extend(["", "Arrival ledgers: " + ", ".join(scheduled_reports) + "."])
+        speed.append(
+            "The earlier [GNN run](reports/runs/phase3-open-loop/gnn-concurrency-rejection.json) hit the server concurrency limit. "
+            "The successful GNN probe uses a rebuilt image without duplicate ensemble scoring. "
+            "The two model runs are not a controlled comparison."
         )
     for stage in (
         "Kafka queue alone",
