@@ -1,5 +1,5 @@
 {
   "findings": [],
   "passed": true,
-  "scope": "Retired root paths and README link/claim checks; not a full credential audit"
+  "scope": "Retired paths, README links/claims and baseline audit traceability; not remediation verification"
 }

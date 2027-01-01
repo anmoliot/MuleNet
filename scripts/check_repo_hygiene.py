@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,42 @@ RETIRED = (
     "MODEL_CARD.md",
     "PITCH_SCRIPT.md",
 )
+
+
+def audit_gaps(path):
+    """Check traceability only. An evidence link is not proof of remediation."""
+    if not path.is_file():
+        return ["Missing audit"]
+    document = path.read_text(encoding="utf-8")
+    baseline, heading, rest = document.partition("## Current Dispositions\n")
+    original = re.findall(r"^\| (A\d{3}) \|", baseline, re.MULTILINE)
+    if not heading or not original or len(set(original)) != len(original):
+        return ["Missing disposition section or invalid baseline IDs"]
+    counts = Counter()
+    errors = []
+    root = path.resolve().parents[1]
+    for row in rest.partition("\n## ")[0].splitlines():
+        if not row.startswith("| A"):
+            continue
+        cells = [cell.strip() for cell in row.split("|")[1:-1]]
+        if len(cells) != 4:
+            errors.append("Malformed disposition row")
+            continue
+        ids, status, rationale, evidence = cells
+        counts.update(item.strip() for item in ids.split(","))
+        if status not in {"Fixed", "Retired", "Partial", "Open"} or not rationale:
+            errors.append(f"Invalid disposition: {ids}")
+        links = re.findall(r"\[[^\]]+\]\(([^)#]+)\)", evidence)
+        if not links:
+            errors.append(f"Missing local evidence: {ids}")
+        for link in links:
+            target = (path.parent / link).resolve()
+            if not target.is_relative_to(root) or not target.is_file():
+                errors.append(f"Invalid evidence for {ids}: {link}")
+    for item in sorted(set(original) | set(counts)):
+        if item not in original or counts[item] != 1:
+            errors.append(f"Unknown, missing or duplicate disposition: {item}")
+    return errors
 
 
 def inspect(root):
@@ -38,10 +75,11 @@ def inspect(root):
 
 def main():
     findings = inspect(ROOT)
+    findings.extend({"file": "docs/AUDIT.md", "reason": issue} for issue in audit_gaps(ROOT / "docs/AUDIT.md"))
     report = {
         "findings": findings,
         "passed": not findings,
-        "scope": "Retired root paths and README link/claim checks; not a full credential audit",
+        "scope": "Retired paths, README links/claims and baseline audit traceability; not remediation verification",
     }
     (ROOT / "reports/repository-hygiene.json").write_text(
         json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8"

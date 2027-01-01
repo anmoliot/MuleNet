@@ -341,3 +341,9 @@ Status: Full-file integrity and class-balance replay with independent component 
 Context: Empty positive test cohorts cannot establish recall, and changing the assignment after reading labels would bias evaluation.
 Decision: Count positive account/time rows per whole component, bound the number of supportable partitions, and require exact replay of the original audit before publishing null performance.
 Consequence: The bound can rule out a protocol but cannot validate an alternative split. A future study needs independent inputs or a prospectively specified protocol.
+
+## ADR-057: Separate Baseline Findings From Current Dispositions
+Status: Research checklist and repository hygiene gate.
+Context: Historical quotations are necessary for reproducibility but describe retired code as well as still-relevant risks.
+Decision: Preserve the original table and require one current disposition with rationale and local evidence per baseline ID. Distinguish retirement from a tested replacement.
+Consequence: A green traceability check cannot close a partial control or promote a model. Operational claims still require independent evidence.

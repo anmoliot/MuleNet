@@ -203,3 +203,28 @@ def test_retired_paths_and_unsupported_readme_claims_fail_hygiene(tmp_path):
     (tmp_path / "pytest.ini").write_text("[pytest]\n")
     (tmp_path / "README.md").write_text("enterprise-grade [missing](absent.md)\n")
     assert len(hygiene.inspect(tmp_path)) == 3
+
+
+def test_audit_traceability_requires_every_id_once_and_local_evidence(tmp_path):
+    check = module("check_repo_hygiene").audit_gaps
+    path = tmp_path / "docs/AUDIT.md"
+    assert check(path)
+    path.parent.mkdir()
+    (tmp_path / "evidence.py").touch()
+    original = "| A001 | first |\n| A002 | second |\n## Current Dispositions\n"
+    row = "| A001, A002 | Partial | Deployment pending | [implementation](../evidence.py) |\n"
+    path.write_text(original + row)
+    assert not check(path)
+    for invalid in (
+        row + row,
+        row.replace(", A002", ""),
+        row.replace("A002", "A099"),
+        row.replace("Partial", "Maybe"),
+        row.replace("Deployment pending", ""),
+        row.replace("[implementation](../evidence.py)", "unverified"),
+        row.replace("evidence.py", "missing.py"),
+        row.replace("../evidence.py", "../../outside.py"),
+        row.rstrip("|\n"),
+    ):
+        path.write_text(original + invalid)
+        assert check(path), invalid

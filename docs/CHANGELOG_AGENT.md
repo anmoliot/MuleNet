@@ -3161,3 +3161,31 @@ out a supported whole-component split on these snapshots. The
 [LI-Small](../reports/metrics-amlworld-LI-Small-entity.json) bound is inconclusive.
 Both fixed test cohorts have no positive labels. No model was refitted or scored
 on these cohorts, and entity performance remains null, not a zero score.
+
+## Phase 8: Baseline dispositions and evidence checks
+
+The [entity-support checkpoint](https://github.com/anmoliot/MuleNet/commit/c7833592d4a776b80a1f75be943c4194bc5dc8e5)
+passed [Verification](https://github.com/anmoliot/MuleNet/actions/runs/52993157347)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/52993157350).
+These hosted results predate the following local audit changes.
+
+```text
+GET /repos/anmoliot/MuleNet/actions/runs?branch=phase-3-entity-support&per_page=3
+GET /repos/anmoliot/MuleNet/actions/runs/52993157347/jobs?per_page=100
+GET /repos/anmoliot/MuleNet/actions/runs/52993157350/jobs?per_page=100
+PASS: clean-checkout, Linux/Windows Python, Java, isolated demo, public site and console; optional smoke-reference-candidates skipped.
+PASS: backend and ML runtime images, source-and-dependencies and Java advisories.
+.tools/runtime/Scripts/python.exe -m pytest -q ml_service/tests/test_reproducibility.py ml_service/tests/test_features_parity.py ml_service/tests/test_splits_no_leakage.py ml_service/tests/test_models.py ml_service/tests/test_feedback.py ml_service/tests/test_serving.py ml_service/tests/test_reproduction_commands.py ml_service/tests/test_amlworld_network.py ml_service/tests/test_pipeline_benchmark.py
+PASS: 53 tests, 163 warnings including deprecations and Torch tracing warnings.
+.tools/runtime/Scripts/python.exe scripts/check_repo_hygiene.py
+PASS: findings empty. Covers baseline IDs, allowed dispositions and local evidence links, not the truth of remediation claims.
+.tools/agent-lint/bin/ruff.exe check scripts/check_repo_hygiene.py ml_service/tests/test_reproducibility.py
+.tools/agent-lint/bin/ruff.exe format --check scripts/check_repo_hygiene.py ml_service/tests/test_reproducibility.py
+PASS: initial lint launch blocked by approval service; retry passed. Both files already formatted.
+.tools/runtime/Scripts/python.exe scripts/render_readme_metrics.py --check
+PASS: README tables match measured JSON reports.
+```
+
+No performance claims changed. The [audit](AUDIT.md#current-dispositions)
+retains partial controls for historical credentials, privacy and broker
+transport. This is not a blanket security sign-off.

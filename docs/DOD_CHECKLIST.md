@@ -1,17 +1,15 @@
 # Definition of Done: Not Complete
 
-Do not treat feature-foundation unit tests as production readiness. The work is
-still implementing and verifying the remaining phases. Public benchmark inputs
-have supplier metadata/hash receipts. Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/51927762426)
-and [Security](https://github.com/anmoliot/MuleNet/actions/runs/51927762435)
-both pass for `1132d088567126e42e672d2007f2a56d9d6f3944`, including the
-clean-checkout chain, Java/Testcontainers and browser acceptance, both runtime
-image scans, source/dependency checks, and authenticated NVD-backed Java
-advisory scan. The ordering fix is now applied to the existing local
+Hosted [Verification](https://github.com/anmoliot/MuleNet/actions/runs/52993157347)
+and [Security](https://github.com/anmoliot/MuleNet/actions/runs/52993157350)
+passed at `c7833592d4a776b80a1f75be943c4194bc5dc8e5`. Acceptance included
+clean checkout, both Python platforms, Java integration, demo, console and
+public-site checks, backend and ML runtime images, dependency and source
+checks and Java advisories. The optional smoke-reference generation job was
+skipped. These results do not cover later edits, an external deployment, or
+production approval. The ordering fix was applied to the existing local
 installation with [preserved immutable data](../reports/runs/phase6-local-upgrade/after.json)
 and an [actual authenticated browser smoke](../reports/runs/phase6-local-upgrade/live-browser.json).
-The current hosted runs accept the phase-5 JWT/runtime fixes; they do not
-establish whole-project completion or production-scale deployment readiness.
 
 - [x] Clean-checkout setup/data/train/eval/bench/test/lint: the literal chain passed on the initial clean Ubuntu checkout at `5f81c3b`, on phase-5 hosted [Verification run 51927762426](https://github.com/anmoliot/MuleNet/actions/runs/51927762426), and on the current Phase 2 source in [Verification run 52118700481](https://github.com/anmoliot/MuleNet/actions/runs/52118700481), with fresh synthetic model/image provisioning and no inherited override. See [clean-checkout.json](../reports/clean-checkout.json), the [run-isolated reports, raw timing ledger and test receipts](../reports/runs/ci-clean-49738522991/) and the [original hosted artifact with the full Make log](https://github.com/anmoliot/MuleNet/actions/runs/49738522991/artifacts/16972115650). Raw timing and test-receipt digests verify against the generated latency report. Simulator evaluation is explicitly opt-in and does not substitute for AMLworld.
 - [x] Local one-command synthetic demo: [fresh first-start receipt](../reports/runs/demo-local-20261219-v4/demo-first-up.json), [current restart/browser receipt](../reports/runs/demo-local-20261219-v4/demo-up.json) and [standalone Make verification](../reports/runs/demo-local-20261219-v4/demo-verify.json) pass after fresh training/evaluation and isolated image provisioning, including verified credential-file permissions. [Final Python coverage](../reports/runs/phase6-demo/python-final-tests.json) and [frontend guard tests](../reports/runs/phase6-demo/frontend-final-tests.json) pass. The current hosted isolated-demo job also passes in [Verification run 52118700481](https://github.com/anmoliot/MuleNet/actions/runs/52118700481). This is local/CI usability with documented host/private-directory prerequisites, not current cloud uptime, pristine-machine, or production approval.
@@ -24,7 +22,8 @@ establish whole-project completion or production-scale deployment readiness.
 - [x] Degradation, idempotency, DLQ and audit chain: the [expanded complete real-stack gate](../reports/platform-tests.json) passes after the public Spring/Kafka migration and the additive observation-order change, with explicit current-schema model selection. It includes healthy scoring, duplicate delivery, DLQ, injected ML outage, internal hold/review, audit integrity, cross-partition late events, causal/immutable snapshots and real PostgreSQL upgrade/rollback checks. Unit-only Java passes cannot satisfy this gate. This is local synthetic fixture evidence, not deployment-scale certification or existing-installation migration proof.
 - [x] Authenticated investigator browser workflow: [demo receipt](../reports/frontend-platform.json) and [real Keycloak/Nginx receipt](../reports/frontend-oidc.json) pass complete analyst notes, supervisor release, audit and policy writes on both viewports, plus auditor read-only/reload. OIDC additionally rejects forged callback state and verifies provider logout; [Java acceptance](../reports/oidc-java-tests.json) rejects the application's password grant. No skips or flaky retries; source is verified against the checkout. Those transactions/users are ephemeral fixtures. The [older local Compose smoke](../reports/live-local-stack.json) remains historical; the [new existing-installation browser smoke](../reports/runs/phase6-local-upgrade/live-browser.json) separately verifies preserved local identity login, healthy scoring, late events, immutable earlier results, duplicate API submission, SSE and logout after upgrade. It does not certify distinct Kafka partitions in that installation or production identity/MFA/TLS controls.
 - [x] Authentication/secrets/supply-chain gates for the current Phase 2 source: hosted [Security run 52121229135](https://github.com/anmoliot/MuleNet/actions/runs/52121229135) passes backend and ML runtime-image scans with no severity exclusions, source/dependency/history checks, and authenticated NVD-backed Java advisory scan. Hosted [Verification run 52121229248](https://github.com/anmoliot/MuleNet/actions/runs/52121229248) passes both Python platforms, Java/Testcontainers, browser/demo/site, and clean-checkout acceptance. Negative authenticated-boundary tests and local full Java integration pass. Historical credential rotation is operator-attested, not independently verified. This is not production approval, a publisher signature, or deployment-scale certification.
-- [ ] Required threat/model/runbook/privacy documentation: research-scope documents exist; current architecture measurements and audit closure remain incomplete.
+- [x] Research documentation: [architecture and measured boundaries](ARCHITECTURE.md), [decisions](DECISIONS.md), [baseline dispositions](AUDIT.md#current-dispositions), [threat model](THREAT_MODEL.md), [model card](MODEL_CARD.md), [runbook](RUNBOOK.md) and [privacy](PRIVACY.md). The [traceability receipt](../reports/repository-hygiene.json) checks coverage and links, not remediation.
+- [ ] Outstanding controls: independent historical exposure review, retention and erasure work, and transport protection for the local plaintext broker. These remain partial in the audit. Separate component latency and public application deployment are not certified by the research gates.
 
 The [HI-Small](../reports/metrics-amlworld-HI-Small-entity.json) and
 [LI-Small](../reports/metrics-amlworld-LI-Small-entity.json) entity reports
