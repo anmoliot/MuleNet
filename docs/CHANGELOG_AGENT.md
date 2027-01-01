@@ -3242,3 +3242,34 @@ The [graph-tabular](../reports/latency-pipeline-open.json) and
 [neural](../reports/latency-pipeline-gnn-open.json) measurements have
 different image identities. Neither is evidence of deployment-scale capacity
 or a controlled speed comparison.
+
+## Phase 7: Website evidence refresh
+
+Removed the obsolete statement that no full-network AMLworld performance was
+measured. The static site now distinguishes temporal account evaluation from
+unestimable entity results. It does not expose platform data or access.
+
+```text
+cd frontend
+npm run build:site
+node scripts/render-site-evidence.mjs --check
+PASS: 9 source reports, matching public evidence and Vite production build.
+Start-Process -FilePath node -ArgumentList @('node_modules/vite/bin/vite.js','preview','--config','vite.site.config.js','--host','127.0.0.1','--port','5174','--strictPort') -WindowStyle Hidden -PassThru
+PASS: http://127.0.0.1:5174/evidence.json served both measured AMLworld variants.
+node node_modules/eslint/bin/eslint.js --config eslint.site.config.js website scripts/*.mjs *.site.config.js tests/site.spec.js
+PASS: no lint errors.
+$env:SITE_BROWSER_CHANNEL = "chrome"
+npm run test:site
+INITIAL: 18 passed, 2 failed on desktop/wide image readiness. Scrolled visible images into view and awaited decode, retaining dimension assertions.
+FINAL: 20 passed on desktop, mobile, narrow, tablet and wide, no retries or skips. Verified model recall and interval cells against original reports, malformed and unavailable evidence, retry, layout, image dimensions and selected-table contrast.
+node scripts/package-site.mjs
+node scripts/record-site-checks.mjs
+PASS: 19 allowlisted public files, source unchanged, no failed measured contrast pairs. Not a complete accessibility certification.
+curl.exe --head --silent --show-error --max-time 15 --output NUL --write-out '%{http_code}' https://mulenet-public-7wuww3iyg-anmoliots-projects.vercel.app/
+HTTP 302 on the previous deployment. Current Vercel publishing access unavailable; no deployment or protection change.
+```
+
+See [public evidence](../reports/site-evidence.json), [build manifest](../reports/site-build.json)
+and [local acceptance](../reports/site-acceptance.json). The older
+[deployment receipt](../reports/site-deployment.json) is not evidence that the
+new site was published.

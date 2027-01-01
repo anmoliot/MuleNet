@@ -22,6 +22,12 @@ test('complete page, source-derived metrics, font/assets, layout and screenshots
   expect(await page.locator('.stack-marks > span').count()).toBe(6);
   expect(await page.locator('.feature-row').count()).toBe(3);
   expect(await page.locator('.questions details').count()).toBe(6);
+  // Offscreen lazy images are not required to load until they approach the viewport.
+  for (const image of await page.locator('img:visible').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(node => node.decode());
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   const geometry = await page.evaluate(() => ({
     page: document.documentElement.scrollWidth,
     viewport: innerWidth,
@@ -32,7 +38,11 @@ test('complete page, source-derived metrics, font/assets, layout and screenshots
   }));
   expect(geometry.page).toBeLessThanOrEqual(geometry.viewport + 1);
   expect(geometry.fonts).toBe(true);
-  expect(geometry.images.every(image => image.loaded && image.shown <= image.native)).toBe(true);
+  expect(geometry.images.length).toBeGreaterThan(0);
+  for (const image of geometry.images) {
+    expect(image.loaded).toBe(true);
+    expect(image.shown).toBeLessThanOrEqual(image.native);
+  }
   expect(geometry.overflowing).toEqual([]);
   expect(geometry.heroCollision).toBe(false);
   expect(errors).toEqual([]);
@@ -71,7 +81,33 @@ test('navigation, dialogs, feature boundary, evidence switch and independent FAQ
   await page.keyboard.press('End');
   await expect(page.locator('.is-future')).toHaveCount(0);
   await page.getByRole('button', { name: 'Account simulator', exact: true }).click();
-  await expect(page.locator('.split-results')).toContainText('0.00%');
+  const data = await (await page.request.get('/evidence.json')).json();
+  for (const record of data.simulator) {
+    await expect(page.locator('.split-results')).toContainText(`${(record.recall.value * 100).toFixed(2)}%`);
+  }
+  await page.getByRole('button', { name: 'AMLworld', exact: true }).click();
+  const table = page.getByRole('table', { name: 'Temporal test recall · USD' });
+  await expect(table).toBeVisible();
+  for (const row of data.amlworld) {
+    const cells = table.getByRole('row').filter({ hasText: row.variant }).getByRole('cell');
+    for (const [i, key] of ['xgb_flow', 'gnn'].entries()) {
+      const file = `metrics-amlworld-${row.variant}-${i ? 'gnn-' : ''}temporal.json`;
+      const source = JSON.parse(await readFile(new URL(`../../reports/${file}`, import.meta.url), 'utf8'));
+      const model = source.models[key];
+      const recall = model.metrics.recall;
+      const exact = recall.ci95[0] === recall.ci95[1];
+      const interval = exact ? model.exact_binomial_ci95.recall : recall.ci95;
+      const pct = value => `${(value * 100).toFixed(2)}%`;
+      await expect(cells.nth(i).locator('strong')).toHaveText(pct(recall.value));
+      await expect(cells.nth(i).locator('small')).toHaveText(interval.map(pct).join('–') + (exact ? '*' : ''));
+    }
+    expect(row.entity.performance).toBeNull();
+  }
+  await expect(page.locator('.evidence-tool')).toContainText('Entity-disjoint recall cannot be estimated');
+  const overflow = await page.locator('.segmented button, .network-recall th, .network-recall td, .evidence-tool').evaluateAll(nodes =>
+    nodes.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.textContent));
+  expect(overflow).toEqual([]);
+  await page.locator('.evidence-tool').screenshot({ path: info.outputPath('amlworld.png') });
   await page.getByRole('button', { name: 'PaySim', exact: true }).click();
   await expect(page.locator('.evidence-tool .metric small').first()).toContainText('95% CI');
   await page.locator('.questions summary').nth(0).click();
@@ -87,6 +123,13 @@ test('evidence error does not substitute fabricated values, retry recovers', asy
   await expect(page.locator('.hero-proof')).toContainText('No substitute metrics');
   await expect(page.locator('.hero-proof .metric')).toHaveCount(0);
   await expect(page.getByText('Evidence could not be loaded. No substitute figures are shown.')).toBeVisible();
+  await page.unroute('**/evidence.json');
+  const invalid = await (await page.request.get('/evidence.json')).json();
+  invalid.amlworld[0].gnn.recall.value = null;
+  await page.route('**/evidence.json', route => route.fulfill({ json: invalid }));
+  await page.reload();
+  await expect(page.locator('.hero-proof')).toContainText('No substitute metrics');
+  await expect(page.locator('.evidence-tool .metric')).toHaveCount(0);
   await page.unroute('**/evidence.json');
   await page.getByRole('button', { name: 'Retry loading' }).click();
   await expect(page.locator('.hero-proof .metrics')).toBeVisible();
@@ -132,6 +175,9 @@ test('rendered WCAG 2 and APCA pairings recorded separately', async ({ page }, i
   await page.getByRole('button', { name: 'Review', exact: true }).click();
   await capture('graph-review-dialog');
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+  await page.getByRole('button', { name: 'AMLworld', exact: true }).click();
+  await expect(page.locator('.network-recall')).toBeVisible();
+  await capture('amlworld');
   await page.getByRole('button', { name: 'Account simulator', exact: true }).click();
   await page.locator('.questions summary').first().click();
   await capture('simulator-and-expanded-faq');

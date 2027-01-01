@@ -3,7 +3,13 @@
   "source_sha256": {
     "reports/metrics-paysim-temporal.json": "a3bbaedc1717330f9ef312cfdee2463b05db9a7cc97c21e7183884de47dda065",
     "reports/metrics-sim-temporal.json": "7168a7ef3f2edf42c3b86b93089054818dc8ab89aa1b08a93ff90752e0f2b223",
-    "reports/metrics-sim-entity.json": "11fadc00668dc77019fb225493f248822d1b47121d5b572b2e0a3058a2147e24"
+    "reports/metrics-sim-entity.json": "11fadc00668dc77019fb225493f248822d1b47121d5b572b2e0a3058a2147e24",
+    "reports/metrics-amlworld-HI-Small-temporal.json": "2e57bf4dcd00741c087aefdb5bcfdcd2cbc7700646b5f4b0a29248c487863f18",
+    "reports/metrics-amlworld-HI-Small-gnn-temporal.json": "280cefaca6d005205f2d7f182b0cec6e0dbc0b77f10e1c9a02f655504897a5b5",
+    "reports/metrics-amlworld-HI-Small-entity.json": "d0f152f83e2c78731ddea5f0e411821377b12760c05ba0bfe0545a7eeb5e19d6",
+    "reports/metrics-amlworld-LI-Small-temporal.json": "a45d979d380a7c328ff106b957fb92e827582873f1cd9cbad3ef15ea325d9f4d",
+    "reports/metrics-amlworld-LI-Small-gnn-temporal.json": "003ac35b892b91b22d103d1994c8420a285e09206c8bc4350191f8ee4a64f861",
+    "reports/metrics-amlworld-LI-Small-entity.json": "999c7a60d2c656534f1b9a57c406c28293c77867da7c7b7a6e241786b9936143"
   },
   "paysim": {
     "dataset": "PaySim",
@@ -13,25 +19,28 @@
     "test_rows": 130116,
     "threshold": 0.5,
     "pr_auc": {
+      "value": 0.8952151454841413,
       "ci95": [
         0.8837176925620351,
         0.9061010563706773
       ],
-      "value": 0.8952151454841413
+      "interval_method": "row bootstrap"
     },
     "recall": {
+      "value": 0.7445913461538461,
       "ci95": [
         0.7229417067307692,
         0.765625
       ],
-      "value": 0.7445913461538461
+      "interval_method": "row bootstrap"
     },
     "fpr": {
+      "value": 0.0010509762401519633,
       "ci95": [
         0.000879706038053125,
         0.0012378164606234236
       ],
-      "value": 0.0010509762401519633
+      "interval_method": "row bootstrap"
     },
     "limitations": [
       "Public simulated transactions, not real fraud outcomes",
@@ -47,25 +56,28 @@
       "split": "temporal",
       "model": "XGBoost + graph features",
       "pr_auc": {
+        "value": 0.13604341203351106,
         "ci95": [
           0.076291897827092,
           0.3194174757281554
         ],
-        "value": 0.13604341203351106
+        "interval_method": "row bootstrap"
       },
       "recall": {
+        "value": 0,
         "ci95": [
           0,
-          0
+          0.36941664755281917
         ],
-        "value": 0
+        "interval_method": "exact binomial"
       },
       "fpr": {
+        "value": 0,
         "ci95": [
           0,
-          0
+          0.02121862262512599
         ],
-        "value": 0
+        "interval_method": "exact binomial"
       }
     },
     {
@@ -73,34 +85,181 @@
       "split": "entity-disjoint",
       "model": "XGBoost + graph features",
       "pr_auc": {
+        "value": 0.09238064791133845,
         "ci95": [
           0.06435732165721067,
           0.19147205358775074
         ],
-        "value": 0.09238064791133845
+        "interval_method": "row bootstrap"
       },
       "recall": {
+        "value": 0,
         "ci95": [
           0,
-          0
+          0.14818512891522437
         ],
-        "value": 0
+        "interval_method": "exact binomial"
       },
       "fpr": {
+        "value": 0,
         "ci95": [
           0,
-          0
+          0.011569397511906214
         ],
-        "value": 0
+        "interval_method": "exact binomial"
+      }
+    }
+  ],
+  "amlworld": [
+    {
+      "variant": "HI-Small",
+      "currency": "USD",
+      "split": "fixed purged temporal",
+      "test_rows": 394364,
+      "positives": 18,
+      "xgb_flow": {
+        "threshold": 0.4285714626312256,
+        "policy": "VAL only; maximize recall at empirical FPR <= 0.1%",
+        "pr_auc": {
+          "value": 0.1764418336916385,
+          "ci95": [
+            0.037529542168118525,
+            0.4010968296324367
+          ],
+          "interval_method": "row bootstrap"
+        },
+        "recall": {
+          "value": 0.2777777777777778,
+          "ci95": [
+            0.1111111111111111,
+            0.5
+          ],
+          "interval_method": "row bootstrap"
+        },
+        "fpr": {
+          "value": 0.000007607532471484433,
+          "ci95": [
+            0,
+            0.00001775090910013034
+          ],
+          "interval_method": "row bootstrap"
+        }
+      },
+      "gnn": {
+        "threshold": 0.05263157894736842,
+        "policy": "VAL only; maximize recall at empirical FPR <= 0.1%",
+        "pr_auc": {
+          "value": 0.006604042316865716,
+          "ci95": [
+            0.00004606760228705643,
+            0.03390914560774964
+          ],
+          "interval_method": "row bootstrap"
+        },
+        "recall": {
+          "value": 0.16666666666666666,
+          "ci95": [
+            0,
+            0.3333333333333333
+          ],
+          "interval_method": "row bootstrap"
+        },
+        "fpr": {
+          "value": 0.00030176545470221583,
+          "ci95": [
+            0.00025098517545505723,
+            0.0003575540261597683
+          ],
+          "interval_method": "row bootstrap"
+        }
+      },
+      "entity": {
+        "status": "not_estimable",
+        "performance": null,
+        "test": {
+          "n": 171588,
+          "positives": 0
+        }
+      }
+    },
+    {
+      "variant": "LI-Small",
+      "currency": "USD",
+      "split": "fixed purged temporal",
+      "test_rows": 534676,
+      "positives": 14,
+      "xgb_flow": {
+        "threshold": 0.02222222276031971,
+        "policy": "VAL only; maximize recall at empirical FPR <= 0.1%",
+        "pr_auc": {
+          "value": 0.00040304545193615786,
+          "ci95": [
+            0.00010305910855170646,
+            0.0019195742353221468
+          ],
+          "interval_method": "row bootstrap"
+        },
+        "recall": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.23163576165011646
+          ],
+          "interval_method": "exact binomial"
+        },
+        "fpr": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.00000689943689378299
+          ],
+          "interval_method": "exact binomial"
+        }
+      },
+      "gnn": {
+        "threshold": 0.004273504273504274,
+        "policy": "VAL only; maximize recall at empirical FPR <= 0.1%",
+        "pr_auc": {
+          "value": 0.009690887535134621,
+          "ci95": [
+            0.000060362457075895025,
+            0.06433467113723179
+          ],
+          "interval_method": "row bootstrap"
+        },
+        "recall": {
+          "value": 0.07142857142857142,
+          "ci95": [
+            0,
+            0.21428571428571427
+          ],
+          "interval_method": "row bootstrap"
+        },
+        "fpr": {
+          "value": 0.00004301783182646232,
+          "ci95": [
+            0.000026138008685861352,
+            0.00005985089645420845
+          ],
+          "interval_method": "row bootstrap"
+        }
+      },
+      "entity": {
+        "status": "not_estimable",
+        "performance": null,
+        "test": {
+          "n": 227590,
+          "positives": 0
+        }
       }
     }
   ],
   "notes": [
     "Simulated transaction classification is not validation of future account or ring detection.",
     "Thresholds were selected on validation data, not the test set.",
-    "Intervals are row-bootstrap 95% confidence intervals; account and temporal dependence are not modeled.",
-    "The local account simulator recorded no test recall at its selected strict operating point.",
-    "The GNN did not earn the selected default path. Full-network AMLworld performance remains unmeasured.",
+    "Intervals are row-bootstrap 95% confidence intervals unless marked exact binomial. Account and temporal dependence are not modeled.",
+    "AMLworld measures future account labels on full-network USD temporal snapshots. Neither fixed entity test cohort has positive labels. Entity recall cannot be estimated.",
+    "The GNN probe is a research comparison, not a deployment decision.",
     "No real financial recovery, customer deployment or direct I4C/NCRP access is claimed."
   ]
 }

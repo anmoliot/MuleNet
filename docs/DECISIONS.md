@@ -353,3 +353,9 @@ Status: Local synthetic load experiment; closed-loop baselines retained separate
 Context: A fixed worker pool can hide waiting time when slow requests prevent the load generator from issuing new work.
 Decision: Pre-schedule a finite wave with a worker slot per arrival. Keep due, dispatch and completion offsets, count dispatch delay, and reject missing, degraded or inconsistent samples.
 Consequence: The burst is a short higher-rate wave, not a simultaneous send or a sustained-capacity test. Client scheduling and transaction preparation are inside the measured boundary.
+
+## ADR-059: Publish Cohort-Aligned AMLworld Evidence
+Status: Local static build and browser acceptance; new Vercel deployment unverified.
+Context: The public evidence download still described full-network temporal evaluation as unmeasured.
+Decision: Require matching input hashes, test counts and positive counts for each model pair. Show the selected-threshold recall and label any exact binomial interval replacing a degenerate bootstrap interval.
+Consequence: Entity test performance remains null. Changed entity support or absent metrics stop generation for review. A local build receipt does not replace a provider deployment receipt.

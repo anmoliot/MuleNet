@@ -133,6 +133,19 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 19px; height:
 input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #373737; border: 2px solid #fff4cc; }
 .tool-note { margin: 16px 24px 0; font-size: 10px; line-height: 1.8; color: #373737; }
 .evidence-tool { padding-bottom: 23px; }
+.network-recall { margin: 22px 17px 0; width: calc(100% - 34px); border-collapse: collapse; table-layout: fixed; }
+.network-recall caption { text-align: left; padding-bottom: 12px; font: 500 18px var(--font-display); }
+.network-recall th, .network-recall td { text-align: left; padding: 8px 0; border-bottom: 1px solid #b9ad84; }
+.network-recall th { width: 37%; font-size: 11px; font-weight: 500; }
+.network-recall th:first-child { width: 26%; }
+.network-recall strong { font: 500 21px var(--font-display); }
+.network-recall small { display: block; color: #373737; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 430px) {
+  .network-recall th { font-size: 10px; }
+  .network-recall strong { font-size: 17px; }
+  .network-recall small { font-size: 9px; }
+  .evidence-tool .segmented button { padding-inline: 2px; min-width: 0; }
+}
 .segmented { display: flex; margin: 7px 24px 0; padding: 3px; border: 1px solid #8c846b; border-radius: 5px; gap: 3px; }
 .segmented button { flex: 1; min-height: 36px; background: transparent; border: 0; border-radius: 3px; font-size: 11px; line-height: 1.4; padding: 7px; }
 .segmented button[aria-pressed=true] { background: #141314; color: #fcfcfd; }

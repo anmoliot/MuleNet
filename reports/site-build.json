@@ -1,13 +1,13 @@
 {
   "scope": "Public static landing page only. No backend, application entry, model, dataset, environment file or credentials.",
   "source_sha256": {
-    "frontend/website/main.jsx": "af10be0ae1b508defbeae201f6484840367554789937b9980146234ff9233f2f",
-    "frontend/website/site.css": "1a2f540c6edea4a6c49440958a14d40d63856b25abd1640485fa826be99088f9",
+    "frontend/website/main.jsx": "481400c005c081dca3470586ca85944678548dd35df7f87cee6492c1cbbc4b37",
+    "frontend/website/site.css": "f0501993a7d349858500d20467fbb1ae814d429b16759ca4aa22ed60f4de306a",
     "frontend/website/index.html": "b3ac3786eaeeaddd0c663f8df2fbfc4f2a2b497dea4211af15dc3dcf050fe9d2",
     "frontend/vite.site.config.js": "d52d0c16d4f316bd9677827473d26ff2d599011e14ba8abd8245523f4dc4f4f1",
-    "frontend/package.json": "0d1b774f67fac1cb8819766139f85f359d0bb2448afbdd7872fc6c1c811b0e52",
-    "frontend/package-lock.json": "c0a43e9379aae8a3cbda91894a6c29ea6d5236ef7f4af9c310a92b7c3890c331",
-    "frontend/scripts/render-site-evidence.mjs": "f1561799c46bd95c7fe053b9d8e6638e774acc40d5eac36a9431d2d23ba21c27"
+    "frontend/package.json": "5457c74d551d36b2edc319b399cc0fd2592d73921956443ee88ee41f12b2fc2f",
+    "frontend/package-lock.json": "7d885f964ce2008b8d28f2f9970ca10e2d5e9948de536290e4fa708306d1d54a",
+    "frontend/scripts/render-site-evidence.mjs": "37cbbe3b6faffefbb033219dcee7597725d0923b810cad06e91dd2c69e9b8d4c"
   },
   "files": [
     {
@@ -71,16 +71,16 @@
       "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
     },
     {
-      "file": "assets/index-BfdEK_nb.js",
-      "size": 253269,
-      "sha": "d8f3b37b3e13aa264230f3a1b582e47eace52e81",
-      "sha256": "54a3faec027eb5964c5f0dcbb66baeea3d9c14bf586f09e6a2b44462477b7d7a"
+      "file": "assets/index-Clia4H5k.css",
+      "size": 28097,
+      "sha": "9f1847be0c42226acf1416fd7dbedb6c14cffd5a",
+      "sha256": "1a9ed69b1dae4e2d7c750110435ad566f3af7604f5467d19c2790665594575b4"
     },
     {
-      "file": "assets/index-kxL5v7iI.css",
-      "size": 27343,
-      "sha": "60b9e88ced83ed1ae54c5e98f9ad6d76b964fcb3",
-      "sha256": "749fab2f352dd49744f1df2d9a2032554d80158c829cc5c193f0c3ae13e3e941"
+      "file": "assets/index-GRRIzZtM.js",
+      "size": 254649,
+      "sha": "b38f57639a46fc8dec70ff362054061783b2ae84",
+      "sha256": "5839a4881bb9cbb5a45b4f3f51d200ae3cae176f2eae5adc6b25ba92f6990075"
     },
     {
       "file": "evidence-graph-alpha.png",
@@ -90,9 +90,9 @@
     },
     {
       "file": "evidence.json",
-      "size": 3016,
-      "sha": "3a3247dce6b1bc57e6d7bbff0faf012b18c4b590",
-      "sha256": "34e1cfbd49f2b8dfbddc04d5aa8cfecb43bec88b6a1c874daffdaf8851633e7b"
+      "size": 7977,
+      "sha": "7f5c522d76b7d9f5ed504c0e2849f20c037d1c13",
+      "sha256": "e178c56b3501e8069c13a2446177073fb2dd82617028c976c77647c86d05016c"
     },
     {
       "file": "favicon.svg",
@@ -115,8 +115,8 @@
     {
       "file": "index.html",
       "size": 731,
-      "sha": "9e35799398d06bad72ee046bc85449f1484ce7c9",
-      "sha256": "312eecf7479a987d603e84ba26237ba233b99d0c1e99681e7497929eec37c9fd"
+      "sha": "34cfe406609de310cbf4b3d4ccd4ff17cfd72e62",
+      "sha256": "639e7912b9f2363c306fa177d172e0680051cef865c3026034892b8d8687136e"
     },
     {
       "file": "vercel.json",

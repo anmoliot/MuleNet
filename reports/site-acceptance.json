@@ -1,8 +1,8 @@
 {
   "scope": "Public static landing page, not fraud-platform acceptance",
   "browser": {
-    "startTime": "2026-11-27T05:17:12.564Z",
-    "duration": 33699.648,
+    "startTime": "2027-01-01T08:09:35.439Z",
+    "duration": 32896.094,
     "expected": 20,
     "skipped": 0,
     "unexpected": 0,
@@ -10,61 +10,66 @@
   },
   "contrast": {
     "desktop": {
-      "measured_pairings": 628,
+      "measured_pairings": 839,
       "failed_pairings": 0,
       "states": [
         "initial",
         "primary-hover",
         "setup-dialog",
         "graph-review-dialog",
+        "amlworld",
         "simulator-and-expanded-faq"
       ],
       "scope": "Computed HTML text pairings on flat backgrounds in initial, hover, dialog, selected-evidence and expanded-FAQ states. Raster diagram labels are visually inspected, not contrast-certified. This is not a full accessibility certification."
     },
     "mobile": {
-      "measured_pairings": 533,
+      "measured_pairings": 712,
       "failed_pairings": 0,
       "states": [
         "initial",
         "primary-hover",
         "setup-dialog",
         "graph-review-dialog",
+        "amlworld",
         "simulator-and-expanded-faq"
       ],
       "scope": "Computed HTML text pairings on flat backgrounds in initial, hover, dialog, selected-evidence and expanded-FAQ states. Raster diagram labels are visually inspected, not contrast-certified. This is not a full accessibility certification."
     },
     "narrow": {
-      "measured_pairings": 533,
+      "measured_pairings": 712,
       "failed_pairings": 0,
       "states": [
         "initial",
         "primary-hover",
         "setup-dialog",
         "graph-review-dialog",
+        "amlworld",
         "simulator-and-expanded-faq"
       ],
       "scope": "Computed HTML text pairings on flat backgrounds in initial, hover, dialog, selected-evidence and expanded-FAQ states. Raster diagram labels are visually inspected, not contrast-certified. This is not a full accessibility certification."
     },
     "tablet": {
-      "measured_pairings": 613,
+      "measured_pairings": 819,
       "failed_pairings": 0,
       "states": [
         "initial",
         "primary-hover",
         "setup-dialog",
         "graph-review-dialog",
+        "amlworld",
         "simulator-and-expanded-faq"
       ],
       "scope": "Computed HTML text pairings on flat backgrounds in initial, hover, dialog, selected-evidence and expanded-FAQ states. Raster diagram labels are visually inspected, not contrast-certified. This is not a full accessibility certification."
     },
     "wide": {
-      "measured_pairings": 628,
+      "measured_pairings": 839,
       "failed_pairings": 0,
       "states": [
         "initial",
         "primary-hover",
         "setup-dialog",
         "graph-review-dialog",
+        "amlworld",
         "simulator-and-expanded-faq"
       ],
       "scope": "Computed HTML text pairings on flat backgrounds in initial, hover, dialog, selected-evidence and expanded-FAQ states. Raster diagram labels are visually inspected, not contrast-certified. This is not a full accessibility certification."
